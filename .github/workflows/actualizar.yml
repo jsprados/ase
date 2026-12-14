@@ -1,0 +1,53 @@
+name: Construir y publicar ASE
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Cada día a las 05:23 UTC (06:23 en Madrid en invierno, 07:23 en verano)
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Construir la web pública
+        env:
+          ASE_HOJA_URL: ${{ secrets.ASE_HOJA_URL }}
+        run: |
+          if [ -n "$ASE_HOJA_URL" ]; then
+            python construir.py --exigir-hoja
+          else
+            echo "::warning::Falta el secreto ASE_HOJA_URL: se publica sin fichas de la hoja."
+            python construir.py
+          fi
+      - name: Comprobar antes de publicar
+        run: python pruebas/comprobar.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4
