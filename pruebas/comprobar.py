@@ -77,7 +77,8 @@ for f in SITE.rglob('*.html'):
             mal(f'Recurso de terceros en {f.relative_to(SITE)}')
     base = f.parent
     for h in re.findall(r'(?:href|src)="((?!https?:|data:|#|mailto:)[^"]+)"', t):
-        r = (base / re.sub(r'[?#].*$', '', h)).resolve() if re.sub(r'[?#].*$', '', h) else base
+        ruta = re.sub(r'[?#].*$', '', h)
+        r = SITE / ruta.lstrip('/') if ruta.startswith('/') else (base / ruta).resolve() if ruta else base
         if r.is_dir():
             r = r / 'index.html'
         if not r.exists():
