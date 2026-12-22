@@ -342,6 +342,13 @@
   "AU",
   1.0
  ],
+ "0013-726X": [
+  "Endoscopy",
+  1,
+  0,
+  "DE",
+  0.0
+ ],
  "0013-9351": [
   "Environmental Research",
   1,
@@ -830,6 +837,13 @@
   1,
   0,
   "ES",
+  0.0
+ ],
+ "0026-1270": [
+  "Methods of Information in Medicine",
+  1,
+  0,
+  "DE",
   0.0
  ],
  "0026-265X": [
@@ -9498,6 +9512,13 @@
   "DE",
   0.0
  ],
+ "1438-8812": [
+  "Endoscopy",
+  1,
+  0,
+  "DE",
+  0.0
+ ],
  "1438-8871": [
   "Journal of Medical Internet Research",
   1,
@@ -9630,6 +9651,20 @@
   0,
   "GB",
   1.0
+ ],
+ "1449-3098": [
+  "Australasian Journal of Educational Technology",
+  1,
+  1,
+  "AU",
+  0.8
+ ],
+ "1449-5554": [
+  "Australasian Journal of Educational Technology",
+  1,
+  1,
+  "AU",
+  0.8
  ],
  "1449-9789": [
   "Journal of University Teaching and Learning Practice",
@@ -29203,6 +29238,13 @@
   "US",
   1.0
  ],
+ "2330-8362": [
+  "Research in Business and Management",
+  1,
+  0,
+  "US",
+  1.0
+ ],
  "2331-0642": [
   "Science Discovery",
   1,
@@ -30734,6 +30776,20 @@
   0,
   1,
   "IR",
+  0.0
+ ],
+ "2383-6296": [
+  "Journal of KIISE",
+  0,
+  0,
+  "KR",
+  0.0
+ ],
+ "2383-630X": [
+  "Journal of KIISE",
+  0,
+  0,
+  "KR",
   0.0
  ],
  "2383-9945": [
@@ -33655,6 +33711,13 @@
   "BE",
   1.0
  ],
+ "2508-5360": [
+  "Korean Journal of Counseling: Case Studies and Practice",
+  0,
+  0,
+  "",
+  1.0
+ ],
  "2508-6723": [
   "The Journal of the Korea Contents Association",
   0,
@@ -33696,6 +33759,13 @@
   0,
   "DE",
   0.8
+ ],
+ "2511-705X": [
+  "Methods of Information in Medicine",
+  1,
+  0,
+  "DE",
+  0.0
  ],
  "2513-2180": [
   "Journal of Science of the University of Kelaniya",
@@ -35103,6 +35173,13 @@
   1,
   "AR",
   0.2
+ ],
+ "2545-8329": [
+  "Costos y gestión",
+  0,
+  1,
+  "AR",
+  0.9
  ],
  "2546-0102": [
   "The Light Explorer",
@@ -43391,6 +43468,13 @@
   0,
   "",
   0.6
+ ],
+ "2733-6670": [
+  "Korean Journal of Counseling: Case Studies and Practice",
+  0,
+  0,
+  "",
+  1.0
  ],
  "2733-8533": [
   "Journal of Hospitality and Tourism Studies",
@@ -51939,6 +52023,13 @@
   "ID",
   1.0
  ],
+ "3047-4663": [
+  "Masagi: Jurnal Pendidikan Karakter",
+  0,
+  0,
+  "ID",
+  1.0
+ ],
  "3047-4892": [
   "Journal of Economic and Economic Policy",
   0,
@@ -51955,6 +52046,13 @@
  ],
  "3047-6046": [
   "International Journal of Educational Research.",
+  0,
+  0,
+  "ID",
+  1.0
+ ],
+ "3047-6453": [
+  "Masagi: Jurnal Pendidikan Karakter",
   0,
   0,
   "ID",

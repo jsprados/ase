@@ -21,6 +21,27 @@
    "sin_respuesta": [
     "DOAB"
    ]
+  },
+  {
+   "hora": "2026-12-22T03:20:50+01:00",
+   "nuevas": 1,
+   "cribado": {
+    "ya archivada": 156,
+    "sin resumen": 178,
+    "la IA no es central": 66,
+    "paratexto": 10,
+    "sin dimensión social": 101,
+    "publicada hace meses": 98,
+    "revista": 333,
+    "puntuación baja": 201,
+    "lengua": 16,
+    "editorial fuera de la lista": 16,
+    "por encima del tope diario": 39
+   },
+   "sin_respuesta": [
+    "DOAB",
+    "Real Instituto Elcano"
+   ]
   }
  ],
  "dato": {
@@ -75,6 +96,7 @@
   {"id":"c465188975","clave":"10.1108/jices-02-2026-0088","apartado":"articulos","titulo":"AI ethics and governance in V2X communications for autonomous vehicles","autores":[["Orrillo","Héctor"],["Cruvinel Junior","Laercio"],["Sabino","André"],["Marques da Silva","Mário"]],"fuente":"Journal of Information, Communication and Ethics in Society","fecha":"2026-12-22","url":"https://doi.org/10.1108/jices-02-2026-0088","doi":"10.1108/jices-02-2026-0088","pag":"1-21","idioma":"en","ambitos":[12,4],"emisor":"B","estatuto":["e"],"ia":[1,5],"puntos":9.0},
   {"id":"4b5ec6ed24","clave":"10.3389/fmars.2026.2036339","apartado":"articulos","titulo":"An accountability framework for artificial intelligence-supported fisheries surveillance in marine protected areas","autores":[["Qi","Yifan"],["Shuai","Rence"],["Zhao","Yingze"],["Miao","Yulin"]],"fuente":"Frontiers in Marine Science","fecha":"2026-12-21","url":"https://doi.org/10.3389/fmars.2026.2036339","doi":"10.3389/fmars.2026.2036339","vol":"13","pag":"2036339","idioma":"en","ambitos":[4,12],"emisor":"B","abierto":true,"ia":[1,2],"puntos":8.8},
   {"id":"e8803d3719","clave":"10.1177/09722629261513437","apartado":"articulos","titulo":"Human Touch or Algorithmic Pressure? Evaluating AI-based Relational Marketing and Customer Engagement Outcomes","autores":[["Agrawal","Sweeta"],["Kandasamy","Logasakthi"]],"fuente":"Vision: The Journal of Business Perspective","fecha":"2026-12-20","url":"https://doi.org/10.1177/09722629261513437","doi":"10.1177/09722629261513437","pag":"09722629261513437","idioma":"en","ambitos":[11,12],"emisor":"B","estatuto":["b"],"ia":[2,7],"puntos":8.8},
+  {"id":"d8ae503eef","clave":"10.5296/rbm.v13i1.24221","apartado":"articulos","titulo":"Voluntary AI Disclosure and Bank Performance: Evidence from European Listed Banks before the AI Act","autores":[["Minnetti","Francesco"],["Nallo","Loris Di"],["Giangrande","Nicolò"],["Fedele","Maria"]],"fuente":"Research in Business and Management","fecha":"2026-12-21","url":"https://doi.org/10.5296/rbm.v13i1.24221","doi":"10.5296/rbm.v13i1.24221","vol":"13","num":"1","pag":"55","idioma":"en","ambitos":[12],"escala":"ue","emisor":"B","estatuto":["a"],"ia":[3,8],"puntos":8.7},
   {"id":"9405b9019b","clave":"10.46222/ajhtl.19770720.843","apartado":"articulos","titulo":"Modelling tourist attitudes toward using Artificial Intelligence-powered recommendation systems for tourism planning","autores":[["Habiba","Most."]],"fuente":"African Journal of Hospitality Tourism and Leisure","fecha":"2026-12-31","url":"https://doi.org/10.46222/ajhtl.19770720.843","doi":"10.46222/ajhtl.19770720.843","vol":"15","num":"5","idioma":"en","ambitos":[11],"escala":"otro","detalle":"Bangladés","emisor":"B","estatuto":["b"],"ia":[2,12],"puntos":8.5},
   {"id":"2f3bfb9551","clave":"10.47363/jaicc/futuretech2026/2026(5)1","apartado":"articulos","titulo":"From Data Controls to Programmable Trust: AI Governance for Cross Border and Digital Assets","autores":[["Wu","Grace"]],"fuente":"Journal of Artificial Intelligence & Cloud Computing","fecha":"2026-09-08","url":"https://doi.org/10.47363/jaicc/futuretech2026/2026(5)1","doi":"10.47363/jaicc/futuretech2026/2026(5)1","vol":"5","num":"5","pag":"1","idioma":"en","ambitos":[12,4],"emisor":"B","ia":[1,7],"puntos":8.4},
   {"id":"ba8de02c72","clave":"10.67224/ioasdjbms.2026.v03i04.016","apartado":"articulos","titulo":"Governing Artificial Intelligence Under Economic Uncertainty: An Integrated AI Governance and Enterprise Risk Management Framework for Emerging Economies","autores":[["Achebo","Nubi"]],"fuente":"IOASD Journal of Business and Management Studies","fecha":"2026-12","url":"https://doi.org/10.67224/ioasdjbms.2026.v03i04.016","doi":"10.67224/ioasdjbms.2026.v03i04.016","vol":"3","num":"4","pag":"440-454","idioma":"en","ambitos":[12],"escala":"otro","detalle":"Nigeria","emisor":"B","abierto":true,"ia":[2,15],"puntos":8.4},
