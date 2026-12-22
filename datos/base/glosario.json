@@ -1,0 +1,122 @@
+[
+ [
+  "Alto riesgo",
+  "Categoría del Reglamento europeo de IA. Reúne los usos que pueden afectar a derechos o a la seguridad, como seleccionar personal o decidir ayudas. No están prohibidos: están sujetos a obligaciones.",
+  "reglamento"
+ ],
+ [
+  "Curva logística",
+  "Curva en forma de ese. Crece despacio, se acelera y se frena al acercarse a un techo. Sirve para describir cómo se extiende una novedad, no para demostrar que llegará.",
+  "meta"
+ ],
+ [
+  "Denominador",
+  "El total sobre el que se calcula un porcentaje. La misma encuesta del INE da 33,0 o 33,6 según se cuenten todas las empresas o solo las que tienen internet.",
+  "cifras"
+ ],
+ [
+  "Emisor tipo A, B o C",
+  "Quién publica. A: organismos multilaterales y estadística pública. B: universidad, institutos independientes, sociedad civil y sindicatos. C: consultoras, laboratorios y fundaciones corporativas.",
+  "metodo"
+ ],
+ [
+  "Error muestral",
+  "Margen que se debe a haber preguntado a una parte y no a toda la población. No recoge otros fallos, como una mala pregunta o quien no quiso contestar.",
+  "opinion"
+ ],
+ [
+  "Escala",
+  "Territorio que cubre una pieza, desde el mundo hasta una comunidad autónoma.",
+  "mapa"
+ ],
+ [
+  "Escenario",
+  "Resultado de aceptar unos supuestos. Cambia si cambian los supuestos y no es una predicción.",
+  "meta"
+ ],
+ [
+  "Estatuto epistémico",
+  "Qué clase de conocimiento aporta una pieza: datos primarios, percepciones, modelos, auditorías o argumentación.",
+  "metodo"
+ ],
+ [
+  "IA generativa",
+  "Sistemas que producen texto, imagen, sonido o código a partir de una petición.",
+  "cien-personas"
+ ],
+ [
+  "Logaritmo de la razón",
+  "Transformación que convierte la curva logística en una recta. Permite medir el ritmo con un solo número.",
+  "meta"
+ ],
+ [
+  "Metadatos",
+  "Los datos que identifican una obra: autoría, título, fecha, editorial o DOI. La biblioteca guarda metadatos, no los textos.",
+  "lecturas"
+ ],
+ [
+  "Microdatos",
+  "Las respuestas de cada persona encuestada, sin nombres. Permiten hacer cálculos que el informe no trae.",
+  "opinion"
+ ],
+ [
+  "Modelo de uso general",
+  "Modelo capaz de muchas tareas distintas que otros integran en sus productos. El Reglamento le dedica un capítulo propio.",
+  "reglamento"
+ ],
+ [
+  "Muestra de conveniencia",
+  "Muestra formada por quien está a mano o quiere participar. Puede ser grande y no representar a nadie más.",
+  "cifras"
+ ],
+ [
+  "Muestra probabilística",
+  "Muestra en la que cada persona o empresa tiene una probabilidad conocida de salir elegida. Es la condición para calcular el error muestral.",
+  "cifras"
+ ],
+ [
+  "Orden social",
+  "Cada uno de los doce ámbitos en que el observatorio clasifica lo que se estudia, del trabajo a la gobernanza.",
+  "mapa"
+ ],
+ [
+  "Ponderación",
+  "Corrección que da más peso a los grupos poco representados en una muestra. Mejora el ajuste y reduce la precisión.",
+  "opinion"
+ ],
+ [
+  "Preprint",
+  "Artículo que su autor difunde antes de la revisión por pares.",
+  "lecturas"
+ ],
+ [
+  "Punto porcentual",
+  "Diferencia entre dos porcentajes. Pasar del 20% al 30% son diez puntos, y también un aumento del 50%.",
+  "cien-personas"
+ ],
+ [
+  "Revisión por pares",
+  "Examen de un original por especialistas antes de publicarse. Filtra errores, no garantiza que no los haya.",
+  "lecturas"
+ ],
+ [
+  "Tamaño efectivo",
+  "Número de entrevistas que, sin ponderar, darían la misma precisión. En el estudio 3495 del CIS, 4.004 entrevistas equivalen a 1.561.",
+  "opinion"
+ ],
+ [
+  "Tejuelo",
+  "La etiqueta del lomo de un libro. Aquí resume en cuatro casillas los órdenes, la escala, el emisor y el estatuto de una pieza.",
+  "metodo"
+ ],
+ [
+  "Telemetría",
+  "Registro automático del uso de un producto. Mide conductas sin preguntar, pero solo ve los equipos y programas a los que llega quien la recoge.",
+  "cifras"
+ ],
+ [
+  "Ultrasuplantación",
+  "Imagen, audio o vídeo generado o manipulado con IA que parece real y atribuye a alguien algo que no hizo. En inglés, deepfake.",
+  "reglamento"
+ ]
+]

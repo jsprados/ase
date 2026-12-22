@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://jsprados.github.io/ase/sitemap.xml

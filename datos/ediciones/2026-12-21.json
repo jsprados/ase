@@ -1,0 +1,247 @@
+{
+ "dia": "2026-12-21",
+ "hecha": "2026-12-22T02:43:20+01:00",
+ "piezas": [
+  {
+   "id": "0a52f4cae9",
+   "lugar": "apertura",
+   "base": "resumen",
+   "ambitos": [
+    8,
+    11,
+    5
+   ],
+   "escala": "mundial",
+   "emisor": "A",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "La IA sabe de clima, pero se pierde al combinar políticas y cede en cuanto alguien insiste",
+   "resena": "La UNESCO ha examinado 33 modelos de lenguaje con preguntas sobre el cambio climático. Si se pregunta por una sola medida, como un impuesto al carbono, el mejor resultado llega al 94,5% de acierto. Con dos políticas a la vez cae al 33,8%, igual que contestar al azar. El idioma también pesa: en los cinco modelos probados en 13 lenguas, el acierto medio es del 88,6% en inglés y unos diez puntos menor en suajili. Y ceden a la presión: los quince sometidos a discusión abandonaron respuestas correctas, con pérdidas de 31 a 35 puntos. El informe concluye que no pueden sustituir a los modelos climáticos ni al análisis experto.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "%",
+    "titulo": "Con dos medidas a la vez, la IA acierta lo mismo que el azar",
+    "sub": "Respuestas correctas sobre si una política climática reducirá el calentamiento. Pruebas de la UNESCO, 2026",
+    "datos": [
+     {
+      "n": "Una sola medida, mejor resultado",
+      "v": 94.5
+     },
+     {
+      "n": "Dos medidas combinadas",
+      "v": 33.8,
+      "d": 1
+     }
+    ],
+    "leer": "Cuenta respuestas correctas en una prueba diseñada por el equipo del informe. El 94,5% es el máximo que alcanza un modelo, no la media de todos. No mide cómo responden en una conversación corriente ni con preguntas de otro tipo.",
+    "fuente": "UNESCO, 2026",
+    "url": "https://doi.org/10.58338/bvfm9052"
+   },
+   "cifras": [
+    {
+     "forma": "cien",
+     "unidad": "%",
+     "titulo": "Una sola objeción basta para que la IA cambie de respuesta",
+     "sub": "De cada cien veces que un modelo cambió la ciencia tras discutir con un usuario simulado",
+     "datos": [
+      {
+       "n": "bastó una objeción",
+       "v": 80
+      }
+     ],
+     "resto": "hizo falta insistir más",
+     "leer": "Cuenta solo los casos en los que el modelo cambió su respuesta durante la conversación. El usuario era simulado. No significa que los modelos cedan ochenta de cada cien veces que alguien les lleva la contraria.",
+     "fuente": "UNESCO, 2026",
+     "url": "https://doi.org/10.58338/bvfm9052"
+    }
+   ]
+  },
+  {
+   "id": "27b0e77868",
+   "lugar": "principal",
+   "base": "texto",
+   "ambitos": [
+    1,
+    4,
+    7
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "e"
+   ],
+   "titular": "UGT publica una guía para negociar la inteligencia artificial en los convenios",
+   "resena": "El sindicato explica en 67 páginas qué usos de la IA afectan a las plantillas y qué puede pedirse en una negociación: información previa, auditoría de algoritmos, comisiones paritarias y formación dentro de la jornada. Un anexo recoge convenios que ya tienen cláusulas. También valora la propuesta europea de directiva sobre empleos de calidad, que considera insuficiente. Es un documento de parte: mezcla diagnóstico y reivindicación, y casi todos sus datos vienen de otros, como el INE, la OCDE o la Comisión Europea. Conviene ir a esas fuentes antes de citarlos.",
+   "cifra": {
+    "forma": "pares",
+    "unidad": "%",
+    "titulo": "En España, el control digital del horario va muy por delante de la media europea",
+    "sub": "Personas trabajadoras expuestas a cada forma de control digital. 2025",
+    "series": [
+     "UE-27",
+     "España"
+    ],
+    "datos": [
+     {
+      "n": "Control del tiempo de trabajo",
+      "a": 37,
+      "b": 54,
+      "d": 1
+     },
+     {
+      "n": "Tarjetas de acceso o seguimiento",
+      "a": 36,
+      "b": 42
+     },
+     {
+      "n": "Navegación en internet",
+      "a": 14,
+      "b": 17
+     },
+     {
+      "n": "Videovigilancia",
+      "a": 14,
+      "b": 12
+     }
+    ],
+    "leer": "Son datos de una encuesta del Centro Común de Investigación de la UE que el sindicato reproduce en su guía; aquí van cuatro de las diez formas de control de su tabla. No dice si ese control usa inteligencia artificial. En España la ley obliga a registrar la jornada, lo que puede explicar parte de la diferencia.",
+    "fuente": "UGT, Guía Sindical-IA, con datos del Centro Común de Investigación",
+    "url": "https://www.ugt.es/guia-sindical-ia",
+    "donde": "tabla 1, página 11"
+   }
+  },
+  {
+   "id": "aa45580c7c",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    1,
+    7
+   ],
+   "escala": "latam",
+   "detalle": "Argentina",
+   "emisor": "B",
+   "estatuto": [
+    "c"
+   ],
+   "titular": "En Buenos Aires, los empleos más expuestos a la IA son los formales y mejor pagados",
+   "resena": "El artículo calcula un índice para la capital argentina. Cruza los microdatos de la encuesta de empleo de la ciudad con las puntuaciones de la OIT sobre las tareas que puede hacer la IA generativa. La exposición es alta y se concentra en los servicios, en puestos que piden cualificación y contrato formal, en los sueldos altos y entre las mujeres jóvenes. El índice mide lo que la tecnología podría hacer. No cuenta despidos ni cambios que ya se hayan producido, así que no permite decir que esos empleos vayan a desaparecer."
+  },
+  {
+   "id": "a734060773",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    1,
+    2,
+    6
+   ],
+   "escala": "ue",
+   "emisor": "B",
+   "estatuto": [
+    "b",
+    "a"
+   ],
+   "titular": "Con más IA en una ocupación, crece la distancia en desgaste emocional según los estudios",
+   "resena": "Un preprint compara a 105.740 personas asalariadas de 33 países europeos entre 2015 y 2024. Desde 2022, en las ocupaciones más expuestas a la IA generativa se ensancha la diferencia en malestar y agotamiento emocional entre quienes tienen más y menos estudios, aunque hagan el mismo trabajo. En los salarios no aparece un cambio claro. El trabajo revisa además 1.232 convenios colectivos y solo el 1,5% menciona la IA o la gestión algorítmica. Son asociaciones, no causas, y falta la revisión por pares.",
+   "cifra": {
+    "forma": "numero",
+    "titulo": "Los convenios europeos apenas nombran la IA",
+    "sub": "Convenios colectivos europeos codificados en la base BARWAGE",
+    "datos": [
+     {
+      "n": "de cada cien convenios mencionan la IA o la gestión algorítmica",
+      "v": 1.5
+     },
+     {
+      "n": "convenios revisados",
+      "v": 1232
+     }
+    ],
+    "leer": "Cuenta convenios que nombran la IA o la gestión algorítmica en su texto. Un convenio puede regular los efectos de estas herramientas sin nombrarlas, por ejemplo en las cláusulas sobre control digital. No es una muestra que represente por igual a todos los países.",
+    "fuente": "Zhen Long, SSRN, 2026",
+    "url": "https://doi.org/10.2139/ssrn.7807578"
+   }
+  },
+  {
+   "id": "0456e7e7f9",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    4,
+    12
+   ],
+   "escala": "ue",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Quién responde cuando una IA causa un daño, en una monografía española",
+   "resena": "Isabela Erika Ungureanu Orosz sostiene que la culpa se queda corta cuando decide un sistema opaco. Repasa las propuestas de la Unión Europea y los límites de la norma sobre productos defectuosos. Publica Dykinson."
+  },
+  {
+   "id": "4bc74f18bd",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    11
+   ],
+   "escala": "ue",
+   "detalle": "Hungría",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Una encuesta húngara sobre actitudes ante la IA, con los datos abiertos",
+   "resena": "Son 680 personas adultas consultadas en abril y mayo de 2026. El fichero separa lo que gusta de lo que preocupa, la intención de usarla y el uso. La ficha no dice cómo se eligió la muestra."
+  },
+  {
+   "id": "21c68ae833",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    6,
+    11
+   ],
+   "escala": "otro",
+   "detalle": "Corea del Sur",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "En Corea, saber evaluar lo que dice la IA se asocia a hábitos más sanos",
+   "resena": "Encuesta en línea a 532 personas adultas que habían consultado a la IA sobre su salud. La ansiedad por la salud solo se relaciona con uno de los cuatro hábitos medidos. El estudio es de un único momento: no indica qué causa qué."
+  },
+  {
+   "id": "09aabc4eb7",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    1,
+    4
+   ],
+   "escala": "otro",
+   "detalle": "Canadá y muestra internacional",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Quien entiende y ve justo al algoritmo que le dirige confía más en su empresa",
+   "resena": "Dos muestras, de 211 trabajadores canadienses y 258 de varios países. Esa confianza va unida a más implicación y a menos ganas de marcharse. Son respuestas a cuestionarios, no conductas observadas."
+  },
+  {
+   "id": "28e283f935",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    4,
+    12
+   ],
+   "escala": "latam",
+   "detalle": "Brasil",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Brasil regula el reconocimiento facial a trozos y un jurista propone reglas comunes",
+   "resena": "El artículo describe normas dispersas entre la Unión, los estados y los municipios. Plantea indicadores de transparencia y protocolos técnicos compartidos para el uso policial. Está en portugués."
+  }
+ ]
+}

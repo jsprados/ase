@@ -3,65 +3,87 @@
 import json
 import re
 import sys
+import unicodedata
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
-SITE = Path(__file__).resolve().parent.parent / '_site'
-html = (SITE / 'index.html').read_text(encoding='utf-8')
+RAIZ = Path(__file__).resolve().parent.parent
+SITE = RAIZ / '_site'
 fallos = []
+mal = fallos.append
+norm = lambda s: ''.join(c for c in unicodedata.normalize('NFD', str(s or '')) if not unicodedata.combining(c)).lower().strip()
+leer = lambda r: json.loads((SITE / r).read_text(encoding='utf-8'))
 
+# 1. Modo público y nada interno
+html = (SITE / 'index.html').read_text(encoding='utf-8')
+if not re.search(r'ASE_PUBLICO = true.*?nucleo\.js', html, re.S):
+    mal('La portada no activa el modo público antes de cargar la aplicación')
+for f in SITE.rglob('*'):
+    if f.name in ('redaccion.js',) or f.suffix in ('.map', '.py'):
+        mal(f'Fichero interno en la web: {f.relative_to(SITE)}')
+    if f.suffix in ('.html', '.js', '.json', '.xml', '.css'):
+        t = f.read_text(encoding='utf-8')
+        if re.search(r'(?:docs|drive)\.google\.com/(?:spreadsheets|file|drive|open)|script\.google\.com/macros', t):
+            mal(f'Enlace a la zona de trabajo en {f.relative_to(SITE)}')
+        if re.search(r'"(?:resumen|abstract)"\s*:\s*"[^"]{40}', t):
+            mal(f'Hay un resumen ajeno en {f.relative_to(SITE)}')
+        if f.suffix == '.json':
+            json.loads(t)
+        if f.suffix == '.xml':
+            ET.fromstring(t.encode('utf-8'))
 
-def mal(msg):
-    fallos.append(msg)
-
-
-m = re.search(r'<script type="application/json" id="ase-datos">(.*?)</script>', html, re.S)
-cfg = json.loads(m.group(1)) if m else mal('Sin bloque de datos') or {}
-
-# 1. Nada interno
-if not cfg.get('publico'):
-    mal('CFG.publico no es verdadero')
-for clave in ('biblioRev', 'hojaId', 'cubiertas'):
-    if clave in cfg:
-        mal(f'Clave interna en los datos: {clave}')
-if (cfg.get('muestra') or {}).get('Registro') or (cfg.get('muestra') or {}).get('Informes'):
-    mal('La muestra de la hoja ha llegado a la web')
-for marca in ('id="s-validar"', 'id="s-propuesta"', 'id="s-marca"', 'id="v-red"', 'Prototipo privado'):
-    if marca in html:
-        mal(f'Elemento interno en el HTML: {marca}')
-if any(o.get('pub') is False for o in cfg.get('biblio', [])):
-    mal('Obras de la biblioteca sin publicar')
-if any('ords' in o for o in cfg.get('biblio', [])):
-    mal('Clasificación por órdenes sin validar en la biblioteca')
-if any(not e.get('pub') for e in (cfg.get('encuestas') or {}).get('encuestas', [])):
-    mal('Encuestas sin validar')
-
-# 2. Solo fichas validadas
-def norm(s):
-    import unicodedata
-    s = unicodedata.normalize('NFD', str(s or ''))
-    return ''.join(c for c in s if not unicodedata.combining(c)).lower().strip()
-
+# 2. Datos: solo lo publicable
+b, enc, hoja = leer('datos/biblioteca.json'), leer('datos/encuestas.json'), leer('datos/hoja.json')
+if any(o.get('pub') is False or 'conf' in o for o in b['obras']) or set(b) - {'fecha', 'obras'}:
+    mal('La biblioteca trae obras o campos sin publicar')
+if any(e.get('pub') is False for e in enc['encuestas'] + enc['archivos']):
+    mal('El directorio de encuestas trae fichas sin validar')
 for nombre in ('Registro', 'Informes', 'Contradicciones'):
-    t = (cfg.get('hoja') or {}).get(nombre) or []
-    if not t:
-        continue
-    cab = [norm(c) for c in t[0]]
-    iv = cab.index('validacion') if 'validacion' in cab else -1
-    for f in t[1:]:
-        v = norm(f[iv]) if 0 <= iv < len(f) else ''
-        if not (v.startswith('validado') or v.startswith('destacado')):
-            mal(f'{nombre}: fila sin validar en la web')
+    t = (hoja.get('tabs') or {}).get(nombre) or []
+    if t:
+        iv = [norm(c) for c in t[0]].index('validacion')
+        for f in t[1:]:
+            if not norm(f[iv] if iv < len(f) else '').startswith(('validado', 'destacado')):
+                mal(f'{nombre}: fila sin validar en la web')
 
-# 3. Sin recursos de terceros (las fuentes se enlazan, no se cargan)
-for patron in (r'<link[^>]+href="https?://(?!www\.ase\.es)', r'<script[^>]+src="https?://', r'<img[^>]+src="https?://',
-               r'@import\s+url\(\s*["\']?https?://'):
-    if re.search(patron, html):
-        mal(f'Recurso de terceros: {patron}')
-for f in ('fuentes/fuentes.css', 'CNAME'):
-    if not (SITE / f).exists():
-        mal(f'Falta {f}')
+# 3. Archivo diario
+I = leer('datos/diario/indice.json')
+if not I['dias']:
+    mal('El archivo diario está vacío')
+ids = set()
+for x in I['dias']:
+    X = leer(f'datos/diario/dias/{x["d"]}.json')
+    if len(X['piezas']) != x['total']:
+        mal(f'{x["d"]}: el índice no cuadra con el día')
+    for p in X['piezas']:
+        if p['id'] in ids:
+            mal(f'{x["d"]}: pieza repetida, {p["titulo"][:60]}')
+        ids.add(p['id'])
+        if not p.get('titulo') or not str(p.get('url', '')).startswith('https://'):
+            mal(f'{x["d"]}: pieza sin título o sin enlace seguro, {p.get("id")}')
+    if not (SITE / 'dia' / x['d'] / 'index.html').exists():
+        mal(f'Falta la página del {x["d"]}')
+if sum(I['totales'].values()) != len(ids):
+    mal('Los totales no cuadran con las piezas')
+for r in leer('datos/diario/resenas.json'):
+    if not (SITE / 'resena' / r['id'] / 'index.html').exists():
+        mal(f'Falta la página de la reseña {r["id"]}')
+
+# 4. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
+for f in SITE.rglob('*.html'):
+    t = f.read_text(encoding='utf-8')
+    for patron in (r'<link[^>]+rel="stylesheet"[^>]+href="https?://', r'<script[^>]+src="https?://', r'<img[^>]+src="https?://', r'<iframe', r'@import\s+url\(\s*["\']?https?://'):
+        if re.search(patron, t):
+            mal(f'Recurso de terceros en {f.relative_to(SITE)}')
+    base = f.parent
+    for h in re.findall(r'(?:href|src)="((?!https?:|data:|#|mailto:)[^"]+)"', t):
+        r = (base / re.sub(r'[?#].*$', '', h)).resolve() if re.sub(r'[?#].*$', '', h) else base
+        if r.is_dir():
+            r = r / 'index.html'
+        if not r.exists():
+            mal(f'{f.relative_to(SITE)}: enlace roto a {h}')
 
 if fallos:
-    print('\n'.join('FALLO ' + x for x in fallos))
+    print('\n'.join('FALLO ' + x for x in dict.fromkeys(fallos)))
     sys.exit(1)
-print('Comprobaciones superadas: sin contenido interno, solo fichas validadas, sin recursos de terceros.')
+print(f'Comprobaciones superadas: {len(I["dias"])} días, {len(ids)} piezas, sin contenido interno ni recursos de terceros.')

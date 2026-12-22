@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ASE. Algoritmos, Sociedad y Evidencia</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cada día, lo nuevo sobre inteligencia artificial y sociedad: libros, artículos, informes, encuestas y datos, con titulares, reseñas e infografías. Observatorio dirigido por Juan Sebastián Fernández-Prados, Universidad de Almería.">
+<link rel="canonical" href="https://jsprados.github.io/ase/">
+<meta property="og:title" content="ASE. Algoritmos, Sociedad y Evidencia">
+<meta property="og:description" content="Cada día, lo nuevo sobre inteligencia artificial y sociedad: libros, artículos, informes, encuestas y datos, con titulares, reseñas e infografías. Observatorio dirigido por Juan Sebastián Fernández-Prados, Universidad de Almería.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jsprados.github.io/ase/">
+<meta property="og:image" content="https://jsprados.github.io/ase/ase.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="ASE, edición diaria" href="canales/diario.xml">
+<link rel="alternate" type="application/rss+xml" title="ASE, reseñas" href="canales/resenas.xml">
+<link rel="icon" href="icono.svg">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/vistas.css">
+<link rel="stylesheet" href="css/diario.css">
+</head>
+<body data-ruta="inicio">
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="cab" id="cab">
+  <a class="cab__marca" href="#inicio" aria-label="ASE, ir a la portada">
+    <svg viewBox="0 0 100 52" aria-hidden="true"><path id="marca-hemi" fill="currentColor"/></svg>
+    <b>ASE</b>
+  </a>
+  <button class="cab__menu" id="b-menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav class="cab__nav" id="nav" aria-label="Secciones">
+    <a href="#instrumentos">Instrumentos</a>
+    <a href="#lecturas">Biblioteca</a>
+    <a href="#encuestas">Directorio de encuestas</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#metodo">Método</a>
+  </nav>
+  <button class="cab__buscar" id="b-buscar" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Buscar</span></button>
+</header>
+<nav class="apart" id="apart" aria-label="Apartados del archivo diario">
+  <div class="cont apart__c">
+    <a href="#inicio">Hoy</a>
+    <a href="#archivo-libros">Libros</a>
+    <a href="#archivo-articulos">Artículos</a>
+    <a href="#archivo-preprints">Preprints</a>
+    <a href="#archivo-informes">Informes</a>
+    <a href="#archivo-encuestas">Encuestas</a>
+    <a href="#archivo-datos">Datos</a>
+    <a href="#archivo-normas">Normas</a>
+    <a href="#banco">Cifras</a>
+    <a href="#hemeroteca">Hemeroteca</a>
+  </div>
+</nav>
+
+<main id="contenido" tabindex="-1">
+  <section class="vista" id="v-inicio">
+    <div id="hoy"><div class="ed"><div class="cont"><h1>Algoritmos, Sociedad y Evidencia</h1><p>Leyendo la edición de hoy…</p></div></div></div>
+    <div class="cielo" id="cielo" aria-label="Mapa celeste del corpus">
+      <canvas id="cielo-lienzo" aria-hidden="true"></canvas>
+      <div class="cielo__texto">
+        <h2>Todo el corpus, de un vistazo</h2>
+        <div class="cielo__entrada">
+          <p>Qué se sabe de la inteligencia artificial y la sociedad, quién lo dice y con qué pruebas.</p>
+          <p class="cielo__clave">Cada punto es una publicación o una encuesta. Las más recientes están junto a la cúpula y las antiguas, lejos. Señala un ámbito para encender las suyas.</p>
+        </div>
+      </div>
+      <div class="cielo__escena" id="cielo-escena">
+        <svg id="cielo-cupula" role="group" aria-label="Los doce ámbitos del observatorio"></svg>
+        <div class="cielo__nota" id="cielo-nota" hidden></div>
+      </div>
+      <div class="cielo__mandos">
+        <div class="cielo__tipos" id="cielo-tipos" role="group" aria-label="Tipos de pieza visibles"></div>
+        <div class="cielo__tiempo">
+          <button type="button" id="cielo-play" class="redondo" aria-label="Reproducir desde 2014"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13l11-6.5z" fill="currentColor"/></svg></button>
+          <label for="cielo-fecha"><span id="cielo-rotulo">El corpus en diciembre de 2026</span></label>
+          <input type="range" id="cielo-fecha" min="0" max="155" value="155" step="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="banda" id="s-instrumentos">
+      <div class="cont inst">
+        <div class="inst__cab"><h2>Siete preguntas con mandos</h2><p>Cada una abre un instrumento con datos oficiales que puedes ajustar. Cambia los supuestos y mira qué aguanta.</p></div>
+        <ol class="inst__lista" id="inst-lista"></ol>
+        <div class="inst__previa" id="inst-previa" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="banda banda--cal" id="s-mesa"></div>
+    <div class="banda banda--anil" id="s-caminos"></div>
+    <div class="banda" id="s-dentro"></div>
+  </section>
+  <div id="vistas"></div>
+</main>
+
+<footer class="pie">
+  <div class="cont pie__c">
+    <p class="pie__n">Observatorio ASE</p>
+    <p>Observatorio permanente sobre IA y Sociedad. Nombre provisional. Dirección: Juan Sebastián Fernández-Prados, Universidad de Almería.</p>
+    <p>La edición diaria se hace sola y no está revisada; lo que valida la dirección lleva su sello. La cobertura es parcial y está declarada en <a href="#mapa">Mapa</a>; los criterios, en <a href="#metodo">Método</a>.</p>
+    <p><a href="canales/diario.xml">Canal RSS</a>. <a href="https://github.com/jsprados/ase/issues/new" rel="noopener">Avisar de un error</a>. <a href="#metodo-correcciones">Correcciones</a>. <a href="#facil">Lectura fácil</a>.</p>
+    <p id="pie-datos"></p>
+  </div>
+</footer>
+
+<dialog id="panel" class="panel" aria-labelledby="panel-t"></dialog>
+<dialog id="buscador" class="buscador" aria-label="Buscar en el observatorio"></dialog>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+<noscript><p class="cont">Esta web dibuja sus instrumentos con JavaScript. Los ficheros de datos están en la carpeta «datos».</p></noscript>
+
+<script>window.ASE_PUBLICO = true;</script>
+<script src="js/nucleo.js"></script>
+<script src="js/graficos.js"></script>
+<script src="js/infografia.js"></script>
+<script src="js/corpus.js"></script>
+<script src="js/diario.js"></script>
+<script src="js/cielo.js"></script>
+<script src="js/portada.js"></script>
+<script src="js/cien.js"></script>
+<script src="js/meta.js"></script>
+<script src="js/opinion.js"></script>
+<script src="js/cifras.js"></script>
+<script src="js/europa.js"></script>
+<script src="js/espana.js"></script>
+<script src="js/reglamento.js"></script>
+<script src="js/lecturas.js"></script>
+<script src="js/encuestas.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/metodo.js"></script>
+<script src="js/facil.js"></script>
+<script src="js/buscador.js"></script>
+<script src="js/arranque.js"></script>
+</body>
+</html>

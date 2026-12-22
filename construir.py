@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Construye la web pública de ASE en _site/.
+"""Construye la web pública de ASE en _site/ a partir de la aplicación (web/) y de los datos (datos/).
 
-  python3 construir.py                 # sin hoja: web con 0 fichas (útil para probar)
+  python3 construir.py                 # sin hoja de trabajo: 0 fichas validadas
   ASE_HOJA_URL=https://script.google.com/macros/s/…/exec python3 construir.py --exigir-hoja
 
-Lee las fichas validadas del Apps Script (apps-script/Codigo.gs), vuelve a aplicar aquí el
-filtro de publicación como segunda barrera y las incrusta en plantilla/plantilla.html junto
-con datos/base.json (biblioteca, mesa de novedades, indicadores, directorio de encuestas).
-Solo usa la biblioteca estándar de Python.
+Hace cuatro cosas: copia la aplicación en modo público, compila el archivo diario en ficheros ligeros, escribe una
+página propia para cada día y cada reseña, y publica los canales de novedades. Solo usa la biblioteca estándar.
 """
 import argparse
+import collections
 import datetime as dt
+import html
 import json
 import os
+import re
 import shutil
 import sys
 import unicodedata
@@ -22,7 +23,23 @@ from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parent
 SALIDA = RAIZ / '_site'
+DIR = 'https://jsprados.github.io/ase/'
+APARTADOS = {'libros': ('Libros', 'Libro'), 'articulos': ('Artículos', 'Artículo'), 'preprints': ('Preprints', 'Preprint'), 'informes': ('Informes', 'Informe'), 'encuestas': ('Encuestas', 'Encuesta'), 'datos': ('Datos', 'Dato'), 'normas': ('Normas', 'Norma')}
 PESTANAS = ['Registro', 'Informes', 'Contradicciones', 'Matriz', 'Calendario', 'Fuentes', 'Fuentes_informes']
+MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
+DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
+e = lambda t: html.escape(str(t or ''), quote=True)
+
+
+def leer(ruta, defecto=None):
+    ruta = Path(ruta)
+    return json.loads(ruta.read_text(encoding='utf-8')) if ruta.exists() else defecto
+
+
+def escribir(ruta, d):
+    ruta = SALIDA / ruta
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(d if isinstance(d, str) else json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 
 def norm(s):
@@ -30,17 +47,20 @@ def norm(s):
     return ''.join(c for c in s if not unicodedata.combining(c)).lower().strip()
 
 
+def dia_largo(iso):
+    d = dt.date.fromisoformat(iso)
+    return f'{DIAS[d.weekday()]}, {d.day} de {MESES[d.month - 1]} de {d.year}'
+
+
+def fecha_larga(iso):
+    p = str(iso or '').split('-')
+    return ' de '.join(([str(int(p[2]))] if len(p) > 2 else []) + ([MESES[int(p[1]) - 1]] if len(p) > 1 else []) + p[:1]) if p[0] else ''
+
+
+# ---------- hoja de trabajo: solo lo validado ----------
 def col(cab, texto, exacta=False):
     t = norm(texto)
-    for i, c in enumerate(cab):
-        if (norm(c) == t) if exacta else norm(c).startswith(t):
-            return i
-    return -1
-
-
-def validada(v):
-    v = norm(v)
-    return v.startswith('validado') or v.startswith('destacado')
+    return next((i for i, c in enumerate(cab) if (norm(c) == t if exacta else norm(c).startswith(t))), -1)
 
 
 def celda(f, i):
@@ -50,6 +70,7 @@ def celda(f, i):
 def segunda_barrera(tabs):
     """Repite el filtro del Apps Script. Si algo no validado llegase, se descarta y se avisa."""
     limpio, avisos = {}, []
+    validada = lambda v: norm(v).startswith(('validado', 'destacado'))
     for nombre in PESTANAS:
         v = tabs.get(nombre) or []
         if not v:
@@ -60,73 +81,243 @@ def segunda_barrera(tabs):
             iv, iw = col(cab, 'Validación', True), col(cab, 'Estado web')
             if iv < 0:
                 sys.exit(f'{nombre}: la respuesta no trae la columna Validación')
-            buenas = [f for f in filas if validada(celda(f, iv))
-                      and not norm(celda(f, iw)).startswith(('descartado', 'duplicado'))]
+            buenas = [f for f in filas if validada(celda(f, iv)) and not norm(celda(f, iw)).startswith(('descartado', 'duplicado'))]
         elif nombre == 'Matriz':
             ie, ic = col(cab, 'Estado', True), col(cab, 'Cambio propuesto')
             buenas = [f for f in filas if ie >= 0 and norm(celda(f, ie)) == 'validado']
             if ic >= 0:
-                cab = [c for i, c in enumerate(cab) if i != ic]
-                buenas = [[c for i, c in enumerate(f) if i != ic] for f in buenas]
+                cab, buenas = [c for i, c in enumerate(cab) if i != ic], [[c for i, c in enumerate(f) if i != ic] for f in buenas]
         elif nombre == 'Calendario':
             ie = col(cab, 'Estado', True)
             buenas = [f for f in filas if ie >= 0 and norm(celda(f, ie)) in ('validado', 'confirmado')]
         else:
             buenas = [f for f in filas if not any(norm(c).startswith('propuesta') for c in f)]
         if len(buenas) != len(filas) and nombre not in ('Matriz', 'Calendario'):
-            avisos.append(f'{nombre}: {len(filas) - len(buenas)} filas no validadas retiradas por la segunda barrera')
+            avisos.append(f'{nombre}: {len(filas) - len(buenas)} filas no validadas retiradas')
         limpio[nombre] = [cab] + buenas
     return limpio, avisos
 
 
 def leer_hoja(url):
-    req = urllib.request.Request(url, headers={'User-Agent': 'ase-construir/1.0'})
-    with urllib.request.urlopen(req, timeout=120) as r:
+    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'ase-construir/3.0'}), timeout=120) as r:
         d = json.loads(r.read().decode('utf-8'))
     if d.get('error') or not isinstance(d.get('tabs'), dict):
-        raise RuntimeError(f'Respuesta del Apps Script sin pestañas: {d.get("error") or str(d)[:200]}')
+        raise RuntimeError(f'respuesta sin pestañas: {d.get("error") or str(d)[:200]}')
     return d['tabs']
 
 
+def hoja(exigir):
+    url = os.environ.get('ASE_HOJA_URL', '').strip()
+    if not url:
+        if exigir:
+            sys.exit('Falta ASE_HOJA_URL')
+        return {}, False
+    try:
+        tabs, avisos = segunda_barrera(leer_hoja(url))
+        print(*('AVISO ' + a for a in avisos), sep='\n')
+        return tabs, True
+    except Exception as x:  # noqa: BLE001
+        if exigir:
+            sys.exit(f'No se pudo leer la hoja: {x}')
+        print('AVISO sin hoja:', x)
+        return {}, False
+
+
+# ---------- archivo diario ----------
+def cargar():
+    dias, por_id = {}, {}
+    for f in sorted((RAIZ / 'datos' / 'archivo').glob('*/*.json')):
+        d = leer(f)
+        dias[d['dia']] = d
+        for p in d['piezas']:
+            p['dia'] = d['dia']
+            por_id[p['id']] = p
+    sys.path.insert(0, str(RAIZ / 'ingesta'))
+    from edicion import comprobar
+    ediciones, ficheros = {}, sorted((RAIZ / 'datos' / 'ediciones').glob('*.json'))
+    for f in ficheros:
+        x = leer(f)
+        # las diez últimas se vuelven a revisar: una reseña que incumple EDICION.md no se publica, y el resto sí
+        malas = {m.group(1): t for t in (comprobar(x['dia'], por_id)[0] if f in ficheros[-10:] else []) if (m := re.match(r'\[(\w+)\]', t))}
+        buenas = []
+        for r in x['piezas']:
+            if r['id'] not in por_id or r['id'] in malas:
+                print(f'AVISO {f.name}: no se publica la reseña {malas.get(r["id"]) or r["id"] + ", que no tiene pieza en el archivo"}')
+                continue
+            # quien reseña corrige los datos que faltaban y la clasificación automática, y el archivo entero lo recoge
+            p = por_id[r['id']]
+            p.update(r.get('corrige') or {})
+            p.update({c: r[c] for c in ('ambitos', 'emisor', 'estatuto', 'escala') if r.get(c)})
+            if r.get('escala'):
+                p['detalle'] = r.get('detalle') or None
+            buenas.append(r)
+        if buenas and x['dia'] in dias:
+            if not any(r.get('lugar') == 'apertura' for r in buenas):
+                buenas[0]['lugar'] = 'apertura'
+            ediciones[x['dia']] = {**x, 'piezas': buenas}
+    return dias, por_id, ediciones
+
+
+PUBLICO = ('id', 'apartado', 'titulo', 'autores', 'n_autores', 'editores', 'fuente', 'fecha', 'url', 'doi', 'isbn', 'vol', 'num', 'pag', 'idioma', 'ambitos', 'escala', 'detalle', 'emisor', 'estatuto', 'abierto', 'ia', 'lista', 'solo_titulo', 'muestra', 'preguntas', 'microdatos', 'puntos', 'dia', 'resena')
+
+
+def compilar(dias, por_id, ediciones):
+    for d, x in ediciones.items():
+        for r in x['piezas']:
+            if 'resena' not in por_id[r['id']]:
+                por_id[r['id']]['resena'] = {**{k: v for k, v in r.items() if k not in ('id', 'lugar', 'corrige')}, 'dia': d, 'hecha': str(x.get('hecha') or d)[:10], **({'revisada': x['revisada']} if x.get('revisada') else {})}
+    corta = lambda p, sin=(): {k: p[k] for k in PUBLICO if p.get(k) not in (None, '', []) and k not in sin}
+    totales, meses, desde, partes = collections.Counter(), collections.defaultdict(list), {}, collections.defaultdict(list)
+    indice, titulares, resenas, cifras = [], [], [], []
+    for d in sorted(dias, reverse=True):
+        X, ed = dias[d], ediciones.get(d)
+        ps = X['piezas']
+        for p in ps:
+            a = p['apartado']
+            totales[a] += 1
+            desde[a] = d
+            partes[a, d[:7]].append(corta(p))
+            if d[:7] not in meses[a]:
+                meses[a].append(d[:7])
+        ap = next((r for r in ed['piezas'] if r.get('lugar') == 'apertura'), ed['piezas'][0]) if ed else None
+        indice.append({'d': d, 'total': len(ps), 'n': dict(collections.Counter(p['apartado'] for p in ps)), **({'t': ap['titular'], 'id': ap['id'], 'r': len(ed['piezas'])} if ed else {}), **({'retro': True} if X.get('retro') else {})})
+        if ed:
+            for r in ed['piezas']:
+                p = por_id[r['id']]
+                titulares.append({'d': d, 't': r['titular'], 'o': p['titulo'], 'id': r['id'], 'a': p['apartado']})
+                resenas.append({**corta(p), 'dia': d})
+                for g in [r.get('cifra')] + (r.get('cifras') or []):
+                    if g:
+                        cifras.append({'d': d, 'id': r['id'], 'ambitos': r.get('ambitos') or p.get('ambitos') or [], 'g': g})
+        if X.get('dato'):
+            cifras.append({'d': d, 'ambitos': X['dato'].get('ambitos') or [], 'g': X['dato']['g']})
+        fuera = [{**corta(por_id[r['id']], ('resena',))} for r in (ed['piezas'] if ed else []) if por_id[r['id']]['dia'] != d]
+        escribir(f'datos/diario/dias/{d}.json', {'dia': d, 'retro': bool(X.get('retro')), 'pases': [{k: v for k, v in q.items() if k != 'cribado'} for q in X.get('pases', [])[-1:]], 'piezas': [corta(p, ('resena',)) for p in ps],
+                 'dato': (X.get('dato') or {}).get('g'), 'edicion': {'hecha': ed.get('hecha'), 'revisada': ed.get('revisada'), 'piezas': [{**r, **({'pieza': next(f for f in fuera if f['id'] == r['id'])} if any(f['id'] == r['id'] for f in fuera) else {})} for r in ed['piezas']]} if ed else None})
+    for (a, m), l in partes.items():
+        escribir(f'datos/diario/apartados/{a}-{m}.json', l)
+    # para el cielo de la portada, una muestra equilibrada del último mes: primero lo reseñado y después lo mejor puntuado
+    ult = sorted((p for d in sorted(dias, reverse=True)[:30] for p in dias[d]['piezas']), key=lambda p: -p.get('puntos', 0) - 20 * ('resena' in p))
+    cupo = {'libros': 60, 'articulos': 80, 'preprints': 35, 'informes': 40, 'encuestas': 30, 'normas': 5}
+    cielo = [p for a, n in cupo.items() for p in [q for q in ult if q['apartado'] == a][:n]]
+    escribir('datos/diario/cielo.json', [corta(p, ('resena',)) for p in cielo])
+    escribir('datos/diario/resenas.json', resenas)
+    escribir('datos/diario/cifras.json', cifras)
+    estado = leer(RAIZ / 'datos' / 'estado' / 'fuentes.json', {})
+    hoy = indice[0]['d'] if indice else ''
+    ahora = dt.datetime.now(ZoneInfo('Europe/Madrid')).isoformat(timespec='seconds')
+    # la portada enseña la última edición escrita si es de hoy o de ayer; si no, el último día, aunque no tenga titulares
+    con = next((x['d'] for x in indice if x.get('t')), '')
+    portada = con if con and (dt.date.fromisoformat(hoy) - dt.date.fromisoformat(con)).days <= 1 else hoy
+    I = {'version': ahora, 'hoy': hoy, 'portada': portada, 'dias': indice, 'totales': dict(totales), 'meses': dict(meses), 'desde': desde, 'titulares': titulares,
+         'recogida': max((p['hora'] for X in dias.values() for p in X.get('pases', [])), default=''),
+         'fuentes': [{'n': n, **{k: v.get(k) for k in ('ultima_lectura', 'ultima_novedad', 'aportadas', 'error') if v.get(k)}} for n, v in sorted(estado.items())],
+         'oficial': leer(RAIZ / 'datos' / 'estado' / 'oficial.json', {}), 'correcciones': leer(RAIZ / 'datos' / 'correcciones.json', []), 'cola': leer(RAIZ / 'datos' / 'cola.json')}
+    escribir('datos/diario/indice.json', I)
+    return I, resenas
+
+
+# ---------- páginas propias ----------
+def firma(p):
+    l = [' '.join(x for x in (a[1:2] + a[:1]) if x) for a in p.get('autores') or p.get('editores') or []]
+    n = p.get('n_autores') or len(l)
+    return '' if not l else l[0] + f' y {n - 1} más' if len(l) > 3 else ' y '.join([', '.join(l[:-1])] * (len(l) > 1) + l[-1:])
+
+
+def de_quien(p):
+    q = firma(p)
+    return '. '.join(x for x in ([q] if q else []) + [p['fuente'], fecha_larga(p.get('fecha'))] if x)
+
+
+def pagina(ruta, titulo, resumen, cuerpo, spa, datos=None, tipo='article', migas=None):
+    base = '../' * ruta.count('/')
+    ld = {'@context': 'https://schema.org', '@type': 'WebPage' if tipo == 'website' else 'Article', 'headline': titulo, 'description': resumen, 'inLanguage': 'es', 'url': DIR + ruta, 'publisher': {'@type': 'Organization', 'name': 'ASE, Algoritmos, Sociedad y Evidencia'}, **(datos or {})}
+    return f'''<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>{e(titulo)}. ASE</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{e(resumen[:300])}"><link rel="canonical" href="{DIR}{ruta}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(resumen[:300])}"><meta property="og:type" content="{tipo}"><meta property="og:url" content="{DIR}{ruta}"><meta property="og:site_name" content="ASE. Algoritmos, Sociedad y Evidencia"><meta property="og:image" content="{DIR}ase.png">
+<link rel="alternate" type="application/rss+xml" title="ASE, edición diaria" href="{base}canales/diario.xml"><link rel="icon" href="{base}icono.svg"><link rel="stylesheet" href="{base}css/base.css"><link rel="stylesheet" href="{base}css/vistas.css"><link rel="stylesheet" href="{base}css/diario.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script></head>
+<body><header class="cab"><a class="cab__marca" href="{base}" aria-label="ASE, ir a la portada"><svg viewBox="0 0 32 32" style="width:34px" aria-hidden="true"><path d="M4 23a12 12 0 0 1 24 0h-6.5a5.5 5.5 0 0 0-11 0z" fill="currentColor"/></svg><b>ASE</b></a><nav class="cab__nav cab__nav--fija" aria-label="Secciones"><a href="{base}#inicio">Hoy</a><a href="{base}#hemeroteca">Hemeroteca</a><a href="{base}#metodo">Método</a></nav></header>
+<main class="cont cuerpo" id="contenido">{cuerpo}<p><a class="boton boton--lleno" href="{base}{spa}">Abrir en la web del observatorio</a></p></main>
+<footer class="pie"><div class="cont pie__c"><p class="pie__n">Observatorio ASE</p><p>Dirección: Juan Sebastián Fernández-Prados, Universidad de Almería. Selección automática y reseñas redactadas con IA, sin revisar por la dirección salvo aviso.</p></div></footer>
+<script src="{base}js/infografia.js"></script><script>document.querySelectorAll('[data-if]').forEach(function(x){{var f=infografia(JSON.parse(x.dataset.if),{{tema:x.dataset.tema||'claro'}});if(f)x.replaceChildren(f)}})</script></body></html>
+'''
+
+
+def hueco_grafico(g, tema='albero'):
+    """El dibujo lo hace infografia.js; sin JavaScript queda la frase con su fuente."""
+    return f'<div data-tema="{tema}" data-if="{e(json.dumps(g, ensure_ascii=False))}"><p class="lim"><b>{e(g["titulo"])}</b> Fuente: {e(g["fuente"])}.</p></div>' if g else ''
+
+
+def paginas(dias, por_id, ediciones):
+    rutas = []
+    for d, X in dias.items():
+        ed = ediciones.get(d)
+        ap = next((r for r in ed['piezas'] if r.get('lugar') == 'apertura'), ed['piezas'][0]) if ed else None
+        partes = [f'<h1 style="font:700 clamp(30px,4.4vw,48px)/1.06 var(--tit)">{e(dia_largo(d).capitalize())}</h1><p class="nota">{len(X["piezas"])} piezas nuevas' + (f' y {len(ed["piezas"])} reseñas' if ed else '') + '.</p>']
+        for r in ed['piezas'] if ed else []:
+            p = por_id[r['id']]
+            partes.append(f'<article class="nota1" style="grid-column:auto"><p class="que"><span>{APARTADOS[p["apartado"]][1]}</span></p><h2 style="font-size:clamp(24px,2.8vw,34px)"><a style="color:inherit" href="../../resena/{r["id"]}/">{e(r["titular"])}</a></h2><p class="res__t">{e(r["resena"])}</p><p class="deq">{e(de_quien(p))}. <a href="{e(p["url"])}" rel="noopener">Leer la fuente</a></p></article>')
+        if X.get('dato'):
+            partes.append(hueco_grafico(X['dato']['g'], 'noche'))
+        for a, (n, _) in APARTADOS.items():
+            l = [p for p in X['piezas'] if p['apartado'] == a]
+            if l:
+                partes.append(f'<section><h2 style="font-size:28px">{n}</h2><ul class="met__r">' + ''.join(f'<li><a href="{e(p["url"])}" rel="noopener" lang="{p["idioma"]}">{e(p["titulo"])}</a>. {e(de_quien(p))}.</li>' for p in l) + '</ul></section>')
+        ruta = f'dia/{d}/'
+        escribir(ruta + 'index.html', pagina(ruta, ap['titular'] if ap else 'Novedades del ' + dia_largo(d), ap['resena'] if ap else f'{len(X["piezas"])} piezas nuevas sobre inteligencia artificial y sociedad.', '\n'.join(partes), f'#dia-{d}', {'datePublished': d}))
+        rutas.append((ruta, d))
+        for r in ed['piezas'] if ed else []:
+            p = por_id[r['id']]
+            ruta = f'resena/{r["id"]}/'
+            base = {'resumen': 'el resumen de la obra', 'texto': 'el texto completo', 'pagina': 'la página oficial de presentación', 'datos': 'los datos oficiales'}.get(r.get('base'), 'la fuente enlazada')
+            c = f'''<div class="resena"><div><p class="que"><span>{APARTADOS[p["apartado"]][1]}</span><span>{e(p["fuente"])}</span></p><h1 style="font:700 clamp(32px,4.8vw,56px)/1.04 var(--tit)">{e(r["titular"])}</h1><p class="res__t" style="font-size:19px">{e(r["resena"])}</p><p class="deq"><b>{e(p["titulo"])}</b>. {e(de_quien(p))}.</p><p><a class="boton" href="{e(p["url"])}" rel="noopener">Leer la fuente</a></p>
+<div class="lim"><p><b>De dónde sale esta página.</b> Reseña redactada con IA el {e(fecha_larga(str(ed.get('hecha') or d)[:10]))} a partir de {base}. {"Validada por la dirección el " + e(fecha_larga(ed["revisada"])) if ed.get("revisada") else "La dirección no la ha revisado"}.</p></div></div><div>{hueco_grafico(r.get("cifra"))}{"".join(hueco_grafico(g, "claro") for g in r.get("cifras") or [])}</div></div>'''
+            escribir(ruta + 'index.html', pagina(ruta, r['titular'], r['resena'], c, f'#resena-{r["id"]}', {'datePublished': d, 'isBasedOn': p['url']}))
+            rutas.append((ruta, d))
+    return rutas
+
+
+def canales(dias, por_id, ediciones, resenas):
+    rfc = lambda d, h='07:00:00': dt.datetime.fromisoformat(f'{d}T{h}').replace(tzinfo=ZoneInfo('Europe/Madrid')).strftime('%a, %d %b %Y %H:%M:%S %z')
+
+    def canal(nombre, titulo, desc, items):
+        cuerpo = ''.join(f'<item><title>{e(t)}</title><link>{e(u)}</link><guid isPermaLink="{"true" if u.startswith(DIR) else "false"}">{e(g)}</guid><pubDate>{rfc(d)}</pubDate><description>{e(x)}</description></item>\n' for t, u, g, d, x in items)
+        escribir(f'canales/{nombre}.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{e(titulo)}</title><link>{DIR}</link><atom:link href="{DIR}canales/{nombre}.xml" rel="self" type="application/rss+xml"/><description>{e(desc)}</description><language>es</language>\n{cuerpo}</channel></rss>\n')
+    ult = [d for i, d in enumerate(sorted(dias, reverse=True)) if i or d in ediciones]  # el día en curso entra en el canal cuando ya tiene edición
+    canal('diario', 'ASE, edición diaria', 'Lo nuevo sobre inteligencia artificial y sociedad. Selección automática, sin revisar por la dirección.', [((ediciones[d]['piezas'][0]['titular'] if d in ediciones else 'Novedades del ' + dia_largo(d)), f'{DIR}dia/{d}/', f'{DIR}dia/{d}/', d, '. '.join(r['titular'] for r in ediciones[d]['piezas']) + '.' if d in ediciones else f'{len(dias[d]["piezas"])} piezas nuevas.') for d in ult[:30]])
+    canal('resenas', 'ASE, reseñas', 'Reseñas breves redactadas con IA a partir de cada fuente.', [(p['resena']['titular'], f'{DIR}resena/{p["id"]}/', f'{DIR}resena/{p["id"]}/', p['dia'], p['resena']['resena']) for p in resenas[:80]])
+    for a, (n, _) in APARTADOS.items():
+        canal(a, f'ASE, {n.lower()}', f'{n} sobre inteligencia artificial y sociedad, tal como entran en el archivo.', [(p['titulo'], p['url'], 'ase:' + p['id'], d, de_quien(p) + '.') for d in ult[:45] for p in dias[d]['piezas'] if p['apartado'] == a][:100])
+
+
+# ---------- montaje ----------
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--exigir-hoja', action='store_true', help='falla si no puede leer la hoja')
     a = ap.parse_args()
-
-    url = os.environ.get('ASE_HOJA_URL', '').strip()
-    hoja = {}
-    if url:
-        try:
-            hoja, avisos = segunda_barrera(leer_hoja(url))
-            for x in avisos:
-                print('AVISO', x)
-        except Exception as e:  # noqa: BLE001
-            if a.exigir_hoja:
-                sys.exit(f'No se pudo leer la hoja: {e}')
-            print('AVISO sin hoja:', e)
-            hoja = {}
-    elif a.exigir_hoja:
-        sys.exit('Falta ASE_HOJA_URL')
-
-    hoy = dt.datetime.now(ZoneInfo('Europe/Madrid')).date().isoformat()
-    cfg = json.loads((RAIZ / 'datos' / 'base.json').read_text(encoding='utf-8'))
-    cfg.update({'publico': True, 'publicado': hoy, 'hoja': hoja})
-    datos = json.dumps(cfg, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-
-    plantilla = (RAIZ / 'plantilla' / 'plantilla.html').read_text(encoding='utf-8')
-    fecha = dt.date.fromisoformat(hoy).strftime('%d/%m/%Y')
-    html = plantilla.replace('__ASE_DATOS__', datos, 1).replace('__ASE_FECHA__', fecha)
-    if '__ASE_' in html:
-        sys.exit('Quedan marcadores sin sustituir en la plantilla')
-
+    tabs, leida = hoja(a.exigir_hoja)
+    ahora = dt.datetime.now(ZoneInfo('Europe/Madrid'))
     if SALIDA.exists():
         shutil.rmtree(SALIDA)
-    shutil.copytree(RAIZ / 'sitio', SALIDA)
-    (SALIDA / 'index.html').write_text(html, encoding='utf-8')
-    # Datos abiertos: solo lo validado
-    (SALIDA / 'fichas.json').write_text(json.dumps({'publicado': hoy, 'tabs': hoja}, ensure_ascii=False), encoding='utf-8')
-    n = sum(max(len(hoja.get(p) or []) - 1, 0) for p in ('Registro', 'Informes'))
-    print(f'_site/index.html: {len(html)} bytes; {n} fichas validadas; {len(cfg["biblio"])} obras; fecha {hoy}')
+    shutil.copytree(RAIZ / 'web', SALIDA)
+    shutil.copytree(RAIZ / 'sitio', SALIDA, dirs_exist_ok=True)
+    for f in (RAIZ / 'datos' / 'base').glob('*.json'):
+        escribir('datos/' + f.name, leer(f))
+    escribir('datos/hoja.json', {'lectura': ahora.date().isoformat() if leida else '', 'tabs': tabs})
+    dias, por_id, ediciones = cargar()
+    I, resenas = compilar(dias, por_id, ediciones)
+    rutas = paginas(dias, por_id, ediciones)
+    canales(dias, por_id, ediciones, resenas)
+    v = ahora.strftime('%Y%m%d%H%M')
+    ind = (SALIDA / 'index.html').read_text(encoding='utf-8')
+    ind = re.sub(r'((?:src|href)="(?:js|css)/[\w-]+\.(?:js|css))"', rf'\1?v={v}"', ind)
+    if 'ASE_PUBLICO' not in ind:
+        sys.exit('La plantilla no activa el modo público')
+    escribir('index.html', ind)
+    escribir('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + f'<url><loc>{DIR}</loc><lastmod>{ahora.date()}</lastmod></url>' + ''.join(f'<url><loc>{DIR}{r}</loc><lastmod>{d}</lastmod></url>' for r, d in rutas) + '</urlset>\n')
+    n = sum(max(len(tabs.get(p) or []) - 1, 0) for p in ('Registro', 'Informes'))
+    print(f'_site: {len(I["dias"])} días, {sum(I["totales"].values())} piezas {I["totales"]}, {len(resenas)} reseñas, {n} fichas validadas de la hoja, {len(rutas)} páginas propias')
 
 
 if __name__ == '__main__':

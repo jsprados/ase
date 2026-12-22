@@ -1,0 +1,213 @@
+{
+ "dia": "2026-12-19",
+ "hecha": "2026-12-22T02:43:20+01:00",
+ "piezas": [
+  {
+   "id": "552ebfe95b",
+   "lugar": "apertura",
+   "base": "resumen",
+   "ambitos": [
+    3,
+    11
+   ],
+   "escala": "eeuu",
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "b"
+   ],
+   "titular": "Cada vez menos estadounidenses entran en webs poco fiables, aunque quienes lo hacen vuelven más",
+   "resena": "El estudio siguió la navegación de una muestra nacional de 1.069 personas adultas durante las elecciones de 2024: seis millones de visitas, cruzadas con listas de dominios elaboradas por especialistas. El 16,5% abrió alguna web poco fiable no hecha con IA, frente al 26,1% en 2020 y el 44,3% en 2016. Eso sí, esas personas hicieron 46 visitas de media, el doble que en 2020. Las webs poco fiables hechas con IA llegaron al 6,5%, más que el 2,6% de 2020, y siguen siendo una parte pequeña. El conjunto supone el 1,5% de las visitas a noticias. Se miden webs abiertas, no lo que circula dentro de las redes sociales.",
+   "cifra": {
+    "forma": "linea",
+    "unidad": "%",
+    "titulo": "Las webs poco fiables llegan a menos gente en cada elección presidencial",
+    "sub": "Personas adultas de EE. UU. que abrieron alguna web poco fiable no hecha con IA durante la campaña",
+    "x": [
+     "2016",
+     "2020",
+     "2024"
+    ],
+    "series": [
+     {
+      "n": "Alguna web",
+      "v": [
+       44.3,
+       26.1,
+       16.5
+      ],
+      "d": 1
+     }
+    ],
+    "leer": "Cuenta a quienes abrieron al menos una web de una lista de dominios poco fiables, según el registro de su navegador. No cuenta bulos vistos en redes sociales, mensajería o televisión. Las tres mediciones usan muestras distintas.",
+    "fuente": "Nature Communications, 2026",
+    "url": "https://doi.org/10.1038/s41467-026-80223-2"
+   },
+   "cifras": [
+    {
+     "forma": "barras",
+     "unidad": "%",
+     "titulo": "Las webs poco fiables hechas con IA crecen desde un nivel bajo",
+     "sub": "Personas adultas de EE. UU. que abrieron al menos una web poco fiable hecha con IA",
+     "datos": [
+      {
+       "n": "2020",
+       "v": 2.6
+      },
+      {
+       "n": "2024",
+       "v": 6.5,
+       "d": 1
+      }
+     ],
+     "leer": "Cuenta a quienes abrieron al menos una web señalada como poco fiable y hecha con IA. Una visita no indica que la persona creyera lo que leyó. La lista de dominios depende del criterio de quienes la elaboran.",
+     "fuente": "Nature Communications, 2026",
+     "url": "https://doi.org/10.1038/s41467-026-80223-2"
+    }
+   ]
+  },
+  {
+   "id": "c7c3ab8525",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    1,
+    2,
+    5
+   ],
+   "escala": "eeuu",
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "c"
+   ],
+   "titular": "La ventaja salarial de los universitarios vuelve en EE. UU. al nivel de 2004",
+   "resena": "Un documento del CEPR calcula que esa ventaja cayó 3,5 puntos logarítmicos entre 2022 y 2025. Lo atribuye a la demanda: la de personal con carrera crecía 2,2 puntos al año más que la del resto desde 1999, y ahora solo 0,5. Como esos empleos están más expuestos a la IA generativa, un ejercicio contable asigna a esa diferencia cerca de la mitad de la caída. Eso no prueba que la IA la haya causado. El retroceso también se ve en el Reino Unido y, menos, en cuatro países nórdicos. No ha pasado revisión por pares.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "",
+    "dec": 1,
+    "titulo": "La demanda de titulados casi ha dejado de crecer más que la del resto",
+    "sub": "Crecimiento anual de la demanda relativa de personal universitario en EE. UU., en puntos logarítmicos",
+    "datos": [
+     {
+      "n": "1999 a 2022",
+      "v": 2.2
+     },
+     {
+      "n": "2022 a 2025",
+      "v": 0.5,
+      "d": 1
+     }
+    ],
+    "leer": "Es una estimación que sale de comparar salarios y número de personas con y sin carrera, no una cuenta de ofertas de empleo. Un punto logarítmico equivale más o menos a un uno por ciento. El segundo periodo es muy corto.",
+    "fuente": "CEPR, documento DP22304, 2026",
+    "url": "https://cepr.org/publications/dp22304"
+   }
+  },
+  {
+   "id": "a58d8fa470",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    12,
+    11
+   ],
+   "escala": "eeuu",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Saber que otros países desarrollan armas autónomas aumenta el apoyo a tenerlas",
+   "resena": "Es una encuesta con experimento a 2.500 personas en Estados Unidos. Quienes leyeron que rivales o aliados ya preparan armas letales autónomas las apoyaron más. Ese apoyo también va unido a una buena opinión de la IA y a posturas militaristas. En cambio, saber de la competencia no cambió el respaldo a los acuerdos internacionales para limitarlas. Es un preprint, y el resumen no indica el tamaño de los efectos."
+  },
+  {
+   "id": "dc59efdfed",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    5
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "En España, el profesorado de secundaria usa la IA para preparar materiales, no para evaluar",
+   "resena": "Respondieron 472 docentes, en una muestra no probabilística. El uso de la IA generativa va de bajo a moderado: lo más frecuente es crear materiales y lo menos, evaluar. Apenas hay diferencias entre quienes enseñan ciencias, humanidades o formación profesional. Lo que más se asocia con usarla es haberse formado, por cuenta propia o con certificado. Como la muestra no es representativa, sus porcentajes no valen para todo el profesorado."
+  },
+  {
+   "id": "cf227f5582",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    10,
+    4
+   ],
+   "escala": "ue",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Publicar que un ayuntamiento usa un algoritmo no basta para poder recurrir su decisión",
+   "resena": "El artículo examina el modelo de riesgo que Róterdam aplicó a sus ayudas sociales, los registros neerlandeses de algoritmos y el Derecho europeo y polaco. Un registro informa sobre el sistema, pero no avisa a la persona afectada ni le da lo necesario para discutir su caso. Propone dejar rastro de cada decisión y abrir el acceso a las pruebas técnicas. Es una propuesta: no afirma que ya funcione en ningún sitio."
+  },
+  {
+   "id": "a3887f2f09",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    8,
+    12,
+    2
+   ],
+   "escala": "mundial",
+   "estatuto": [
+    "a"
+   ],
+   "titular": "China, la UE y Estados Unidos dominan el relato de la IA en la web climática de la ONU",
+   "resena": "Análisis de red de 632 noticias publicadas entre 2021 y 2025. Los países en desarrollo aparecen en posición dependiente. Mide presencia en esos textos, no influencia en las negociaciones."
+  },
+  {
+   "id": "cec288707e",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    10
+   ],
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Los funcionarios que usan IA generativa dicen atender mejor, según una encuesta a 478",
+   "resena": "Responden los propios funcionarios de base, no la ciudadanía a la que atienden. La competencia digital explica parte de la relación. El resumen no indica de qué país son."
+  },
+  {
+   "id": "29fe612d59",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    6,
+    5
+   ],
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Una escala en español para medir la «carga silenciosa» de la IA en sanitarios",
+   "resena": "La contestaron 304 personas, entre profesionales y estudiantes del ámbito sanitario. Cinco de los seis factores encajan con la teoría de partida. Es una validación preliminar."
+  },
+  {
+   "id": "b948c7e1d6",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    9
+   ],
+   "escala": "noterritorial",
+   "estatuto": [
+    "e"
+   ],
+   "titular": "La IA puede mejorar a cada creador y empobrecer al conjunto, plantea un ensayo",
+   "resena": "Si todo el mundo se apoya en sistemas parecidos, las ideas se parecen más y se pierde la variedad de la que sale lo nuevo. Es un artículo teórico, sin datos propios."
+  }
+ ]
+}

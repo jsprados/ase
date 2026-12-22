@@ -1,0 +1,91 @@
+# Cómo se escribe la edición diaria de ASE
+
+Normas para quien redacta, sea una persona o un modelo de lenguaje. La edición se publica sin revisión previa de la dirección y lo dice en cada pieza. Por eso el listón es alto: **ante la duda, se quita**.
+
+## Pasos
+
+1. `python3 ingesta/recoger.py` recoge lo nuevo y lo archiva.
+2. `python3 ingesta/edicion.py candidatas` enseña la lista corta con sus resúmenes.
+3. Se abren las fuentes elegidas. Lo que no se ha podido leer no se reseña.
+4. Si hay algo importante de hoy que la recogida no ha visto (un libro en español, un informe, una encuesta), se suma con `python3 ingesta/edicion.py anadir pieza.json`, después de abrir su página.
+5. Se escribe `datos/ediciones/AAAA-MM-DD.json`.
+6. `python3 ingesta/edicion.py comprobar` tiene que terminar en «Edición correcta».
+7. `python3 ingesta/subir.py "Edición del AAAA-MM-DD"` vuelve a comprobar, construye la web, la prueba y sube `datos/`. Con eso se publica sola en pocos minutos.
+
+## Qué se elige
+
+Entre 8 y 12 piezas: **1 apertura, 3 o 4 principales y de 4 a 7 breves**.
+
+- Variedad de verdad: al menos cuatro apartados y cinco ámbitos distintos. Educación y salud no ocupan más de tres piezas entre las dos.
+- Siempre que exista: un libro, un informe o una encuesta con datos, y dos piezas que no estén en inglés o que traten de España o América Latina.
+- Pesa más un resultado con datos que una opinión, y más un estudio con muestra clara que uno sin ella.
+- La apertura necesita infografía. Si lleva una segunda en `cifras`, sale debajo de la primera. De las principales, al menos una más.
+- No se repite una pieza ya reseñada otro día.
+- Los preprints pueden salir, pero el texto dice que aún no han pasado revisión por pares.
+- Si un día hay poco, se hacen menos piezas. No se rellena.
+
+## Cómo se escribe
+
+- **Titular**: una frase completa que afirma lo que se ha encontrado, en español, sin punto final. De 20 a 125 caracteres. Dice quién y dónde si importa. No exagera: si el estudio asocia, no «demuestra»; si estima, «estima»; si es una muestra pequeña, no habla de «la población».
+- **Reseña**: qué se preguntaron, con quién o con qué, qué encontraron y qué límite tiene. Apertura, de 55 a 135 palabras; principal, de 35 a 105; breve, de 12 a 50.
+- Con palabras propias. Prohibido traducir el resumen frase a frase. Si hace falta citar, menos de quince palabras y entre comillas.
+- Frases cortas, voz activa, sin rayas largas, sin adjetivos de propaganda («revolucionario», «sin precedentes», «clave») y sin fórmulas hechas («en un mundo cada vez más…»).
+- Cada cifra sale del documento abierto. Si procede de otro estudio, se dice de cuál.
+- El dato va separado de quien lo presenta. Emisor de tipo C (consultora, laboratorio, fundación corporativa): campo `critica` obligatorio.
+- Si la pieza estudia al modelo que redacta la edición, el texto lo avisa.
+- Nada de datos personales, nada de juicios sobre personas concretas y nada de consejos de voto, médicos, legales o de inversión.
+
+## Formato
+
+```json
+{
+ "dia": "2026-12-21",
+ "hecha": "2026-12-21T06:40:00+01:00",
+ "piezas": [
+  {
+   "id": "0123456789",
+   "lugar": "apertura",
+   "titular": "…",
+   "resena": "…",
+   "base": "resumen",
+   "ambitos": [1, 2], "escala": "eeuu", "detalle": "", "emisor": "B", "estatuto": ["b"],
+   "critica": "solo si el emisor es C",
+   "cifra": { "…": "infografía" },
+   "cifras": [ "otras infografías para la página de la reseña" ]
+  }
+ ]
+}
+```
+
+`base` dice qué se leyó: `resumen` (de la obra), `texto` (completo), `pagina` (presentación oficial) o `datos` (tablas o microdatos oficiales). `ambitos`, `escala`, `emisor` y `estatuto` corrigen la clasificación automática cuando se equivoca; si acierta, se omiten. Al corregir `escala`, hay que dar también `detalle` si es un país concreto. `corrige` completa datos de la obra que faltaban, comprobados en la fuente: `{"autores": [["Apellidos", "Nombre"]], "fuente": "…", "titulo": "…", "fecha": "…"}`.
+
+### Infografías
+
+Todas llevan `forma`, `titulo` (afirma el hallazgo), `sub` (población, lugar y fecha), `leer` (qué cuenta, sobre qué total y con qué no se debe comparar), `fuente`, `url` y, si se puede, `donde` (página, tabla o figura). `unidad` es `"%"` o una palabra; `dec`, los decimales.
+
+| forma | para qué | datos |
+|---|---|---|
+| `barras` | comparar categorías | `"datos": [{"n": "España", "v": 33, "d": 1}, …]`; `d` destaca una |
+| `columnas` | categorías con orden, como edades | igual que `barras` |
+| `cien` | una parte de cien personas | `"datos": [{"n": "la usan cada día", "v": 21}, …]`, `"resto": "no la usan"` |
+| `pares` | antes y después, o dos grupos | `"series": ["2025", "2026"], "datos": [{"n": "…", "a": 20, "b": 33}]` |
+| `apilada` | respuestas que suman cien | `"opciones": ["Sí", "No"], "filas": [{"n": "Mujeres", "v": [60, 40]}], "destaca": 0` |
+| `linea` | evolución con tres o más fechas | `"x": ["2021", …], "series": [{"n": "España", "v": [7, …], "d": 1}]` |
+| `rango` | una estimación con su intervalo | `"datos": [{"n": "…", "v": 12, "lo": 8, "hi": 16}]` |
+| `numero` | uno o dos números sueltos | `"datos": [{"v": 1500, "n": "encuestas"}]` |
+
+Solo se dibujan cifras que están en la fuente. No se estiman valores a ojo desde un gráfico, no se inventan los que faltan y no se juntan en un dibujo medidas de estudios distintos.
+
+## Taxonomía
+
+Ámbitos: 1 Trabajo; 2 Desigualdad y economía política; 3 Democracia y esfera pública; 4 Derechos, justicia y control social; 5 Educación y conocimiento; 6 Salud y cuidados; 7 Género, interseccionalidad y ciclo vital; 8 Ecología política; 9 Cultura y propiedad intelectual; 10 Administración pública y bienestar; 11 Opinión pública y vida cotidiana; 12 Gobernanza, regulación y geopolítica.
+
+Escala: `mundial`, `ue` (con Reino Unido y el resto de Europa), `espana`, `autonomica`, `latam`, `eeuu`, `otro` (con el país en `detalle`), `noterritorial`.
+
+Emisor: A, organismos multilaterales y estadística pública; B, universidad, institutos independientes, sociedad civil y sindicatos; C, consultoras, laboratorios y fundaciones corporativas.
+
+Tipo de prueba (`estatuto`): a, datos primarios y registros; b, encuesta de percepción; c, modelización o prospectiva; d, auditoría, trabajo de campo o análisis jurídico; e, ensayo sin base empírica propia.
+
+## Si la dirección revisa una edición
+
+Se añade `"revisada": "AAAA-MM-DD"` al principio del fichero y la etiqueta de la web pasa a «Validada». Las correcciones se anotan en `datos/correcciones.json` con su fecha.

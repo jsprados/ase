@@ -1,75 +1,73 @@
-# ASE · Algoritmos, Sociedad y Evidencia
+# ASE, Algoritmos, Sociedad y Evidencia
 
-Observatorio de la investigación sobre inteligencia artificial y sociedad. Dirección: Juan Sebastián Fernández-Prados (Universidad de Almería). Web prevista: https://www.ase.es
+Observatorio permanente sobre inteligencia artificial y sociedad (nombre provisional). Dirección: Juan Sebastián Fernández-Prados, Universidad de Almería. Web: https://jsprados.github.io/ase/
 
-Este repositorio contiene **solo la versión pública**: fichas validadas por la dirección, biblioteca identificada, mesa de novedades, indicadores de Eurostat, directorio de archivos de encuestas y radar de OpenAlex. La vista de redacción, la bandeja de validación y las propuestas sin validar viven en el prototipo privado de Claude y no se suben aquí.
+Cada día reúne libros, artículos, preprints, informes, encuestas, datos y normas sobre la IA y la sociedad, escribe titulares y reseñas breves con infografías, y lo guarda todo por fecha y por apartado. La cobertura es la que declara la página de Método: no es exhaustiva ni funciona en tiempo real.
 
-## Cómo funciona
+## Cómo se actualiza
 
-```
-Hoja de trabajo (Google Sheets)
-   └─ apps-script/Codigo.gs  →  URL /exec con SOLO lo validado
-                                   │  (secreto ASE_HOJA_URL)
-GitHub Actions, cada día 05:23 UTC ┘
-   └─ construir.py  →  vuelve a filtrar (segunda barrera) e inserta los datos en la plantilla
-   └─ pruebas/comprobar.py  →  bloquea la publicación si aparece algo interno o sin validar
-   └─ GitHub Pages  →  www.ase.es
-```
+| Paso | Quién | Cuándo | Dónde queda |
+|---|---|---|---|
+| 1. Recoger y cribar | `ingesta/recoger.py`, con reglas públicas y sin IA | Cada día, en la tarea diaria y en GitHub Actions como respaldo | `datos/archivo/AAAA/AAAA-MM-DD.json` |
+| 2. Tablas oficiales | `ingesta/eurostat.py` y `ingesta/oficial.py` | Cada día; solo cambian cuando Eurostat publica | `datos/base/`, y el dato del día en el archivo |
+| 3. Titulares, reseñas e infografías | Un modelo de lenguaje (Claude) que sigue `EDICION.md` | Una vez al día | `datos/ediciones/AAAA-MM-DD.json` |
+| 4. Construir, comprobar y publicar | `construir.py` y `pruebas/comprobar.py`, en GitHub Actions | Con cada subida | GitHub Pages |
+| 5. Validar | La dirección | Cuando quiera | Campo `revisada` de la edición, y la hoja de trabajo |
 
-Si la lectura de la hoja falla, el flujo se detiene y la web sigue mostrando la última versión buena.
+Lo que hace el paso 3 sale con la etiqueta «Sin revisar». Si un día falla, la portada muestra las piezas con más puntuación y lo dice.
 
-## Estructura
+GitHub retrasa a menudo sus tareas programadas, a veces varias horas. Por eso la publicación puntual depende de la subida de la tarea diaria, y las cuatro pasadas de GitHub son un respaldo. GitHub también suspende los flujos programados tras 60 días sin actividad en el repositorio; se reactivan en la pestaña Actions.
+
+## Qué hay en cada carpeta
 
 | Ruta | Contenido |
 |---|---|
-| `plantilla/plantilla.html` | Página pública (HTML, CSS y JS en un solo fichero) con el marcador de datos |
-| `datos/base.json` | Biblioteca publicable, mesa de novedades, indicadores, encuestas validadas y órdenes |
-| `apps-script/Codigo.gs` | Servidor de datos: publica solo filas validadas de la hoja |
-| `construir.py` | Construye `_site/` (sin dependencias externas) |
-| `pruebas/comprobar.py` | Comprobaciones previas a publicar |
-| `sitio/` | Ficheros estáticos: tipografías Archivo e Ibarra Real Nova (OFL, alojadas aquí), `CNAME`, `robots.txt` |
-| `herramientas/sanear.py` | Genera la plantilla y `base.json` a partir de una nueva versión del prototipo privado |
-| `.github/workflows/actualizar.yml` | Construcción diaria y despliegue en Pages |
+| `web/` | La aplicación: HTML, CSS y JavaScript sin dependencias, con sus datos en `web/datos/` |
+| `datos/archivo/` | Un fichero por día con todas las piezas: metadatos y clasificación propuesta, nunca resúmenes ajenos |
+| `datos/ediciones/` | Titulares, reseñas e infografías de cada día |
+| `datos/base/` | Biblioteca de la dirección, tablas de Eurostat, resultados del CIS y catálogos |
+| `datos/estado/` | Última lectura de cada fuente |
+| `datos/correcciones.json` | Errores corregidos, con su fecha |
+| `ingesta/` | Lectores de fuentes, cribado, edición y subida. La lista de fuentes está en `ingesta/fuentes.json` |
+| `construir.py` | Hace `_site/`: compila el archivo, crea una página por día y por reseña, los canales RSS y el mapa del sitio |
+| `pruebas/comprobar.py` | Impide publicar si aparece algo interno, sin fuente o mal formado |
+| `apps-script/` | Servidor opcional que entrega solo las filas validadas de la hoja de trabajo |
+| `sitio/` | Ficheros fijos: `CNAME`, `robots.txt`, icono e imagen para compartir |
 
-## Puesta en marcha
-
-1. **Pages**: Settings > Pages > Build and deployment > Source: **GitHub Actions**.
-2. **Apps Script**: en la hoja de trabajo, Extensiones > Apps Script. Pega `apps-script/Codigo.gs` como `Código.gs` y guarda. Ejecuta una vez `probarPublicacion` (pedirá permisos) y mira el registro. Después: Implementar > Nueva implementación > Aplicación web; Ejecutar como: tú; Quién tiene acceso: cualquier usuario. Copia la URL que termina en `/exec`.
-3. **Secreto**: Settings > Secrets and variables > Actions > New repository secret. Nombre `ASE_HOJA_URL`, valor la URL `/exec`.
-4. **Primera publicación**: Actions > «Construir y publicar ASE» > Run workflow. La web queda en https://jsprados.github.io/ase/ hasta que se active el dominio.
-5. **Dominio** (Settings > Pages > Custom domain: `www.ase.es`). Antes, conviene verificar el dominio en la cuenta (Settings de la cuenta > Pages > Add a domain). En la zona DNS de OVH:
-   - `www` CNAME `jsprados.github.io.`
-   - `ase.es` registros A: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - Cuando GitHub dé el DNS por bueno, marca **Enforce HTTPS**.
-
-Si la hoja está en Google Workspace con la compartición externa restringida, puede no aparecer «cualquier usuario» en el paso 2; habría que pedir la excepción o mover el script a otra cuenta.
-
-## Qué se actualiza y qué no
-
-| Parte | Actualización |
-|---|---|
-| Fichas, contradicciones, matriz, agenda y fuentes | Diaria, desde la hoja, solo lo validado |
-| Biblioteca, mesa de novedades, indicadores, encuestas y radar | Instantánea del 13/12/2026 en `datos/base.json` y en la plantilla. Se renuevan regenerando con `herramientas/sanear.py` a partir del prototipo privado |
-
-La mesa de novedades tiene programadas las semanas 2026-W50 a 2027-W05; después repite la última hasta que se renueve `base.json`. La ingesta automática de Eurostat, OpenAlex y la carpeta de bibliografía está pendiente de incorporar al flujo.
-
-GitHub suspende los flujos programados de un repositorio público tras 60 días sin actividad; basta con volver a activarlo en Actions.
-
-## Reglas de publicación
-
-- Registro e Informes: Validación empieza por «Validado» o «Destacado», y Estado web no empieza por «Descartado» ni «Duplicado».
-- Contradicciones: Validación como arriba. Matriz: Estado = «Validado», sin la columna «Cambio propuesto». Calendario: «Validado» o «Confirmado». Fuentes: todas salvo «Propuesta…»; de Fuentes_informes nunca sale la columna H.
-- Sin cookies, sin analítica, sin tipografías ni imágenes de terceros.
-
-## Probar en local
+## Órdenes útiles
 
 ```
-python3 construir.py && python3 pruebas/comprobar.py
-python3 -m http.server -d _site 8000
+python3 ingesta/recoger.py                     # recoge lo de hoy
+python3 ingesta/edicion.py candidatas          # lista corta con resúmenes para escribir la edición
+python3 ingesta/edicion.py comprobar           # revisa la edición escrita
+python3 ingesta/subir.py "Edición del día"     # comprueba, construye, prueba y sube datos/
+python3 construir.py && python3 pruebas/comprobar.py && python3 -m http.server -d _site 8000
 ```
 
-## Cita propuesta
+Solo hace falta Python 3.10 o posterior; no hay que instalar nada.
 
-Fernández-Prados, J. S. (dir.). (2026). *ASE. Algoritmos, Sociedad y Evidencia: observatorio de inteligencia artificial y sociedad*. Universidad de Almería. https://www.ase.es
+## Para corregir
 
-Tipografías bajo SIL Open Font License 1.1 (`sitio/fuentes/OFL-*.txt`). Los metadatos bibliográficos proceden de Crossref, OpenAlex y Open Library; los indicadores, de Eurostat.
+- **Un texto o una cifra de una reseña**: se edita `datos/ediciones/AAAA-MM-DD.json` y se anota en `datos/correcciones.json`.
+- **Una pieza mal clasificada**: en su reseña, los campos `ambitos`, `escala`, `detalle`, `emisor`, `estatuto` y `corrige` mandan sobre la clasificación automática.
+- **Dar por revisada una edición**: se añade `"revisada": "AAAA-MM-DD"` al principio de su fichero, y la etiqueta pasa a «Validada».
+- **Añadir o quitar una fuente**: `ingesta/fuentes.json`.
+
+## Fichas validadas de la hoja de trabajo (opcional)
+
+La hoja de trabajo es privada. Para que la web muestre las fichas que valida la dirección hace falta un secreto:
+
+1. En la hoja, Extensiones, Apps Script: pegar `apps-script/Codigo.gs`, ejecutar una vez `probarPublicacion` e implementar como aplicación web, con acceso para cualquier usuario.
+2. En el repositorio, Settings, Secrets and variables, Actions: crear `ASE_HOJA_URL` con la dirección que termina en `/exec`.
+
+El script publica solo lo validado, y `construir.py` repite el filtro. Sin el secreto, la web se publica igual y dice que hay cero fichas validadas.
+
+## Dominio
+
+La web está en https://jsprados.github.io/ase/. Para usar www.ase.es: Settings, Pages, Custom domain, y en el DNS un registro `www` CNAME `jsprados.github.io.` más cuatro registros A de `ase.es` a `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`. Después hay que cambiar la constante `DIR` de `construir.py`.
+
+## Créditos
+
+Metadatos: Crossref, OpenAlex, DOAJ, arXiv, OSF, SciELO Preprints, NBER, CEPR, Banco Mundial, Open Library, DataCite, CIS, Eurostat, Oficina de Publicaciones de la UE, BOE y las instituciones que figuran en Método. Tipografías Archivo e Ibarra Real Nova, con licencia SIL Open Font License 1.1 (`web/fuentes/OFL-*.txt`). Sin cookies, sin analítica y sin recursos de terceros.
+
+Cita propuesta: Fernández-Prados, J. S. (dir.). (2026). *ASE. Algoritmos, Sociedad y Evidencia: observatorio de inteligencia artificial y sociedad*. Universidad de Almería. https://jsprados.github.io/ase/

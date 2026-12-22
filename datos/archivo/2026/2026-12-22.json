@@ -1,0 +1,85 @@
+{
+ "dia": "2026-12-22",
+ "retro": false,
+ "pases": [
+  {
+   "hora": "2026-12-22T02:50:25+01:00",
+   "nuevas": 17,
+   "cribado": {
+    "ya archivada": 137,
+    "sin resumen": 179,
+    "la IA no es central": 66,
+    "paratexto": 9,
+    "sin dimensión social": 100,
+    "publicada hace meses": 98,
+    "revista": 329,
+    "puntuación baja": 198,
+    "lengua": 16,
+    "editorial fuera de la lista": 16,
+    "por encima del tope diario": 36
+   },
+   "sin_respuesta": [
+    "DOAB"
+   ]
+  }
+ ],
+ "dato": {
+  "clave": "comunidad:ES70",
+  "ambitos": [
+   1,
+   2
+  ],
+  "g": {
+   "forma": "barras",
+   "titulo": "En Canarias usa IA el 29,9% de las empresas",
+   "sub": "Empresas de 10 o más empleados, 2026",
+   "datos": [
+    {
+     "n": "Canarias",
+     "v": 29.9,
+     "d": 1
+    },
+    {
+     "n": "España",
+     "v": 33.0
+    },
+    {
+     "n": "UE-27",
+     "v": 32.5
+    },
+    {
+     "n": "Canarias: generar imágenes, vídeo o sonido",
+     "v": 20.9
+    },
+    {
+     "n": "Canarias: analizar textos",
+     "v": 16.8
+    }
+   ],
+   "leer": "Cuenta empresas de 10 o más empleados, sin el sector financiero ni el agrario, que usan al menos una de ocho tecnologías de IA. Una empresa grande y una pequeña pesan lo mismo. No mide cuánta IA usan ni si la usa toda la plantilla. La muestra regional es más pequeña que la nacional, así que las diferencias cortas entre comunidades pueden deberse al azar.",
+   "url": "https://ec.europa.eu/eurostat/databrowser/product/view/isoc_r_e_aitn",
+   "unidad": "%",
+   "fuente": "Eurostat, tabla isoc_r_e_aitn",
+   "donde": "actualizada el 15 de diciembre de 2026"
+  }
+ },
+ "piezas": [
+  {"id":"3a25ed66d0","clave":"10.1007/s11569-026-00534-y","apartado":"articulos","titulo":"AI Shaming as Sociotechnical Stigma: A Systematic Review of Surveillance, Accusation, and Algorithmic Governance in Educational Settings","autores":[["Manrique","Paul Christian"]],"fuente":"Ethics and Society","fecha":"2026-12-19","url":"https://doi.org/10.1007/s11569-026-00534-y","doi":"10.1007/s11569-026-00534-y","idioma":"en","ambitos":[5,4,12],"emisor":"B","abierto":true,"ia":[2,6],"puntos":10.5},
+  {"id":"57049afb5f","clave":"10.3389/feduc.2026.2018752","apartado":"articulos","titulo":"AI readiness in teacher education institutions: a typology of capacity and governance specificity, with reference to English-speaking SADC countries","autores":[["Matiyenga","Tinashe Charles"]],"fuente":"Frontiers in Education","fecha":"2026-12-21","url":"https://doi.org/10.3389/feduc.2026.2018752","doi":"10.3389/feduc.2026.2018752","vol":"11","pag":"2018752","idioma":"en","ambitos":[5,12],"escala":"otro","detalle":"África","emisor":"B","estatuto":["e"],"ia":[1,8],"puntos":10.0},
+  {"id":"37a9ee038e","clave":"10.5937/sjm21-60868","apartado":"articulos","titulo":"Uses of artificial intelligence in students of postgraduate degrees in administration","autores":[["Espinosa","Edgar Oliver Cardoso"]],"fuente":"Serbian Journal of Management","fecha":"2026-11","url":"https://doi.org/10.5937/sjm21-60868","doi":"10.5937/sjm21-60868","vol":"21","num":"2","pag":"321-333","idioma":"en","ambitos":[5,12],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,12],"puntos":9.9},
+  {"id":"4743c58f34","clave":"10.33394/jk.v12i4.22969","apartado":"articulos","titulo":"Reconceptualizing Teachers’ TPACK through Creativity: A Framework for Technology-Integrated Music Education in the Age of Generative AI","autores":[["Cipta","Febbry"],["Respati","Resa"]],"fuente":"Jurnal Kependidikan : Jurnal Hasil Penelitian dan Kajian Kepustakaan di Bidang Pendidikan, Pengajaran, dan Pembelajaran","fecha":"2026-12-10","url":"https://doi.org/10.33394/jk.v12i4.22969","doi":"10.33394/jk.v12i4.22969","vol":"12","num":"4","pag":"1817-1828","idioma":"en","ambitos":[5,9],"escala":"otro","detalle":"Indonesia","emisor":"B","estatuto":["b","d"],"abierto":true,"ia":[2,2],"puntos":9.8},
+  {"id":"3f5d7bb61b","clave":"10.1080/14703297.2026.2781318","apartado":"articulos","titulo":"Variation in university students’ experience of learning with generative artificial intelligence","autores":[["Ellis","Robert A."],["Han","Feifei"],["Cook","Henry"]],"fuente":"Innovations in Education and Teaching International","fecha":"2026-12-19","url":"https://doi.org/10.1080/14703297.2026.2781318","doi":"10.1080/14703297.2026.2781318","pag":"1-17","idioma":"en","ambitos":[5],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,6],"puntos":9.7},
+  {"id":"78cf9cc81f","clave":"10.14311/bit.2026.02.13","apartado":"articulos","titulo":"Education and the Reasons for Not Using Generative AI in Europe, Including the Western Balkans","autores":[["Zhang","Jiasen"],["Han","Song"],["Miao","Beibei"],["Li","Minghao"]],"fuente":"Business & IT","fecha":"2026","url":"https://doi.org/10.14311/bit.2026.02.13","doi":"10.14311/bit.2026.02.13","vol":"XVI","num":"2","pag":"204-215","idioma":"en","ambitos":[5],"escala":"ue","emisor":"B","estatuto":["b"],"ia":[2,5],"puntos":9.6},
+  {"id":"eecc17fef6","clave":"10.5209/aris.113303","apartado":"articulos","titulo":"Del hacer al elegir: inteligencia artificial generativa y juicio estético en la ideación y la evaluación del diseño","autores":[["Chen","Mei-Hsin"]],"fuente":"Arte, Individuo y Sociedad","fecha":"2026","url":"https://doi.org/10.5209/aris.113303","doi":"10.5209/aris.113303","pag":"1-22","idioma":"es","ambitos":[5],"emisor":"B","abierto":true,"ia":[1,5],"puntos":9.2},
+  {"id":"06d8a0c683","clave":"10.54103/1757-0522/32354","apartado":"articulos","titulo":"Human–AI Coordination in Democratic Deliberation","autores":[["Hernández-Bojorges","Yerim Josué"]],"fuente":"The Reasoner","fecha":"2026-12-20","url":"https://doi.org/10.54103/1757-0522/32354","doi":"10.54103/1757-0522/32354","vol":"20","num":"3","pag":"209-221","idioma":"en","ambitos":[3],"emisor":"B","abierto":true,"ia":[1,12],"puntos":9.0},
+  {"id":"c465188975","clave":"10.1108/jices-02-2026-0088","apartado":"articulos","titulo":"AI ethics and governance in V2X communications for autonomous vehicles","autores":[["Orrillo","Héctor"],["Cruvinel Junior","Laercio"],["Sabino","André"],["Marques da Silva","Mário"]],"fuente":"Journal of Information, Communication and Ethics in Society","fecha":"2026-12-22","url":"https://doi.org/10.1108/jices-02-2026-0088","doi":"10.1108/jices-02-2026-0088","pag":"1-21","idioma":"en","ambitos":[12,4],"emisor":"B","estatuto":["e"],"ia":[1,5],"puntos":9.0},
+  {"id":"4b5ec6ed24","clave":"10.3389/fmars.2026.2036339","apartado":"articulos","titulo":"An accountability framework for artificial intelligence-supported fisheries surveillance in marine protected areas","autores":[["Qi","Yifan"],["Shuai","Rence"],["Zhao","Yingze"],["Miao","Yulin"]],"fuente":"Frontiers in Marine Science","fecha":"2026-12-21","url":"https://doi.org/10.3389/fmars.2026.2036339","doi":"10.3389/fmars.2026.2036339","vol":"13","pag":"2036339","idioma":"en","ambitos":[4,12],"emisor":"B","abierto":true,"ia":[1,2],"puntos":8.8},
+  {"id":"e8803d3719","clave":"10.1177/09722629261513437","apartado":"articulos","titulo":"Human Touch or Algorithmic Pressure? Evaluating AI-based Relational Marketing and Customer Engagement Outcomes","autores":[["Agrawal","Sweeta"],["Kandasamy","Logasakthi"]],"fuente":"Vision: The Journal of Business Perspective","fecha":"2026-12-20","url":"https://doi.org/10.1177/09722629261513437","doi":"10.1177/09722629261513437","pag":"09722629261513437","idioma":"en","ambitos":[11,12],"emisor":"B","estatuto":["b"],"ia":[2,7],"puntos":8.8},
+  {"id":"9405b9019b","clave":"10.46222/ajhtl.19770720.843","apartado":"articulos","titulo":"Modelling tourist attitudes toward using Artificial Intelligence-powered recommendation systems for tourism planning","autores":[["Habiba","Most."]],"fuente":"African Journal of Hospitality Tourism and Leisure","fecha":"2026-12-31","url":"https://doi.org/10.46222/ajhtl.19770720.843","doi":"10.46222/ajhtl.19770720.843","vol":"15","num":"5","idioma":"en","ambitos":[11],"escala":"otro","detalle":"Bangladés","emisor":"B","estatuto":["b"],"ia":[2,12],"puntos":8.5},
+  {"id":"2f3bfb9551","clave":"10.47363/jaicc/futuretech2026/2026(5)1","apartado":"articulos","titulo":"From Data Controls to Programmable Trust: AI Governance for Cross Border and Digital Assets","autores":[["Wu","Grace"]],"fuente":"Journal of Artificial Intelligence & Cloud Computing","fecha":"2026-09-08","url":"https://doi.org/10.47363/jaicc/futuretech2026/2026(5)1","doi":"10.47363/jaicc/futuretech2026/2026(5)1","vol":"5","num":"5","pag":"1","idioma":"en","ambitos":[12,4],"emisor":"B","ia":[1,7],"puntos":8.4},
+  {"id":"ba8de02c72","clave":"10.67224/ioasdjbms.2026.v03i04.016","apartado":"articulos","titulo":"Governing Artificial Intelligence Under Economic Uncertainty: An Integrated AI Governance and Enterprise Risk Management Framework for Emerging Economies","autores":[["Achebo","Nubi"]],"fuente":"IOASD Journal of Business and Management Studies","fecha":"2026-12","url":"https://doi.org/10.67224/ioasdjbms.2026.v03i04.016","doi":"10.67224/ioasdjbms.2026.v03i04.016","vol":"3","num":"4","pag":"440-454","idioma":"en","ambitos":[12],"escala":"otro","detalle":"Nigeria","emisor":"B","abierto":true,"ia":[2,15],"puntos":8.4},
+  {"id":"00d87e33e7","clave":"10.30681/rln.v19i59.16250","apartado":"articulos","titulo":"Plataforma letrus e a escrita em tempos de inteligência artificial: autoria e mediação docente em um relato de experiência","autores":[["Ribeiro","Josilene Auxiliadora"]],"fuente":"Revista de Letras Norte@mentos","fecha":"2026-12-18","url":"https://doi.org/10.30681/rln.v19i59.16250","doi":"10.30681/rln.v19i59.16250","vol":"19","num":"59","pag":"778-793","idioma":"pt","ambitos":[5],"emisor":"B","ia":[1,8],"puntos":8.3},
+  {"id":"9d8ab488fc","clave":"10.54103/2037-3597/34296","apartado":"articulos","titulo":"Il feedback immediato di ChatGPT nella didattica della traduzione specializzata: uno studio di caso","autores":[["Kaliska","Marta"]],"fuente":"Italiano LinguaDue","fecha":"2026-12-21","url":"https://doi.org/10.54103/2037-3597/34296","doi":"10.54103/2037-3597/34296","vol":"18","num":"2","pag":"256-274","idioma":"it","ambitos":[5],"escala":"ue","emisor":"B","estatuto":["b","d"],"ia":[1,13],"puntos":8.2},
+  {"id":"84d5a2f656","clave":"10.51388/20.500.12265/349","apartado":"informes","titulo":"Learning from District-Led AI Pilots: Implementation, Outcomes, and Evidence from the Rainwater Charitable Foundation's Networked Learning Initiative","autores":[["Pattenhouse","Megan"],["Vollavanh","Andrew"],["Wegemer","Christopher"],["Jacob","Sharin"],["Mills","Kelly"]],"fuente":"Digital Promise","fecha":"2026-12","url":"https://doi.org/10.51388/20.500.12265/349","doi":"10.51388/20.500.12265/349","idioma":"en","ambitos":[5],"estatuto":["d"],"ia":[1,3],"puntos":3.5}
+ ]
+}

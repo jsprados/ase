@@ -1,0 +1,102 @@
+{
+ "dia": "2026-12-13",
+ "retro": true,
+ "pases": [
+  {
+   "hora": "2026-12-21T23:49:54+01:00",
+   "nuevas": 31,
+   "sin_respuesta": [
+    "DOAB"
+   ]
+  }
+ ],
+ "dato": {
+  "clave": "opinion:derechos:edad",
+  "ambitos": [
+   4
+  ],
+  "g": {
+   "forma": "apilada",
+   "titulo": "El 58% de quienes tienen de 50 a 64 años ve más perjuicios que beneficios para los derechos; de quienes tienen de 18 a 34 años, el 46%",
+   "sub": "España. Para la protección de los derechos de las personas, ¿qué traerá más?",
+   "opciones": [
+    "Más beneficios",
+    "Tantos beneficios como perjuicios",
+    "Más perjuicios"
+   ],
+   "filas": [
+    {
+     "n": "18 a 34 años",
+     "v": [
+      16.0,
+      37.6,
+      45.6
+     ]
+    },
+    {
+     "n": "35 a 49 años",
+     "v": [
+      19.4,
+      31.1,
+      47.6
+     ]
+    },
+    {
+     "n": "50 a 64 años",
+     "v": [
+      14.4,
+      24.9,
+      57.5
+     ]
+    },
+    {
+     "n": "65 años y más",
+     "v": [
+      16.5,
+      24.6,
+      54.5
+     ]
+    }
+   ],
+   "destaca": 2,
+   "leer": "Pregunta hecha a 3.880 personas de 18 años o más que conocían alguna herramienta de IA, entre el 6 a 15 de febrero de 2025. Lo que falta hasta cien no sabe o no contesta. Es una opinión de aquel momento, no una previsión. Al dividir la muestra en grupos, el margen de error crece.",
+   "unidad": "%",
+   "fuente": "CIS, estudio 3495, «Inteligencia artificial»",
+   "url": "https://www.cis.es/es/estudios/inteligencia-artificial",
+   "donde": "cálculo propio con los microdatos"
+  }
+ },
+ "piezas": [
+  {"id":"59ddb5b281","clave":"10.1177/20539517261506939","apartado":"articulos","titulo":"Generative artificial intelligence and the logic of authoritarianism: A Promethean dilemma","autores":[["Sirikupt","Chonlawit"],["Schlumberger","Oliver"],["Švedkauskas","Žilvinas"],["Saglam","Koray"]],"fuente":"Big Data & Society","fecha":"2026-12","url":"https://doi.org/10.1177/20539517261506939","doi":"10.1177/20539517261506939","vol":"13","num":"4","pag":"20539517261506939","idioma":"en","ambitos":[12],"escala":"otro","detalle":"China","emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,11],"lista":true,"puntos":14.0},
+  {"id":"2b30208a21","clave":"10.1057/s41599-026-10157-z","apartado":"articulos","titulo":"Between oil rigs and algorithms: the mental strain of artificial intelligence on oilfield workers in China","autores":[["Yang","Yuxuan"],["Li","Zhuo"],["Liu","Paicheng"]],"fuente":"Humanities and Social Sciences Communications","fecha":"2026-12-13","url":"https://doi.org/10.1057/s41599-026-10157-z","doi":"10.1057/s41599-026-10157-z","idioma":"en","ambitos":[1,6],"escala":"otro","detalle":"China","emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[2,7],"puntos":12.7},
+  {"id":"c8f5b9518f","clave":"10.1057/s41599-026-10000-5","apartado":"articulos","titulo":"Generative AI-supported instruction and higher-order thinking dispositions in teacher education: a mixed-methods quasi-experimental study","autores":[["Kaya","Seda"],["Tekin","Gökçen"]],"fuente":"Humanities and Social Sciences Communications","fecha":"2026-12-13","url":"https://doi.org/10.1057/s41599-026-10000-5","doi":"10.1057/s41599-026-10000-5","idioma":"en","ambitos":[5,9],"escala":"otro","detalle":"Turquía","emisor":"B","estatuto":["d","a"],"abierto":true,"ia":[2,3],"puntos":11.5},
+  {"id":"a2c21ba178","clave":"10.1057/s41599-026-10212-9","apartado":"articulos","titulo":"How digital innovation drives sustainable entrepreneurship: AI adoption as a mechanism and ESG orientation as a boundary condition","autores":[["Lin","Chengpeng"],["Qing","Chenglin"]],"fuente":"Humanities and Social Sciences Communications","fecha":"2026-12-13","url":"https://doi.org/10.1057/s41599-026-10212-9","doi":"10.1057/s41599-026-10212-9","idioma":"en","ambitos":[8],"escala":"otro","detalle":"Corea del Sur","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,4],"puntos":10.7},
+  {"id":"46c42322de","clave":"10.1007/s43621-026-05542-2","apartado":"articulos","titulo":"Artificial intelligence augmented predictive business intelligence and sustainable supply chain performance in community pharmacies through decision making and inventory visibility","autores":[["Alarabiat","Yousef Ahmad"],["Megdad","Zaid"],["Amayreh","Khalid Thaher"],["Megdadi","Younes"]],"fuente":"Discover Sustainability","fecha":"2026-12-13","url":"https://doi.org/10.1007/s43621-026-05542-2","doi":"10.1007/s43621-026-05542-2","idioma":"en","ambitos":[8,6],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,2],"puntos":10.1},
+  {"id":"ee46d0050d","clave":"10.38126/jspg280202","apartado":"articulos","titulo":"Catalyzing Collaboration Over Competition: A Pan-American Science Diplomacy Framework for Developing AI Solutions for Climate Change in the Americas","autores":[["Awasthi","Bhuvanesh"],["Raza","Sarah"]],"fuente":"Journal of Science Policy & Governance","fecha":"2026-12-14","url":"https://doi.org/10.38126/jspg280202","doi":"10.38126/jspg280202","vol":"28","num":"2","idioma":"en","ambitos":[8,12],"escala":"latam","emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,7],"puntos":10.1},
+  {"id":"7a04f74359","clave":"10.29394/scientific.issn.2542-2987.2026.11.40.0.10-14","apartado":"articulos","titulo":"Inteligencia Artificial en el Aula: Entre la Promesa Pedagógica y los Desafíos Éticos de la Educación Contemporánea","autores":[["Villegas","Richard Antonio Martínez"]],"fuente":"Revista Scientific","fecha":"2026","url":"https://doi.org/10.29394/scientific.issn.2542-2987.2026.11.40.0.10-14","doi":"10.29394/scientific.issn.2542-2987.2026.11.40.0.10-14","vol":"11","num":"40","pag":"10-14","idioma":"es","ambitos":[5],"emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,6],"puntos":10.0},
+  {"id":"73a6c35c07","clave":"10.29394/scientific.issn.2542-2987.2026.11.41.1.16-36","apartado":"articulos","titulo":"Inteligencia Artificial Agéntica y Juicio Pedagógico Docente: Hacia una Taxonomía de Competencias Futuras","autores":[["Molina","Oscar Antonio Martínez"]],"fuente":"Revista Scientific","fecha":"2026","url":"https://doi.org/10.29394/scientific.issn.2542-2987.2026.11.41.1.16-36","doi":"10.29394/scientific.issn.2542-2987.2026.11.41.1.16-36","vol":"11","num":"41","pag":"16-36","idioma":"es","ambitos":[5],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[1,5],"puntos":10.0},
+  {"id":"59ca79c11b","clave":"10.1007/s40979-026-00243-9","apartado":"articulos","titulo":"Beyond AI misconduct: a systematic mapping review of role, agency, and educational integrity in higher education","autores":[["Cai","Wanqi"],["Sun","Jianrong"],["Li","Chenglu"],["Zhu","Jiangye"]],"fuente":"International Journal for Educational Integrity","fecha":"2026-12-14","url":"https://doi.org/10.1007/s40979-026-00243-9","doi":"10.1007/s40979-026-00243-9","vol":"22","num":"1","pag":"34","idioma":"en","ambitos":[5],"emisor":"B","abierto":true,"ia":[1,3],"puntos":10.0},
+  {"id":"9005b0e8a9","clave":"10.51594/ijmer.v8i12.2394","apartado":"articulos","titulo":"The algorithmic authenticity paradox: AI-generated brand communication, cultural authenticity, and consumer trust in digital markets","autores":[["Dzreke","Simon Suwanzy"],["Dzreke","Semefa Elikplim"]],"fuente":"International Journal of Management & Entrepreneurship Research","fecha":"2026-12-13","url":"https://doi.org/10.51594/ijmer.v8i12.2394","doi":"10.51594/ijmer.v8i12.2394","vol":"8","num":"12","pag":"786-804","idioma":"en","ambitos":[11],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[2,10],"puntos":9.5},
+  {"id":"9c0c8b1ca9","clave":"10.17159/10.17159/cristal.v14i2.28175","apartado":"articulos","titulo":"Insidious by design: Implications of Large Language Model algorithmic bias for South African universities","autores":[["McKenna","Sioux"],["Tshuma","Nompilo"]],"fuente":"Critical Studies in Teaching and Learning","fecha":"2026-12-12","url":"https://doi.org/10.17159/10.17159/cristal.v14i2.28175","doi":"10.17159/10.17159/cristal.v14i2.28175","vol":"14","num":"2","pag":"141-160","idioma":"en","ambitos":[5,4,7],"escala":"otro","detalle":"Sudáfrica","emisor":"B","estatuto":["e"],"abierto":true,"ia":[2,8],"puntos":9.5},
+  {"id":"03b48b2e47","clave":"10.36948/ijfmr.2026.v08i06.94065","apartado":"articulos","titulo":"From Automation to Generative AI: Transforming Work, Skills, and Employment in the Context of Digital Transformation","autores":[["Chandrakant","Salunke"],["Shrivastava","Priyanka"]],"fuente":"International Journal For Multidisciplinary Research","fecha":"2026-12-12","url":"https://doi.org/10.36948/ijfmr.2026.v08i06.94065","doi":"10.36948/ijfmr.2026.v08i06.94065","vol":"8","num":"6","pag":"94065","idioma":"en","ambitos":[1],"emisor":"B","abierto":true,"ia":[2,9],"puntos":9.4},
+  {"id":"5ce49645a8","clave":"10.1186/s12889-026-29568-3","apartado":"articulos","titulo":"Trust in artificial intelligence, minority stress, and suicidal behavior severity among Black sexual minority male adolescents","autores":[["Boyd","Donte T."]],"fuente":"BMC Public Health","fecha":"2026-09","url":"https://doi.org/10.1186/s12889-026-29568-3","doi":"10.1186/s12889-026-29568-3","vol":"26","num":"1","idioma":"en","ambitos":[6,7,11],"escala":"eeuu","emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[1,10],"puntos":9.4},
+  {"id":"9b20fd4aea","clave":"10.15678/krem.18870","apartado":"articulos","titulo":"Benefits and Risks Associated with the Use of Artificial Intelligence in the Provision of Pharmaceutical Services","autores":[["Żak","Konrad"]],"fuente":"Krakow Review of Economics and Management/Zeszyty Naukowe Uniwersytetu Ekonomicznego w Krakowie","fecha":"2026-12-13","url":"https://doi.org/10.15678/krem.18870","doi":"10.15678/krem.18870","num":"4(1014)","pag":"23-45","idioma":"en","ambitos":[4,6,12],"escala":"ue","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,10],"puntos":9.3},
+  {"id":"5906f14d6a","clave":"10.1177/01979183261514439","apartado":"articulos","titulo":"A Case Study in the Use of Generative AI in Migrant Community-Engaged Learning","autores":[["Ju","Angela"],["Recio","Zemira"]],"fuente":"International Migration Review","fecha":"2026-12-13","url":"https://doi.org/10.1177/01979183261514439","doi":"10.1177/01979183261514439","pag":"01979183261514439","idioma":"en","ambitos":[4,5],"emisor":"B","estatuto":["d"],"ia":[2,4],"puntos":9.3},
+  {"id":"c09fb00d08","clave":"10.1007/s43621-026-05592-6","apartado":"articulos","titulo":"Fostering HR and sustainable excellence in higher education through the synergy of AI, digital transformation, and talent analytics","autores":[["Dababat","Manaf Khader"],["ِAbu Kishek","Imad"],["Herzallah","Ahmad"]],"fuente":"Discover Sustainability","fecha":"2026-12-13","url":"https://doi.org/10.1007/s43621-026-05592-6","doi":"10.1007/s43621-026-05592-6","idioma":"en","ambitos":[5,8],"escala":"otro","detalle":"Palestina","emisor":"B","estatuto":["a"],"abierto":true,"ia":[1,6],"puntos":9.3},
+  {"id":"2aaab697f7","clave":"10.53761/9bfgtv57","apartado":"articulos","titulo":"Design for Help-Seeking with AI: A UX Study of Chatbot Interactions in Higher Education","autores":[["Dwyer","Natasha"],["Cook Almenara","Wendy"],["Gronow Rajek","Katharine"],["Watt","Anthony"],["Aronson","Greg"],["Dodd","Sue"],["Ibaida","Ayman"]],"fuente":"Journal of University Teaching and Learning Practice","fecha":"2026-12-03","url":"https://doi.org/10.53761/9bfgtv57","doi":"10.53761/9bfgtv57","idioma":"en","ambitos":[5],"emisor":"B","abierto":true,"ia":[2,17],"puntos":9.2},
+  {"id":"8908aa35fc","clave":"10.1016/j.imr.2026.101403","apartado":"articulos","titulo":"Perceptions of artificial intelligence in the editorial and peer review process: A cross-sectional survey of traditional, complementary, and integrative medicine journal editors","autores":[["Ng","Jeremy Y."],["Bhavsar","Daivat"],["Krishnamurthy","Malvika"],["Dhanvanthry","Neha"],["Fry","Daniel"],["Kim","Ji Woo"],["King","Amelia"],["Lai","Jaimie"],["Makwanda","Anthony"],["Olugbemiro","Priscilla"],["Patel","Jeel"],["Virani","Insha"],["Ying","Ella"],["Yong","Kingsley"],["Zaidi","Abdullah"],["Zouhair","Jasmine"],["Lee","Myeong Soo"],["Lee","Ye-Seul"],["Nesari","Tanuja M."],["Cramer","Holger"]],"n_autores":23,"fuente":"Integrative Medicine Research","fecha":"2027-01","url":"https://doi.org/10.1016/j.imr.2026.101403","doi":"10.1016/j.imr.2026.101403","vol":"16","num":"1","pag":"101403","idioma":"en","ambitos":[5,11,6],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,15],"puntos":9.2},
+  {"id":"f07dc39c84","clave":"10.29394/scientific.issn.2542-2987.2026.11.e1.13.204-219","apartado":"articulos","titulo":"Avances y Beneficios de la Inteligencia Artificial para el Aprendizaje en Entornos Virtuales","autores":[["Bernal","Luis Antonio Sagubay"]],"fuente":"Revista Scientific","fecha":"2026","url":"https://doi.org/10.29394/scientific.issn.2542-2987.2026.11.e1.13.204-219","doi":"10.29394/scientific.issn.2542-2987.2026.11.e1.13.204-219","vol":"11","num":"Ed. Esp. 1","pag":"204-219","idioma":"es","ambitos":[5],"escala":"latam","emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,8],"puntos":9.0},
+  {"id":"0ea1bd452c","clave":"10.29394/scientific.issn.2542-2987.2026.11.e5.3.55-73","apartado":"articulos","titulo":"Revisión Sistemática sobre Gestión Contractual y de Riesgos con Inteligencia Artificial en Obras Públicas NEC","autores":[["Anaya","Kelly Espinoza"]],"fuente":"Revista Scientific","fecha":"2026","url":"https://doi.org/10.29394/scientific.issn.2542-2987.2026.11.e5.3.55-73","doi":"10.29394/scientific.issn.2542-2987.2026.11.e5.3.55-73","vol":"11","num":"Ed. Esp. 5","pag":"55-73","idioma":"es","ambitos":[12],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[1,6],"puntos":9.0},
+  {"id":"2876ef194d","clave":"10.29394/scientific.issn.2542-2987.2026.11.41.0.10-14","apartado":"articulos","titulo":"Agentes que Enseñan: Docencia Aumentada y Autonomía Algorítmica hacia 2030","autores":[["Villegas","Richard Antonio Martínez"]],"fuente":"Revista Scientific","fecha":"2026","url":"https://doi.org/10.29394/scientific.issn.2542-2987.2026.11.41.0.10-14","doi":"10.29394/scientific.issn.2542-2987.2026.11.41.0.10-14","vol":"11","num":"41","pag":"10-14","idioma":"es","ambitos":[5],"escala":"latam","emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,5],"puntos":9.0},
+  {"id":"11e9945d62","clave":"10.46328/ijte.9657","apartado":"articulos","titulo":"EFL Learners’ Perceptions of AI-Based Vocabulary Learning Applications: A Mixed-Methods Study","autores":[["Alsaleh","Hessa Mohammed"],["Amin","Eman Abdel-Reheem"]],"fuente":"International Journal of Technology in Education","fecha":"2026-12-13","url":"https://doi.org/10.46328/ijte.9657","doi":"10.46328/ijte.9657","idioma":"en","ambitos":[11,5],"escala":"otro","detalle":"Arabia Saudí","emisor":"B","estatuto":["b","d"],"abierto":true,"ia":[1,6],"puntos":8.8},
+  {"id":"5c0ea7965b","clave":"10.1186/s12933-026-03376-w","apartado":"articulos","titulo":"Triglyceride glucose-body mass index (TyG-BMI): mechanisms, multi-organ predictive value, and artificial intelligence-assisted risk stratification in type 2 diabetes mellitus","autores":[["Yang","Miaoyan"],["Xu","Jing"],["Sun","Yun"],["Yang","Ping"],["Shen","Weiyan"],["Wang","Ting"],["La","Ting"],["Xu","Nan"],["Cao","Bo"]],"fuente":"Cardiovascular Diabetology","fecha":"2026-09","url":"https://doi.org/10.1186/s12933-026-03376-w","doi":"10.1186/s12933-026-03376-w","vol":"25","num":"1","idioma":"en","ambitos":[2,6],"emisor":"B","abierto":true,"ia":[1,6],"puntos":8.8},
+  {"id":"281b9682a2","clave":"10.1108/cfri-01-2026-0053","apartado":"articulos","titulo":"Improving cyber risk governance and disclosure quality in the artificial intelligence era using quantitative exposure scoring and cost-of-capital impact modelling","autores":[["Bhagwat","Neha Sharad"],["Lenka","Reena Mahapatra"],["Ojha","Vaishali"],["Nagaiah","Kummari"],["Chitari","Amruta Nagesh"],["Khadse","Manisha Vilas"],["Bommisetti","Ravi Kumar"],["Sengan","Sudhakar"]],"fuente":"China Finance Review International","fecha":"2026-12-15","url":"https://doi.org/10.1108/cfri-01-2026-0053","doi":"10.1108/cfri-01-2026-0053","pag":"1-45","idioma":"en","ambitos":[12],"escala":"mundial","emisor":"B","estatuto":["c","a"],"ia":[1,10],"puntos":8.7},
+  {"id":"045f1c82b4","clave":"10.1016/j.egyr.2026.109521","apartado":"articulos","titulo":"Impact of artificial intelligence and energy-technology R&D on energy transition in the United States","autores":[["Athari","Seyed Alireza"],["Uzun","Berna"],["Henni","Mohamed Djafar"],["Ozsahin","Dilber Uzun"],["Adepoju","Adeola Praise"]],"fuente":"Energy Reports","fecha":"2026-12","url":"https://doi.org/10.1016/j.egyr.2026.109521","doi":"10.1016/j.egyr.2026.109521","vol":"16","pag":"109521","idioma":"en","ambitos":[8],"emisor":"B","abierto":true,"ia":[1,2],"puntos":8.2},
+  {"id":"9f5d2fd847","clave":"10.29394/scientific.issn.2542-2987.2026.11.40.20.338-345","apartado":"articulos","titulo":"Inteligencia Artificial Generativa (IAG) en la Enseñanza de la Electrónica: Perspectivas y Desafíos","autores":[["Salgado","Durma Katiuska"]],"fuente":"Revista Scientific","fecha":"2026","url":"https://doi.org/10.29394/scientific.issn.2542-2987.2026.11.40.20.338-345","doi":"10.29394/scientific.issn.2542-2987.2026.11.40.20.338-345","vol":"11","num":"40","pag":"338-345","idioma":"es","ambitos":[5],"emisor":"B","estatuto":["c"],"abierto":true,"ia":[1,2],"puntos":8.0},
+  {"id":"df5bd94cd9","clave":"10.1007/s00404-026-08572-3","apartado":"articulos","titulo":"Large language models and specialty certification examinations in obstetrics and gynecology: a comparative performance analysis","autores":[["Owczarek","Anna"],["Ługowski","Franciszek"],["Stanirowski","Paweł Jan"]],"fuente":"Archives of Gynecology and Obstetrics","fecha":"2026-09","url":"https://doi.org/10.1007/s00404-026-08572-3","doi":"10.1007/s00404-026-08572-3","vol":"313","num":"1","idioma":"en","ambitos":[8,5,6],"escala":"ue","emisor":"B","abierto":true,"ia":[1,5],"puntos":8.0},
+  {"id":"eab1a7547e","clave":"10.35542/osf.io/v6nht_v1","apartado":"preprints","titulo":"Most AI-Assisted Assessment Studies Report No Fairness Evidence: An Evidence and Gap Map","autores":[["Xiao","Xingyao"],["Cheng","Yihong"]],"fuente":"EdArXiv","fecha":"2026-12-21","url":"https://doi.org/10.35542/osf.io/v6nht_v1","doi":"10.35542/osf.io/v6nht_v1","idioma":"en","ambitos":[4,5],"emisor":"B","abierto":true,"ia":[1,5],"puntos":7.3},
+  {"id":"328df685f1","clave":"10.31222/osf.io/qhy74_v2","apartado":"preprints","titulo":"Validating Large Language Model Assistance With a Deliberately Hard Gold Standard: Preregistered Reliability Evidence From Screening to Measurement-Quality Coding","autores":[["Xiao","Xingyao"],["Cheng","Yihong"]],"fuente":"MetaArXiv","fecha":"2026-12-14","url":"https://doi.org/10.31222/osf.io/qhy74_v2","doi":"10.31222/osf.io/qhy74_v2","idioma":"en","ambitos":[12,3,4],"emisor":"B","abierto":true,"ia":[1,7],"puntos":7.0},
+  {"id":"d824a45cf2","clave":"10.48550/arxiv.2612.20604","apartado":"preprints","titulo":"When Do Students Turn to GenAI? Help-Seeking, Independent Effort, and Learning Practices in Computing Education","autores":[["Aishy","Shajnin Haque"],["Ullah","Sajjad"],["Anwar","Ajwad"],["Noor","Jannatun"]],"fuente":"arXiv","fecha":"2026-12-13","url":"https://arxiv.org/abs/2612.20604","doi":"10.48550/arxiv.2612.20604","idioma":"en","ambitos":[5],"escala":"otro","detalle":"Bangladés","emisor":"B","estatuto":["b","d"],"abierto":true,"ia":[1,9],"puntos":6.5},
+  {"id":"901334d90b","clave":"10.1787/bebbf316-en","apartado":"informes","titulo":"Women and AI in European workplaces","autores":[["OECD"]],"fuente":"OCDE","fecha":"2026-12-17","url":"https://doi.org/10.1787/bebbf316-en","doi":"10.1787/bebbf316-en","idioma":"en","ambitos":[1,7],"escala":"mundial","emisor":"A","ia":[1,0],"puntos":4.8}
+ ]
+}

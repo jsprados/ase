@@ -1,15 +1,19 @@
-name: Construir y publicar ASE
+name: Recoger, construir y publicar ASE
 
 on:
   push:
     branches: [main]
   schedule:
-    # Cada día a las 05:23 UTC (06:23 en Madrid en invierno, 07:23 en verano)
+    # GitHub retrasa a menudo las tareas programadas, a veces varias horas. Por eso hay cuatro intentos al día:
+    # la recogida no repite lo que ya tiene, así que da igual cuántos lleguen a ejecutarse. Horas en UTC.
+    - cron: '23 2 * * *'
     - cron: '23 5 * * *'
+    - cron: '41 10 * * *'
+    - cron: '17 17 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -20,11 +24,28 @@ concurrency:
 jobs:
   construir:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 30
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Recoger lo nuevo
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: |
+          python ingesta/recoger.py
+          python ingesta/eurostat.py
+      - name: Guardar lo recogido en el repositorio
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: |
+          git config user.name "ASE, recogida diaria"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python ingesta/subir.py "Recogida del $(TZ=Europe/Madrid date +'%Y-%m-%d, %H:%M')" --rapido
       - name: Construir la web pública
         env:
           ASE_HOJA_URL: ${{ secrets.ASE_HOJA_URL }}
@@ -32,7 +53,7 @@ jobs:
           if [ -n "$ASE_HOJA_URL" ]; then
             python construir.py --exigir-hoja
           else
-            echo "::warning::Falta el secreto ASE_HOJA_URL: se publica sin fichas de la hoja."
+            echo "::notice::Falta el secreto ASE_HOJA_URL: se publica sin fichas validadas de la hoja."
             python construir.py
           fi
       - name: Comprobar antes de publicar

@@ -1,67 +1,6 @@
 {
- "ordenes": [
-  {
-   "n": 1,
-   "corto": "Trabajo",
-   "largo": "Trabajo, empleo y relaciones laborales"
-  },
-  {
-   "n": 2,
-   "corto": "Desigualdad",
-   "largo": "Desigualdad, estratificación y economía política"
-  },
-  {
-   "n": 3,
-   "corto": "Democracia",
-   "largo": "Democracia y esfera pública"
-  },
-  {
-   "n": 4,
-   "corto": "Derechos",
-   "largo": "Derechos fundamentales, justicia y control social"
-  },
-  {
-   "n": 5,
-   "corto": "Educación",
-   "largo": "Educación, universidad y conocimiento"
-  },
-  {
-   "n": 6,
-   "corto": "Salud",
-   "largo": "Salud pública, medicina y cuidados"
-  },
-  {
-   "n": 7,
-   "corto": "Género y ciclo vital",
-   "largo": "Género, interseccionalidad y ciclo vital"
-  },
-  {
-   "n": 8,
-   "corto": "Ecología",
-   "largo": "Ecología política e impacto ambiental"
-  },
-  {
-   "n": 9,
-   "corto": "Cultura",
-   "largo": "Cultura, creatividad y propiedad intelectual"
-  },
-  {
-   "n": 10,
-   "corto": "Administración",
-   "largo": "Administración pública y Estado de bienestar"
-  },
-  {
-   "n": 11,
-   "corto": "Opinión pública",
-   "largo": "Opinión pública y vida cotidiana"
-  },
-  {
-   "n": 12,
-   "corto": "Gobernanza",
-   "largo": "Gobernanza, regulación y geopolítica"
-  }
- ],
- "biblio": [
+ "fecha": "2026-12-21",
+ "obras": [
   {
    "clave": "1065b030033e",
    "titulo": "Recommendation system for sociology theory construction using hyperbolic random snow geese graph coupled attention network",
@@ -100,10 +39,10 @@
    "paginas": "5607-5639",
    "doi": "10.1007/s11135-025-02482-3",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "7140fa92edbb",
@@ -147,10 +86,8 @@
    "acceso": "green",
    "licencia": "cc-by-nc-nd",
    "url_abierta": "https://arxiv.org/pdf/2511.21044",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "49544b3f0d83",
@@ -179,10 +116,11 @@
    "acceso": "green",
    "licencia": "https://creativecommons.org/licenses/by-nd/4.0/legalcode",
    "url_abierta": "https://osf.io/sthwk_v2/download",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5,
+    9
+   ]
   },
   {
    "clave": "f733d216c653",
@@ -219,10 +157,13 @@
    "acceso": "green",
    "licencia": "cc-by",
    "url_abierta": "https://osf.io/wjvfq_v1/download",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    4,
+    5,
+    12
+   ]
   },
   {
    "clave": "4e569ae9d6cc",
@@ -248,10 +189,8 @@
    "doi": "10.3262/zts2301079",
    "acceso": "diamond",
    "url_abierta": "https://ejournals.uni-muenster.de/zts/article/download/5746/5852",
-   "alta": "2026-12-13",
    "idioma": "de",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "611a62aa8102",
@@ -293,10 +232,12 @@
    "acceso": "gold",
    "licencia": "https://creativecommons.org/licenses/by/4.0",
    "url_abierta": "https://slejournal.springeropen.com/counter/pdf/10.1186/s40561-025-00403-3",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5,
+    9,
+    12
+   ]
   },
   {
    "clave": "50cc85c0066b",
@@ -328,10 +269,14 @@
    "acceso": "green",
    "licencia": "cc-by-nc-nd",
    "url_abierta": "https://air.unimi.it/bitstream/2434/1190016/4/SocArXiv_Rama_Airoldi_The%2bsociocultural%2broots%2bof%2bartificial%2bconversations.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    2,
+    4,
+    5,
+    7
+   ]
   },
   {
    "clave": "9f749b270299",
@@ -357,10 +302,10 @@
    "acceso": "diamond",
    "licencia": "https://creativecommons.org/licenses/by-nc-sa/4.0",
    "url_abierta": "https://centracs.es/revista/article/download/150/206",
-   "alta": "2026-12-13",
    "idioma": "es",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "05da7f0edf63",
@@ -392,10 +337,8 @@
     "9783111596594"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "efa57c19ab8e",
@@ -422,10 +365,12 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by-nc-sa/4.0",
    "url_abierta": "https://recyt.fecyt.es/index.php/Redu/article/download/119824/89472",
-   "alta": "2026-12-13",
    "idioma": "es",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5,
+    6,
+    9
+   ]
   },
   {
    "clave": "3bd4dff8e7c4",
@@ -452,10 +397,14 @@
    "acceso": "gold",
    "licencia": "https://creativecommons.org/licenses/by/4.0/",
    "url_abierta": "https://www.mdpi.com/2075-4698/16/3/102/pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    2,
+    3,
+    5,
+    6,
+    9
+   ]
   },
   {
    "clave": "50b26323f048",
@@ -485,10 +434,10 @@
    "paginas": "76",
    "doi": "10.1007/s11186-026-09743-6",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "c44f655da7ff",
@@ -564,10 +513,14 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
    "url_abierta": "https://direct.mit.edu/books/book-pdf/2596637/book_9780262051743.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    4,
+    6,
+    10,
+    12
+   ]
   },
   {
    "clave": "8e59cf57db72",
@@ -592,10 +545,10 @@
     "9783032122018"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    12
+   ]
   },
   {
    "clave": "9205e527c4d1",
@@ -622,10 +575,14 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by-nc/4.0",
    "url_abierta": "https://doi.org/10.1162/daed.a.990",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    2,
+    5,
+    7,
+    12
+   ]
   },
   {
    "clave": "b5acbf48e215",
@@ -654,10 +611,8 @@
     "9788743812074"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "26c67ce14457",
@@ -697,10 +652,8 @@
     "9781003737810"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "d842912b9b02",
@@ -727,10 +680,8 @@
    ],
    "ol": "/works/OL35721384W",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "409fea0b6fbc",
@@ -772,10 +723,14 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by/4.0",
    "url_abierta": "https://link.springer.com/content/pdf/10.1007/s11186-026-09753-4.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    3,
+    5,
+    7,
+    9,
+    12
+   ]
   },
   {
    "clave": "c46c9653c6df",
@@ -839,10 +794,10 @@
    "acceso": "green",
    "licencia": "http://creativecommons.org/licenses/by/4.0",
    "url_abierta": "https://doi.org/10.20944/preprints202609.1536.v1",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    9
+   ]
   },
   {
    "clave": "15d36c7633b7",
@@ -869,10 +824,13 @@
    "acceso": "hybrid",
    "licencia": "http://creativecommons.org/licenses/by-nc-nd/4.0",
    "url_abierta": "https://reference-global.com/download/article/10.2478/ebce-2026-0014.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "manual"
+   "ords": [
+    5,
+    7,
+    11,
+    12
+   ]
   },
   {
    "clave": "d4a4e5b90015",
@@ -897,10 +855,13 @@
    ],
    "ol": "/works/OL38381980W",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    3,
+    9,
+    12
+   ]
   },
   {
    "clave": "48739abe0745",
@@ -926,10 +887,8 @@
     "9783032062789"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "27fefe3b8b95",
@@ -953,10 +912,11 @@
     "9791370061203"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "es",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    5
+   ]
   },
   {
    "clave": "f4ad2fc38179",
@@ -981,10 +941,10 @@
     "9781526189516"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "it",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    6
+   ]
   },
   {
    "clave": "32c82085d38e",
@@ -1003,10 +963,11 @@
     "1394298412"
    ],
    "ol": "/works/OL42394028W",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    10
+   ]
   },
   {
    "clave": "756a35975b0e",
@@ -1041,10 +1002,10 @@
    "acceso": "hybrid",
    "licencia": "cc-by",
    "url_abierta": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/D41DE1DB8D6A8C7319DB82598410F5DA/9781009367813c13_228-258.pdf/the-european-unions-ai-act.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    12
+   ]
   },
   {
    "clave": "33a10b379fda",
@@ -1085,10 +1046,8 @@
     "9783032081957"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "166c18f2c4a9",
@@ -1107,11 +1066,8 @@
     "0316581291"
    ],
    "ol": "/works/OL37838538W",
-   "cubierta_ol": 15455144,
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "665c43530f0a",
@@ -1129,11 +1085,8 @@
     "0241678927"
    ],
    "ol": "/works/OL42453624W",
-   "cubierta_ol": 15092439,
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "c81969d72b50",
@@ -1152,10 +1105,10 @@
     "1394316658"
    ],
    "ol": "/works/OL42404459W",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    10
+   ]
   },
   {
    "clave": "2275857bcb74",
@@ -1181,10 +1134,8 @@
     "9783032223104"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "eaa3a0d91405",
@@ -1209,12 +1160,12 @@
     "9780300252392"
    ],
    "ol": "/works/OL21659515W",
-   "cubierta_ol": 14420723,
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "it",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    3,
+    8
+   ]
   },
   {
    "clave": "7364e4cb7198",
@@ -1246,10 +1197,10 @@
     "9783032188915"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "caddf6b81e0b",
@@ -1286,10 +1237,10 @@
     "9789819682522"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "521153cbe8cf",
@@ -1314,12 +1265,11 @@
     "9781479833641"
    ],
    "ol": "/works/OL19734838W",
-   "cubierta_ol": 12856940,
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    4
+   ]
   },
   {
    "clave": "1bff2520e5e6",
@@ -1357,10 +1307,10 @@
    "doi": "10.2139/ssrn.6773159",
    "acceso": "green",
    "url_abierta": "https://doi.org/10.2139/ssrn.6773159",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "3032ddf2d725",
@@ -1379,11 +1329,13 @@
     "9781250074317"
    ],
    "ol": "/works/OL18203697W",
-   "cubierta_ol": 8354270,
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    2,
+    4,
+    5,
+    10
+   ]
   },
   {
    "clave": "bd2339e6aeaf",
@@ -1409,10 +1361,8 @@
     "9791037045843"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "fr",
-   "pub": true,
-   "conf": "manual"
+   "ords": []
   },
   {
    "clave": "4186dee7c218",
@@ -1449,10 +1399,11 @@
    "doi": "10.3917/res.177.0163",
    "acceso": "bronze",
    "url_abierta": "https://www.cairn.info/load_pdf.php?ID_ARTICLE=RES_177_0163&download=1",
-   "alta": "2026-12-13",
    "idioma": "fr",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    6,
+    10
+   ]
   },
   {
    "clave": "32f4077d2080",
@@ -1494,10 +1445,13 @@
    "acceso": "green",
    "licencia": "cc-by-nc-nd",
    "url_abierta": "http://hdl.handle.net/10835/21042",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    4,
+    6,
+    11,
+    12
+   ]
   },
   {
    "clave": "ee7b324693fd",
@@ -1530,10 +1484,10 @@
    "doi": "10.2139/ssrn.6868618",
    "acceso": "green",
    "url_abierta": "https://doi.org/10.2139/ssrn.6977138",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "b63c776ecd7c",
@@ -1557,10 +1511,11 @@
    "paginas": "118929",
    "doi": "10.1016/j.socscimed.2026.118929",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5,
+    6
+   ]
   },
   {
    "clave": "3c3f47b6b0b0",
@@ -1589,10 +1544,10 @@
    "acceso": "hybrid",
    "licencia": "other-oa",
    "url_abierta": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/progress-in-implementing-the-european-union-coordinated-plan-on-artificial-intelligence-volume-2_92ec8756/3ac96d41-en.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    9
+   ]
   },
   {
    "clave": "f0e849470643",
@@ -1621,10 +1576,11 @@
    "doi": "10.2139/ssrn.4987317",
    "acceso": "green",
    "url_abierta": "https://doi.org/10.2139/ssrn.4987317",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    6,
+    12
+   ]
   },
   {
    "clave": "7e56309dfe51",
@@ -1656,10 +1612,11 @@
    "acceso": "green",
    "licencia": "other-oa",
    "url_abierta": "https://biblio.ugent.be/publication/01JDM2QV3NV5XM3YV28CGN6YMX/file/01K6D16S0RXVWJ84QZMFTXSWA5.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    6,
+    11
+   ]
   },
   {
    "clave": "c805e94c6f44",
@@ -1705,10 +1662,14 @@
    "doi": "10.1136/jme-2023-109338",
    "acceso": "green",
    "url_abierta": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11101592/pdf/nihms-1967808.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5,
+    6,
+    7,
+    11,
+    12
+   ]
   },
   {
    "clave": "8e616284ec6a",
@@ -1739,10 +1700,12 @@
     "9783031946905"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    4,
+    6,
+    12
+   ]
   },
   {
    "clave": "d0cccf393250",
@@ -1773,10 +1736,13 @@
    "acceso": "gold",
    "licencia": "https://creativecommons.org/licenses/by/4.0/",
    "url_abierta": "https://public-pages-files-2025.frontiersin.org/journals/communication/articles/10.3389/fcomm.2024.1453251/pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    2,
+    3,
+    5,
+    7
+   ]
   },
   {
    "clave": "9f60a58c6740",
@@ -1804,10 +1770,14 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by/3.0/legalcode",
    "url_abierta": "https://www.intechopen.com/citation-pdf-url/1238315",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "manual"
+   "ords": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
   },
   {
    "clave": "a17ac50e56a8",
@@ -1846,10 +1816,12 @@
    "doi": "10.70664/retis.v2i1.002",
    "acceso": "bronze",
    "url_abierta": "https://doi.org/10.70664/retis.v2i1.002",
-   "alta": "2026-12-13",
    "idioma": "es",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    2,
+    9
+   ]
   },
   {
    "clave": "5e654fbc1c3d",
@@ -1886,10 +1858,12 @@
    "acceso": "hybrid",
    "licencia": "http://creativecommons.org/licenses/by/4.0/",
    "url_abierta": "https://www.annualreviews.org/content/journals/10.1146/annurev-lawsocsci-061824-073536?crawler=true&mimetype=application/pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    2,
+    4,
+    12
+   ]
   },
   {
    "clave": "90e64ee777d9",
@@ -1916,10 +1890,13 @@
    "acceso": "gold",
    "licencia": "https://creativecommons.org/licenses/by-nc-nd/4.0",
    "url_abierta": "https://link.springer.com/content/pdf/10.1007/s44282-025-00190-9.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    2,
+    4,
+    8,
+    12
+   ]
   },
   {
    "clave": "ca3d40794c6c",
@@ -1950,10 +1927,14 @@
    "acceso": "gold",
    "licencia": "https://creativecommons.org/licenses/by/4.0/",
    "url_abierta": "https://public-pages-files-2025.frontiersin.org/journals/education/articles/10.3389/feduc.2025.1700876/pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    2,
+    4,
+    5,
+    6,
+    8
+   ]
   },
   {
    "clave": "d622558cbad3",
@@ -1985,10 +1966,13 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by/4.0",
    "url_abierta": "https://link.springer.com/content/pdf/10.1007/s41745-025-00490-8.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    2,
+    7,
+    9,
+    12
+   ]
   },
   {
    "clave": "f5f5cb9470ad",
@@ -2038,10 +2022,12 @@
    "paginas": "188-217",
    "doi": "10.1007/s40615-024-02237-0",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    2,
+    6,
+    7
+   ]
   },
   {
    "clave": "2cfa455e848f",
@@ -2076,10 +2062,10 @@
    "paginas": "9955-9983",
    "doi": "10.1007/s00146-026-03181-9",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "b932eb279d2b",
@@ -2121,10 +2107,14 @@
    "acceso": "gold",
    "licencia": "https://creativecommons.org/licenses/by/4.0/",
    "url_abierta": "https://doi.org/10.3390/socsci15060359",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    4,
+    5,
+    10,
+    12
+   ]
   },
   {
    "clave": "4cd14e742033",
@@ -2166,10 +2156,14 @@
    "acceso": "gold",
    "licencia": "https://creativecommons.org/licenses/by/4.0/",
    "url_abierta": "https://www.mdpi.com/2076-0760/15/5/326/pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
   },
   {
    "clave": "486deff0dedb",
@@ -2219,10 +2213,10 @@
    "paginas": "6221-6243",
    "doi": "10.1007/s00146-026-02930-0",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    6
+   ]
   },
   {
    "clave": "e329fb74cbb9",
@@ -2254,10 +2248,11 @@
    "acceso": "gold",
    "licencia": "https://creativecommons.org/licenses/by-nc-nd/4.0",
    "url_abierta": "https://link.springer.com/content/pdf/10.1007/s43621-026-03097-w.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    8,
+    12
+   ]
   },
   {
    "clave": "3e0baaafbf91",
@@ -2299,10 +2294,14 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by/4.0/",
    "url_abierta": "https://www.mdpi.com/1911-8074/18/5/228/pdf?version=1745484572",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    4,
+    5,
+    7,
+    9
+   ]
   },
   {
    "clave": "40950ac94139",
@@ -2329,10 +2328,12 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by-nc/4.0/",
    "url_abierta": "https://doi.org/10.1177/10434631261464475",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    3,
+    5
+   ]
   },
   {
    "clave": "a4eef548bb3e",
@@ -2362,10 +2363,14 @@
    "acceso": "gold",
    "licencia": "https://creativecommons.org/licenses/by-nc/4.0/",
    "url_abierta": "https://doi.org/10.1177/23780231241275393",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    2,
+    4,
+    5,
+    6
+   ]
   },
   {
    "clave": "6a7414fdb451",
@@ -2411,10 +2416,8 @@
    "doi": "10.1007/s42438-024-00475-3",
    "acceso": "green",
    "url_abierta": "https://researchspace.bathspa.ac.uk/16256/1/16256.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "6d212377e9fa",
@@ -2443,10 +2446,13 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by/4.0/",
    "url_abierta": "https://journals.sagepub.com/doi/pdf/10.1177/29768640261487931",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    2,
+    3,
+    5,
+    9
+   ]
   },
   {
    "clave": "d5e15abc366b",
@@ -2476,10 +2482,8 @@
    "paginas": "2877-2913",
    "doi": "10.1007/s00146-025-02555-9",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "18acb1674a6f",
@@ -2512,10 +2516,11 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by/4.0",
    "url_abierta": "https://link.springer.com/content/pdf/10.1007/978-3-032-18443-6.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    10
+   ]
   },
   {
    "clave": "2f32ab2bc141",
@@ -2547,10 +2552,11 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by/4.0",
    "url_abierta": "https://link.springer.com/content/pdf/10.1007/s00146-021-01222-z.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    5
+   ]
   },
   {
    "clave": "cfb5c39248c2",
@@ -2577,10 +2583,8 @@
     "9781839984884"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "6db7985f18ee",
@@ -2612,10 +2616,12 @@
    "acceso": "diamond",
    "licencia": "https://creativecommons.org/licenses/by/4.0",
    "url_abierta": "https://sociologica.unibo.it/article/download/23907/22213",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    5,
+    9
+   ]
   },
   {
    "clave": "d22ea3871775",
@@ -2642,12 +2648,9 @@
     "9780197759097"
    ],
    "ol": "/works/OL37831208W",
-   "cubierta_ol": 15265621,
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "d326934b3c8f",
@@ -2674,10 +2677,14 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by/4.0",
    "url_abierta": "https://link.springer.com/content/pdf/10.1007/s00146-026-02862-9.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    2,
+    3,
+    5,
+    9
+   ]
   },
   {
    "clave": "1c5cc923782a",
@@ -2713,10 +2720,8 @@
     "9783031908934"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "2a60a469f820",
@@ -2734,11 +2739,8 @@
     "0593734246"
    ],
    "ol": "/works/OL37826293W",
-   "cubierta_ol": 14812834,
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "eb965fbe0c69",
@@ -2767,10 +2769,11 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by/4.0",
    "url_abierta": "https://link.springer.com/content/pdf/10.1007/978-3-031-71678-2.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    4,
+    10
+   ]
   },
   {
    "clave": "11b87050c81b",
@@ -2811,10 +2814,10 @@
    "acceso": "hybrid",
    "licencia": "cc-by",
    "url_abierta": "https://doi.org/10.4324/9781003790358",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "6c896abe2c82",
@@ -2851,10 +2854,10 @@
    "acceso": "hybrid",
    "licencia": "cc-by-nc-nd",
    "url_abierta": "https://doi.org/10.4324/9781003496397",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "ddecc7e8d823",
@@ -2887,10 +2890,10 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by-nc-nd/4.0",
    "url_abierta": "https://link.springer.com/content/pdf/10.1007/978-3-032-08872-7.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "bf231ac64ef2",
@@ -2926,10 +2929,10 @@
    ],
    "ol": "/works/OL42404781W",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    12
+   ]
   },
   {
    "clave": "63036c69edc3",
@@ -2947,10 +2950,11 @@
     "1493085883"
    ],
    "ol": "/works/OL42541627W",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    7,
+    12
+   ]
   },
   {
    "clave": "bee8a3bb47a3",
@@ -2974,10 +2978,11 @@
     "9781003088660"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    6,
+    12
+   ]
   },
   {
    "clave": "384ebbda3f7b",
@@ -3002,10 +3007,14 @@
     "9780262380454"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    2,
+    4,
+    6,
+    7,
+    11
+   ]
   },
   {
    "clave": "4ee026e03a99",
@@ -3034,10 +3043,10 @@
    "acceso": "hybrid",
    "licencia": "cc-by",
    "url_abierta": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/68594ED27FD460DC1D77821AE15D4C94/9781009367813c1_1-14.pdf/an-introduction-to-the-law-ethics-and-policy-of-artificial-intelligence.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "manual"
+   "ords": [
+    12
+   ]
   },
   {
    "clave": "83d1ca116978",
@@ -3064,10 +3073,14 @@
    "acceso": "hybrid",
    "licencia": "http://creativecommons.org/licenses/by/4.0/",
    "url_abierta": "https://doi.org/10.1111/soc4.70201",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    2,
+    4,
+    5,
+    6,
+    12
+   ]
   },
   {
    "clave": "dbf579654ec0",
@@ -3084,11 +3097,10 @@
     "1509555765"
    ],
    "ol": "/works/OL35711089W",
-   "cubierta_ol": 14720183,
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "5e5310f60f8d",
@@ -3134,10 +3146,14 @@
    "acceso": "diamond",
    "licencia": "https://creativecommons.org/licenses/by-nd/4.0",
    "url_abierta": "https://jalt.open-publishing.org/index.php/jalt/article/download/3971/1062",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    2,
+    4,
+    5,
+    6
+   ]
   },
   {
    "clave": "9435fa0cbcca",
@@ -3158,10 +3174,10 @@
    "doi": "10.48550/arxiv.2601.10825",
    "acceso": "green",
    "url_abierta": "https://arxiv.org/pdf/2601.10825",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1
+   ]
   },
   {
    "clave": "9d184ff061a0",
@@ -3192,10 +3208,8 @@
    "doi": "10.1007/s00146-026-02969-z",
    "acceso": "bronze",
    "url_abierta": "https://link.springer.com/content/pdf/10.1007/s00146-026-02969-z.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "072d1c3cd3bb",
@@ -3225,10 +3239,8 @@
    "paginas": "2005-2014",
    "doi": "10.1007/s42835-025-02515-9",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "02a6f1017bc0",
@@ -3258,10 +3270,10 @@
    "paginas": "31",
    "doi": "10.1007/s11186-026-09696-w",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "882be5c9b6b5",
@@ -3296,10 +3308,10 @@
    "paginas": "2803-2825",
    "doi": "10.1007/s00146-025-02451-2",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    4
+   ]
   },
   {
    "clave": "cd1a34558b03",
@@ -3339,10 +3351,12 @@
     "9781003483342"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    2,
+    5,
+    9
+   ]
   },
   {
    "clave": "c42bddf3b0c2",
@@ -3379,10 +3393,13 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by/4.0",
    "url_abierta": "https://doi.org/10.1007/s13278-025-01545-5",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    5,
+    6,
+    11
+   ]
   },
   {
    "clave": "d55c43c5551b",
@@ -3414,10 +3431,13 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by/4.0",
    "url_abierta": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B1306E29E38728406793DEB35FFE2D1F/S0033312326100957a.pdf/div-class-title-spectral-clustering-with-likelihood-refinement-for-high-dimensional-latent-class-recovery-div.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    2,
+    5,
+    12
+   ]
   },
   {
    "clave": "d38a4f6fce4c",
@@ -3442,10 +3462,10 @@
    "paginas": "5131-5150",
    "doi": "10.1007/s00146-026-02867-4",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    3
+   ]
   },
   {
    "clave": "1abb6a76288b",
@@ -3495,10 +3515,8 @@
    "paginas": "5025-5045",
    "doi": "10.1007/s00500-025-10793-8",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "121471034542",
@@ -3544,10 +3562,8 @@
     "9783032222053"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "f03f54c43d22",
@@ -3590,10 +3606,10 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by-nc-nd/4.0",
    "url_abierta": "https://doi.org/10.1007/978-981-95-6465-1",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "9f1ae4ad80fb",
@@ -3620,10 +3636,10 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by/4.0",
    "url_abierta": "https://link.springer.com/content/pdf/10.1007/s00146-026-03017-6.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "c8ecd78569ba",
@@ -3675,10 +3691,14 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by-nc/4.0/",
    "url_abierta": "https://doi.org/10.1177/08944393251370354",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    2,
+    3,
+    5,
+    7
+   ]
   },
   {
    "clave": "9654d9a4cdc7",
@@ -3705,10 +3725,13 @@
    "acceso": "diamond",
    "licencia": "https://creativecommons.org/licenses/by-nc/4.0",
    "url_abierta": "https://journals.rudn.ru/sociology/article/download/49841/26963",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5,
+    8,
+    9,
+    11
+   ]
   },
   {
    "clave": "97019c076711",
@@ -3740,10 +3763,11 @@
     "9783032039859"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    6,
+    11
+   ]
   },
   {
    "clave": "c01fefd4b636",
@@ -3784,10 +3808,10 @@
    "doi": "10.1080/01425692.2026.2686013",
    "acceso": "bronze",
    "url_abierta": "https://www.tandfonline.com/doi/pdf/10.1080/01425692.2026.2686013?needAccess=true",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "e576a1a36603",
@@ -3828,10 +3852,14 @@
    "acceso": "gold",
    "licencia": "cc-by",
    "url_abierta": "https://doi.org/10.15195/v13.a3",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5,
+    6,
+    8,
+    9,
+    11
+   ]
   },
   {
    "clave": "ff38cd63c2cb",
@@ -3867,10 +3895,14 @@
    "acceso": "gold",
    "licencia": "cc-by",
    "url_abierta": "https://ai.jmir.org/2026/1/e80250/PDF",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    4,
+    5,
+    6,
+    8
+   ]
   },
   {
    "clave": "39e082821c78",
@@ -3903,10 +3935,11 @@
    "acceso": "hybrid",
    "licencia": "http://creativecommons.org/licenses/by/4.0",
    "url_abierta": "https://doi.org/10.4324/9781003326861",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5,
+    12
+   ]
   },
   {
    "clave": "41d9a0cda18c",
@@ -3931,10 +3964,11 @@
    "paginas": "577-586",
    "doi": "10.3103/s0147688225700455",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    11,
+    12
+   ]
   },
   {
    "clave": "822f237f2d32",
@@ -3966,10 +4000,10 @@
    "acceso": "gold",
    "licencia": "https://creativecommons.org/licenses/by-nc-nd/4.0",
    "url_abierta": "https://link.springer.com/content/pdf/10.1007/s44163-025-00516-1.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1
+   ]
   },
   {
    "clave": "b9a8880a72d5",
@@ -3996,10 +4030,13 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by/4.0",
    "url_abierta": "https://link.springer.com/content/pdf/10.1007/s11186-025-09606-6.pdf",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5,
+    6,
+    8,
+    12
+   ]
   },
   {
    "clave": "27ebe38e8182",
@@ -4025,10 +4062,11 @@
     "9783032151261"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5,
+    12
+   ]
   },
   {
    "clave": "ca7bb151847b",
@@ -4062,10 +4100,13 @@
    "acceso": "green",
    "licencia": "https://creativecommons.org/publicdomain/zero/1.0/legalcode",
    "url_abierta": "https://doi.org/10.31234/osf.io/c5gh8_v1",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    5,
+    7,
+    12
+   ]
   },
   {
    "clave": "c33a47786434",
@@ -4082,10 +4123,8 @@
    "acceso": "green",
    "licencia": "cc-by",
    "url_abierta": "https://zenodo.org/records/18929888",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "6ee41ddcf60d",
@@ -4126,10 +4165,13 @@
    ],
    "ol": "/works/OL42408639W",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    2,
+    5,
+    9,
+    12
+   ]
   },
   {
    "clave": "39bf60c9f0b2",
@@ -4160,10 +4202,8 @@
    "doi": "10.1080/03637751.2017.1375130",
    "acceso": "green",
    "url_abierta": "https://papers.ssrn.com/sol3/Delivery.cfm/SSRN_ID3040201_code2501887.pdf?abstractid=3040201&mirid=1&type=2",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "ce9e5e1b0e06",
@@ -4196,10 +4236,14 @@
    "acceso": "hybrid",
    "licencia": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
    "url_abierta": "https://direct.mit.edu/books/oa-monograph/5721/bookpreview-pdf/2328455",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    1,
+    2,
+    3,
+    5,
+    9
+   ]
   },
   {
    "clave": "dcf3164b6f28",
@@ -4225,10 +4269,12 @@
    ],
    "ol": "/works/OL35723949W",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5,
+    9,
+    12
+   ]
   },
   {
    "clave": "1919a9bdd7d1",
@@ -4246,10 +4292,10 @@
     "1509543287"
    ],
    "ol": "/works/OL25328174W",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5
+   ]
   },
   {
    "clave": "dfd5146c6fbb",
@@ -4278,10 +4324,10 @@
    "acceso": "green",
    "licencia": "cc-by",
    "url_abierta": "https://arxiv.org/pdf/2606.04490",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    12
+   ]
   },
   {
    "clave": "d3e1f4b9dc7f",
@@ -4299,10 +4345,7 @@
     "0385550979"
    ],
    "ol": "/works/OL45940828W",
-   "cubierta_ol": 15249550,
-   "alta": "2026-12-13",
-   "pub": true,
-   "conf": "alta"
+   "ords": []
   },
   {
    "clave": "2a526d7f3bb7",
@@ -4333,10 +4376,13 @@
    ],
    "ol": "/works/OL44541772W",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    4,
+    8,
+    9,
+    12
+   ]
   },
   {
    "clave": "49fad33927a9",
@@ -4362,10 +4408,12 @@
     "9783032072160"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    4,
+    5,
+    12
+   ]
   },
   {
    "clave": "53fa8146a7d2",
@@ -4393,10 +4441,13 @@
    "acceso": "hybrid",
    "licencia": "cc-by-nc-nd",
    "url_abierta": "https://doi.org/10.1201/9781032695266",
-   "alta": "2026-12-13",
    "idioma": "it",
-   "pub": true,
-   "conf": "alta"
+   "ords": [
+    5,
+    8,
+    9,
+    12
+   ]
   },
   {
    "clave": "f076bc4fcc63",
@@ -4430,10 +4481,8 @@
     "9781003543527"
    ],
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "manual"
+   "ords": []
   },
   {
    "clave": "246d1c24b058",
@@ -4459,791 +4508,12 @@
    ],
    "ol": "/works/OL44543125W",
    "acceso": "closed",
-   "alta": "2026-12-13",
    "idioma": "en",
-   "pub": true,
-   "conf": "alta"
-  }
- ],
- "datos": [
-  {
-   "id": "empresas",
-   "anio": 2025,
-   "titular": "Empresas que usan al menos una tecnología de IA",
-   "numero": "20,3%",
-   "frase": "de las empresas españolas de 10 o más empleados usaba alguna tecnología de IA en 2025; en la UE-27, el 20,0%",
-   "fuente": "Eurostat, tabla isoc_eb_ai. Dato de 2025, extraído el 13/12/2026.",
-   "g": {
-    "t": "linea",
-    "x": [
-     2021,
-     2023,
-     2024,
-     2025
-    ],
-    "es": [
-     7.67,
-     9.18,
-     11.31,
-     20.27
-    ],
-    "ue": [
-     7.65,
-     8.06,
-     13.48,
-     19.95
-    ]
-   }
-  },
-  {
-   "id": "personas",
-   "anio": 2025,
-   "titular": "Personas que usan herramientas de IA generativa",
-   "numero": "37,9%",
-   "frase": "de las personas de 16 a 74 años en España usó herramientas de IA generativa en los tres meses previos a la encuesta de 2025; en la UE-27, el 32,7%",
-   "fuente": "Eurostat, tabla isoc_ai_iaiu. Dato de 2025, extraído el 13/12/2026.",
-   "g": {
-    "t": "cols",
-    "etq": [
-     "Personal",
-     "Trabajo",
-     "Estudios"
-    ],
-    "v": [
-     30.24,
-     17.94,
-     16.26
-    ]
-   }
-  },
-  {
-   "id": "tamano",
-   "anio": 2025,
-   "titular": "Empresas que usan IA, por tamaño",
-   "numero": "57,5%",
-   "frase": "de las empresas españolas de 250 o más empleados usaba IA en 2025, frente al 17,2% de las de 10 a 49",
-   "fuente": "Eurostat, tabla isoc_eb_ai. Dato de 2025, extraído el 13/12/2026.",
-   "g": {
-    "t": "cols",
-    "etq": [
-     "10 a 49",
-     "50 a 249",
-     "250 o más"
-    ],
-    "v": [
-     17.17,
-     30.1,
-     57.46
-    ],
-    "marca": 2
-   }
-  },
-  {
-   "id": "edad",
-   "anio": 2025,
-   "titular": "Uso de IA generativa, por edad",
-   "numero": "75,6%",
-   "frase": "de las personas de 16 a 24 años en España usó IA generativa en 2025, frente al 7,3% de las de 65 a 74",
-   "fuente": "Eurostat, tabla isoc_ai_iaiu. Dato de 2025, extraído el 13/12/2026.",
-   "g": {
-    "t": "cols",
-    "etq": [
-     "16-24",
-     "25-34",
-     "35-44",
-     "45-54",
-     "55-64",
-     "65-74"
-    ],
-    "v": [
-     75.56,
-     57.47,
-     43.7,
-     32.71,
-     19.3,
-     7.34
-    ],
-    "marca": 0
-   }
-  },
-  {
-   "id": "comunidades",
-   "anio": 2025,
-   "titular": "Empresas que usan IA, por comunidad autónoma",
-   "numero": "27,4%",
-   "frase": "de las empresas usaba IA en 2025 en la comunidad autónoma con la cifra más alta (Comunidad de Madrid); en la más baja (Cantabria), el 11,0%",
-   "fuente": "Eurostat, tabla isoc_r_eb_ain2. Dato de 2025, extraído el 13/12/2026.",
-   "g": {
-    "t": "cols",
-    "etq": [
-     "Comunidad de Madrid",
-     "Cataluña",
-     "País Vasco",
-     "Comunidad Foral de Navarra",
-     "Comunitat Valenciana",
-     "Castilla-La Mancha",
-     "Castilla y León",
-     "Galicia",
-     "Canarias",
-     "Andalucía",
-     "Región de Murcia",
-     "Principado de Asturias",
-     "Extremadura",
-     "La Rioja",
-     "Aragón",
-     "Illes Balears",
-     "Cantabria"
-    ],
-    "v": [
-     27.42,
-     24.04,
-     22.42,
-     20.35,
-     19.82,
-     18.93,
-     17.13,
-     17.06,
-     15.85,
-     15.83,
-     15.09,
-     15.08,
-     14.88,
-     14.61,
-     12.68,
-     11.87,
-     10.99
-    ],
-    "marca": 0
-   }
-  }
- ],
- "portada": {
-  "semanas": [
-   {
-    "semana": "2026-W50",
-    "desde": "2026-12-07",
-    "libro": "05da7f0edf63",
-    "articulo": "409fea0b6fbc",
-    "tercero": {
-     "clase": "informe",
-     "id": "3c3f47b6b0b0"
-    },
-    "fijada": "2026-12-13"
-   },
-   {
-    "semana": "2026-W51",
-    "desde": "2026-12-14",
-    "libro": "b5acbf48e215",
-    "articulo": "efa57c19ab8e",
-    "tercero": {
-     "clase": "informe",
-     "id": "c33a47786434"
-    },
-    "prevista": true
-   },
-   {
-    "semana": "2026-W52",
-    "desde": "2026-12-21",
-    "libro": "11b87050c81b",
-    "articulo": "6d212377e9fa",
-    "tercero": {
-     "clase": "dato",
-     "id": "empresas"
-    },
-    "prevista": true
-   },
-   {
-    "semana": "2026-W53",
-    "desde": "2026-12-28",
-    "libro": "26c67ce14457",
-    "articulo": "50b26323f048",
-    "tercero": {
-     "clase": "dato",
-     "id": "personas"
-    },
-    "prevista": true
-   },
-   {
-    "semana": "2027-W01",
-    "desde": "2027-01-04",
-    "libro": "c44f655da7ff",
-    "articulo": "6db7985f18ee",
-    "tercero": {
-     "clase": "dato",
-     "id": "tamano"
-    },
-    "prevista": true
-   },
-   {
-    "semana": "2027-W02",
-    "desde": "2027-01-11",
-    "libro": "6c896abe2c82",
-    "articulo": "15d36c7633b7",
-    "tercero": {
-     "clase": "dato",
-     "id": "edad"
-    },
-    "prevista": true
-   },
-   {
-    "semana": "2027-W03",
-    "desde": "2027-01-18",
-    "libro": "27fefe3b8b95",
-    "articulo": "2cfa455e848f",
-    "tercero": {
-     "clase": "dato",
-     "id": "comunidades"
-    },
-    "prevista": true
-   },
-   {
-    "semana": "2027-W04",
-    "desde": "2027-01-25",
-    "libro": "ddecc7e8d823",
-    "articulo": "40950ac94139",
-    "tercero": {
-     "clase": "dato",
-     "id": "empresas"
-    },
-    "prevista": true
-   },
-   {
-    "semana": "2027-W05",
-    "desde": "2027-02-01",
-    "libro": "18acb1674a6f",
-    "articulo": "1abb6a76288b",
-    "tercero": {
-     "clase": "dato",
-     "id": "personas"
-    },
-    "prevista": true
-   }
-  ]
- },
- "nSeries": 3,
- "encuestas": {
-  "revisado": "2026-12-13",
-  "asuntos": [
-   [
-    "conocimiento",
-    "Conocimiento y familiaridad"
-   ],
-   [
-    "uso",
-    "Uso y experiencia"
-   ],
-   [
-    "actitud",
-    "Actitud general y emociones"
-   ],
-   [
-    "empleo",
-    "Trabajo y empleo"
-   ],
-   [
-    "confianza",
-    "Confianza y fiabilidad"
-   ],
-   [
-    "desinformacion",
-    "Desinformación y contenidos falsos"
-   ],
-   [
-    "regulacion",
-    "Regulación y gobernanza"
-   ],
-   [
-    "decisiones",
-    "Decisiones automatizadas y control"
-   ],
-   [
-    "situaciones",
-    "Comodidad ante usos concretos"
-   ],
-   [
-    "ambitos",
-    "Efectos por ámbito"
-   ],
-   [
-    "politica",
-    "Política y democracia"
-   ],
-   [
-    "datos",
-    "Datos personales y privacidad"
+   "ords": [
+    1,
+    4,
+    12
    ]
-  ],
-  "archivos": [
-   {
-    "id": "centra",
-    "g": "Andalucía y España",
-    "n": "Barómetro Andaluz, Fundación CENTRA",
-    "url": "https://www.centrodeestudiosandaluces.es/barometro",
-    "como": "Consulta a Zenodo, donde la fundación publica en abierto los microdatos de cada oleada, y lectura de los cuestionarios y del diseño de registro.",
-    "res": "Dos oleadas llevan bloque propio sobre IA: marzo de 2024 y junio de 2026. La descripción de marzo de 2026 en Zenodo también menciona la IA, pero su diseño de registro no contiene ninguna variable sobre ella: es un falso positivo del catálogo.",
-    "est": "con",
-    "pub": false,
-    "radar": {
-     "n": 3,
-     "detalle": "Oleadas cuya descripción menciona la IA, 3 de 28 conjuntos de datos publicados",
-     "via": "API de Zenodo",
-     "leido": "2026-12-13",
-     "ok": true,
-     "ultimas": [
-      {
-       "anio": 2026,
-       "doi": "10.5281/zenodo.22936620",
-       "titulo": "Barómetro Andaluz de Junio de 2026",
-       "alta": "2026-09-24"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.5281/zenodo.19726133",
-       "titulo": "Barómetro Andaluz de Marzo de 2026",
-       "alta": "2026-04-27"
-      },
-      {
-       "anio": 2024,
-       "doi": "10.5281/zenodo.11243091",
-       "titulo": "Barómetro Andaluz de Marzo 2024",
-       "alta": "2024-05-24"
-      }
-     ]
-    }
-   },
-   {
-    "id": "cis",
-    "g": "Andalucía y España",
-    "n": "Banco de datos del CIS",
-    "url": "https://www.cis.es/es/estudios/acceso-a-datos",
-    "como": "Consulta por código al catálogo de datos.gob.es, donde el banco está federado, usando la palabra clave que asigna el propio CIS. Lectura de cuestionarios y fichas técnicas.",
-    "res": "Un estudio monográfico (3495), un bloque de IA en salud en el Barómetro Sanitario de 2025 y 2026 y preguntas sueltas en otros cinco estudios, el más antiguo de 2018. La búsqueda por título o descripción solo encuentra el monográfico: hay que buscar por palabra clave.",
-    "est": "con",
-    "pub": false,
-    "radar": {
-     "n": 12,
-     "detalle": "Con una palabra clave sobre IA, algoritmos o robots asignada por el CIS, 12 de 2590 conjuntos federados; con el término en el título, 1",
-     "via": "SPARQL de datos.gob.es",
-     "leido": "2026-12-13",
-     "ok": true,
-     "ultimas": [
-      {
-       "anio": 2026,
-       "titulo": "Barómetro Sanitario 2026 (segunda oleada)",
-       "url": "https://www.cis.es/es/estudios/barometro-sanitario-2026-segunda-oleada-",
-       "alta": "2026-11-03",
-       "estudio": "3574"
-      },
-      {
-       "anio": 2026,
-       "titulo": "Barómetro Sanitario 2026 (Primera oleada)",
-       "url": "https://www.cis.es/es/estudios/barometro-sanitario-2026-primera-oleada-",
-       "alta": "2026-07-13",
-       "estudio": "3551"
-      },
-      {
-       "anio": 2026,
-       "titulo": "Barómetro sanitario 2025 (total oleadas)",
-       "url": "https://www.cis.es/es/estudios/barometro-sanitario-2025-total-oleadas-",
-       "alta": "2026-03-20",
-       "estudio": "8825"
-      },
-      {
-       "anio": 2026,
-       "titulo": "Encuesta sobre tendencias sociales (V)",
-       "url": "https://www.cis.es/es/estudios/encuesta-sobre-tendencias-sociales-v-",
-       "alta": "2026-01-16",
-       "estudio": "3535"
-      },
-      {
-       "anio": 2025,
-       "titulo": "Barómetro sanitario 2025 (tercera oleada)",
-       "url": "https://www.cis.es/es/estudios/barometro-sanitario-2025-tercera-oleada-",
-       "alta": "2025-12-17",
-       "estudio": "3531"
-      }
-     ]
-    }
-   },
-   {
-    "id": "ine",
-    "g": "Andalucía y España",
-    "n": "Instituto Nacional de Estadística (INE)",
-    "url": "https://www.ine.es/",
-    "como": "Consulta por código a datos.gob.es por título de tabla. Las notas de prensa se han leído solo a través del buscador, porque la web del INE no se pudo abrir directamente.",
-    "res": "Mide uso, no actitudes. La encuesta de empresas (ETICCE) tiene bloque de IA y la de hogares (TIC-H) pregunta por la IA generativa al menos desde 2025.",
-    "est": "con",
-    "pub": false,
-    "radar": {
-     "n": 23,
-     "detalle": "Tablas con «inteligencia artificial» en el título, 23; miden uso en empresas, no actitudes",
-     "via": "SPARQL de datos.gob.es",
-     "leido": "2026-12-13",
-     "ok": true,
-     "ultimas": [
-      {
-       "titulo": "Inteligencia artificial (Identificador API: 76807)",
-       "url": "https://www.ine.es/jaxi/Tabla.htm?tpx=76807"
-      },
-      {
-       "titulo": "Error estándar de variable Inteligencia Artificial, por distintos estratos (Identificador API: 76423)",
-       "url": "https://www.ine.es/jaxi/Tabla.htm?tpx=76423"
-      },
-      {
-       "titulo": "Inteligencia artificial (Identificador API: 76405)",
-       "url": "https://www.ine.es/jaxi/Tabla.htm?tpx=76405"
-      },
-      {
-       "titulo": "Inteligencia artificial (Identificador API: 76397)",
-       "url": "https://www.ine.es/jaxi/Tabla.htm?tpx=76397"
-      },
-      {
-       "titulo": "Inteligencia artificial (Identificador API: 76387)",
-       "url": "https://www.ine.es/jaxi/Tabla.htm?tpx=76387"
-      }
-     ]
-    }
-   },
-   {
-    "id": "ieca",
-    "g": "Andalucía y España",
-    "n": "Instituto de Estadística y Cartografía de Andalucía (IECA)",
-    "url": "https://www.juntadeandalucia.es/institutodeestadisticaycartografia/",
-    "como": "Búsqueda web.",
-    "res": "No se ha localizado ninguna encuesta propia sobre actitudes hacia la IA. El instituto explota para Andalucía las encuestas TIC del INE.",
-    "est": "sin",
-    "pub": false
-   },
-   {
-    "id": "eurobarometro",
-    "g": "Europa",
-    "n": "Portal de Eurobarómetros",
-    "url": "https://eurobarometer.europa.eu/",
-    "como": "Consulta por código al portal de datos de la UE, que publica las tablas de cada Eurobarómetro.",
-    "res": "La serie más larga de Europa: robots en 2012 y 2014, automatización en 2017, módulo de IA en 2019, un monográfico sobre IA y trabajo en 2024 y preguntas sobre IA en la Década Digital de 2025 y 2026. Las ediciones de 2023 y 2024 de la Década Digital y el especial de 2021 sobre derechos digitales no mencionan la IA en la ficha del portal; sus cuestionarios no se han revisado.",
-    "est": "con",
-    "pub": false,
-    "radar": {
-     "n": 8,
-     "detalle": "Con la IA, los robots o la automatización en el título o la descripción, 8; en el título, 5",
-     "via": "API de data.europa.eu",
-     "leido": "2026-12-13",
-     "ok": true,
-     "ultimas": [
-      {
-       "anio": 2026,
-       "titulo": "Flash Eurobarometer FL578 : Workplace-related drivers and obstacles for the adoption of Artificial Intelligence and Algorithmic Management by SMEs and Mid-Caps",
-       "url": "https://data.europa.eu/data/datasets/s3696_fl578_eng",
-       "alta": "2026-10-14"
-      },
-      {
-       "anio": 2025,
-       "titulo": "Flash Eurobarometer FL564 : Future needs in digital education",
-       "url": "https://data.europa.eu/data/datasets/s3352_fl564_eng",
-       "alta": "2025-12-11"
-      },
-      {
-       "anio": 2025,
-       "titulo": "Special Eurobarometer SP554 : Artificial Intelligence and the future of work",
-       "url": "https://data.europa.eu/data/datasets/s3222_101_4_sp554_eng",
-       "alta": "2025-02-13"
-      },
-      {
-       "anio": 2025,
-       "titulo": "Special Eurobarometer SP557 : European citizens’ knowledge and attitudes towards science and technology",
-       "url": "https://data.europa.eu/data/datasets/s3227_102_1_sp557_eng",
-       "alta": "2025-02-03"
-      },
-      {
-       "anio": 2021,
-       "titulo": "Special Eurobarometer 516 : European citizens’ knowledge and attitudes towards science and technology",
-       "url": "https://data.europa.eu/data/datasets/s2237_95_2_516_eng",
-       "alta": "2021-09-23"
-      }
-     ]
-    }
-   },
-   {
-    "id": "gesis-eb",
-    "g": "Europa",
-    "n": "Servicio de datos de Eurobarómetros de GESIS",
-    "url": "https://www.gesis.org/en/eurobarometer-data-service",
-    "como": "Consulta a DataCite por el prefijo de DOI de GESIS.",
-    "res": "Microdatos de las seis oleadas estándar con módulo de robots o IA (77.1, 82.4, 87.1, 92.3, 95.2 y 101.4) y de dos Flash. Los microdatos de los especiales de 2025 y 2026 no se han localizado todavía.",
-    "est": "con",
-    "pub": false
-   },
-   {
-    "id": "ess",
-    "g": "Europa",
-    "n": "Encuesta Social Europea (ESS)",
-    "url": "https://www.europeansocialsurvey.org/",
-    "como": "Consulta a DataCite por el prefijo de DOI de ESS ERIC.",
-    "res": "Ninguna ronda principal menciona la IA en su registro. Sí la mide su panel web CRONOS-3, con un módulo en 11 países.",
-    "est": "parcial",
-    "pub": false,
-    "radar": {
-     "n": 1,
-     "detalle": "Con la IA en el título, 1; en la descripción, 0; con aspecto de encuesta, 1",
-     "via": "DataCite, prefijo 10.21338",
-     "leido": "2026-12-13",
-     "ok": true,
-     "ultimas": [
-      {
-       "anio": 2026,
-       "doi": "10.21338/5pf7-gn40",
-       "titulo": "Skills, Use and Attitudes towards Artificial Intelligence in Europe"
-      }
-     ]
-    }
-   },
-   {
-    "id": "evs",
-    "g": "Europa",
-    "n": "European Values Study (EVS)",
-    "url": "https://europeanvaluesstudy.eu/",
-    "como": "Consulta al catálogo de GESIS por DataCite y búsqueda web.",
-    "res": "Sin preguntas sobre IA localizadas en las oleadas publicadas. La sexta oleada está en campo en 2026 y su cuestionario no se ha consultado. GESIS publica un fichero armonizado sobre digitalización que combina cinco programas, entre ellos EVS, ESS, ISSP y Eurobarómetro (DOI 10.4232/1.14723).",
-    "est": "sin",
-    "pub": false
-   },
-   {
-    "id": "wvs",
-    "g": "Mundo",
-    "n": "World Values Survey (WVS)",
-    "url": "https://www.worldvaluessurvey.org/WVSContents.jsp?CMSID=DataDoc",
-    "como": "Consulta a DataCite, sin resultados, y lectura de un cuestionario nacional de la octava oleada.",
-    "res": "La octava oleada (2024-2026) pregunta si la IA es buena o mala para la humanidad. Las oleadas anteriores no se han revisado.",
-    "est": "con",
-    "pub": false,
-    "radar": {
-     "n": 0,
-     "detalle": "Con la IA en el título, 0; en la descripción, 0; con aspecto de encuesta, 0",
-     "via": "DataCite, prefijo 10.14281",
-     "leido": "2026-12-13",
-     "ok": true,
-     "ultimas": []
-    }
-   },
-   {
-    "id": "issp",
-    "g": "Mundo",
-    "n": "International Social Survey Programme (ISSP)",
-    "url": "https://issp.org/data-download/",
-    "como": "Lectura del cuestionario fuente de 2024 y consulta a DataCite.",
-    "res": "El módulo de 2024, «Digital Societies I», tiene un bloque sobre IA y robots. Los módulos anteriores no se han revisado.",
-    "est": "con",
-    "pub": false
-   },
-   {
-    "id": "latinobarometro",
-    "g": "Mundo",
-    "n": "Latinobarómetro",
-    "url": "https://www.latinobarometro.org/",
-    "como": "Tres búsquedas web. No se ha consultado el libro de códigos ni el análisis en línea.",
-    "res": "Sin preguntas sobre IA localizadas. La ausencia no está confirmada. En la región sí hay encuestas nacionales, como las de Chile y Argentina que figuran en el directorio.",
-    "est": "sin",
-    "pub": false
-   },
-   {
-    "id": "pew",
-    "g": "Mundo",
-    "n": "Pew Research Center",
-    "url": "https://www.pewresearch.org/internet/datasets/",
-    "como": "Búsqueda web y lectura de siete cuestionarios o tablas de resultados.",
-    "res": "La serie más densa localizada: seis oleadas del panel estadounidense entre 2024 y 2026 y dos encuestas mundiales, en 2025 y 2026. Las oleadas anteriores a 2024 no se han revisado una a una.",
-    "est": "con",
-    "pub": false
-   },
-   {
-    "id": "gesis",
-    "g": "Repositorios",
-    "n": "GESIS, Leibniz Institute for the Social Sciences",
-    "url": "https://search.gesis.org/",
-    "como": "Consulta a DataCite por el prefijo de DOI de GESIS, en título y descripción.",
-    "res": "Seis encuestas alemanas con preguntas sobre IA, tres de ellas encargadas por el gobierno federal en 2023 y 2026.",
-    "est": "con",
-    "pub": false,
-    "radar": {
-     "n": 16,
-     "detalle": "Con la IA en el título, 2; en la descripción, 16; con aspecto de encuesta, 16",
-     "via": "DataCite, prefijo 10.4232",
-     "leido": "2026-12-13",
-     "ok": true,
-     "ultimas": [
-      {
-       "anio": 2026,
-       "doi": "10.4232/1.14886",
-       "titulo": "GESIS Panel.dbd Digital Behavioral Data Sample – Standard Edition"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.4232/1.14791",
-       "titulo": "GESIS Panel.dbd Digital Behavioral Data Sample – Standard Edition"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.4232/1.14731",
-       "titulo": "German Longitudinal Environmental Study (GLEN)"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.4232/1.14869",
-       "titulo": "OSH Pulse 2025: Occupational Safety and Health in the Era of Climate and Digital Change (Flash Eurobarometer)"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.4232/1.14840",
-       "titulo": "ltere Erwerbstätige (Februar / März 2026)"
-      }
-     ]
-    }
-   },
-   {
-    "id": "icpsr",
-    "g": "Repositorios",
-    "n": "ICPSR, Universidad de Míchigan",
-    "url": "https://www.icpsr.umich.edu/",
-    "como": "Consulta a DataCite por el prefijo de DOI de ICPSR.",
-    "res": "La mayoría de los registros son depósitos de réplica de artículos. Del archivo principal se han fichado dos encuestas; guarda además una copia del Eurobarómetro 87.1.",
-    "est": "con",
-    "pub": false,
-    "radar": {
-     "n": 9,
-     "detalle": "Con la IA en el título, 28; en la descripción, 100; con aspecto de encuesta y del archivo principal, 9",
-     "via": "DataCite, prefijo 10.3886",
-     "leido": "2026-12-13",
-     "ok": true,
-     "ultimas": [
-      {
-       "anio": 2026,
-       "doi": "10.3886/icpsr326598",
-       "titulo": "Faculty Perceptions of Generative Artificial Intelligence and Academic Integrity Enforcement in Higher Education, 2026"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.3886/icpsr306435",
-       "titulo": "AI-Supported Inquiry, AI Literacy, and Authentic Performance Among Preservice Teachers in Central China, 2024"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.3886/icpsr317226",
-       "titulo": "AIimpacted: Verified Employer-Attributed AI Job Losses, 2025-2026"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.3886/icpsr39692",
-       "titulo": "Detroit Metro Area Communities Study (DMACS) Wave 22, Michigan, 2025"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.3886/icpsr38334",
-       "titulo": "Eurobarometer 87.1: Two Years Until the 2019 European Elections, Attitudes of Europeans Towards Tobacco and Electronic Cigarettes, Climate Change, Attitudes Towards the Impact of D"
-      }
-     ]
-    }
-   },
-   {
-    "id": "dataverse",
-    "g": "Repositorios",
-    "n": "Harvard Dataverse",
-    "url": "https://dataverse.harvard.edu/",
-    "como": "Consulta a la API de búsqueda de Dataverse.",
-    "res": "Casi todo son datos de réplica de artículos. Se han fichado tres conjuntos con una encuesta propia sobre actitudes hacia la IA; el resto queda en el radar.",
-    "est": "con",
-    "pub": false,
-    "radar": {
-     "n": 191,
-     "detalle": "Con la IA en el título y términos de encuesta, 191; la mayoría son datos de réplica de artículos",
-     "via": "API de Dataverse",
-     "leido": "2026-12-13",
-     "ok": true,
-     "ultimas": [
-      {
-       "anio": 2026,
-       "doi": "10.7910/DVN/WZ9OVU",
-       "titulo": "Replication Data for: From Robot and AI Threats to Restoration Politics: The Role of Perceived Marginalization and Nostalgia"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.7910/DVN/Q5REJP",
-       "titulo": "Replication Data for: Causal Inference with Longitudinal Survey Data: A Practical Primer and an Illustration with Panels of Human Respondents and Synthetic Data of AI Personas"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.7910/DVN/XXZOQK",
-       "titulo": "Replication Data for: AI for Survey Design: Generating and Evaluating Survey Questions with Large Language Models"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.7910/DVN/TSLXVV",
-       "titulo": "AI Use by Indonesian Parliament Expert (March-April 2026)"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.7910/DVN/YTOMXX",
-       "titulo": "Replication Data for AI-Generated Investment Recommendations"
-      }
-     ]
-    }
-   },
-   {
-    "id": "ukds",
-    "g": "Repositorios",
-    "n": "UK Data Service",
-    "url": "https://ukdataservice.ac.uk/",
-    "como": "Consulta a DataCite por el prefijo de DOI del servicio.",
-    "res": "Cinco encuestas británicas, entre ellas la serie del gobierno sobre actitudes ante los datos y la IA, de la que en el catálogo solo se ha localizado la primera oleada.",
-    "est": "con",
-    "pub": false,
-    "radar": {
-     "n": 18,
-     "detalle": "Con la IA en el título, 7; en la descripción, 25; con aspecto de encuesta, 18",
-     "via": "DataCite, prefijo 10.5255",
-     "leido": "2026-12-13",
-     "ok": true,
-     "ultimas": [
-      {
-       "anio": 2026,
-       "doi": "10.5255/ukda-sn-858308",
-       "titulo": "Descriptive Tables of Reviewed Studies on Employee Attitudes and Perceptions Towards Artificial Intelligence (AI) in the Workplace, 2019-2025"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.5255/ukda-sn-858369",
-       "titulo": "Institute for The Future of Work: Technology, Work and Capabilities Survey, 2023"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.5255/ukda-sn-8557-6",
-       "titulo": "Management and Expectations Survey, 2016-2023: Secure Access"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.5255/ukda-series-2000165",
-       "titulo": "Public Engagement Survey"
-      },
-      {
-       "anio": 2026,
-       "doi": "10.5255/ukda-series-2000170",
-       "titulo": "UK Business Data Survey"
-      }
-     ]
-    }
-   }
-  ],
-  "encuestas": [],
-  "enRevision": 60,
-  "radarFecha": "2026-12-13",
-  "pistas": [],
-  "relacionados": []
- },
- "muestra": {
-  "lectura": "",
-  "recuento": {
-   "fuentes": 39,
-   "fuentesInformes": 99
   }
- },
- "instantanea": "2026-12-13"
+ ]
 }
