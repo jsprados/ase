@@ -2,7 +2,7 @@
 /* Núcleo: utilidades, estado, rutas, descripción emergente, panel lateral y exportación. */
 const ASE = window.ASE = {
   datos: {}, vistas: {}, estado: {}, montadas: {},
-  sitioPublico: !!window.ASE_PUBLICO,          // la versión de jsprados.github.io lo pone a true
+  sitioPublico: !!window.ASE_PUBLICO,          // la versión de www.ase.es lo pone a true
   vista: window.ASE_PUBLICO ? 'publica' : 'redaccion'
 };
 

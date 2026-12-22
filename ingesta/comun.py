@@ -22,7 +22,7 @@ ARCHIVO = RAIZ / 'datos' / 'archivo'
 EDICIONES = RAIZ / 'datos' / 'ediciones'
 CACHE = RAIZ / '.cache'
 MADRID = ZoneInfo('Europe/Madrid')
-AGENTE = 'Mozilla/5.0 (compatible; ASE-observatorio/3.0; +https://jsprados.github.io/ase/)'
+AGENTE = 'Mozilla/5.0 (compatible; ASE-observatorio/3.0; +https://www.ase.es/)'
 APARTADOS = ['libros', 'articulos', 'preprints', 'informes', 'encuestas', 'datos', 'normas']
 
 # Segundos mínimos entre dos peticiones al mismo servidor

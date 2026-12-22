@@ -1,6 +1,6 @@
 # ASE, Algoritmos, Sociedad y Evidencia
 
-Observatorio permanente sobre inteligencia artificial y sociedad (nombre provisional). Dirección: Juan Sebastián Fernández-Prados, Universidad de Almería. Web: https://jsprados.github.io/ase/
+Observatorio permanente sobre inteligencia artificial y sociedad (nombre provisional). Dirección: Juan Sebastián Fernández-Prados, Universidad de Almería. Web: https://www.ase.es/
 
 Cada día reúne libros, artículos, preprints, informes, encuestas, datos y normas sobre la IA y la sociedad, escribe titulares y reseñas breves con infografías, y lo guarda todo por fecha y por apartado. La cobertura es la que declara la página de Método: no es exhaustiva ni funciona en tiempo real.
 
@@ -64,10 +64,10 @@ El script publica solo lo validado, y `construir.py` repite el filtro. Sin el se
 
 ## Dominio
 
-La web está en https://jsprados.github.io/ase/. Para usar www.ase.es: Settings, Pages, Custom domain, y en el DNS un registro `www` CNAME `jsprados.github.io.` más cuatro registros A de `ase.es` a `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`. Después hay que cambiar la constante `DIR` de `construir.py`.
+La web está en https://www.ase.es/. El dominio se escribe en Settings, Pages, Custom domain (al publicar con GitHub Actions, el fichero `CNAME` no basta). En el DNS, que está en OVH, hay un registro `www` CNAME `jsprados.github.io.` y cuatro registros A de `ase.es` a `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`. Así `ase.es` y la dirección antigua, https://jsprados.github.io/ase/, llevan a www.ase.es. Si se cambia de dominio, hay que cambiar también la constante `DIR` de `construir.py`, `sitio/robots.txt` y las direcciones de la cabecera de `web/index.html`.
 
 ## Créditos
 
 Metadatos: Crossref, OpenAlex, DOAJ, arXiv, OSF, SciELO Preprints, NBER, CEPR, Banco Mundial, Open Library, DataCite, CIS, Eurostat, Oficina de Publicaciones de la UE, BOE y las instituciones que figuran en Método. Tipografías Archivo e Ibarra Real Nova, con licencia SIL Open Font License 1.1 (`web/fuentes/OFL-*.txt`). Sin cookies, sin analítica y sin recursos de terceros.
 
-Cita propuesta: Fernández-Prados, J. S. (dir.). (2026). *ASE. Algoritmos, Sociedad y Evidencia: observatorio de inteligencia artificial y sociedad*. Universidad de Almería. https://jsprados.github.io/ase/
+Cita propuesta: Fernández-Prados, J. S. (dir.). (2026). *ASE. Algoritmos, Sociedad y Evidencia: observatorio de inteligencia artificial y sociedad*. Universidad de Almería. https://www.ase.es/

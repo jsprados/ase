@@ -23,7 +23,7 @@ from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parent
 SALIDA = RAIZ / '_site'
-DIR = 'https://jsprados.github.io/ase/'
+DIR = 'https://www.ase.es/'
 APARTADOS = {'libros': ('Libros', 'Libro'), 'articulos': ('Artículos', 'Artículo'), 'preprints': ('Preprints', 'Preprint'), 'informes': ('Informes', 'Informe'), 'encuestas': ('Encuestas', 'Encuesta'), 'datos': ('Datos', 'Dato'), 'normas': ('Normas', 'Norma')}
 PESTANAS = ['Registro', 'Informes', 'Contradicciones', 'Matriz', 'Calendario', 'Fuentes', 'Fuentes_informes']
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
