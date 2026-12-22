@@ -22,10 +22,10 @@ GitHub retrasa a menudo sus tareas programadas, a veces varias horas. Por eso la
 
 | Ruta | Contenido |
 |---|---|
-| `web/` | La aplicación: HTML, CSS y JavaScript sin dependencias, con sus datos en `web/datos/` |
+| `web/` | La aplicación: HTML, CSS y JavaScript sin dependencias. Los datos se añaden al construir |
 | `datos/archivo/` | Un fichero por día con todas las piezas: metadatos y clasificación propuesta, nunca resúmenes ajenos |
 | `datos/ediciones/` | Titulares, reseñas e infografías de cada día |
-| `datos/base/` | Biblioteca de la dirección, tablas de Eurostat, resultados del CIS y catálogos |
+| `datos/base/` | Biblioteca de la dirección, tablas de Eurostat, resultados del CIS y catálogos. Solo las dos de Eurostat (`personas.json` y `empresas.json`) se rehacen solas; las demás se cambian a mano |
 | `datos/estado/` | Última lectura de cada fuente |
 | `datos/correcciones.json` | Errores corregidos, con su fecha |
 | `ingesta/` | Lectores de fuentes, cribado, edición y subida. La lista de fuentes está en `ingesta/fuentes.json` |
