@@ -234,7 +234,7 @@ def compilar_series():
         ult = (f.get('ultima_lectura') or '')[:10]
         caida = f.get('error') and (not ult or (hoy - dt.date.fromisoformat(ult)).days > 2)  # un fallo suelto no es una caída
         return {**{k: v for k, v in s.items() if k != 'apartado'}, 'ahora': {k: x[k] for k in ('edicion', 'fecha', 'url', 'n', 'nota') if x.get(k)}, 'lectura': ult, **({'error': f['error']} if caida else {}), **({'parcial': f['parcial']} if f.get('parcial') else {}),
-                'cambios': [{k: c[k] for k in ('d', 'edicion', 'fecha', 'n', 'ia', 'texto') if k in c} for c in reversed(x.get('cambios') or []) if c.get('texto')]}
+                'cambios': [{**{k: c[k] for k in ('d', 'edicion', 'fecha', 'n', 'ia', 'texto') if k in c}, 'url': c.get('url') or x.get('url') or s['url']} for c in reversed(x.get('cambios') or []) if c.get('texto')]}
     S = {'comprobado': cat['comprobado'], 'sin_respuesta': cat['sin_respuesta'], 'series': [une(s) for s in cat['series']], 'contexto': [une(s) for s in cat['contexto']]}
     S['cambios'] = sorted(({'id': s['id'], 'nombre': s['nombre'], **c} for s in S['series'] + S['contexto'] for c in s['cambios']), key=lambda c: (c['d'], str(c.get('fecha'))), reverse=True)[:60]
     escribir('datos/series.json', S)

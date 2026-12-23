@@ -344,7 +344,7 @@ def anotar(sid, x, dia):
     reciente = bool(ult) or (len(f) == 10 and (dia - dt.date.fromisoformat(f)).days <= RECIENTE)
     sale = reciente and x.get('ia') is True and not x.get('calla')
     cuenta = '' if not reciente else x['titulo'] if x.get('ia') is not None else f'{F["nombre"]}: hay edición nueva, {x["edicion"]}. Falta comprobar si trata de la IA'
-    cambios.append({'d': str(dia), **{k: v for k, v in nuevo.items() if k in ('marca', 'edicion', 'fecha', 'n', 'ia')}, **({'texto': cuenta} if cuenta else {})})
+    cambios.append({'d': str(dia), **{k: v for k, v in nuevo.items() if k in ('marca', 'edicion', 'fecha', 'url', 'n', 'ia')}, **({'texto': cuenta} if cuenta else {})})
     if not sale:
         return None
     clave = re.sub(r'[^a-z0-9]+', '-', norm(f'{x["edicion"]} {x["marca"].split("/")[-1]}')).strip('-')
