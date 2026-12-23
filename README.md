@@ -157,6 +157,7 @@ La hoja de trabajo es privada. Cada mañana, la tarea diaria lee sus pestañas y
 - `Fuentes_libros`: solo las que dicen «Activa», sin más notas que la fecha. Si dice «Rechazada» o «Baja», la colección deja de vigilarse y sale de la web.
 - `Matriz`: el Estado empieza por «Validado», y nunca sale la columna «Cambio propuesto». `Calendario`: el Estado empieza por «Validado» o «Confirmado». En las dos, la nota que haya detrás de esa palabra se queda en la hoja.
 - Lo que una ficha marca con `[NO VERIFICABLE…]` o `[SIN FUENTE VERIFICADA]` no se publica: se quita la frase entera o, dentro de un paréntesis, solo ese trozo.
+- El Estado web, quién detectó una ficha y de qué semilla viene se quedan en la hoja: en la web, una ficha validada es validada.
 - `Fuentes` y `Fuentes_informes`: todas menos las propuestas, y sin las notas de la columna Estado.
 - `Validación_web`: lo que se aprueba y no es una fila de las otras, por tipos: Serie, Revista, Edición, Encuesta, Archivo y Obra. En los tres últimos, la columna Datos trae la ficha que se publica.
 - Una serie o una revista validada vuelve a salir «Sin revisar» si su ficha se corrige después.

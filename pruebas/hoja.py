@@ -83,6 +83,13 @@ for que, t, campo, sale in (('sin marca no se toca', 'Uno. Dos.', '', ('Uno. Dos
 f = ficha('I3', '', 'Validado')
 f[7] = f'Dato bueno. Cifras y páginas: {NV}.'
 es('la marca no sale en la web', H.contenido(lee(hoja_de_prueba(Informes=[INF, f])))['Informes'][1][7], 'Dato bueno.')
+f = ficha('I4', 'Semilla, por reverificar', 'Validado')
+f += [''] * (19 - len(f))
+f[17], g = 'Semilla de la Cartografía, reverificada 2026-12-23. La ficha daba otra cifra.', ficha('I5', 'Pendiente de validar', 'Validado')
+g += [''] * (19 - len(g))
+g[17] = 'Nueva edición de I4'
+g[9] = '(a + c) Índice compuesto. Lo firman dos organismos.'
+es('el recorrido interno de una ficha no sale', [(x[15], x[17], x[9]) for x in H.contenido(lee(hoja_de_prueba(Informes=[INF, f, g])))['Informes'][1:]], [('', '', f[9]), ('', 'Nueva edición de I4', 'Índice compuesto. Lo firman dos organismos.')])
 
 # 1 bis. Las dos pestañas de libros
 LIB = ['Fecha de detección', 'Fecha de publicación', 'Clase', 'Título exacto', 'Autoría o edición', 'Editorial', 'Colección', 'Referencia APA 7', 'DOI', 'ISBN-13', 'URL', 'De qué trata', 'Clave de duplicado', 'Rigor', 'Evidencia', 'Órdenes sociales', 'Escala', 'Tipo de emisor', 'Estatuto epistémico', 'Idioma y acceso', 'Relación con el Proyecto', 'Estado web', 'Validación']

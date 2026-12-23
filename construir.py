@@ -129,7 +129,13 @@ def segunda_barrera(tabs):
             buenas = [f for f in filas if not any(norm(c).startswith('propuesta') for c in f)]
         if len(buenas) != len(filas) and nombre not in ('Matriz', 'Calendario'):
             avisos.append(f'{nombre}: {len(filas) - len(buenas)} filas no validadas retiradas')
-        limpio[nombre] = [cab] + [[sin_marcas(str(c), cab[i] if i < len(cab) else '')[0] for i, c in enumerate(f)] for f in buenas]
+        def publica(i, c):
+            n = norm(cab[i]) if i < len(cab) else ''
+            if n in ('estado web', 'detectada por') or n.startswith('relacion con') and norm(c).startswith(('semilla', 'desdoblada')):
+                return ''  # por qué pasos ha ido una ficha y qué se le corrigió es asunto interno
+            t = sin_marcas(str(c), cab[i] if i < len(cab) else '')[0]
+            return re.sub(r'^\([a-e](?:\s*[+,y]\s*[a-e])*\)\s*', '', t) if n.startswith(('metodologia', 'evidencia')) else t  # «(a + b)» ya sale como estatuto
+        limpio[nombre] = [cab] + [[publica(i, c) for i, c in enumerate(f)] for f in buenas]
     return limpio, avisos
 
 
