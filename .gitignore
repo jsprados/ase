@@ -1,9 +1,0 @@
-_site/
-_boletin/
-.cache/
-__pycache__/
-*.pyc
-.DS_Store
-# Nunca al repositorio: prototipo privado, muestras de la hoja, nombres de fichero de Drive
-prototipo*.html
-muestra*.json
