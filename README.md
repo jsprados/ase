@@ -20,6 +20,7 @@ Cada día reúne libros, artículos, preprints, informes, encuestas, datos y nor
 | 10. Cotejar las fichas propuestas | `ingesta/cotejo.py`, dentro de la tarea diaria, sin IA | Cada mañana, las nuevas y las que han cambiado | Pestaña `Comprobación` de la hoja de trabajo |
 | 11. Validar | La dirección, en la mesa de redacción de la copia privada o en la hoja de trabajo | Cuando quiera | Hoja de trabajo privada |
 | 12. Traer lo validado | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json`, y la marca `revisada` de series, revistas y ediciones |
+| 13. Renovar la copia privada | `ingesta/copia.py` prepara lo que ha cambiado y la tarea diaria lo sube | Cada mañana | La copia privada, fuera de este repositorio |
 
 Lo que hacen los pasos 6, 7 y 8 sale con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
 
@@ -40,7 +41,7 @@ GitHub retrasa a menudo sus tareas programadas, a veces varias horas. Por eso la
 | `datos/correcciones.json` | Errores corregidos, con su fecha |
 | `ingesta/` | Lectores de fuentes, cribado, edición y subida. La lista de fuentes está en `ingesta/fuentes.json` |
 | `construir.py` | Hace `_site/`: compila el archivo, crea una página por día y por reseña, los canales RSS y el mapa del sitio |
-| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado. `cotejo.py`, qué se da por encontrado al cotejar una ficha |
+| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado. `cotejo.py`, qué se da por encontrado al cotejar una ficha. `copia.py`, que la copia privada recibe lo nuevo y conserva lo suyo |
 | `apps-script/` | Servidor opcional que entrega solo las filas validadas de la hoja de trabajo |
 | `sitio/` | Ficheros fijos: `CNAME`, `robots.txt`, icono e imagen para compartir |
 
