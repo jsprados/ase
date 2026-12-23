@@ -1,6 +1,20 @@
 'use strict';
 /* Arranque: carga los datos, restaura el estado tras una nueva versión y enciende el conector. */
 const FICHEROS = ['personas', 'empresas', 'opinion', 'cifras', 'reglamento', 'biblioteca', 'hoja', 'encuestas', 'series', 'colecciones', 'revistas', 'produccion', 'portada', 'glosario'];
+/* Quien deja la página abierta no ve lo que entra después. Cada media hora, si está a la vista, se mira si hay algo nuevo y se dice abajo. No recarga sola, para no cortar la lectura. */
+function avisarNovedades() {
+  const I = ASE.diario.indice, suma = x => Object.values(x.totales).reduce((a, b) => a + b, 0); if (!I || !ASE.sitioPublico) return; let ultima = Date.now();
+  const mirar = async () => {
+    if (document.hidden || Date.now() - ultima < 18e5) return; ultima = Date.now();
+    try {
+      const r = await fetch(DATOS + 'diario/indice.json?v=' + Math.floor(ultima / 6e5)); if (!r.ok) return; const N = await r.json(), n = suma(N) - suma(I), otra = N.portada !== I.portada; if (!otra && n < 1) return;
+      const vieja = $('#novedades'); if (vieja) vieja.remove();
+      document.body.append(h('div', {class: 'franja franja--abajo', id: 'novedades', role: 'status'}, h('div', {class: 'franja__c'}, h('span', null, h('b', {text: otra ? 'Ya está la edición del ' + diaLargo(N.portada, true) + '. ' : 'Hay novedades. '}), n > 0 ? `${n === 1 ? 'Ha entrado una pieza' : 'Han entrado ' + miles(n) + ' piezas'} desde que abriste la página.` : ''),
+        h('button', {type: 'button', text: 'Ver lo nuevo', onclick: () => { location.hash = 'inicio'; location.reload(); }}), h('button', {type: 'button', class: 'crece', text: 'Ahora no', onclick: () => $('#novedades').remove()}))));
+    } catch (e) { /* sin conexión: se mirará la próxima vez */ }
+  };
+  document.addEventListener('visibilitychange', mirar); setInterval(mirar, 6e5);
+}
 async function arrancar(guardado) {
   if (guardado && guardado.estado) { ASE.estado = guardado.estado; if (!ASE.sitioPublico && guardado.vista) ASE.vista = guardado.vista; }
   document.documentElement.dataset.vista = ASE.vista;
@@ -18,7 +32,7 @@ async function arrancar(guardado) {
   try { const I = await ASE.diario.iniciar(); ASE.diario.pintarDia($('#hoy'), await ASE.diario.dia(I.portada || I.hoy), true); await ASE.diario.alCielo(); } catch (e) { $('#apart').hidden = true; $('#hoy').hidden = true; console.warn('Sin edición diaria: ' + e.message); }
   ASE.cielo.montar(); pintarPortada(); if (ASE.buscador) ASE.buscador();
   addEventListener('hashchange', entrar); entrar();
-  prepararDescargas(); if (ASE.redaccion) ASE.redaccion.iniciar();
+  prepararDescargas(); avisarNovedades(); if (ASE.redaccion) ASE.redaccion.iniciar();
 }
 {
   const hot = window.claude && window.claude.hot;
