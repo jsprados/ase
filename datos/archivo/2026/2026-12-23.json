@@ -71,6 +71,29 @@
     "Encuesta mundial UNESCO-ICOM sobre la IA en los museos (serie)",
     "Fedea"
    ]
+  },
+  {
+   "hora": "2026-12-23T11:30:03+01:00",
+   "nuevas": 3,
+   "cribado": {
+    "ya archivada": 201,
+    "sin resumen": 135,
+    "la IA no es central": 96,
+    "paratexto": 9,
+    "sin dimensión social": 171,
+    "publicada hace meses": 113,
+    "revista": 415,
+    "puntuación baja": 282,
+    "lengua": 24,
+    "editorial fuera de la lista": 28,
+    "por encima del tope diario": 110
+   },
+   "sin_respuesta": [
+    "CIS",
+    "DOAB",
+    "Real Instituto Elcano",
+    "Tendencias sociales del CIS (serie)"
+   ]
   }
  ],
  "dato": {
@@ -137,6 +160,7 @@
   {"id":"189462177f","clave":"10.48550/arxiv.2612.36989","apartado":"preprints","titulo":"The Intimacy Recognition Gap: Tracing Policy, User Control, and Accountability in Romantic AI Companion Apps","autores":[["Zhan","Xiao"],["Xu","Yifan"],["He","Shijing"],["Ma","Rongjun"],["Martin-Navarro","Jose Luis"],["Such","Jose"]],"fuente":"arXiv","fecha":"2026-12-22","url":"https://arxiv.org/abs/2612.36989","doi":"10.48550/arxiv.2612.36989","idioma":"en","ambitos":[12,11],"emisor":"B","abierto":true,"ia":[2,4],"puntos":8.3},
   {"id":"4a41fd47f5","clave":"10.48550/arxiv.2612.36039","apartado":"preprints","titulo":"Safe, Age-Appropriate GenAI from the Perspectives of Platforms, Parents, and Children","autores":[["B.","Abhinaya S."],["Gupta","Meghna"],["Das","Anupam"],["Yip","Jason"],["Roesner","Franziska"]],"fuente":"arXiv","fecha":"2026-12-22","url":"https://arxiv.org/abs/2612.36039","doi":"10.48550/arxiv.2612.36039","idioma":"en","ambitos":[7],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,10],"puntos":7.5},
   {"id":"cb646ede71","clave":"10.2139/ssrn.7812099","apartado":"preprints","titulo":"From Passive Overwrite to Active Surrender: A Theoretical Model of Cognitive Sovereignty, DualProximity Fracture, and Subjective Vitality in the AI Era","autores":[["Xiang","KangRong"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7812099","doi":"10.2139/ssrn.7812099","idioma":"en","ambitos":[12,7,4],"emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,5],"puntos":7.3},
+  {"id":"3308d22252","clave":"10.2139/ssrn.7814899","apartado":"preprints","titulo":"AI Government: Do you Think We Need an AI Birth Certificate?","autores":[["Pasamon","Mark"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7814899","doi":"10.2139/ssrn.7814899","idioma":"en","ambitos":[10,4],"escala":"otro","detalle":"Filipinas","emisor":"B","abierto":true,"ia":[2,5],"puntos":7.3},
   {"id":"d7260a5b78","clave":"10.2139/ssrn.7813138","apartado":"preprints","titulo":"The Signal Reallocation Hypothesis: A Dynamic Panel Model of Job-Market Signaling under Complementary and Substitutive Use of Generative AI","autores":[["Ghosh","Romit"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7813138","doi":"10.2139/ssrn.7813138","idioma":"en","ambitos":[1],"escala":"ue","emisor":"B","estatuto":["d"],"abierto":true,"ia":[2,9],"puntos":7.0},
   {"id":"239f8ab8a5","clave":"10.48550/arxiv.2612.37043","apartado":"preprints","titulo":"Weighing the scales: Language models as judges of regulatory impact assessments","autores":[["Carvalho","Maxwell Wegelin Sarmento de"],["Saab","Flavio"],["Seixas","Luiz Felipe Monteiro"],["Silva","Henrique Cavalieri da"],["Melo","Marne Santos de"]],"fuente":"arXiv","fecha":"2026-12-22","url":"https://arxiv.org/abs/2612.37043","doi":"10.48550/arxiv.2612.37043","idioma":"en","ambitos":[4,12],"escala":"latam","emisor":"B","abierto":true,"ia":[1,1],"puntos":6.6},
   {"id":"eb39f15886","clave":"10.48550/arxiv.2612.36546","apartado":"preprints","titulo":"Avoidance of appearance-related responses and reduced response diversity in silicon sampling: A comparison of three large language models with Japanese university students","autores":[["Arisawa","Shogo"],["Tanaka","Satoshi"]],"fuente":"arXiv","fecha":"2026-12-22","url":"https://arxiv.org/abs/2612.36546","doi":"10.48550/arxiv.2612.36546","idioma":"en","ambitos":[5,7,11],"escala":"otro","detalle":"Japón","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,5],"puntos":6.5},
@@ -146,6 +170,8 @@
   {"id":"281dabed93","clave":"10.57760/sciencedb.01fuh","apartado":"encuestas","titulo":"Questionnaire Dataset on Artificial Intelligence Use Characteristics, Academic Engagement, Academic Stress, Academic Anxiety, Academic Self-Efficacy, and Academic Achievement among College Students","autores":[["Yadong Ding"]],"fuente":"Science Data Bank","fecha":"2026-12-23","url":"https://doi.org/10.57760/sciencedb.01fuh","doi":"10.57760/sciencedb.01fuh","idioma":"en","ambitos":[5,7],"escala":"otro","detalle":"China","emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[1,20],"microdatos":true,"puntos":6.5},
   {"id":"49b12517c1","clave":"serie:registro-cataluna:14-de-diciembre-de-2026-33-de-ia-4-sin-ia-4-de-riesgo-alto","apartado":"datos","titulo":"El registro catalán de algoritmos recoge 33 sistemas de IA, 4 de ellos de riesgo alto","fuente":"Generalitat de Catalunya","fecha":"2026-12-14","url":"https://analisi.transparenciacatalunya.cat/d/2auv-ctwd","idioma":"es","ambitos":[4,10],"escala":"autonomica","detalle":"Cataluña","emisor":"A","estatuto":["a"],"abierto":true,"ia":[2,1],"serie":"registro-cataluna","puntos":9.6},
   {"id":"395bb2c926","clave":"serie:uniandes-latam:v3-3-v3-3-bd-ia-latam-03-12-26-en-plataforma-v3-3-xlsx","apartado":"datos","titulo":"La base de sistemas de IA públicos de América Latina llega a la versión 3.3, con 1.400 sistemas","fuente":"Universidad de los Andes","fecha":"2026-12-02","url":"https://algoritmos.uniandes.edu.co/sistemas-de-ia-en-america-latina/","idioma":"es","ambitos":[4,10],"escala":"latam","emisor":"B","estatuto":["a"],"abierto":true,"ia":[1,1],"serie":"uniandes-latam","puntos":8.6},
+  {"id":"0d91579530","clave":"serie:atrs-reino-unido:18-de-diciembre-de-2026-162","apartado":"datos","titulo":"El registro británico de algoritmos reúne 162 fichas","fuente":"Gobierno del Reino Unido","fecha":"2026-12-18","url":"https://www.gov.uk/algorithmic-transparency-records","idioma":"es","ambitos":[4,10],"escala":"ue","detalle":"Reino Unido","emisor":"A","estatuto":["a"],"abierto":true,"ia":[1,1],"serie":"atrs-reino-unido","puntos":8.6},
+  {"id":"43c7b817e8","clave":"serie:uniandes-regulacion:v3-4-v3-4-bd-regulacion-ia-lac-02-12-26-en-plataforma-v3-4-xlsx","apartado":"datos","titulo":"La base de regulación de la IA en América Latina llega a la versión 3.4: 791 normas y proyectos, 136 aprobados","fuente":"Universidad de los Andes","fecha":"2026-12-02","url":"https://algoritmos.uniandes.edu.co/regulacion-sobre-ia-en-america-latina/","idioma":"es","ambitos":[12],"escala":"latam","emisor":"B","estatuto":["a"],"abierto":true,"ia":[1,1],"serie":"uniandes-regulacion","puntos":7.0},
   {"id":"02c38fd544","clave":"epoch.ai/data-insights/nvidia-euv-capacity-share","apartado":"datos","titulo":"Nvidia’s AI chips are taking up a growing share of the world’s EUV chip-printing capacity","fuente":"Epoch AI","fecha":"2026-12-22","url":"https://epoch.ai/data-insights/nvidia-euv-capacity-share","idioma":"en","ambitos":[11],"escala":"mundial","emisor":"B","estatuto":["c"],"abierto":true,"ia":[1,11],"puntos":4.0},
   {"id":"82a57841e1","clave":"boe-b-2026-42162","apartado":"normas","titulo":"Anuncio de licitación de: Comisión Nacional del Mercado de Valores. Objeto: Oficina técnica de asesoramiento jurídico especializado y continuado en materia de protección de datos e inteligencia artificial. Expediente: 29/26.","fuente":"BOE","editorial":"COMISIÓN NACIONAL DEL MERCADO DE VALORES","fecha":"2026-12-23","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42162","idioma":"es","ambitos":[4],"escala":"espana","emisor":"A","abierto":true,"ia":[1,1],"puntos":8.0},
   {"id":"15784f3032","clave":"boe-b-2026-42120","apartado":"normas","titulo":"Anuncio de licitación de: Subdirección General de Planificacion y Gestion de Infraestructuras y Medios para la Seguridad. Objeto: Suministro de 100 licencias de uso, en suscripción SaaS, de software de plataforma de gestión del aprendizaje y formación IT, herramientas de Inteligencia Artificial para evaluación competencial, simulaciones dinámicas y entornos sandbox, configuración de la federación de identidades con el sistema central de gestión de usuarios de la DGP necesaria para su puesta a disposición. Expediente: X260381PJOAE.","fuente":"BOE","editorial":"MINISTERIO DEL INTERIOR","fecha":"2026-12-23","url":"https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-42120","idioma":"es","ambitos":[5],"escala":"espana","emisor":"A","estatuto":["c"],"abierto":true,"ia":[1,1],"puntos":5.6}
