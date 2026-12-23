@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
-"""Lleva a la web lo que la dirección ha validado en la hoja de trabajo.
+"""Lleva a la web las fichas de la hoja de trabajo: lo que la dirección ha validado y, con «Sin revisar», lo que pasa el cotejo.
 
-La hoja es privada y este repositorio es público: aquí solo entra lo validado. La tarea diaria lee cada pestaña con el
-conector de Google Sheets, guarda la respuesta en un fichero y llama a este programa con esos ficheros o con su carpeta:
+La hoja es privada y este repositorio es público: aquí solo entra lo que sale en la web. La tarea diaria lee cada pestaña con
+el conector de Google Sheets, guarda la respuesta en un fichero y llama a este programa con esos ficheros o con su carpeta:
 
-  python3 ingesta/hoja.py /ruta/lecturas              # aplica las reglas y escribe datos/hoja/validado.json
+  python3 ingesta/hoja.py /ruta/lecturas              # aplica las reglas y escribe los ficheros de datos/hoja/
   python3 ingesta/hoja.py --ensayo /ruta/lecturas     # dice qué saldría, sin escribir nada
 
-Hace cuatro cosas:
-  1. Filtra las pestañas de contenido con las reglas de construir.py, que son las del Apps Script.
-  2. Aplica la pestaña «Validación_web»: lo que la dirección aprueba y no es una fila de las otras. Tipos: Serie, Revista
+Hace cinco cosas:
+  1. Filtra las pestañas de contenido con las reglas de construir.py, que son las del Apps Script. Va a validado.json.
+  2. Aparta los artículos e informes sin decidir que pasan el cotejo tal como están hoy. Van a sin_revisar.json y salen con
+     esa etiqueta hasta que la dirección los valida o los rechaza. La función libres() dice cuáles se quedan en la hoja.
+  3. Aplica la pestaña «Validación_web»: lo que la dirección aprueba y no es una fila de las otras. Tipos: Serie, Revista
      (su ID es el ISSN), Edición, Encuesta, Archivo y Obra. Los tres últimos traen en «Datos» lo que se publica.
-  3. Quita del catálogo de libros lo que la dirección ha rechazado en «Libros» o en «Fuentes_libros».
-  4. Anota en datos/cola.json cuántas fichas hay en la hoja.
+  4. Quita del catálogo de libros lo que la dirección ha rechazado en «Libros» o en «Fuentes_libros».
+  5. Anota en datos/cola.json cuántas fichas hay en la hoja.
 Si falta una pestaña, si viene cortada o si algo no cuadra, sale con error y no escribe nada: la web sigue como estaba. Las
-dos de libros pueden faltar: entonces se avisa y se queda lo que había de ellas.
+dos de libros y la del cotejo pueden faltar: entonces se avisa y se queda lo que había de ellas.
 """
 import argparse
+import collections
 import json
 import re
 import sys
@@ -25,20 +28,37 @@ from pathlib import Path
 from comun import EDICIONES, RAIZ, guardar, hoy, leer, norm
 
 sys.path.insert(0, str(RAIZ))
-from construir import PESTANAS, celda, col, segunda_barrera, sin_marcas  # noqa: E402,F401
+from construir import LIBRE, PESTANAS, celda, col, publica, segunda_barrera, sin_marcas  # noqa: E402,F401
 
-WEB = 'Validación_web'
-PUEDEN_FALTAR = (WEB, 'Libros', 'Fuentes_libros')
+WEB, COTEJO = 'Validación_web', 'Comprobación'
+PUEDEN_FALTAR = (WEB, COTEJO, 'Libros', 'Fuentes_libros')
 CABECERAS = {'Registro': ['Referencia APA', 'Clave de duplicado', 'Validación', 'Estado web'], 'Informes': ['Título exacto', 'Clave de duplicado', 'Validación', 'Estado web'], 'Contradicciones': ['Indicador', 'Validación'],
              'Matriz': ['Orden social', 'Estado', 'Cambio propuesto'], 'Calendario': ['Serie', 'Estado'], 'Fuentes': [], 'Fuentes_informes': ['Institución', 'Estado'],
-             'Libros': ['Título exacto', 'ISBN-13', 'Validación', 'Estado web'], 'Fuentes_libros': ['Colección', 'Estado'], WEB: ['Tipo', 'ID', 'Validación', 'Fecha', 'Datos']}
+             'Libros': ['Título exacto', 'ISBN-13', 'Validación', 'Estado web'], 'Fuentes_libros': ['Colección', 'Estado'], WEB: ['Tipo', 'ID', 'Validación', 'Fecha', 'Datos'],
+             COTEJO: ['Pestaña', 'Clave', 'Resultado', 'Huella']}
 CORREO = re.compile(r'[\w.+-]+@[\w-]+\.\w{2,}')
 BASE, SALIDA = RAIZ / 'datos' / 'base', RAIZ / 'datos' / 'hoja' / 'validado.json'
+SIN_REVISAR = SALIDA.with_name('sin_revisar.json')
+RELEIDAS = SALIDA.with_name('semillas_releidas.json')  # huellas de las semillas que se han vuelto a leer con su documento delante
+PIDE_DECISION = re.compile(r'valorar si se admite|conviene una revisi[oó]n humana|pendiente de decisi[oó]n', re.I)
 INTERNOS = ('pub', 'conf', 'nota', 'alta', 'nueva')  # campos de trabajo que no se publican
 
 
 class Alto(Exception):
     """Algo no cuadra: no se escribe nada."""
+
+
+def huella(fila):
+    """La misma cuenta que hace la mesa de redacción (FNV-1a) sobre las columnas A a I: si cambian, hay que volver a mirar."""
+    n = 0x811c9dc5
+    for b in '|'.join(str(c or '') for c in (list(fila) + [''] * 9)[:9]).encode('utf-8'):
+        n = ((n ^ b) * 0x01000193) & 0xffffffff
+    return f'{n:08x}'
+
+
+def titulo_de(ref):
+    m = re.search(r'\(\d{4}[^)]*\)\.\s+([\s\S]*)$', ref)
+    return re.split(r'(?<=[.?!])\s+(?=[A-ZÁÉ])', m[1])[0].rstrip('.') if m else ref[:160]
 
 
 def respuestas(x):
@@ -108,6 +128,42 @@ def contenido(tabs, dia='', antes=()):
             if CORREO.search(' '.join(f)):
                 raise Alto(f'{n}: hay un correo electrónico en «{f[0][:60]}». No se publica nada hasta quitarlo')
     return limpio
+
+
+def libres(tabs, antes=(), releidas=()):
+    """Los artículos e informes sin decidir que salen con «Sin revisar»: pasan el cotejo con el texto que tienen hoy.
+
+    Se quedan en la hoja, a la espera de la dirección: el ensayo y el periodismo, que la web no recoge por su cuenta; las
+    fichas que en su propio texto piden una decisión; y las semillas, salvo las que se han releído con su documento, porque
+    el cotejo ve si una cifra está, no si significa lo que dice la frase. Devuelve las filas ya limpias, sus huellas, cuántas
+    se quedan y por qué, y los avisos. Sin la pestaña del cotejo vale lo que salía antes, si no ha cambiado."""
+    sin = lambda t: str(t).strip().lstrip("'")
+    vistas = {(celda(f, 0), sin(celda(f, 1))): (celda(f, 3), sin(celda(f, 7))) for f in tabs.get(COTEJO, [[]])[1:]}  # si una sale dos veces, vale la última
+    salen, huellas, quedan, avisos = {}, [], collections.Counter(), []
+    for n in ('Registro', 'Informes'):
+        cab, filas = tabs[n][0], []
+        iv, iw, ik, it = col(cab, 'Validación', True), col(cab, 'Estado web'), col(cab, 'Clave de duplicado'), col(cab, 'Tipo de registro') if n == 'Informes' else col(cab, 'Tipo', True)
+        for f in tabs[n][1:]:
+            f = list(f) + [''] * (len(cab) - len(f))
+            web = norm(f[iw])
+            if not any(c.strip() for c in f) or f[iv].strip() or web.startswith(('descartado', 'duplicado')):
+                continue
+            clave, h = f[ik].strip() or celda(f, col(cab, 'Título')) or titulo_de(celda(f, col(cab, 'Referencia APA'))), huella(f)
+            if h not in antes if COTEJO not in tabs else vistas.get((n, clave)) != ('Pasa', h):
+                quedan['no pasan el cotejo'] += 1
+            elif norm(celda(f, it)).startswith(('analisis', 'ensayo')):
+                quedan['son ensayo o periodismo'] += 1
+            elif PIDE_DECISION.search(' '.join(f)):
+                quedan['piden una decisión'] += 1
+            elif web.startswith('semilla') and h not in releidas:
+                quedan['son semillas sin releer'] += 1
+            elif CORREO.search(' '.join(f)):
+                avisos.append(f'{n}: no sale «{clave[:60]}», que trae un correo electrónico')
+            else:
+                huellas.append(h)
+                filas.append([LIBRE if i == iv else publica(cab, i, c, True) for i, c in enumerate(f)])
+        salen[n] = [cab] + filas
+    return salen, sorted(huellas), quedan, avisos
 
 
 def aprobados(tabs):
@@ -184,6 +240,14 @@ def aplicar(tabs, dia):
         if filas.get(n, 0) < .9 * k:
             raise Alto(f'{n}: llegan {filas.get(n, 0)} filas y antes había {k}. Parece una lectura incompleta')
     cambios.append((SALIDA, {'leida': dia, 'filas': filas, 'tabs': publico}))
+    ayer = leer(SIN_REVISAR, {})
+    if COTEJO in tabs and len(tabs[COTEJO]) < .9 * ayer.get('cotejadas', 0):
+        raise Alto(f'{COTEJO}: llegan {len(tabs[COTEJO])} filas y antes había {ayer["cotejadas"]}. Parece una lectura incompleta')
+    if COTEJO not in tabs:
+        avisos.append(f'no se ha leído la pestaña {COTEJO}: siguen saliendo las fichas sin revisar que no han cambiado')
+    salen, huellas, quedan, malas = libres(tabs, ayer.get('huellas') or (), leer(RELEIDAS, []))
+    avisos += malas
+    cambios.append((SIN_REVISAR, {'leida': dia, 'cotejadas': len(tabs[COTEJO]) if COTEJO in tabs else ayer.get('cotejadas', 0), 'huellas': huellas, 'tabs': salen}))
     cola, esperan = {'total': 0, 'leida': dia}, 0
     for n in ('Registro', 'Informes', 'Libros'):
         if n not in tabs:
@@ -236,7 +300,7 @@ def aplicar(tabs, dia):
         avisos.append(f'salen del catálogo de libros {len(K["obras"]) - len(k2["obras"])} libros y {len(K["colecciones"]) - len(k2["colecciones"])} colecciones que la dirección ha rechazado')
     val = sum(ok for t in A.values() for ok, *_ in t.values())
     n = {k: max(len(v) - 1, 0) for k, v in publico.items()}
-    return cambios, f'De la hoja salen {n["Registro"]} artículos, {n["Informes"]} informes, {n["Libros"]} libros, {n["Fuentes_libros"]} colecciones, {n["Contradicciones"]} contradicciones, {n["Matriz"]} filas de la matriz y {n["Calendario"]} del calendario. Aprobado en {WEB}: {val}. Esperan decisión {esperan} de las {cola["total"]} fichas de la hoja.', avisos
+    return cambios, f'De la hoja salen {n["Registro"]} artículos, {n["Informes"]} informes, {n["Libros"]} libros, {n["Fuentes_libros"]} colecciones, {n["Contradicciones"]} contradicciones, {n["Matriz"]} filas de la matriz y {n["Calendario"]} del calendario. Aprobado en {WEB}: {val}. Esperan decisión {esperan} de las {cola["total"]} fichas de la hoja.\nCon «{LIBRE}» salen {len(salen["Registro"]) - 1} artículos y {len(salen["Informes"]) - 1} informes; {len(set(huellas) - set(ayer.get("huellas") or ()))} no estaban ayer. Se quedan en la hoja: {", ".join(f"{v} {k}" for k, v in quedan.items()) or "ninguno"}.', avisos
 
 
 def main():

@@ -58,13 +58,14 @@ with tempfile.TemporaryDirectory() as t:
         (copia.SITIO / 'portadas' / f'{i}.jpg').write_text(str(i))
     m = copia.preparar(copia.ficheros(), {}, 'x')
     mira('más de 200 ficheros van en varias tandas, y la lista en la última', len(m) == 3 and all(len(x['files']) <= copia.TANDA for x in m) and m[-1]['files'][-1]['as'] == copia.LISTA)
-    from hoja import CABECERAS
+    from hoja import CABECERAS, SIN_REVISAR
     lect = t / 'lecturas'
     lect.mkdir()
     for n, c in CABECERAS.items():
         (lect / f'{n}.json').write_text(json.dumps({'range': f"'{n}'!A1:Z9", 'values': [c or ['Nombre'], ['x']]}, ensure_ascii=False), encoding='utf-8')
     h = json.loads(copia.ficheros(str(lect), 'ID-DE-PRUEBA', '2026-12-24')['datos/hoja.json'][0])
     mira('la hoja lleva su identificador, la fecha y las pestañas', h['id'] == 'ID-DE-PRUEBA' and h['lectura'] == '2026-12-24' and set(h['tabs']) == set(CABECERAS))
+    mira('la mesa sabe qué fichas salen ya sin revisar', h['libres'] == json.loads(SIN_REVISAR.read_text(encoding='utf-8'))['huellas'])
     mira('sin identificador no hay hoja', 'datos/hoja.json' not in copia.ficheros(str(lect), '', '2026-12-24'))
     (lect / 'Registro.json').write_text('{}')
     mira('si la lectura viene mal, la hoja no se toca', 'datos/hoja.json' not in copia.ficheros(str(lect), 'ID-DE-PRUEBA', '2026-12-24'))

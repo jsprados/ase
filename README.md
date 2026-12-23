@@ -14,19 +14,19 @@ Cada día reúne libros, artículos, preprints, informes, encuestas, datos y nor
 | 4. Revistas | `ingesta/lectores.py` y `ingesta/revistas.py`, dentro de la recogida, sin IA | Cada día | Una pieza en el archivo por cada artículo que cumple, y `datos/estado/lista.json`, con el último de cada revista |
 | 5. Tablas oficiales | `ingesta/eurostat.py` y `ingesta/oficial.py` | Cada día; solo cambian cuando Eurostat publica | `datos/base/`, y el dato del día en el archivo |
 | 6. Titulares, reseñas e infografías | Un modelo de lenguaje (Claude) que sigue `EDICION.md` | Una vez al día | `datos/ediciones/AAAA-MM-DD.json` |
-| 7. Libros comprobados | Un modelo de lenguaje (Claude), con `ingesta/comprobados.py` | Por tandas | `datos/base/colecciones.json` y la pestaña Libros de la hoja de trabajo |
+| 7. Libros comprobados | Un modelo de lenguaje (Claude), con `ingesta/comprobados.py` | Una vez a la semana, los miércoles | `datos/base/colecciones.json` y la pestaña Libros de la hoja de trabajo |
 | 8. Poner al día las fichas de series y sumar las nuevas | Un modelo de lenguaje (Claude), con el documento del productor | Una vez a la semana | `datos/base/series.json`; las fichas semilla y la cola de candidatas, en la hoja de trabajo |
 | 9. Construir, comprobar y publicar | `construir.py` y `pruebas/comprobar.py`, en GitHub Actions | Con cada subida | GitHub Pages |
 | 10. Cotejar las fichas propuestas | `ingesta/cotejo.py`, dentro de la tarea diaria, sin IA | Cada mañana, las nuevas y las que han cambiado | Pestaña `Comprobación` de la hoja de trabajo |
 | 11. Validar | La dirección, en la mesa de redacción de la copia privada o en la hoja de trabajo | Cuando quiera | Hoja de trabajo privada |
-| 12. Traer lo validado | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json`, y la marca `revisada` de series, revistas y ediciones |
+| 12. Traer las fichas de la hoja: lo validado y, con «Sin revisar», lo que pasa el cotejo | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json` y `datos/hoja/sin_revisar.json`, y la marca `revisada` de series, revistas y ediciones |
 | 13. Renovar la copia privada | `ingesta/copia.py` prepara lo que ha cambiado y la tarea diaria lo sube | Cada mañana | La copia privada, fuera de este repositorio |
 | 14. Portadas | `ingesta/portadas.py`, sin IA | Con la edición y en cada pasada de GitHub, las de obras nuevas | `datos/portadas/`, con la licencia de cada una |
 | 15. Inglés | Un modelo de lenguaje (Claude) que sigue `EDICION.md`, con `ingesta/idioma.py` | Con la edición | `datos/en/` |
 | 16. Boletín en PDF | `prensa/boletin.py`, en GitHub Actions, sin IA | Con cada subida, los que faltan o han cambiado | Rama `boletines` y `https://www.ase.es/boletin/` |
 | 17. Boletín por correo | `ingesta/correo.py`, en GitHub Actions | Apagado hasta que se active en `datos/base/correo.json` | Campañas del servicio de envío |
 
-Lo que hacen los pasos 6, 7 y 8 sale con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
+Lo que hacen los pasos 6, 7 y 8, y las fichas del paso 12 que la dirección todavía no ha decidido, sale con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
 
 La recogida se corta sola para no perder lo leído por culpa de una fuente lenta: a los 8 minutos y 40 segundos en la tarea diaria, que le da diez, y a los 25 en GitHub. Lo que no da tiempo a leer sale como fuente sin respuesta y se intenta en la pasada siguiente.
 
@@ -41,14 +41,14 @@ GitHub retrasa a menudo sus tareas programadas, a veces varias horas. Por eso la
 | `datos/ediciones/` | Titulares, reseñas e infografías de cada día |
 | `datos/base/` | Biblioteca de la dirección, tablas de Eurostat, resultados del CIS y catálogos. `series.json` tiene la ficha de cada serie vigilada, y `colecciones.json`, la de cada colección de libros y los libros comprobados. `revistas.json`, la ficha y la medida de cada revista. Solo las dos tablas de Eurostat (`personas.json` y `empresas.json`) se rehacen solas; lo demás se cambia a mano |
 | `datos/estado/` | Última lectura de cada fuente y, en `series.json`, la última edición, el recuento y los cambios vistos en cada serie. `colecciones.json` y `catalogos.json` guardan los libros ya vistos; `dudas-libros.json`, los que un programa no puede decidir. `lista.json`, el último artículo visto de cada revista |
-| `datos/hoja/validado.json` | Lo que la dirección ha validado en la hoja de trabajo. Lo escribe `ingesta/hoja.py`; no se edita |
+| `datos/hoja/` | Lo que sale de la hoja de trabajo. `validado.json`, lo que ha validado la dirección. `sin_revisar.json`, las fichas de artículos e informes que pasan el cotejo y la esperan. Los escribe `ingesta/hoja.py`; no se editan. `semillas_releidas.json`, la huella de las fichas de la primera cartografía que se han vuelto a leer con su documento |
 | `datos/correcciones.json` | Errores corregidos, con su fecha |
 | `ingesta/` | Lectores de fuentes, cribado, edición y subida. La lista de fuentes está en `ingesta/fuentes.json` |
 | `datos/portadas/` | Portadas y primeras páginas originales con licencia para enseñarlas, y `indice.json` con su procedencia |
 | `datos/en/` | Traducciones al inglés: `interfaz.json`, `fichas.json` y una por edición |
 | `prensa/` | El boletín en PDF: composición, estilos para papel y tipografías |
 | `construir.py` | Hace `_site/`: compila el archivo, crea una página por día y por reseña, los canales RSS y el mapa del sitio |
-| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado. `cotejo.py`, qué se da por encontrado al cotejar una ficha. `copia.py`, que la copia privada recibe lo nuevo y conserva lo suyo. `correo.py`, los envíos, con un servicio simulado. `ingles.py` busca los menús sin traducir |
+| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado y lo que pasa el cotejo, cada cosa con su etiqueta. `cotejo.py`, qué se da por encontrado al cotejar una ficha. `copia.py`, que la copia privada recibe lo nuevo y conserva lo suyo. `correo.py`, los envíos, con un servicio simulado. `ingles.py` busca los menús sin traducir |
 | `apps-script/` | Servidor opcional que entrega solo las filas validadas de la hoja de trabajo |
 | `sitio/` | Ficheros fijos: `CNAME`, `robots.txt`, icono e imagen para compartir |
 
@@ -66,8 +66,8 @@ python3 ingesta/revistas.py comunicar          # pregunta ahora por las que cont
 python3 ingesta/comprobados.py pendientes      # libros que han entrado solos y nadie ha comprobado, y dudas
 python3 ingesta/comprobados.py cobertura       # libros por ámbito y lengua, para saber dónde faltan
 python3 ingesta/comprobados.py registros 978…  # qué dicen de un ISBN Crossref y tres catálogos nacionales o universitarios
-python3 ingesta/hoja.py --ensayo lecturas/     # qué saldría de la hoja de trabajo, sin escribir nada
 python3 ingesta/cotejo.py lecturas/            # coteja las fichas nuevas con su documento y prepara lo que hay que escribir en la hoja
+python3 ingesta/hoja.py --ensayo lecturas/     # qué saldría de la hoja de trabajo, sin escribir nada
 python3 ingesta/portadas.py --dia 2026-12-24   # busca las portadas con licencia de las obras reseñadas ese día
 python3 ingesta/idioma.py faltan               # lo que no tiene traducción al inglés; «guardar» y «comprobar» completan el paso
 python3 pruebas/ingles.py /tmp/menus.json      # recorre la web inglesa ya construida y apunta los menús que siguen en español; necesita Chrome
@@ -183,7 +183,14 @@ Reglas:
 
 ## De la hoja de trabajo a la web
 
-La hoja de trabajo es privada. Cada mañana, la tarea diaria lee sus pestañas y llama a `ingesta/hoja.py`, que copia a `datos/hoja/validado.json` solo lo validado por la dirección. No hace falta ningún secreto. Reglas:
+La hoja de trabajo es privada. Cada mañana, la tarea diaria lee sus pestañas, coteja las fichas nuevas y llama a `ingesta/hoja.py`, que copia aquí solo lo que sale en la web. No hace falta ningún secreto. Las fichas tienen dos maneras de salir:
+
+| Etiqueta | Qué hace falta | Dónde queda |
+|---|---|---|
+| Validada | La dirección la valida | `datos/hoja/validado.json` |
+| Sin revisar | Es un artículo o un informe, nadie lo ha decidido y pasa el cotejo con el texto que tiene hoy | `datos/hoja/sin_revisar.json` |
+
+Reglas de lo validado:
 
 - `Registro`, `Informes` y `Contradicciones`: la columna Validación empieza por «Validado» o «Destacado», y el Estado web no empieza por «Descartado» ni por «Duplicado».
 - `Libros`: la misma regla. Un libro comprobado pasa a «Validada»; si se rechaza, sale del catálogo público.
@@ -198,11 +205,20 @@ La hoja de trabajo es privada. Cada mañana, la tarea diaria lee sus pestañas y
 - Las dos pestañas de libros pueden faltar en una lectura: se avisa y se queda lo que había de ellas.
 - Si falta otra pestaña, si llegan bastantes menos filas que la vez anterior o si aparece un correo electrónico, no se escribe nada y la web se queda como estaba.
 
+Reglas de lo que sale «Sin revisar», que están en la función `libres()` de `ingesta/hoja.py`:
+
+- Vale la última línea de la ficha en `Comprobación`: tiene que decir «Pasa» y llevar la huella del texto actual. Si alguien cambia la ficha, deja de salir hasta que el cotejo la vuelve a mirar.
+- Se quedan en la hoja, a la espera de la dirección, el ensayo y el periodismo, y las fichas que en su texto dicen «valorar si se admite», «conviene una revisión humana» o «pendiente de decisión».
+- Las semillas, que son las fichas de la primera cartografía, salen solo si se han vuelto a leer con su documento. El cotejo ve que una cifra está en el texto, no que signifique lo que dice la frase, y en esas fichas ha habido varios casos. La que se corrige del todo deja de ser semilla en la hoja; de las que ya estaban bien, `datos/hoja/semillas_releidas.json` guarda la huella.
+- No salen las notas de trabajo: las etiquetas de procedencia, las frases que hablan de la hoja, el Estatus, el Estado web, la relación con otras fichas ni quién la detectó.
+- Al validarla pasa a «Validada». Si se rechaza o se descarta, desaparece al día siguiente. En los dos casos basta con la columna Validación.
+- Si un día falta la pestaña `Comprobación`, siguen las que salían y no han cambiado.
+
 ### Qué comprueba el cotejo y qué no
 
 `ingesta/cotejo.py` mira las fichas de `Registro`, `Informes` y `Libros` que nadie ha decidido y que son nuevas o han cambiado. De cada una comprueba tres cosas: que el documento existe y se titula igual (en Crossref, en DataCite, en los catálogos de libros o en el propio documento), que la fecha coincide y que las cifras del resumen están en el texto. El resultado es «Pasa», «Falta algo» o «Sin comprobar», con los motivos.
 
-- «Pasa» no quiere decir que la ficha sea buena. El programa no sabe si una cifra significa lo que dice la frase, si el resumen es fiel ni si la clasificación acierta.
+- «Pasa» basta para que un artículo o un informe salga «Sin revisar», pero no quiere decir que la ficha sea buena. El programa no sabe si una cifra significa lo que dice la frase, si el resumen es fiel ni si la clasificación acierta.
 - Un PDF enlazado en la página solo cuenta si su portada lleva el título de la ficha, con su año: las páginas de una serie enlazan también las ediciones anteriores.
 - Muchas webs no se dejan leer por un programa (OCDE, PwC, Banco Interamericano de Desarrollo, CEPAL). Esas fichas quedan como «Sin comprobar» y hay que abrirlas a mano.
 - El programa no escribe en la hoja. Deja en un fichero lo que hay que escribir, y lo hace la tarea diaria con el conector. También añade a `Validación_web` las series y revistas nuevas, siempre sin validar.
@@ -214,7 +230,7 @@ Con un secreto, GitHub lee la hoja en cada publicación, sin esperar a la tarea 
 1. En la hoja, Extensiones, Apps Script: pegar `apps-script/Codigo.gs`, ejecutar una vez `probarPublicacion` e implementar como aplicación web, con acceso para cualquier usuario.
 2. En el repositorio, Settings, Secrets and variables, Actions: crear `ASE_HOJA_URL` con la dirección que termina en `/exec`.
 
-El script publica solo lo validado, y `construir.py` repite el filtro. Sin el secreto vale lo que copió la tarea diaria.
+El script publica solo lo validado, y `construir.py` repite el filtro. Sin el secreto vale lo que copió la tarea diaria. Las fichas «Sin revisar» salen siempre de `datos/hoja/sin_revisar.json`.
 
 ## Dominio
 

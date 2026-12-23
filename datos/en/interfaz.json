@@ -1967,7 +1967,40 @@
 "Último dato": "Latest figure",
 "Último volumen": "Latest volume",
 "Último:": "Latest:",
-"−# puntos": "−# points"
+"−# puntos": "−# points",
+"Fondo elegido por la dirección y fichas de artículos e informes": "Collection chosen by the director, and entries for articles and reports",
+"Elegidos para llenar huecos: ámbitos con pocos libros y lenguas distintas del inglés. Cada semana se suman los que cumplen. Pulsa una portada para ver de qué trata el libro, quién lo publica y con qué garantías. Las portadas las compone el observatorio, salvo cuando la licencia permite enseñar la original.": "Chosen to fill gaps: areas with few books and languages other than English. Those that qualify are added every week. Press a cover to see what the book is about, who publishes it and with what guarantees. The observatory composes the covers, except when the licence allows the original to be shown.",
+"Danés": "Danish",
+"Un programa ha cotejado la ficha con su documento: título, fecha y cifras.": "A program has checked the entry against its document: title, date and figures.",
+"En la web, sin revisar": "On the site, not reviewed",
+"La ha redactado un modelo de lenguaje a partir de la fuente. Un programa ha comprobado que el documento existe y se titula igual, que la fecha cuadra y que las cifras están en el texto, pero no que signifiquen lo que dice la ficha. La dirección no la ha revisado: abre la fuente antes de citarla.": "A language model wrote it from the source. A program has checked that the document exists and has the same title, that the date matches and that the figures are in the text, but not that they mean what the entry says. The director has not reviewed it: open the source before citing it.",
+"Esta fuente habla de Claude o de Anthropic, su empresa, y Claude es el modelo que ha redactado la ficha.": "This source talks about Claude or about Anthropic, the company behind it, and Claude is the model that wrote the entry.",
+"Con más detalle.": "In more detail.",
+"Abrirlas": "Open them",
+"La Biblioteca tiene # fichas de artículos con sus ideas o hallazgos, cotejadas con su documento.": "The Library has # entries on articles with their ideas or findings, checked against their document.",
+"La Biblioteca tiene # fichas de preprints con sus ideas o hallazgos, cotejadas con su documento.": "The Library has # entries on preprints with their ideas or findings, checked against their document.",
+"La Biblioteca tiene # fichas de informes con sus ideas o hallazgos, cotejadas con su documento.": "The Library has # entries on reports with their ideas or findings, checked against their document.",
+"La Biblioteca tiene # fichas de libros con sus ideas o hallazgos, cotejadas con su documento.": "The Library has # entries on books with their ideas or findings, checked against their document.",
+"De la dirección": "From the director",
+"Revisión": "Review status",
+"Elegidas o validadas por la dirección": "Chosen or validated by the director",
+"Con ficha": "With an entry",
+"La biblioteca guarda metadatos y enlaces, no los textos. Las fichas «Sin revisar» las redacta un modelo de lenguaje y las coteja un programa con su documento. Los ámbitos de las obras los propone el observatorio con reglas y están sin validar. Las portadas las compone el observatorio, salvo cuando la licencia permite enseñar la original.": "The library keeps metadata and links, not the texts. A language model writes the “Not reviewed” entries and a program checks them against their document. The areas of the works are proposed by the observatory with rules and have not been validated. The observatory composes the covers, except when the licence allows the original to be shown.",
+"Cuenta las fichas de artículos e informes y las encuestas, que tienen escala asignada. Las obras de la biblioteca no la tienen. Una casilla vacía dice que aquí no hay ninguna ficha, no que no exista evidencia.": "It counts the entries on articles and reports and the surveys, which have a scale assigned. The works in the library do not. An empty cell says that there is no entry here, not that there is no evidence.",
+"Un programa coteja cada ficha con su documento, y la que pasa sale con la etiqueta «Sin revisar». Después, la dirección decide cuáles forman el fondo del observatorio. Es un paso humano y no se delega.": "A program checks each entry against its document, and those that pass are published with the label “Not reviewed”. The director then decides which ones form the observatory's collection. It is a human step and it is not delegated.",
+"Cada semana, si hay libros nuevos que cumplen": "Every week, if there are new books that qualify",
+"Fichas de artículos e informes": "Entries on articles and reports",
+"Se proponen cada semana. Cada día salen las que pasan el cotejo": "They are proposed every week. Those that pass the check are published every day",
+"Modelo de lenguaje, con la fuente. El cotejo de título, fecha y cifras, un programa": "A language model, with the source. A program checks the title, date and figures",
+"Salen en la web las fichas de artículos e informes que pasan el cotejo con su documento, sin esperar a que la dirección las valide. Llevan la etiqueta «Sin revisar» y están en la Biblioteca, en el Mapa y en el cielo de la portada. Las primeras son #.": "The entries on articles and reports that pass the check against their document now appear on the site without waiting for the director to validate them. They carry the label “Not reviewed” and are in the Library, on the Map and in the sky on the front page. The first batch has #.",
+"La Biblioteca se puede filtrar por revisión: lo que elige o valida la dirección, y lo que está sin revisar.": "The Library can be filtered by review status: what the director chooses or validates, and what has not been reviewed.",
+"El Mapa enseña cuántas piezas hay en cada casilla mientras la dirección revisa la cobertura.": "The Map shows how many items there are in each cell while the director reviews the coverage.",
+"Los libros nuevos se comprueban cada semana.": "New books are verified every week.",
+"Las busca y las redacta cada semana un modelo de lenguaje. Un programa comprueba que el documento existe y se titula igual, que la fecha cuadra y que las cifras están en el texto. Las que pasan salen con la etiqueta «Sin revisar» y la dirección decide cuáles valida. El ensayo, el periodismo y las que piden una decisión esperan a la dirección.": "A language model finds them and writes them every week. A program checks that the document exists and has the same title, that the date matches and that the figures are in the text. Those that pass are published with the label “Not reviewed”, and the director decides which ones to validate. Essays, journalism and the entries that call for a decision wait for the director.",
+"Un programa mira cada día las colecciones y los catálogos. Un modelo de lenguaje, cada semana, abre las páginas de los libros, los comprueba uno a uno y los suma con la etiqueta «Sin revisar». Los valida la dirección.": "A program checks the book series and the catalogues every day. Every week, a language model opens the pages of the books, verifies them one by one and adds them with the label “Not reviewed”. The director validates them.",
+"fichas de artículos e informes": "entries on articles and reports",
+"fichas de artículos e informes, sin revisar": "entries on articles and reports, not reviewed",
+"El archivo diario y las series se actualizan solos y lo dicen. Las fichas del observatorio las valida la dirección. Mientras llega ese momento, las que pasan un cotejo automático con su documento salen con la etiqueta «Sin revisar». Las demás no se publican.": "The daily archive and the series update themselves, and say so. The director validates the observatory's entries. Until then, those that pass an automatic check against their document are published with the label “Not reviewed”. The rest are not published."
 },
 "patrones": [
 [
@@ -2639,7 +2672,7 @@
 "$1 $2 to $3"
 ],
 [
-"^(.+), para (.+)\\.$",
+"^(.+), para ((?:\\d{1,2} de )?(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de \\d{4}|\\d{4})\\.$",
 "$1, due in $2."
 ],
 [

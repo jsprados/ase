@@ -27,22 +27,13 @@ from pathlib import Path
 
 from comprobados import registros
 from comun import RAIZ, fecha_partes, hoy, isbn13, leer, limpiar, norm, pedir, pedir_json
-from hoja import WEB, Alto, leer_pestanas
+from hoja import COTEJO as PESTANA, WEB, Alto, huella, leer_pestanas, titulo_de
 
 from construir import celda, col, sin_marcas  # noqa: E402  (hoja.py ya ha puesto la raíz en la ruta)
 
-PESTANA = 'Comprobación'
 CAB = ['Pestaña', 'Clave', 'Título', 'Resultado', 'Qué cuadra', 'Qué falta', 'Fecha', 'Huella']
 VACIAS = {'the', 'and', 'for', 'del', 'los', 'las', 'una', 'con', 'por', 'que', 'der', 'die', 'und', 'des', 'les', 'from', 'with', 'para', 'sobre', 'into'}
 MES = {'01': 'jan|enero|janvier|janeiro|gener|januar', '02': 'feb|f[eé]vr|fev', '03': 'mar[cs]?|m[aä]r', '04': 'apr|abr|avr', '05': 'ma[yi]|mai', '06': 'jun|juin', '07': 'jul|juil', '08': 'aug|ago|ao[uû]t', '09': 'sep|set', '10': 'oct|okt|out', '11': 'nov', '12': 'dec|dic|dez|d[eé]c'}
-
-
-def huella(fila):
-    """La misma cuenta que hace la mesa de redacción (FNV-1a) sobre las columnas A a I: si cambian, hay que volver a mirar."""
-    n = 0x811c9dc5
-    for b in '|'.join(str(c or '') for c in (list(fila) + [''] * 9)[:9]).encode('utf-8'):
-        n = ((n ^ b) * 0x01000193) & 0xffffffff
-    return f'{n:08x}'
 
 
 # ---------- texto ----------
@@ -169,11 +160,6 @@ def resumen_openalex(doi):
 
 
 # ---------- una ficha ----------
-def titulo_de(ref):
-    m = re.search(r'\(\d{4}[^)]*\)\.\s+([\s\S]*)$', ref)
-    return re.split(r'(?<=[.?!])\s+(?=[A-ZÁÉ])', m[1])[0].rstrip('.') if m else ref[:160]
-
-
 def cotejar(pestana, cab, f, mezcla=()):
     g = lambda *n: next((celda(f, col(cab, x)).strip() for x in n if col(cab, x) >= 0), '')
     ref, titulo = g('Referencia APA'), g('Título') or titulo_de(g('Referencia APA'))

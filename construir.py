@@ -64,7 +64,7 @@ def miles(v):
     return re.sub(r'(?<=\d)(?=(\d{3})+$)', '.', ent) + (',' + dec if dec and int(dec) else '')
 
 
-# ---------- hoja de trabajo: solo lo validado ----------
+# ---------- hoja de trabajo: lo validado y, con su etiqueta, lo que ha pasado el cotejo ----------
 def col(cab, texto, exacta=False):
     t = norm(texto)
     return next((i for i, c in enumerate(cab) if (norm(c) == t if exacta else norm(c).startswith(t))), -1)
@@ -75,13 +75,17 @@ def celda(f, i):
 
 
 MARCA = re.compile(r'\[(?:NO VERIFICABLE|SIN FUENTE VERIFICADA)[^\]]*\]')
+RECADO = re.compile(r'\bversi[oó]n \w+ .{0,60}no registrada\b|\bsin ficha\b|\bno tienen? ficha\b|\bFuentes_\w|\bCola_\w')  # hablan de la hoja, no de la obra
+ORIGEN = re.compile(r'\s*\[(?:Recuperada|Payload|VERIFICADO)[^\]]*\]')
+INCOMPLETA = re.compile(r'\s*\[[^\[\]]*\bno disponibles? en [^\[\]]*\]\.?|\s+Sin DOI\.(?=\s)')  # lo que le falta a una cita
+LIBRE = 'Sin revisar'  # en la columna Validación: ha pasado el cotejo y la dirección no la ha mirado
 CORTA = re.compile(r'(?:^|[\s(])(?:EE|UU|[A-ZÁÉÍÓÚÑ]|pp?|n|núm|arts?|vol|eds?|sec|cap|aprox|etc|Dr|Prof)\.$')
 
 
-def sin_marcas(t, campo=''):
+def sin_marcas(t, campo='', marca=MARCA):
     """Quita lo que la propia ficha declara sin comprobar: la frase entera o, dentro de un paréntesis, solo ese trozo.
     Devuelve el texto que se publica y cuántos trozos se han quitado. En la hoja no cambia nada."""
-    if not MARCA.search(t):
+    if not marca.search(t):
         return t, 0
     n = 0
     corte = r';\s*' if norm(campo).startswith('idioma') else None
@@ -89,17 +93,32 @@ def sin_marcas(t, campo=''):
     def parentesis(m):
         nonlocal n
         trozos = re.split(r';\s*', m[1])
-        buenos = [x for x in trozos if not MARCA.search(x)]
+        buenos = [x for x in trozos if not marca.search(x)]
         n += len(trozos) - len(buenos)
         return f' ({"; ".join(buenos)})' if buenos else ''
-    t = re.sub(r'\s*\(([^()]*)\)', lambda m: parentesis(m) if MARCA.search(m[1]) else m[0], t)
+    t = re.sub(r'\s*\(([^()]*)\)', lambda m: parentesis(m) if marca.search(m[1]) else m[0], t)
     frases = re.split(corte or r'(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«\d\[])', t)
     if not corte:  # «EE. UU. acumula…» es una sola frase
         for i in range(len(frases) - 1, 0, -1):
             if CORTA.search(frases[i - 1]):
                 frases[i - 1:i + 1] = [frases[i - 1] + ' ' + frases[i]]
-    buenas = [x for x in frases if not MARCA.search(x)]
+    buenas = [x for x in frases if not marca.search(x)]
     return ('; ' if corte else ' ').join(buenas).strip(), n + len(frases) - len(buenas)
+
+
+def publica(cab, i, c, libre=False):
+    """Una celda como sale en la web: sin lo que la ficha declara sin comprobar y sin las notas del observatorio."""
+    n, c = norm(cab[i]) if i < len(cab) else '', str(c)
+    if n in ('estado web', 'detectada por', 'estatus') or n.startswith('relacion con') and (libre or norm(c).startswith(('semilla', 'desdoblada'))):
+        return ''  # por qué pasos ha ido una ficha y qué se le corrigió es asunto interno
+    if n == 'tipo de emisor':
+        return c if re.match(r'\s*[ABC]\b', c) else ''
+    if n == 'fuente':
+        return re.sub(r'\s*\(fuera de la lista de fuentes\)\s*$', '', c)
+    t = ORIGEN.sub('', sin_marcas(sin_marcas(c, n)[0], n, RECADO)[0])
+    if n.startswith('referencia apa'):
+        return INCOMPLETA.sub('', t).strip()
+    return re.sub(r'(^|\+ )\([a-e](?:\s*[+,y]\s*[a-e])*\)\s*', r'\1', t) if n.startswith(('metodologia', 'evidencia')) else t  # «(a + b)» ya sale como estatuto
 
 
 def segunda_barrera(tabs):
@@ -130,14 +149,23 @@ def segunda_barrera(tabs):
             buenas = [f for f in filas if not any(norm(c).startswith('propuesta') for c in f)]
         if len(buenas) != len(filas) and nombre not in ('Matriz', 'Calendario'):
             avisos.append(f'{nombre}: {len(filas) - len(buenas)} filas no validadas retiradas')
-        def publica(i, c):
-            n = norm(cab[i]) if i < len(cab) else ''
-            if n in ('estado web', 'detectada por') or n.startswith('relacion con') and norm(c).startswith(('semilla', 'desdoblada')):
-                return ''  # por qué pasos ha ido una ficha y qué se le corrigió es asunto interno
-            t = sin_marcas(str(c), cab[i] if i < len(cab) else '')[0]
-            return re.sub(r'^\([a-e](?:\s*[+,y]\s*[a-e])*\)\s*', '', t) if n.startswith(('metodologia', 'evidencia')) else t  # «(a + b)» ya sale como estatuto
-        limpio[nombre] = [cab] + [[publica(i, c) for i, c in enumerate(f)] for f in buenas]
+        limpio[nombre] = [cab] + [[publica(cab, i, c) for i, c in enumerate(f)] for f in buenas]
     return limpio, avisos
+
+
+def con_las_libres(tabs):
+    """Suma a lo validado las fichas de artículos e informes que han pasado el cotejo y esperan a la dirección. Salen con
+    «Sin revisar» en la columna Validación, que es lo que lee la web. Las prepara ingesta/hoja.py."""
+    libres = leer(RAIZ / 'datos' / 'hoja' / 'sin_revisar.json', {}).get('tabs') or {}
+    for n in ('Registro', 'Informes'):
+        if not (v := libres.get(n)):
+            continue
+        cab, iv, ic = v[0], col(v[0], 'Validación', True), col(v[0], 'Clave de duplicado')
+        ya = tabs.get(n) or [cab]
+        claves = {norm(celda(f, col(ya[0], 'Clave de duplicado'))) for f in ya[1:]}
+        orden = [col(cab, c, True) for c in ya[0]]  # por si las dos lecturas traen las columnas en otro orden
+        tabs[n] = ya + [[celda(f, i) for i in orden] for f in v[1:] if celda(f, iv) == LIBRE and norm(celda(f, ic)) not in claves]
+    return tabs
 
 
 def leer_hoja(url):
@@ -159,11 +187,11 @@ def hoja(exigir):
             return {}, ''
         tabs, avisos = segunda_barrera(copia['tabs'])
         print(*('AVISO ' + a for a in avisos), sep='\n', end='\n' if avisos else '')
-        return tabs, copia['leida']
+        return con_las_libres(tabs), copia['leida']
     try:
         tabs, avisos = segunda_barrera(leer_hoja(url))
         print(*('AVISO ' + a for a in avisos), sep='\n')
-        return tabs, dt.datetime.now(ZoneInfo('Europe/Madrid')).date().isoformat()
+        return con_las_libres(tabs), dt.datetime.now(ZoneInfo('Europe/Madrid')).date().isoformat()
     except Exception as x:  # noqa: BLE001
         if exigir:
             sys.exit(f'No se pudo leer la hoja: {x}')
@@ -542,8 +570,9 @@ def main():
         for f in SALIDA.rglob('index.html'):
             f.write_text(re.sub(r'\s*<a [^>]*hreflang="en"[^>]*>.*?</a>|\n?<link rel="alternate" hreflang[^>]*>', '', f.read_text(encoding='utf-8'), flags=re.S), encoding='utf-8')
     escribir('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + f'<url><loc>{DIR}</loc><lastmod>{ahora.date()}</lastmod></url>' + ''.join(f'<url><loc>{DIR}{r}</loc><lastmod>{d}</lastmod></url>' for r, d in rutas) + '</urlset>\n')
-    n = sum(max(len(tabs.get(p) or []) - 1, 0) for p in ('Registro', 'Informes', 'Libros'))
-    print(f'_site: {len(I["dias"])} días, {sum(I["totales"].values())} piezas {I["totales"]}, {len(resenas)} reseñas, {len(S["series"])} series, {len(C["colecciones"])} colecciones, {len(R["revistas"])} revistas, {n} fichas validadas de la hoja, {len(P)} portadas, {len(rutas) - nen} páginas propias' + (f' y {nen} en inglés' + (f', con {faltan} frases todavía en español: {m.dudosos()[:2]}' if faltan else '') if nen else ''))
+    fichas = [celda(f, col(tabs[p][0], 'Validación', True)) for p in ('Registro', 'Informes', 'Libros') if tabs.get(p) for f in tabs[p][1:]]
+    libres = fichas.count(LIBRE)
+    print(f'_site: {len(I["dias"])} días, {sum(I["totales"].values())} piezas {I["totales"]}, {len(resenas)} reseñas, {len(S["series"])} series, {len(C["colecciones"])} colecciones, {len(R["revistas"])} revistas, {len(fichas) - libres} fichas validadas de la hoja y {libres} sin revisar, {len(P)} portadas, {len(rutas) - nen} páginas propias' + (f' y {nen} en inglés' + (f', con {faltan} frases todavía en español: {m.dudosos()[:2]}' if faltan else '') if nen else ''))
 
 
 if __name__ == '__main__':

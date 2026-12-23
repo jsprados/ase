@@ -40,7 +40,7 @@ const traducir = (() => {
     r = conInicial(m[2] + (punto ? '.' : '')); if (r != null) return m[1] + r + (punto ? m[3].slice(1) : m[3]);
     r = conInicial(m[2]); return r == null ? null : m[1] + r + m[3];
   }
-  const propio = x => !Object.hasOwn(D, x) && (propios.has(x) || propios.has(x.replace(/\.$/, '')) || propios.has(cambiaInicial(x)));
+  const propio = x => { const s = x.replace(/\.$/, ''); return !Object.hasOwn(D, x) && !Object.hasOwn(D, s) && (propios.has(x) || propios.has(s) || propios.has(cambiaInicial(x))); };
   function buscar(t, hondo) {
     if (!letras.test(t) || propio(t)) return t;
     const e = /^(\s*)([\s\S]*?)(\s*)$/.exec(t); if (e[1] || e[3]) { const q = buscar(e[2], hondo); return q == null ? null : e[1] + q + e[3]; }

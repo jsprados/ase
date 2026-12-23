@@ -9,7 +9,8 @@ sube nada: compara lo que se acaba de construir con la lista de lo que ya tiene 
 
   --antes  el datos/copia.json que tiene ahora la copia privada, con la huella de cada fichero. Sin él se prepara todo.
   --hoja   la carpeta con las lecturas de la hoja que ha hecho la tarea, y --id, el identificador de la hoja. Con los dos se
-           renueva también la copia de la hoja que usa la mesa cuando no hay conexión. Ninguno de los dos se guarda aquí.
+           renueva también la copia de la hoja que usa la mesa cuando no hay conexión, con la lista de las fichas que ya salen
+           en la web «Sin revisar». Ninguno de los dos se guarda aquí.
 
 Tres cosas son solo de la copia privada y no se tocan: la mesa (js/redaccion.js), las obras y encuestas por aprobar y los tríos
 semanales de la biblioteca. Hay que haber construido antes la web, que es lo que hace subir.py.
@@ -23,7 +24,7 @@ import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from comun import RAIZ, pedir_json
+from comun import RAIZ, leer, pedir_json
 
 SITIO, SALIDA = RAIZ / '_site', RAIZ / '.cache' / 'copia'
 CARPETAS = ('css', 'js', 'fuentes', 'datos', 'en/datos', 'portadas')
@@ -74,9 +75,10 @@ def ficheros(lecturas='', hoja_id='', dia='', web=''):
         except Exception as x:
             print(f'La lista de boletines no se renueva: {x}', file=sys.stderr)
     if lecturas and hoja_id:
-        from hoja import Alto, leer_pestanas
+        from hoja import SIN_REVISAR, Alto, leer_pestanas
         try:
-            l['datos/hoja.json'] = (json.dumps({'id': hoja_id, 'lectura': dia, 'tabs': leer_pestanas([lecturas])}, ensure_ascii=False, separators=(',', ':')).encode(), None)
+            libres = leer(SIN_REVISAR, {}).get('huellas') or []
+            l['datos/hoja.json'] = (json.dumps({'id': hoja_id, 'lectura': dia, 'libres': libres, 'tabs': leer_pestanas([lecturas])}, ensure_ascii=False, separators=(',', ':')).encode(), None)
         except Alto as x:
             print(f'La hoja no se renueva en la copia privada: {x}', file=sys.stderr)
     return l

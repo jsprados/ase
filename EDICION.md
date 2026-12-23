@@ -115,7 +115,7 @@ Se enseña la portada original solo si la obra tiene una licencia abierta que lo
 
 ## Libros comprobados
 
-Se añaden por tandas con `ingesta/comprobados.py`; la tarea diaria no los toca. Un libro publicado desde 2019 entra si se ha leído, en la página de la editorial, en un catálogo o en el propio libro, que cumple las cuatro condiciones:
+Los añade cada semana una tarea propia, con `ingesta/comprobados.py`; la edición diaria no los toca. Un libro publicado desde 2019 entra si se ha leído, en la página de la editorial, en un catálogo o en el propio libro, que cumple las cuatro condiciones:
 
 1. **Objeto**: la IA, los sistemas algorítmicos o la decisión automatizada son centrales en la presentación, el resumen o el índice. El título no basta.
 2. **Mirada social**: el problema que analiza pertenece a uno de los doce ámbitos. Un campo de aplicación no es, por sí solo, un problema social. Los manuales técnicos, las guías de uso y los libros de negocio no entran.
@@ -139,6 +139,18 @@ Se añaden por tandas con `ingesta/comprobados.py`; la tarea diaria no los toca.
 ```
 
 `clase` es `monografía`, `volumen colectivo`, `manual de referencia` o `ensayo`. Un volumen colectivo lleva `editores` en lugar de `autores`. `python3 ingesta/comprobados.py comprobar nuevas.json` dice qué falta y pregunta por los ISBN a esos catálogos: si alguno es de otro libro, no pasa. Lo que no se ha podido comprobar no se inventa: el libro se queda en la cola.
+
+## Fichas de artículos e informes
+
+Las proponen en la hoja de trabajo las tareas de los lunes y los jueves, y las corrige la de los sábados. Desde el 23 de diciembre de 2026, la que pasa el cotejo sale al día siguiente en la web con la etiqueta «Sin revisar», sin esperar a la dirección. Por eso se escriben para un lector de fuera:
+
+- Hallazgos, ideas principales y metodología no hablan del proceso: ni de la hoja, ni de otras filas, ni de qué falta por hacer. Eso va en la columna de relación con otras fichas, que no se publica.
+- Cada cifra dice de qué es: sobre qué total se calcula, de qué fecha y si el documento la mide, la estima o la prevé. El cotejo no ve si una cifra correcta está en una frase equivocada.
+- Lo que no se ha podido comprobar va en una frase aparte con `[NO VERIFICABLE EN BÚSQUEDA - REVISAR MANUALMENTE]`, que la web quita.
+- Si hay dudas sobre si la pieza entra, el texto lo dice con las palabras «pendiente de decisión», y la ficha espera a la dirección.
+- Si la fuente habla de Claude o de Anthropic, la web lo avisa sola.
+
+Las normas del apartado «Cómo se escribe» valen también aquí.
 
 ## Taxonomía
 

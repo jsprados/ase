@@ -5,8 +5,8 @@ const ESCALAS = [{id: 'mundial', n: 'Mundial/multilateral', a: 'MUN'}, {id: 'ue'
 const ESC = Object.fromEntries(ESCALAS.map(e => [e.id, e]));
 const EMISOR = {A: 'organismos multilaterales y estadística pública', B: 'universidad, institutos independientes, sociedad civil y sindicatos', C: 'consultoras, laboratorios y fundaciones corporativas'};
 const ESTATUTO = {a: 'datos primarios y registros', b: 'encuesta de percepción', c: 'modelización o prospectiva', d: 'auditoría sociotécnica, sociojurídica o etnográfica', e: 'ensayo o argumentación sin base empírica propia'};
-const ESTADOS = {validada: ['Validada', 'ok'], destacada: ['Destacada', 'ok'], pendiente: ['Pendiente de validar', ''], semilla: ['Semilla, por reverificar', 'marca'], descartada: ['Descartada', ''], duplicada: ['Duplicada', ''], rechazada: ['Rechazada', '']};
-const IDIOMAS = {en: 'Inglés', es: 'Español', fr: 'Francés', de: 'Alemán', it: 'Italiano', pt: 'Portugués', ca: 'Catalán', kk: 'Kazajo', ru: 'Ruso'};
+const ESTADOS = {validada: ['Validada', 'ok'], destacada: ['Destacada', 'ok'], sinrevisar: ['Sin revisar', ''], pendiente: ['Pendiente de validar', ''], semilla: ['Semilla, por reverificar', 'marca'], descartada: ['Descartada', ''], duplicada: ['Duplicada', ''], rechazada: ['Rechazada', '']};
+const IDIOMAS = {en: 'Inglés', es: 'Español', fr: 'Francés', de: 'Alemán', it: 'Italiano', pt: 'Portugués', ca: 'Catalán', gl: 'Gallego', eu: 'Euskera', da: 'Danés', kk: 'Kazajo', ru: 'Ruso'};
 const ABIERTO = {gold: 'Acceso abierto', diamond: 'Acceso abierto', hybrid: 'Acceso abierto', bronze: 'Lectura libre en la editorial', green: 'Copia abierta en repositorio'};
 
 /* ---------- lectura de pestañas ---------- */
@@ -47,20 +47,29 @@ function anioDecimal(iso) {
   const m = /^(\d{4})-?(\d{2})?-?(\d{2})?/.exec(iso || ''); if (!m) return null;
   const mes = Number(m[2]) || 0, dia = Number(m[3]) || 0; return Number(m[1]) + (mes ? (mes - 1 + (dia || 15) / 31) / 12 : .5);
 }
+/* La lengua de una ficha de la hoja, que empieza por ella: «EN, abierto CC BY» o «Inglés; acceso abierto». */
+const LENGUA = {ingles: 'en', english: 'en', espanol: 'es', spanish: 'es', frances: 'fr', french: 'fr', aleman: 'de', german: 'de', portugues: 'pt', portuguese: 'pt', catalan: 'ca', italiano: 'it', italian: 'it', gallego: 'gl', galician: 'gl', euskera: 'eu', basque: 'eu', danes: 'da', danish: 'da'};
+const lenguaDe = t => { const w = (/^[a-z]+/.exec(norm(t)) || [''])[0]; return LENGUA[w] || (w.length === 2 ? w : ''); };
+/* Un nombre corto y estable a partir de un texto. La fila de una ficha cambia cuando entran o salen otras; su clave, no. */
+const cifrar = t => { let n = 2166136261; for (const c of String(t)) n = Math.imul(n ^ c.codePointAt(0), 16777619) >>> 0; return n.toString(36); };
 /* En pantalla, las rayas de la hoja se leen como comas. El dato original no se toca. */
 const sinRaya = t => String(t || '').replace(/\s*—\s*(?=[,.;:)])/g, '').replace(/\(\s*—\s*/g, '(').replace(/\s*—\s*/g, ', ');
 function fichasDeLaHoja(tabs) {
-  const out = [];
+  const out = [], usados = new Set();
   [['Registro', 'entrega'], ['Informes', 'fecha de deteccion'], ['Libros', 'fecha de deteccion']].forEach(([pest, det]) => {
     const t = tabla(tabs[pest]), c = lector(t), libro = pest === 'Libros';
     t.filas.forEach(f => {
       const apa = c(f, 'referencia apa'), fuente = libro ? c(f, 'editorial') : c(f, 'fuente', 'institucion'), val = norm(c(f, '=validacion')), web = norm(c(f, 'estado web')), tipo = norm(pest === 'Informes' ? c(f, 'tipo de registro') : c(f, '=tipo'));
-      const estado = web.startsWith('descartado') ? 'descartada' : web.startsWith('duplicado') ? 'duplicada' : val.startsWith('rechazado') ? 'rechazada' : val.startsWith('destacado') ? 'destacada' : val.startsWith('validado') ? 'validada' : web.startsWith('semilla') ? 'semilla' : 'pendiente';
+      const estado = web.startsWith('descartado') ? 'descartada' : web.startsWith('duplicado') ? 'duplicada' : val.startsWith('rechazado') ? 'rechazada' : val.startsWith('destacado') ? 'destacada' : val.startsWith('validado') ? 'validada' : val === 'sin revisar' ? 'sinrevisar' : web.startsWith('semilla') ? 'semilla' : 'pendiente';
       const clase = libro ? 'libro' : pest === 'Informes' ? 'informe' : tipo.startsWith('preprint') ? 'preprint' : 'artículo', esc = escalaDe(c(f, '=escala')), fecha = fechaNorm(c(f, 'fecha de publicacion')), hall = sinRaya(c(f, 'ideas principales', 'hallazgos', 'de que trata')), met = sinRaya(c(f, 'metodologia', 'evidencia'));
-      out.push({id: pest + '-' + f._n, origen: 'hoja', pestana: pest, fila: f._n, firma: f.slice(0, 9).map(x => x == null ? '' : String(x)).join('|'), clase, titulo: (c(f, 'titulo') || tituloDesdeApa(apa, fuente) || cortar(apa, 160) || 'Sin título').replace(/\s*\[[^\]]{3,30}\]\.?$/, ''),
-        ...(libro ? {sub: fuente, rotulos: ['De qué trata', 'Evidencia']} : {}), firmaTxt: libro ? c(f, 'autoria') : sinRaya(fuente.replace(/\s*\(fuera de la lista de fuentes\)\s*$/i, '')), fecha, anio: Number(fecha.slice(0, 4)) || null, ords: (c(f, 'ordenes').match(/\d+/g) || []).map(Number).filter(n => n >= 1 && n <= 12),
+      const titulo = (c(f, 'titulo') || tituloDesdeApa(apa, fuente) || cortar(apa, 160) || 'Sin título').replace(/\s*\[[^\]]{3,30}\]\.?$/, ''), firma = Array.from({length: 9}, (_, i) => f[i] == null ? '' : String(f[i])).join('|'), publica = estado === 'validada' || estado === 'destacada', activa = !['descartada', 'duplicada', 'rechazada'].includes(estado);
+      const donde = sinRaya(fuente.replace(/\s*\(fuera de la lista de fuentes\)\s*$/i, '')), quien = pest === 'Registro' ? firmar({autores: autoriaDe(apa).map(a => [a[1], a[0]].filter(Boolean).join(' '))}) : '';
+      let id = pest + '-' + cifrar(c(f, 'clave de duplicado') || titulo); if (usados.has(id)) id += '-' + f._n; usados.add(id);
+      /* «libre»: sale en la web con «Sin revisar» porque ha pasado el cotejo. En la copia privada, donde la hoja está entera, lo dice la mesa. */
+      out.push({id, origen: 'hoja', pestana: pest, fila: f._n, firma, clase, titulo, libre: activa && !publica && (estado === 'sinrevisar' || !!(ASE.esLibre && ASE.esLibre(firma))),
+        ...(libro ? {rotulos: ['De qué trata', 'Evidencia']} : {}), sub: libro ? fuente : pest === 'Registro' && quien ? donde : '', firmaTxt: libro ? c(f, 'autoria') : pest === 'Registro' && quien ? quien : donde, fuente: donde, fecha, anio: Number(fecha.slice(0, 4)) || null, ords: (c(f, 'ordenes').match(/\d+/g) || []).map(Number).filter(n => n >= 1 && n <= 12),
         esc: esc.id, escDet: esc.det, em: (/^[ABC]/.exec(c(f, 'tipo de emisor')) || [''])[0], est: norm(c(f, 'estatuto')).match(/\b[a-e]\b/g) || [], idioma: c(f, 'idioma'), apa, doi: c(f, 'doi'), url: c(f, '=url'), hallazgos: hall, metodo: met,
-        relacion: c(f, 'relacion'), deteccion: c(f, det), estado, publica: estado === 'validada' || estado === 'destacada', activa: !['descartada', 'duplicada', 'rechazada'].includes(estado), marcas: /\[NO VERIFICABLE/i.test(hall + met + c(f, 'idioma'))});
+        relacion: c(f, 'relacion'), deteccion: c(f, det), estado, publica, activa, marcas: /\[NO VERIFICABLE/i.test(hall + met + c(f, 'idioma'))});
     });
   });
   return out;
@@ -97,14 +106,19 @@ function apa7(o) {
 }
 const claveBib = o => { const p = (o.ap && o.ap[0] && o.ap[0][0]) || (o.ap_ed && o.ap_ed[0] && o.ap_ed[0][0]) || (nombres(o)[0] || 'anon').split(/\s+/).pop(); return norm(p).replace(/[^a-z0-9]/g, '') + (o.anio || '') + (norm(o.titulo).split(/\s+/).find(w => w.length > 3) || '').replace(/[^a-z0-9]/g, ''); };
 /* Las fichas de la hoja solo traen la cita en APA: se descompone para que un gestor de referencias la entienda. */
-function obraDeFicha(p) {
-  const apa = p.apa || '', m = /^([\s\S]*?)\s*\((\d{4})[^)]*\)\.\s+([\s\S]*)$/.exec(apa), quien = (m ? m[1] : p.firmaTxt).replace(/\s*\((?:eds?|coords?)\.\)\.?$/i, '').trim(), ap = [];
+const APA = /^([\s\S]*?)\s*\((\d{4})[^)]*\)\.\s+([\s\S]*)$/;
+function autoriaDe(apa, defecto = '') {
+  const m = APA.exec(apa || ''), quien = (m ? m[1] : defecto).replace(/\s*\((?:eds?|coords?)\.\)\.?$/i, '').trim(), ap = [];
   const RE = /([^,&]+?),\s*(\p{Lu}\.(?:[\s-]*\p{Lu}\.)*)(?=\s*(?:,|&|\sy\s|…|$))/gu; let x, usado = 0;
   while ((x = RE.exec(quien))) { ap.push([x[1].replace(/^[\s,&…]+|^\s*y\s+/g, '').trim(), x[2].trim()]); usado += x[0].length; }
   if (usado < quien.length * .6) { ap.length = 0; quien.replace(/\.$/, '').split(/\s*,?\s*&\s*/).filter(Boolean).forEach(n => ap.push([n])); }
+  return ap;
+}
+function obraDeFicha(p) {
+  const apa = p.apa || '', m = APA.exec(apa), ap = autoriaDe(apa, p.firmaTxt);
   if (p.clase === 'libro') return {tipo: 'libro', titulo: p.titulo, ap, autores: ap.map(a => a.join(', ')), anio: p.anio || (m ? Number(m[2]) : ''), fuente: '', editorial: p.sub, doi: p.doi, enlace: p.url, idioma: ''};
-  const cola = m ? m[3].slice(Math.max(0, m[3].indexOf(p.firmaTxt)) + p.firmaTxt.length) : '', v = /^,\s*(\d+)?\s*(?:\((\d[^)]*)\))?(?:,\s*([^.[]+?))?\.(?:\s|$)/.exec(cola) || [], doi = (/10\.\d{4,9}\/[^\s;\]]+/.exec(p.doi || '') || /10\.\d{4,9}\/[^\s;\]]+/.exec(apa) || [''])[0].replace(/[.,]+$/, ''), art = p.clase === 'artículo';
-  return {tipo: p.clase, titulo: p.titulo, ap, autores: ap.map(a => a.join(', ')), anio: p.anio || (m ? Number(m[2]) : ''), fuente: p.clase === 'informe' ? '' : p.firmaTxt, volumen: art ? v[1] || '' : '', numero: art ? v[2] || '' : '', paginas: art ? (v[3] || '').replace(/^Artículo\s+/i, '').trim() : '', editorial: p.clase === 'informe' ? p.firmaTxt : '', doi, enlace: p.url, idioma: ({ingles: 'en', espanol: 'es', frances: 'fr', aleman: 'de', portugues: 'pt', catalan: 'ca', italiano: 'it'})[(/^[a-z]+/.exec(norm(p.idioma)) || [''])[0]] || (/^(es|en|fr|de|pt|ca|it)\b/.exec(norm(p.idioma)) || [''])[0]};
+  const cola = m ? m[3].slice(Math.max(0, m[3].indexOf(p.fuente)) + p.fuente.length) : '', v = /^,\s*(\d+)?\s*(?:\((\d[^)]*)\))?(?:,\s*([^.[]+?))?\.(?:\s|$)/.exec(cola) || [], doi = (/10\.\d{4,9}\/[^\s;\]]+/.exec(p.doi || '') || /10\.\d{4,9}\/[^\s;\]]+/.exec(apa) || [''])[0].replace(/[.,]+$/, ''), art = p.clase === 'artículo';
+  return {tipo: p.clase, titulo: p.titulo, ap, autores: ap.map(a => a.join(', ')), anio: p.anio || (m ? Number(m[2]) : ''), fuente: p.clase === 'informe' ? '' : p.fuente, volumen: art ? v[1] || '' : '', numero: art ? v[2] || '' : '', paginas: art ? (v[3] || '').replace(/^Artículo\s+/i, '').trim() : '', editorial: p.clase === 'informe' ? p.fuente : '', doi, enlace: p.url, idioma: lenguaDe(p.idioma)};
 }
 function bibtex(l) {
   const T = {'artículo': 'article', 'libro': 'book', 'capítulo': 'incollection', 'informe': 'techreport', 'preprint': 'misc'}, y = (p, x) => p && p.length ? p.map(q => q[1] ? q[0] + ', ' + q[1] : '{' + q[0] + '}').join(' and ') : (x || []).join(' and '), limpia = (k, v) => /url|doi/.test(k) ? v : (/author|editor/.test(k) ? String(v) : String(v).replace(/[{}]/g, '')).replace(/&/g, '\\&');
@@ -139,8 +153,8 @@ function libroComprobado(o) {
     accion: () => h('p', {class: 'nota'}, h('b', {text: 'Dónde consta. '}), (o.registros || []).map((x, i) => [i ? ', ' : '', h('a', {href: x[1], rel: 'noopener', text: x[0]})]), o.garantia_url ? [o.registros && o.registros.length ? '. ' : '', h('a', {href: o.garantia_url, rel: 'noopener', text: 'Dónde se declara la revisión'})] : null, '. ' + (o.validada ? 'Validado por la dirección.' : 'La dirección no lo ha revisado.'))};
   p.busca = norm([p.titulo, p.firmaTxt, p.sub, o.trata, o.doi, o.isbn.join(' '), p.anio].join(' ')); return p;
 }
-/* En la vista pública solo entra lo publicable: obras con «pub» y fichas validadas por la dirección. */
-const visibles = () => ASE.corpus.filter(p => p.activa && (ASE.vista !== 'publica' || p.publica));
+/* En la vista pública solo entra lo publicable: obras con «pub», fichas validadas por la dirección y, con su etiqueta, las que pasan el cotejo. */
+const visibles = () => ASE.corpus.filter(p => p.activa && (ASE.vista !== 'publica' || p.publica || p.libre));
 
 /* Tejuelo: órdenes, escala, emisor y estatuto. */
 function tejuelo(p) {
@@ -149,21 +163,28 @@ function tejuelo(p) {
 }
 const CLASE_N = {'libro': 'Libro', 'capítulo': 'Capítulo', 'artículo': 'Artículo', 'preprint': 'Preprint', 'informe': 'Informe', 'encuesta': 'Encuesta'};
 const claveFoto = p => p.crudo ? p.crudo.id : p.id;
-const portadaDe = (p, rotulo) => foto(claveFoto(p), p.titulo) || caratula({clase: p.clase === 'dato' ? 'informe' : p.clase, rotulo, titulo: p.obra ? p.obra.titulo : p.titulo, firma: p.obra ? firmar(p.obra, 2) : p.firmaTxt, anio: p.anio, ordenes: p.ords, pie: p.obra ? (/art|pre/.test(p.clase) ? p.obra.fuente : p.obra.editorial) : ''});
+const portadaDe = (p, rotulo) => foto(claveFoto(p), p.titulo) || caratula({clase: p.clase === 'dato' ? 'informe' : p.clase, rotulo, titulo: p.obra ? p.obra.titulo : p.titulo, firma: p.obra ? firmar(p.obra, 2) : p.firmaTxt, anio: p.anio, ordenes: p.ords, pie: p.obra ? (/art|pre/.test(p.clase) ? p.obra.fuente : p.obra.editorial) : p.origen === 'hoja' ? p.sub : ''});
 function pildoras(p) {
-  return [p.nueva ? h('span', {class: 'pill pill--nueva', text: 'Propuesta nueva'}) : null, p.origen === 'hoja' ? h('span', {class: 'pill' + (ESTADOS[p.estado][1] ? ' pill--' + ESTADOS[p.estado][1] : ''), text: ESTADOS[p.estado][0]}) : null, p.marcas ? h('span', {class: 'pill pill--marca', text: 'Datos por reverificar'}) : null];
+  const pub = ASE.vista === 'publica', e = ESTADOS[p.estado];
+  return [p.nueva ? h('span', {class: 'pill pill--nueva', text: 'Propuesta nueva'}) : null, p.libre ? h('span', {class: 'sello', 'data-t': 'Sin revisar por la dirección\nUn programa ha cotejado la ficha con su documento: título, fecha y cifras.', text: pub ? 'Sin revisar' : 'En la web, sin revisar'}) : null,
+    p.origen === 'hoja' && !(pub && p.libre) ? h('span', {class: 'pill' + (e[1] ? ' pill--' + e[1] : ''), text: e[0]}) : null, p.marcas && !pub ? h('span', {class: 'pill pill--marca', text: 'Datos por reverificar'}) : null];
 }
+/* Las ideas de un artículo son apuntes separados por punto y coma: se leen mejor en lista. No se corta dentro de un paréntesis. */
+function enIdeas(t) { const l = ['']; let d = 0; for (const c of t) { if (c === '(') d++; else if (c === ')') d--; if (c === ';' && !d) l.push(''); else l[l.length - 1] += c; } return l.map(x => x.trim().replace(/([^.])\.$/, '$1')).filter(Boolean); }
 /* Ficha completa en el panel lateral. */
 function abrirPieza(p) {
   if (p.enc && ASE.abrirEncuesta) return ASE.abrirEncuesta(p.enc);
   const o = p.obra, dl = h('dl', {class: 'ficha-dl'}), par = (a, b) => { if (b) dl.append(h('dt', {text: a}), h('dd', null, b)); };
-  const cita = o ? apaObra(o) : p.apa, cuerpo = [];
+  const cita = o ? apaObra(o) : INGLES ? p.apa.replace(/, Artículo (?=[\w-]+\.)/, ', Article ') : p.apa, cuerpo = []; if (!o) traducir.propio(cita);
   cuerpo.push(h('div', {class: 'ficha-alto'}, fotoDe(claveFoto(p)) ? h('div', null, portadaDe(p), creditoFoto(claveFoto(p))) : portadaDe(p), h('div', null, h('p', {class: 'ficha-quien', text: p.firmaTxt}), h('p', {class: 'nota', text: [CLASE_N[p.clase], p.sub, p.fecha ? fechaLarga(p.fecha) : p.anio].filter(Boolean).join('. ')}), h('p', {class: 'chips', style: 'margin-top:10px'}, pildoras(p)),
     h('p', {class: 'chips', style: 'margin-top:12px'}, enlaceSeguro(p.url) ? h('a', {class: 'boton boton--lleno', href: p.url, rel: 'noopener', text: 'Abrir la fuente'}) : null, p.origen !== 'encuestas' ? botonEstante(p) : null))));
   if (p.em === 'C') cuerpo.push(h('p', {class: 'critica'}, h('b', {text: 'Emisor tipo C. '}), 'Consultora, laboratorio o fundación corporativa: conviene separar el dato de cómo lo presenta quien lo publica.'));
   const rot = p.rotulos || [p.pestana === 'Registro' ? 'Ideas principales' : 'Hallazgos', 'Metodología y límites'];
-  if (p.hallazgos) cuerpo.push(h('div', null, h('h4', {text: rot[0]}), h('p', {class: 'prosa', text: p.hallazgos})));
+  const ideas = p.pestana === 'Registro' ? enIdeas(p.hallazgos).map(mayus) : []; traducir.propio(...ideas); // ya vienen en su lengua
+  if (p.hallazgos) cuerpo.push(h('div', null, h('h4', {text: rot[0]}), ideas.length > 2 ? h('ul', {class: 'ideas prosa'}, ideas.map(x => h('li', {text: x}))) : h('p', {class: 'prosa', text: p.hallazgos})));
   if (p.metodo) cuerpo.push(h('div', null, h('h4', {text: rot[1]}), h('p', {class: 'prosa', text: p.metodo})));
+  if (p.libre) cuerpo.push(h('div', {class: 'lim'}, h('p', null, h('b', {text: 'De dónde sale esta ficha. '}), 'La ha redactado un modelo de lenguaje a partir de la fuente. Un programa ha comprobado que el documento existe y se titula igual, que la fecha cuadra y que las cifras están en el texto, pero no que signifiquen lo que dice la ficha. La dirección no la ha revisado: abre la fuente antes de citarla.'),
+    /\b(?:Claude|Anthropic)\b/.test(p.titulo + ' ' + p.hallazgos + ' ' + p.metodo) ? h('p', null, h('b', {text: 'Aviso. '}), 'Esta fuente habla de Claude o de Anthropic, su empresa, y Claude es el modelo que ha redactado la ficha.') : null));
   if (p.resena) cuerpo.push(h('div', null, h('h4', {text: 'Reseña'}), h('p', {class: 'prosa', text: p.resena.resena}), h('p', {class: 'nota', style: 'margin-top:6px'}, 'Redactada con IA, ' + (p.resena.revisada ? 'validada por la dirección. ' : 'sin revisar por la dirección. '), h('a', {href: '#resena-' + p.crudo.id, text: 'Abrir su página'}))));
   if (p.motivo) cuerpo.push(h('p', {class: 'nota'}, h('b', {text: 'Por qué está aquí. '}), p.motivo + ' Entró el ' + fechaLarga(p.dia) + '.'));
   if (o && o.nota) cuerpo.push(h('p', {class: 'nota', text: o.nota}));
@@ -171,7 +192,7 @@ function abrirPieza(p) {
   par('Escala', p.esc ? ESC[p.esc].n + (p.escDet ? ' (' + p.escDet + ')' : '') : ''); par('Emisor', p.em ? 'Tipo ' + p.em + ', ' + EMISOR[p.em] : ''); par('Estatuto', (p.est || []).map(e => e + ', ' + ESTATUTO[e]).join('; '));
   if (o) { par('Idioma', IDIOMAS[(o.idioma || '').slice(0, 2)]); par('Acceso', ABIERTO[o.acceso] || (o.acceso === 'closed' ? 'Cerrado' : '')); par('ISBN', (o.isbn || [])[0]); par('DOI', o.doi); }
   else { // al público no le dicen nada la fila de la hoja ni de qué lista salió la ficha
-    const pub = ASE.vista === 'publica'; par('Idioma y acceso', p.idioma); if (!pub || !/^(Semilla|Desdoblada)/.test(p.relacion)) par('Relación', p.relacion);
+    const pub = ASE.vista === 'publica'; par('Idioma y acceso', p.idioma.replace(/^[A-Z]{2}(?=[,;]|$)/, m => IDIOMAS[m.toLowerCase()] || m)); if (!pub || !/^(Semilla|Desdoblada)/.test(p.relacion)) par('Relación', p.relacion);
     if (pub) par('Detectada', fechaLarga(p.deteccion)); else par('Origen', 'Pestaña ' + p.pestana + ', fila ' + p.fila + ', detectada el ' + fechaLarga(p.deteccion));
   }
   cuerpo.push(dl);

@@ -9,6 +9,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ))
+from construir import LIBRE  # noqa: E402
+
 SITE = RAIZ / '_site'
 fallos = []
 mal = fallos.append
@@ -39,13 +42,24 @@ if any(o.get('pub') is False or 'conf' in o for o in b['obras']) or set(b) - {'f
     mal('La biblioteca trae obras o campos sin publicar')
 if any(e.get('pub') is False for e in enc['encuestas'] + enc['archivos']):
     mal('El directorio de encuestas trae fichas sin validar')
+INTERNO = re.compile(r'\[(?:NO VERIFICABLE|SIN FUENTE|Recuperada|Payload|VERIFICADO|INFERENCIA|ESPECULACIÓN)|Pendiente de validar|\b(?:Fuentes|Cola)_\w|\bSemilla\b|[\w.+-]+@[\w-]+\.\w{2,}')
+libres = 0
 for nombre in ('Registro', 'Informes', 'Libros', 'Contradicciones'):
     t = (hoja.get('tabs') or {}).get(nombre) or []
     if t:
-        iv = [norm(c) for c in t[0]].index('validacion')
+        cab = [norm(c) for c in t[0]]
+        iv, callan = cab.index('validacion'), [i for i, c in enumerate(cab) if c in ('estado web', 'detectada por', 'estatus')]
         for f in t[1:]:
-            if not norm(f[iv] if iv < len(f) else '').startswith(('validado', 'destacado')):
+            v = f[iv] if iv < len(f) else ''
+            if v == LIBRE and nombre in ('Registro', 'Informes'):
+                libres += 1
+                if any(f[i] for i in callan if i < len(f)) or INTERNO.search(' '.join(map(str, f))):
+                    mal(f'{nombre}: una ficha sin revisar trae notas de trabajo, {str(f[0])[:60]}')
+            elif not norm(v).startswith(('validado', 'destacado')):
                 mal(f'{nombre}: fila sin validar en la web')
+S0 = json.loads((RAIZ / 'datos' / 'hoja' / 'sin_revisar.json').read_text(encoding='utf-8'))
+if libres > len(S0['huellas']) or len(S0['huellas']) != sum(len(v) - 1 for v in S0['tabs'].values()):
+    mal(f'Salen {libres} fichas sin revisar y solo {len(S0["huellas"])} han pasado el cotejo')
 
 # 3. Archivo diario
 I = leer('datos/diario/indice.json')
@@ -81,7 +95,7 @@ for s in S['series'] + S['contexto']:
         mal(f'Falta la página de la serie {s["id"]}')
     if not str(s['ahora'].get('url') or s['url']).startswith('https://'):
         mal(f'{s["id"]}: enlace no seguro')
-for n in ('series', 'libros', 'revistas', 'hoja', 'correo'):
+for n in ('series', 'libros', 'revistas', 'cotejo', 'hoja', 'copia', 'correo'):
     prueba = subprocess.run([sys.executable, str(RAIZ / 'pruebas' / f'{n}.py')], capture_output=True, text=True)
     if prueba.returncode:
         mal(f'Pruebas de {n}: ' + (prueba.stdout.strip() or prueba.stderr.strip())[-600:])
@@ -141,6 +155,9 @@ if (SITE / 'en').exists():
     for f in (SITE / 'datos').rglob('*.json'):
         if f.name != 'boletines.json' and not (SITE / 'en' / f.relative_to(SITE)).exists():
             mal(f'Falta en inglés {f.relative_to(SITE)}')
+    de = lambda h: {n: [t[0], *([c for i, c in enumerate(f) if norm(t[0][i]).startswith(('validacion', 'estado', 'escala', 'tipo', 'clave'))] for f in t[1:])] for n, t in (h.get('tabs') or {}).items() if t}
+    if de(hoja) != de(leer('en/datos/hoja.json')):
+        mal('La versión inglesa cambia los nombres de las columnas o los estados de la hoja, y sus fichas no se verían')
 
 # 9. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
 for f in SITE.rglob('*.html'):

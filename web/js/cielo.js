@@ -18,7 +18,8 @@ ASE.cielo = (() => {
     puntos = [];
     /* Si solo consta el año, el punto se reparte dentro del año; si solo consta el mes, dentro del mes. */
     const cuando = p => { const f = p.fecha || '', r = azar('f' + p.id)(), a = Math.floor(p.t); return /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(f) ? p.t : /^\d{4}-(0[1-9]|1[0-2])/.test(f) ? Math.min(FIN, a + (Number(f.slice(5, 7)) - 1 + r) / 12) : Math.min(FIN - .02, a + .06 + r * .88); };
-    const lista = visibles().concat(ASE.recientes || []).filter(p => p.t && DE[p.clase]).map(p => ({p, t: cuando(p)})).sort((a, b) => b.t - a.t);
+    const v = visibles(), doi = p => norm(p.doi || (p.obra && p.obra.doi)), ya = new Set(v.flatMap(p => [norm(p.titulo), doi(p)]).filter(Boolean)); // lo que ya está en la biblioteca no se enciende dos veces
+    const lista = v.concat((ASE.recientes || []).filter(p => !ya.has(norm(p.titulo)) && !ya.has(doi(p)))).filter(p => p.t && DE[p.clase]).map(p => ({p, t: cuando(p)})).sort((a, b) => b.t - a.t);
     E0 = lista.length ? (FIN - lista[lista.length - 1].t) * 12 : 170;
     lista.forEach(({p, t}) => {
       const rnd = azar(p.id), ords = p.ords, r = radio((FIN - t) * 12), q = {p, t, tipo: DE[p.clase], ord: -1, ang: 0};

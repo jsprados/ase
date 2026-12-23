@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pruebas del paso de la hoja a la web, sin conexión: solo sale lo validado y, si algo no cuadra, no se escribe nada.
+"""Pruebas del paso de la hoja a la web, sin conexión: qué sale validado, qué sale sin revisar y, si algo no cuadra, nada.
 
   python3 pruebas/hoja.py
 """
@@ -105,6 +105,36 @@ es('lo rechazado sale del catálogo, y solo eso', H.rechazados(T, K), {'comproba
 es('sin las pestañas no cambia nada', H.rechazados(lee(hoja_de_prueba()), K), K)
 para('un libro con la cabecera cambiada', lambda: lee(hoja_de_prueba(Libros=[LIB[:-1]])))
 
+# 1 quater. Lo que sale con «Sin revisar»: pasa el cotejo con el texto de hoy, y no es ensayo, ni pide una decisión, ni es una semilla sin releer
+def art(titulo, **c):
+    f = [''] * len(REG)
+    for k, v in {'Tipo': 'Revista', 'Fuente': 'Revista X (fuera de la lista de fuentes)', 'Referencia APA 7': f'Uno, A. (2026). {titulo}. Revista X, 3. [Volumen y páginas: no disponible en Crossref/OpenAlex]. https://doi.org/10.1/x', 'Ideas principales': f'Idea de {titulo}. Existe versión previa en arXiv 1.2 no registrada.',
+                 'Clave de duplicado': titulo.lower(), 'Estatus': '[VERIFICADO] nota', 'Tipo de emisor': 'Sin afiliación visible', 'Estado web': 'Pendiente de validar', **c}.items():
+        f[REG.index(k)] = v
+    return f
+
+
+def cotejada(f, res='Pasa', h=None):
+    return ['Registro', "'" + f[8], '', res, '', '', DIA, "'" + (h or H.huella(f))]
+
+
+def salen(filas, cotejo, antes=(), releidas=(), **otras):
+    t = lee(hoja_de_prueba(Registro=[REG] + filas, **({H.COTEJO: [['Pestaña', 'Clave', 'Título', 'Resultado', 'Qué cuadra', 'Qué falta', 'Fecha', 'Huella']] + cotejo} if cotejo is not None else {}), **otras))
+    v, hu, quedan, avisos = H.libres(t, antes, releidas)
+    return [f[8] for f in v['Registro'][1:]], dict(quedan), len(avisos), v, hu
+
+
+N, E, S, P1, D2 = art('Nueva'), art('Ensayo', Tipo='Análisis/Ensayo'), art('Semilla', **{'Estado web': 'Semilla, por reverificar'}), art('Dudosa', **{'Ideas principales': 'Es una presentación: valorar si se admite.'}), art('Descartada', **{'Estado web': 'Descartado: fuera de alcance'})
+V, R, M = art('Validada', Validación='Validado'), art('Rechazada', Validación='Rechazado'), art('Correo', **{'Ideas principales': 'Escribe a uno@ejemplo.org'})
+todas = [N, E, S, P1, D2, V, R, M]
+r = salen(todas, [cotejada(f) for f in todas])
+es('sale la que pasa y nadie ha decidido', r[:3], (['nueva'], {'son ensayo o periodismo': 1, 'son semillas sin releer': 1, 'piden una decisión': 1}, 1))
+es('sale limpia y con su etiqueta', [r[3]['Registro'][1][REG.index(c)] for c in ('Fuente', 'Referencia APA 7', 'Ideas principales', 'Estatus', 'Tipo de emisor', 'Estado web', 'Validación')], ['Revista X', 'Uno, A. (2026). Nueva. Revista X, 3. https://doi.org/10.1/x', 'Idea de Nueva.', '', '', '', 'Sin revisar'])
+es('una semilla releída sale', salen([S], [cotejada(S)], releidas=[H.huella(S)])[0], ['semilla'])
+es('si no pasa o ha cambiado después, no sale', [salen([N], [cotejada(N, 'Falta algo')])[0], salen([N], [cotejada(N, h='00000000')])[0], salen([N], [])[0]], [[], [], []])
+es('vale la última línea del cotejo', [salen([N], [cotejada(N), cotejada(N, 'Falta algo')])[0], salen([N], [cotejada(N, 'Falta algo'), cotejada(N)])[0]], [[], ['nueva']])
+es('sin la pestaña del cotejo sigue lo que salía, si no ha cambiado', [salen([N, art('Otra')], None, [H.huella(N)])[0], salen([N], None)[0]], [['nueva'], []])
+
 # 2. Ante la duda, no se publica nada
 para('falta una pestaña', lambda: lee({k: v for k, v in hoja_de_prueba().items() if k != 'Matriz'}))
 para('cabecera cambiada', lambda: lee(hoja_de_prueba(Registro=[REG[:-1], ficha('A', '', '', 17)])))
@@ -126,9 +156,9 @@ es('sin cambios no se vuelve a escribir', H.marcar(d, True, '2027-01-10', DIA), 
 es('sin fecha en la hoja vale la que ya había', (H.marcar(d, True, '', DIA), d['revisada']), (False, '2027-01-10'))
 es('si se quita la aprobación, se quita la marca', (H.marcar(d, False, '', DIA), d), (True, {}))
 cambios, resumen, avisos = H.aplicar(lee(hoja_de_prueba(**{H.WEB: W})) | {}, DIA) if not H.leer(H.SALIDA) else ([(H.SALIDA, {})], '', [])
-es('lo primero que cambia es lo validado', cambios[0][0].name, 'validado.json')
+es('lo primero que cambia es lo validado y, después, lo que sale sin revisar', [c[0].name for c in cambios[:2]], ['validado.json', 'sin_revisar.json'] if len(cambios) > 1 else ['validado.json'])
 
 if fallos:
     print('\n'.join('FALLO ' + x for x in fallos))
     sys.exit(1)
-print('Hoja: solo sale lo validado y, ante la duda, no se escribe nada.')
+print('Hoja: sale lo validado y, con su etiqueta, lo que pasa el cotejo; ante la duda, no se escribe nada.')

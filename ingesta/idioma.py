@@ -105,7 +105,8 @@ class Motor:
         return None
 
     def propio(self, t):
-        return t not in self.D and (t in self.propios or t.rstrip('.') in self.propios)
+        s = t.rstrip('.')
+        return t not in self.D and s not in self.D and (t in self.propios or s in self.propios)
 
     def busca(self, t, hondo=0):
         if not LETRAS.search(t):
@@ -245,10 +246,10 @@ con_letras = lambda l: list(dict.fromkeys(x for x in l if isinstance(x, str) and
 
 
 def de_las_fichas():
-    """Todo lo escrito que no es una edición: datos/base, lo que la dirección ha validado en la hoja y las correcciones."""
+    """Todo lo escrito que no es una edición: datos/base, las fichas de la hoja que salen en la web y las correcciones."""
     import construir as C
     l = [t for n, saca in TEXTOS.items() for t in saca(leer(RAIZ / 'datos' / 'base' / f'{n}.json', None))]
-    tabs = C.segunda_barrera(leer(RAIZ / 'datos' / 'hoja' / 'validado.json', {}).get('tabs') or {})[0]
+    tabs = C.con_las_libres(C.segunda_barrera(leer(RAIZ / 'datos' / 'hoja' / 'validado.json', {}).get('tabs') or {})[0])
     for n, cols in HOJA.items():
         for f in (tabs.get(n) or [[]])[1:]:
             l += [f[i] for i, c in enumerate(tabs[n][0]) if c in cols and i < len(f)]
@@ -387,8 +388,8 @@ def _json(ruta, d, m):
         return [{**x, 'g': grafico(x['g'], m)} for x in d]
     if ruta == 'diario/indice.json':
         return {**d, 'dias': [{**x, **({'t': m(x['t'])} if x.get('t') else {})} for x in d['dias']], 'titulares': [{**x, 't': m(x['t'])} for x in d['titulares']], 'correcciones': [{**x, 'texto': m(x['texto'])} for x in d['correcciones']], 'fuentes': [{**x, 'n': m(x['n'])} for x in d['fuentes']]}
-    if ruta == 'hoja.json':
-        return _cambia(d, lambda t: m.D.get(t, t))
+    if ruta == 'hoja.json':  # solo los textos: la aplicación busca las columnas y los estados por su nombre en español
+        return {**d, 'tabs': {n: t and [t[0]] + [[m.D.get(c, c) if t[0][i] in HOJA.get(n, ()) else c for i, c in enumerate(f)] for f in t[1:]] for n, t in (d.get('tabs') or {}).items()}}
     d = fichero(n, d, m)
     if n in ('series', 'colecciones'):
         d['cambios'] = [{**c, 'texto': m(c['texto'])} for c in d['cambios']]
@@ -467,16 +468,17 @@ def ediciones(dia=None, n=12):
     return [f for f in (fs if dia else fs[-n:]) if not dia or f.stem == dia]
 
 
+def sin_traducir(m, t):
+    """No tiene traducción, o es un texto largo que solo casa con el patrón de una frase corta y por dentro seguiría en español."""
+    r = m.busca(t)
+    return r is None or len(t) > 160 and t not in m.D and len(re.findall(r'\b(?:el|los|las|una|que|para|con|del|por)\b', r)) > 2
+
+
 def pendientes(dia=None):
     m, r = motor(), {}
-    for f in ediciones(dia):
-        for t in de_una_edicion(leer(f, {})):
-            if m.busca(t) is None:
-                r[t] = ''
-    if not dia:
-        for t in de_las_fichas():
-            if m.busca(t) is None:
-                r[t] = ''
+    for t in [t for f in ediciones(dia) for t in de_una_edicion(leer(f, {}))] + ([] if dia else de_las_fichas()):
+        if sin_traducir(m, t):
+            r[t] = ''
     return r
 
 
