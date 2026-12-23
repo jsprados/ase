@@ -11,6 +11,7 @@ import argparse
 import collections
 import concurrent.futures as cf
 import datetime as dt
+import os
 import re
 import time
 import traceback
@@ -22,7 +23,7 @@ import colecciones
 import revistas as vigia
 import series
 from comun import (APARTADOS, ARCHIVO, CACHE, RAIZ, ahora_iso, clave_de, consulta, dias, guardar, hoy, huella, isbn13, leer, limpiar,
-                   pedir, pedir_json, persona, ruta_dia, titulo_clave)
+                   pedir, pedir_json, persona, ruta_dia, titulo_clave, tope)
 from lectores import DE_LISTA, EDIT, LECTORES
 
 VENTANA = 4          # días hacia atrás que se releen en cada pase diario
@@ -265,6 +266,8 @@ def publicable(p):
 
 def recoger(d1, d2, retro=False, solo=None, apartados=None):
     t0 = time.time()
+    leer_en, completar_en = (1200, 300) if os.environ.get('GITHUB_ACTIONS') else (430, 90)  # la tarea diaria le da diez minutos en total
+    tope(0 if retro else leer_en)
     fuentes, brutas = {}, []
     # las series, las colecciones y los catálogos solo saben cómo están hoy: no entran en la carga de días pasados ni en una recogida parcial por apartados
     lectores = LECTORES + ([] if retro or apartados else series.LECTORES + colecciones.lectores() + catalogos.lectores())
@@ -298,6 +301,7 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
                 p['via'] = nombre
             brutas += [p for p in r if not apartados or p['apartado'] in apartados]
     print(f'{len(brutas)} piezas en bruto de {len(fuentes)} fuentes en {time.time() - t0:.0f} s')
+    tope(0 if retro else completar_en)
     if not retro:
         vigia.anotar(brutas, d2)
 

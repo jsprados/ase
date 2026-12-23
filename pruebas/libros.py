@@ -15,6 +15,7 @@ sys.path.insert(0, str(RAIZ / 'ingesta'))
 import catalogos as T  # noqa: E402
 import clasificar as K  # noqa: E402
 import colecciones as C  # noqa: E402
+import comun  # noqa: E402
 import comprobados as FB  # noqa: E402
 import recoger as R  # noqa: E402
 from comun import isbn13  # noqa: E402
@@ -183,6 +184,15 @@ es('libros distintos que solo comparten el tema', FB.parecido('Inteligencia arti
 es('libros distintos cuando uno no tiene palabras propias', FB.parecido('Intelligence artificielle et société', 'Intelligence artificielle, culture et médias'), False)
 es('tildes mal codificadas en un catálogo', T.texto_marc('Desafios E\u00cc\u0081ticos da Intelige\u00cc\u0082ncia'), 'Desafios Éticos da Inteligência')
 es('tildes bien codificadas', T.texto_marc('Desafíos éticos de la <<La>> señal'), 'Desafíos éticos de la La señal')
+# 9. El tope de tiempo: pasado, una petición falla en el acto; sin tope, no estorba
+comun.tope(-1)
+try:
+    comun.pedir('https://ejemplo.org/')
+    fallos.append('el tope de tiempo no corta las peticiones')
+except RuntimeError as e:
+    es('por qué falla', 'se acabó el tiempo' in str(e), True)
+comun.tope(0)
+es('sin tope', comun._queda() > 9000, True)
 if len({i for o in C.CATALOGO['obras'] for i in o['isbn']}) != sum(len(o['isbn']) for o in C.CATALOGO['obras']):
     fallos.append('hay un ISBN en dos libros comprobados')
 

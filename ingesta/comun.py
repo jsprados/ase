@@ -32,6 +32,16 @@ PAUSAS = {'api.crossref.org': 1.2, 'export.arxiv.org': 3.2, 'doaj.org': .7, 'ope
 # Servidores que solo admiten una petición a la vez
 DE_UNA_EN_UNA = {'api.crossref.org': threading.Lock(), 'export.arxiv.org': threading.Lock(), 'openlibrary.org': threading.Lock()}
 _cerrojo, _ultima = threading.Lock(), {}
+_fin = [None]  # cuándo se deja de pedir; lo fija tope()
+
+
+def tope(segundos):
+    """Desde ahora y pasado ese tiempo, toda petición falla enseguida. Así una fuente lenta no hace perder lo que han dado las demás."""
+    _fin[0] = time.monotonic() + segundos if segundos else None
+
+
+def _queda():
+    return _fin[0] - time.monotonic() if _fin[0] else 9999
 
 
 def _turno(servidor):
@@ -45,8 +55,10 @@ def _turno(servidor):
 
 
 def _abrir(servidor, peticion, espera):
+    if _queda() <= 0:
+        raise RuntimeError(f'se acabó el tiempo de la recogida antes de leer {servidor}')
     _turno(servidor)
-    return urllib.request.urlopen(peticion, timeout=espera)
+    return urllib.request.urlopen(peticion, timeout=min(espera, max(_queda(), 5)))
 
 
 def pedir(url, cabeceras=None, datos=None, espera=45, intentos=4):
@@ -70,11 +82,11 @@ def pedir(url, cabeceras=None, datos=None, espera=45, intentos=4):
             if e.code not in (408, 425, 429, 500, 502, 503, 504) or i == intentos - 1:
                 raise RuntimeError(f'{e.code} de {servidor}') from None
             aviso = e.headers.get('Retry-After') or ''
-            time.sleep(min(int(aviso), 60) if aviso.isdigit() and int(aviso) else (12 if e.code == 429 else 4) * 2 ** i)  # quien pide calma la necesita de verdad
+            time.sleep(min(max(_queda(), 0), min(int(aviso), 60) if aviso.isdigit() and int(aviso) else (12 if e.code == 429 else 4) * 2 ** i))  # quien pide calma la necesita de verdad
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
             if i == intentos - 1:
                 raise RuntimeError(f'sin respuesta de {servidor}: {str(getattr(e, "reason", e))[:80]}') from None
-            time.sleep(3 * 2 ** i)
+            time.sleep(min(max(_queda(), 0), 3 * 2 ** i))
 
 
 def pedir_json(url, **k):
