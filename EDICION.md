@@ -24,6 +24,15 @@ Entre 8 y 12 piezas: **1 apertura, 3 o 4 principales y de 4 a 7 breves**.
 - Los preprints pueden salir, pero el texto dice que aún no han pasado revisión por pares.
 - Si un día hay poco, se hacen menos piezas. No se rellena.
 
+### Piezas que vienen de una serie
+
+Algunas piezas de Encuestas, Datos e Informes llevan `serie`: una de las fuentes de `datos/base/series.json` tiene edición nueva o ha cambiado su recuento. Su titular en el archivo sale de una plantilla. `candidatas` enseña, en lugar del resumen, su ficha: qué mide, sus límites, sobre qué total se calcula y el recuento anterior.
+
+- Una edición nueva de una encuesta o de una estadística suele merecer reseña. Un registro que suma dos sistemas, casi nunca.
+- Si la ficha todavía describe la edición anterior, `candidatas` lo avisa. En todo caso, antes de dar una muestra, una fecha o un porcentaje se abre la edición nueva.
+- El texto dice el límite que indica la ficha. Que un registro crezca no significa que se use más IA: puede que se declare más.
+- Las rupturas mandan: si la ficha dice que dos ediciones no se pueden unir, no se comparan ni se dibujan juntas.
+
 ## Cómo se escribe
 
 - **Titular**: una frase completa que afirma lo que se ha encontrado, en español, sin punto final. De 20 a 125 caracteres. Dice quién y dónde si importa. No exagera: si el estudio asocia, no «demuestra»; si estima, «estima»; si es una muestra pequeña, no habla de «la población».

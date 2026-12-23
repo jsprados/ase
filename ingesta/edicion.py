@@ -25,10 +25,12 @@ def resumenes(dia, piezas):
     """Los resúmenes no se publican: si este equipo no los tiene, se vuelven a pedir."""
     ruta = CACHE / 'resumenes' / f'{dia}.json'
     r = leer(ruta, {})
-    faltan = [p for p in piezas if not r.get(p['id'])]
+    faltan = [p for p in piezas if p.get('serie') or not r.get(p['id'])]  # la ficha de una serie se lee siempre del catálogo
     if faltan:
         from recoger import completar, leer_pagina
-        obras = [{**p, 'resumen': ''} for p in faltan]
+        import series
+        r.update({p['id']: series.para_redactar(p) for p in faltan if p.get('serie')})
+        obras = [{**p, 'resumen': ''} for p in faltan if not p.get('serie')]
         for p in obras:
             if p.get('doi') and not p['doi'].startswith('10.48550'):
                 try:

@@ -261,9 +261,19 @@ def _canal(c, d1, d2):
 
 
 def _lista(c, d1, d2):
+    """Novedades de una web hecha con WordPress. Admite los mismos filtros que un canal y puede cambiar el principio de la dirección."""
     d = pedir_json(consulta(c['url'], after=f'{d1}T00:00:00', before=f'{d2}T23:59:59', per_page=30, _fields='date,link,title,content'))
-    return [{'titulo': limpiar(x['title']['rendered']), 'autores': [], 'fuente': c['n'], 'fecha': x['date'][:10], 'creado': x['date'][:10], 'resumen': limpiar((x.get('content') or {}).get('rendered'))[:3000], 'url': x['link'],
-             'apartado': c['s'], 'escala': c['e'], 'detalle': c['ed'], 'emisor': c['m'], 'abierto': True} for x in d]
+    si, no = re.compile(c['si'], re.I) if c.get('si') else None, re.compile(c['no'], re.I) if c.get('no') else None
+    out = []
+    for x in d:
+        t, r, u = limpiar(x['title']['rendered']), limpiar((x.get('content') or {}).get('rendered')), x['link']
+        for a, b in c.get('cambia') or []:
+            u = b + u[len(a):] if u.startswith(a) else u
+        if (si and not si.search(u + ' ' + t + ' ' + r)) or (no and no.search(u + ' ' + t)):
+            continue
+        out.append({'titulo': t, 'autores': [], 'fuente': c['n'], 'fecha': x['date'][:10], 'creado': x['date'][:10], 'resumen': r[:3000], 'url': re.sub(r'^http://', 'https://', u),
+                    'apartado': c['s'], 'escala': c['e'], 'detalle': c['ed'], 'emisor': c['m'], 'abierto': True})
+    return out
 
 
 def crossref_informes(d1, d2):

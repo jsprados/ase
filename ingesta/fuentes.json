@@ -494,6 +494,36 @@
    "m": "A",
    "si": "/publications/",
    "no": ""
+  },
+  {
+   "n": "Asociación de la Prensa de Madrid",
+   "url": "https://www.apmadrid.es/feed/",
+   "s": "informes",
+   "e": "espana",
+   "ed": "",
+   "m": "B",
+   "si": "encuesta|estudio|informe",
+   "no": "informe.anual.de.la.profesi"
+  },
+  {
+   "n": "Cetic.br (Brasil)",
+   "url": "https://cetic.br/pt/noticias/feed.rss",
+   "s": "encuestas",
+   "e": "latam",
+   "ed": "Brasil",
+   "m": "A",
+   "si": "aponta|revela|pesquisa|estudo|intelig[eê]ncia|\\bIA\\b",
+   "no": "participe|\\bcurso|inscri[cç]|semin[aá]rio|satisfa[cç]"
+  },
+  {
+   "n": "ACE, escritores",
+   "url": "https://acescritores.com/feed/",
+   "s": "informes",
+   "e": "espana",
+   "ed": "",
+   "m": "B",
+   "si": "encuesta|informe|estudio|inteligencia|\\bIA\\b",
+   "no": ""
   }
  ],
  "listas": [
@@ -512,6 +542,32 @@
    "e": "otro",
    "ed": "África",
    "m": "B"
+  },
+  {
+   "n": "EsadeEcPol",
+   "url": "https://www.esade.edu/ecpol/wp-json/wp/v2/publicaciones",
+   "s": "informes",
+   "e": "espana",
+   "ed": "",
+   "m": "B",
+   "si": "inteligencia artificial|\\bIA\\b",
+   "no": "",
+   "cambia": [
+    [
+     "http://webecpol.esade.edu/",
+     "https://www.esade.edu/ecpol/"
+    ]
+   ]
+  },
+  {
+   "n": "ICOM",
+   "url": "https://icom.museum/en/wp-json/wp/v2/news",
+   "s": "informes",
+   "e": "mundial",
+   "ed": "",
+   "m": "B",
+   "si": "artificial intelligence|\\bAI\\b",
+   "no": "award|in memoriam|call for|webinar"
   }
  ],
  "editoriales": {

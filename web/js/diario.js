@@ -7,7 +7,7 @@ const APARTADOS = [
   {id: 'preprints', n: 'Preprints', uno: 'Preprint', art: 'un preprint', clase: 'preprint', lim: 'Preprints y documentos de trabajo: todavía no han pasado revisión por pares y pueden cambiar o retirarse. No conviene citarlos como resultado firme.'},
   {id: 'informes', n: 'Informes', uno: 'Informe', art: 'un informe', clase: 'informe', lim: 'Estudios de organismos públicos, centros independientes, sindicatos, consultoras y laboratorios. El tipo de emisor importa: en los de tipo C hay que separar el dato de su presentación.'},
   {id: 'encuestas', n: 'Encuestas', uno: 'Encuesta', art: 'una encuesta', clase: 'encuesta', lim: 'Encuestas publicadas y ficheros de datos depositados en repositorios. Antes de comparar dos, mira a quién preguntan, cuándo y con qué palabras.'},
-  {id: 'datos', n: 'Datos', uno: 'Dato', art: 'un dato', clase: 'dato', lim: 'Avisa cuando una estadística se actualiza. La cifra completa está siempre en la página del productor.'},
+  {id: 'datos', n: 'Datos', uno: 'Dato', art: 'un dato', clase: 'dato', lim: 'Avisa cuando se actualiza una estadística o un registro. La cifra completa está siempre en la página del productor, y lo que mide cada fuente, en Series.'},
   {id: 'normas', n: 'Normas', uno: 'Norma', art: 'una norma', clase: 'informe', lim: 'Boletín Oficial del Estado, actos de la Unión Europea y orientaciones de las autoridades de protección de datos. No recoge los boletines autonómicos ni sustituye al texto oficial.'}];
 const APART = Object.fromEntries(APARTADOS.map(a => [a.id, a]));
 const LENGUAS_N = {es: 'Español', en: 'Inglés', pt: 'Portugués', fr: 'Francés', de: 'Alemán', it: 'Italiano', ca: 'Catalán', gl: 'Gallego', eu: 'Euskera'};
@@ -34,6 +34,7 @@ const ACENTOS = ['albero', 'almagra', 'anil', 'noche'];
   function porQue(p) {
     const [t, r] = p.ia || [0, 0], v = [];
     if (t || r) v.push('La inteligencia artificial aparece ' + (t ? 'en el título' + (r ? ' y ' + (r === 1 ? 'una vez' : r + ' veces') + ' en el resumen' : '') : (r === 1 ? 'una vez' : r + ' veces') + ' en el resumen') + '.');
+    if (p.serie) return 'Esta fuente está en la lista de series que se miran cada día, y ha cambiado. El titular sale de una plantilla y de lo leído en la fuente.';
     if (p.lista) v.push('La revista está en la lista del observatorio.');
     if (p.solo_titulo) v.push('La editorial no publica un resumen abierto: solo se ha comprobado el título.');
     if (p.preguntas) v.push('El cuestionario incluye ' + plural(p.preguntas, 'pregunta', 'preguntas') + ' que menciona' + (p.preguntas === 1 ? '' : 'n') + ' la inteligencia artificial.');
@@ -57,7 +58,7 @@ const ACENTOS = ['albero', 'almagra', 'anil', 'noche'];
   const que = (q, r) => h('p', {class: 'que'}, h('span', {text: APART[q.apartado].uno}), h('span', {text: (r && r.ambitos || q.ords).slice(0, 2).map(n => ORDEN(n).corto).join(' y ') || 'Sin ámbito'}), donde(q, r) ? h('span', {text: donde(q, r)}) : null, r ? sello(r) : null);
   const donde = (q, r) => { const e = r && r.escala || q.esc; return !e || e === 'noterritorial' ? '' : (r && r.detalle) || q.escDet || {mundial: 'Mundial', ue: 'Europa', espana: 'España', latam: 'América Latina', eeuu: 'Estados Unidos', autonomica: 'Autonómica', otro: ''}[e] || ''; };
   const deQuien = q => [h('b', {text: cortar(q.firmaTxt || q.sub, 90)}), q.sub && q.sub !== q.firmaTxt ? '. ' + q.sub : '', q.fecha ? '. ' + mayus(fechaLarga(q.fecha)) : '', q.idioma && q.idioma !== 'es' ? '. En ' + LENGUAS_N[q.idioma].toLowerCase() : '', q.abierta ? '. Acceso abierto' : '', '.'];
-  const acciones = (q, propia) => h('div', {class: 'hacer'}, h('a', {class: 'boton boton--llano', href: q.url, rel: 'noopener', text: 'Leer la fuente'}), h('button', {class: 'boton boton--llano', type: 'button', text: 'Citar y ver la ficha', onclick: () => abrirPieza(q)}), botonLlano(q), propia ? h('a', {class: 'boton boton--llano', href: '#resena-' + q.crudo.id, text: 'Página de la reseña'}) : null);
+  const acciones = (q, propia) => h('div', {class: 'hacer'}, h('a', {class: 'boton boton--llano', href: q.url, rel: 'noopener', text: 'Leer la fuente'}), h('button', {class: 'boton boton--llano', type: 'button', text: 'Citar y ver la ficha', onclick: () => abrirPieza(q)}), q.crudo && q.crudo.serie ? h('a', {class: 'boton boton--llano', href: '#series-' + q.crudo.serie, text: 'Ver la serie'}) : null, botonLlano(q), propia ? h('a', {class: 'boton boton--llano', href: '#resena-' + q.crudo.id, text: 'Página de la reseña'}) : null);
   function botonLlano(q) { const b = botonEstante(q); b.className = 'boton boton--llano'; return b; }
   const portada2 = q => caratula({clase: q.clase === 'dato' ? 'informe' : q.clase, rotulo: APART[q.apartado].uno, titulo: q.titulo, firma: firmar(q.obra, 2), anio: q.anio, ordenes: q.ords, pie: /lib|art|pre/.test(q.apartado) ? q.crudo.fuente : ''});
   const grafico = (r, tema, op) => r.cifra ? infografia(r.cifra, {tema, ...op}) : null;

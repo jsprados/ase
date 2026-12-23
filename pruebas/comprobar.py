@@ -2,6 +2,7 @@
 """Comprobaciones de la web construida en _site/ antes de publicarla. Sale con error si alguna falla."""
 import json
 import re
+import subprocess
 import sys
 import unicodedata
 import xml.etree.ElementTree as ET
@@ -69,7 +70,22 @@ for r in leer('datos/diario/resenas.json'):
     if not (SITE / 'resena' / r['id'] / 'index.html').exists():
         mal(f'Falta la página de la reseña {r["id"]}')
 
-# 4. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
+# 4. Series y registros: fichas completas, con su página, sin datos de contacto y con la vigilancia probada
+S = leer('datos/series.json')
+if len(S['series']) < 10:
+    mal('El catálogo de series está incompleto')
+if re.search(r'[\w.+-]+@[\w-]+\.\w+', json.dumps(S, ensure_ascii=False)):
+    mal('El catálogo de series trae un correo electrónico')
+for s in S['series'] + S['contexto']:
+    if not (SITE / 'serie' / s['id'] / 'index.html').exists():
+        mal(f'Falta la página de la serie {s["id"]}')
+    if not str(s['ahora'].get('url') or s['url']).startswith('https://'):
+        mal(f'{s["id"]}: enlace no seguro')
+prueba = subprocess.run([sys.executable, str(RAIZ / 'pruebas' / 'series.py')], capture_output=True, text=True)
+if prueba.returncode:
+    mal('Pruebas de las series: ' + (prueba.stdout.strip() or prueba.stderr.strip())[-600:])
+
+# 5. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
 for f in SITE.rglob('*.html'):
     t = f.read_text(encoding='utf-8')
     for patron in (r'<link[^>]+rel="stylesheet"[^>]+href="https?://', r'<script[^>]+src="https?://', r'<img[^>]+src="https?://', r'<iframe', r'@import\s+url\(\s*["\']?https?://'):
@@ -87,4 +103,4 @@ for f in SITE.rglob('*.html'):
 if fallos:
     print('\n'.join('FALLO ' + x for x in dict.fromkeys(fallos)))
     sys.exit(1)
-print(f'Comprobaciones superadas: {len(I["dias"])} días, {len(ids)} piezas, sin contenido interno ni recursos de terceros.')
+print(f'Comprobaciones superadas: {len(I["dias"])} días, {len(ids)} piezas, {len(S["series"])} series, sin contenido interno ni recursos de terceros.')

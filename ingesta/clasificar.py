@@ -11,6 +11,7 @@ I = re.I
 IA_LARGO = re.compile(
     r"artificial intelligence|intelig[eê]ncias? artificia\w+|inteligencias? artificial\w*|intelligences? artificielles?|k[uü]nstliche[rnsm]? intelligenz|intelligenza artificiale|intel·lig[eè]ncia artificial|intelixencia artificial|adimen artifizial"
     r"|\bgenerative (?:ai|models?|tools?)\b|\bgenai\b|gen ai\b|\bchat-?gpts?\b|\bchatbots?\b|conversational agents?|\bai (?:act|agents?|companions?|systems?|tools?)\b"
+    r"|\bsuper[- ]?intelligen(?:ce|t)\b|\bsuperinteligencias?\b|\bsuperinteligências?\b"  # desde octubre de 2026, el Gobierno de Estados Unidos llama así a la IA
     r"|(?:large )?language models?|modelos? de (?:lenguaje|linguagem)|mod[eè]les? de langage|sprachmodell\w*"
     r"|machine learning|aprendizaje autom[aá]tico|aprendizado de m[aá]quina|apprentissage automatique|maschinelle[sn]? lernen"
     r"|algorithm(?:s|ic|ically|es|ique|iques|ization)?\b|algoritm\w+|algor[ií]tm\w+|algorithmisch\w*"

@@ -16,6 +16,7 @@ import time
 import traceback
 
 import clasificar as K
+import series
 from comun import (APARTADOS, ARCHIVO, CACHE, RAIZ, ahora_iso, clave_de, consulta, dias, guardar, hoy, huella, leer, limpiar,
                    pedir, pedir_json, persona, ruta_dia, titulo_clave)
 from lectores import EDIT, LECTORES
@@ -206,13 +207,17 @@ def publicable(p):
          'fuente': p.get('fuente') or p.get('editorial') or '', 'editorial': p.get('editorial') if p.get('editorial') != p.get('fuente') and p['apartado'] in ('libros', 'normas') else None, 'fecha': p.get('fecha') or '', 'url': p['url'], 'doi': p.get('doi') or None, 'isbn': p.get('isbn') or None,
          'vol': p.get('vol'), 'num': p.get('num'), 'pag': p.get('pag'), 'idioma': p['idioma'], 'ambitos': [n for n, _ in p['peso']], 'escala': p.get('escala') or None, 'detalle': p.get('detalle') or None,
          'emisor': p.get('emisor') or ('B' if p['apartado'] in ('articulos', 'preprints') else None), 'estatuto': p.get('estatuto') or None, 'abierto': True if p.get('abierto') else None, 'ia': p['ia'], 'lista': True if p.get('lista') else None,
-         'solo_titulo': True if p['apartado'] == 'libros' and len(p.get('resumen') or '') < 120 else None, 'muestra': p.get('muestra'), 'preguntas': p.get('preguntas'), 'microdatos': p.get('microdatos'), 'tablas': p.get('tablas'), 'puntos': p['puntos']}
+         'solo_titulo': True if p['apartado'] == 'libros' and len(p.get('resumen') or '') < 120 else None, 'muestra': p.get('muestra'), 'preguntas': p.get('preguntas'), 'microdatos': p.get('microdatos'), 'tablas': p.get('tablas'), 'serie': p.get('serie'), 'puntos': p['puntos']}
     return {k: v for k, v in x.items() if v not in (None, '', [])}
 
 
 def recoger(d1, d2, retro=False, solo=None, apartados=None):
     t0 = time.time()
     fuentes, brutas = {}, []
+    # las series solo saben cómo están hoy: no entran en la carga de días pasados ni en una recogida parcial por apartados
+    lectores = LECTORES + ([] if retro or apartados else series.LECTORES)
+    # un aviso fijo lleva su propia clave y puede repetir título: no se le aplica el control de títulos iguales
+    tclave = lambda p: '' if p.get('fija') and p.get('claveurl') else titulo_clave(p['titulo'])
 
     def corre(x):
         nombre, f = x
@@ -232,7 +237,7 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
             return nombre, [], 'el lector no entiende la respuesta'
 
     with cf.ThreadPoolExecutor(12) as ex:
-        for nombre, r, e in ex.map(corre, [x for x in LECTORES if not solo or any(q.lower() in x[0].lower() for q in solo)]):
+        for nombre, r, e in ex.map(corre, [x for x in lectores if not solo or any(q.lower() in x[0].lower() for q in solo)]):
             f = fuentes.setdefault(nombre, {'leidas': 0, 'nuevas': 0})
             f['leidas'] += len(r)
             if e:
@@ -248,7 +253,7 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
         p['clave'] = p.get('claveurl') or clave_de(p)
         if not p['clave'] or not p.get('titulo'):
             continue
-        tk = titulo_clave(p['titulo'])
+        tk = tclave(p)
         if p['clave'] in vistas or (len(tk) > 24 and tk in titulos):
             motivos['ya archivada'] += 1
             continue
@@ -308,9 +313,10 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
                 dentro.sort(key=lambda p: (p['idioma'] == 'en', -p['puntos']))
                 motivos['por encima del tope diario'] += len(l) - len(dentro)
                 l = dentro
+            fijas, l = [p for p in l if p.get('serie')], [p for p in l if not p.get('serie')]  # lo de una serie entra siempre
             hueco = max(0, TOPE[a] - cuenta[a])
             motivos['por encima del tope diario'] += max(0, len(l) - hueco)
-            nuevas += l[:hueco]
+            nuevas += fijas + l[:hueco]
         for p in nuevas:
             fuentes[p['via']]['nuevas'] += 1
         previo['piezas'] = sorted(previo['piezas'] + [publicable(p) for p in nuevas], key=lambda x: (APARTADOS.index(x['apartado']), -x['puntos']))
@@ -320,7 +326,7 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
             f = del_dia(dt.date.fromisoformat(dia))
             previo['dato'] = {'clave': f['clave'], 'ambitos': f['ambitos'], 'g': f['g']}
         guardar(ruta_dia(dia), previo, compacto=True)
-        guardar(CACHE / 'resumenes' / f'{dia}.json', {**leer(CACHE / 'resumenes' / f'{dia}.json', {}), **{huella(p['clave']): p.get('resumen') or '' for p in nuevas}})
+        guardar(CACHE / 'resumenes' / f'{dia}.json', {**leer(CACHE / 'resumenes' / f'{dia}.json', {}), **{huella(p['clave']): p.get('resumen') or '' for p in nuevas if not p.get('serie')}})
         total += len(nuevas)
         print(dia, len(nuevas), 'nuevas:', dict(collections.Counter(p['apartado'] for p in nuevas)))
 
@@ -335,17 +341,23 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
                 e['fallos'] = e.get('fallos', 0) + 1
             else:
                 e.pop('error', None)
+                e.pop('parcial', None)
                 e['fallos'] = 0
                 e['ultima_lectura'] = ahora_iso()
+                if series.PARCIAL.get(n):
+                    e['parcial'] = series.PARCIAL[n]
             if f['nuevas']:
                 e['ultima_novedad'] = str(d2)
             e['aportadas'] = e.get('aportadas', 0) + f['nuevas']
         guardar(ruta, est)
+        series.guardar_estado()
     guardar(CACHE / f'cribado-{d2}.json', [{k: p.get(k) for k in ('apartado', 'motivo', 'puntos', 'titulo', 'fuente', 'idioma', 'ia', 'peso', 'via', 'url')} for p in sorted(piezas, key=lambda p: -p['puntos'])])
     print('Cribado:', dict(motivos.most_common()))
     fallos = {n: f['error'] for n, f in fuentes.items() if f.get('error')}
     if fallos:
         print('Sin respuesta:', fallos)
+    if series.PARCIAL:
+        print('Lectura incompleta:', series.PARCIAL)
     print(f'{total} piezas archivadas en {time.time() - t0:.0f} s')
     return total
 

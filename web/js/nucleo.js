@@ -190,7 +190,7 @@ const INSTR = [
   {id: 'europa', q: '¿Quién va delante en Europa?', corto: 'Europa', c: 'anil'},
   {id: 'espana', q: '¿Dónde y para qué la usan las empresas en España?', corto: 'España', c: 'almagra'},
   {id: 'reglamento', q: '¿Qué obliga ya el Reglamento de IA?', corto: 'Reglamento de IA', c: 'noche'}];
-const RUTAS = INSTR.map(i => i.id).concat(['lecturas', 'encuestas', 'mapa', 'metodo', 'facil', 'redaccion', 'dia', 'hemeroteca', 'archivo', 'resena', 'banco']);
+const RUTAS = INSTR.map(i => i.id).concat(['lecturas', 'encuestas', 'series', 'mapa', 'metodo', 'facil', 'redaccion', 'dia', 'hemeroteca', 'archivo', 'resena', 'banco']);
 ASE.registrar = (id, def) => { ASE.vistas[id] = def; };
 function leerRuta() {
   const x = (location.hash || '').slice(1);
