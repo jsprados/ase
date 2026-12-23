@@ -25,7 +25,7 @@ from pathlib import Path
 from comun import EDICIONES, RAIZ, guardar, hoy, leer, norm
 
 sys.path.insert(0, str(RAIZ))
-from construir import PESTANAS, celda, col, segunda_barrera  # noqa: E402
+from construir import PESTANAS, celda, col, segunda_barrera, sin_marcas  # noqa: E402,F401
 
 WEB = 'Validación_web'
 PUEDEN_FALTAR = (WEB, 'Libros', 'Fuentes_libros')
@@ -94,6 +94,10 @@ def contenido(tabs, dia='', antes=()):
     v = limpio['Fuentes_informes']
     i = col(v[0], 'Estado', True)
     limpio['Fuentes_informes'] = [[c for k, c in enumerate(f) if k != i] for f in v]
+    v = limpio['Fuentes']
+    i = col(v[0], 'Estado de verificación') if v else -1
+    if i >= 0:  # «Verificado 2026-11-22; 0 publicaciones indexadas…»: la nota se queda en la hoja
+        limpio['Fuentes'] = [v[0]] + [[c.split(';')[0].strip() if k == i else c for k, c in enumerate(f)] for f in v[1:]]
     v = limpio['Fuentes_libros']
     if v:  # de una colección aprobada sale «Activa» y la fecha: la de la hoja o la del primer día en que se vio
         i, fecha = col(v[0], 'Estado', True), lambda c: (re.search(r'20\d\d-\d\d-\d\d', str(c)) or [''])[0]
@@ -114,12 +118,12 @@ def aprobados(tabs):
     cab = tabs[WEB][0]
     it, ii, iv, ih, idt = (col(cab, c) for c in ('Tipo', 'ID', 'Validación', 'Fecha', 'Datos'))
     for f in tabs[WEB][1:]:
-        t, i = norm(celda(f, it)), celda(f, ii).strip()
+        t, i = norm(celda(f, it)), celda(f, ii).strip().lstrip("'")
         if not i:
             continue
         if t not in out:
             raise Alto(f'{WEB}: tipo desconocido, «{celda(f, it)}»')
-        fecha = celda(f, ih).strip()
+        fecha = celda(f, ih).strip().lstrip("'")
         out[t][i] = (norm(celda(f, iv)).startswith(('validado', 'destacado')), fecha if re.fullmatch(r'20\d\d-\d\d-\d\d', fecha) else '', celda(f, idt).strip())
     return out
 

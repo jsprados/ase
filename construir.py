@@ -73,6 +73,34 @@ def celda(f, i):
     return f[i] if 0 <= i < len(f) else ''
 
 
+MARCA = re.compile(r'\[(?:NO VERIFICABLE|SIN FUENTE VERIFICADA)[^\]]*\]')
+CORTA = re.compile(r'(?:^|[\s(])(?:EE|UU|[A-ZÁÉÍÓÚÑ]|pp?|n|núm|arts?|vol|eds?|sec|cap|aprox|etc|Dr|Prof)\.$')
+
+
+def sin_marcas(t, campo=''):
+    """Quita lo que la propia ficha declara sin comprobar: la frase entera o, dentro de un paréntesis, solo ese trozo.
+    Devuelve el texto que se publica y cuántos trozos se han quitado. En la hoja no cambia nada."""
+    if not MARCA.search(t):
+        return t, 0
+    n = 0
+    corte = r';\s*' if norm(campo).startswith('idioma') else None
+
+    def parentesis(m):
+        nonlocal n
+        trozos = re.split(r';\s*', m[1])
+        buenos = [x for x in trozos if not MARCA.search(x)]
+        n += len(trozos) - len(buenos)
+        return f' ({"; ".join(buenos)})' if buenos else ''
+    t = re.sub(r'\s*\(([^()]*)\)', lambda m: parentesis(m) if MARCA.search(m[1]) else m[0], t)
+    frases = re.split(corte or r'(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«\d\[])', t)
+    if not corte:  # «EE. UU. acumula…» es una sola frase
+        for i in range(len(frases) - 1, 0, -1):
+            if CORTA.search(frases[i - 1]):
+                frases[i - 1:i + 1] = [frases[i - 1] + ' ' + frases[i]]
+    buenas = [x for x in frases if not MARCA.search(x)]
+    return ('; ' if corte else ' ').join(buenas).strip(), n + len(frases) - len(buenas)
+
+
 def segunda_barrera(tabs):
     """Repite el filtro del Apps Script. Si algo no validado llegase, se descarta y se avisa."""
     limpio, avisos = {}, []
@@ -88,14 +116,12 @@ def segunda_barrera(tabs):
             if iv < 0:
                 sys.exit(f'{nombre}: la respuesta no trae la columna Validación')
             buenas = [f for f in filas if validada(celda(f, iv)) and not norm(celda(f, iw)).startswith(('descartado', 'duplicado'))]
-        elif nombre == 'Matriz':
-            ie, ic = col(cab, 'Estado', True), col(cab, 'Cambio propuesto')
-            buenas = [f for f in filas if ie >= 0 and norm(celda(f, ie)) == 'validado']
+        elif nombre in ('Matriz', 'Calendario'):  # el Estado puede llevar detrás una nota de trabajo: solo sale la palabra
+            ie, ic = col(cab, 'Estado', True), col(cab, 'Cambio propuesto') if nombre == 'Matriz' else -1
+            vale = re.compile('validado' if nombre == 'Matriz' else 'validado|confirmado')
+            buenas = [[vale.match(norm(c))[0].capitalize() if i == ie else c for i, c in enumerate(f)] for f in filas if ie >= 0 and vale.match(norm(celda(f, ie)))]
             if ic >= 0:
                 cab, buenas = [c for i, c in enumerate(cab) if i != ic], [[c for i, c in enumerate(f) if i != ic] for f in buenas]
-        elif nombre == 'Calendario':
-            ie = col(cab, 'Estado', True)
-            buenas = [f for f in filas if ie >= 0 and norm(celda(f, ie)) in ('validado', 'confirmado')]
         elif nombre == 'Fuentes_libros':
             ie = col(cab, 'Estado', True)
             buenas = [f for f in filas if ie >= 0 and norm(celda(f, ie)).startswith('activa')]
@@ -103,7 +129,7 @@ def segunda_barrera(tabs):
             buenas = [f for f in filas if not any(norm(c).startswith('propuesta') for c in f)]
         if len(buenas) != len(filas) and nombre not in ('Matriz', 'Calendario'):
             avisos.append(f'{nombre}: {len(filas) - len(buenas)} filas no validadas retiradas')
-        limpio[nombre] = [cab] + buenas
+        limpio[nombre] = [cab] + [[sin_marcas(str(c), cab[i] if i < len(cab) else '')[0] for i, c in enumerate(f)] for f in buenas]
     return limpio, avisos
 
 

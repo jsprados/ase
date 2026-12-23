@@ -11,8 +11,9 @@
  *  - Registro, Informes y Libros: Validación empieza por «Validado» o «Destacado» y Estado web
  *    no empieza por «Descartado» ni «Duplicado».
  *  - Contradicciones: Validación como arriba.
- *  - Matriz: Estado = «Validado»; nunca sale la columna «Cambio propuesto».
- *  - Calendario: Estado = «Validado» o «Confirmado».
+ *  - Matriz: Estado empieza por «Validado»; nunca sale la columna «Cambio propuesto».
+ *  - Calendario: Estado empieza por «Validado» o «Confirmado».
+ *    En las dos, de la columna Estado solo sale esa palabra, sin la nota que lleve detrás.
  *  - Fuentes y Fuentes_informes: todas salvo las que contienen una celda «Propuesta…»;
  *    de Fuentes_informes nunca sale la columna H (notas internas).
  *  - Fuentes_libros: solo las que dicen «Activa» en la columna Estado, sin más notas que la fecha.
@@ -79,21 +80,28 @@ function contradicciones_() {
   return [v[0]].concat(v.slice(1).filter(function (f) { return !vacia_(f) && validada_(f[iVal]); }));
 }
 
+/** Filas cuyo Estado empieza por una de esas palabras. De esa celda solo sale la palabra. */
+function soloPalabra_(filas, iEst, vale) {
+  return filas.filter(function (f) { return vale.test(norm_(f[iEst])); }).map(function (f) {
+    var g = f.slice(), p = norm_(f[iEst]).match(vale)[0];
+    g[iEst] = p.charAt(0).toUpperCase() + p.slice(1);
+    return g;
+  });
+}
+
 function matriz_() {
   var v = valores_('Matriz'); if (!v) return [];
   var cab = v[0], iEst = col_(cab, 'Estado', true), iCambio = col_(cab, 'Cambio propuesto');
   if (iEst < 0) iEst = 12; // columna M
   if (iCambio < 0) iCambio = 10; // columna K
-  var filas = [cab].concat(v.slice(1).filter(function (f) { return !vacia_(f) && norm_(f[iEst]) === 'validado'; }));
+  var filas = [cab].concat(soloPalabra_(v.slice(1), iEst, /^validado/));
   return quitarColumnas_(filas, [iCambio]);
 }
 
 function calendario_() {
   var v = valores_('Calendario'); if (!v) return [];
   var iEst = col_(v[0], 'Estado', true); if (iEst < 0) iEst = 6; // columna G
-  return [v[0]].concat(v.slice(1).filter(function (f) {
-    var e = norm_(f[iEst]); return !vacia_(f) && (e === 'validado' || e === 'confirmado');
-  }));
+  return [v[0]].concat(soloPalabra_(v.slice(1), iEst, /^(?:validado|confirmado)/));
 }
 
 function fuentes_(nombre, quitarH) {

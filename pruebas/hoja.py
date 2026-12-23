@@ -37,8 +37,8 @@ def hoja_de_prueba(**cambios):
          'Informes': [INF, ficha('I1', 'Semilla, por reverificar', 'Rechazado'), ficha('I2', 'Pendiente de validar', 'Destacado')],
          'Contradicciones': [['Fecha de detección', 'Indicador', 'Estado web', 'Validación'], ['', 'x', '', ''], ['', 'y', '', 'validado']],
          'Matriz': [MAT, ['1', 'Alta', 'nota interna', 'Pendiente'], ['2', 'Baja', 'otra nota', 'Validado']],
-         'Calendario': [['Serie', 'Estado'], ['s', 'Propuesta 2026-12-23'], ['r', 'Confirmado']],
-         'Fuentes': [['Nombre', 'Tipo'], ['f', 'x'], ['g', 'Propuesta']],
+         'Calendario': [['Serie', 'Estado'], ['s', 'Propuesta 2026-12-23'], ['r', 'Confirmado'], ['t', 'Validado 2027-01-10. Propuesta 2026-12-23: nota interna']],
+         'Fuentes': [['Nombre', 'Tipo', 'Estado de verificación'], ['f', 'x', 'Verificado 2026-11-22; nota interna'], ['g', 'Propuesta', '']],
          'Fuentes_informes': [['Institución', 'Escala', 'Estado', 'Clase'], ['i', 'UE', 'nota interna', ''], ['j', 'UE', 'Propuesta 2026-12-23', '']]}
     return {**t, **cambios}
 
@@ -70,9 +70,19 @@ es('artículos', [f[2] for f in P['Registro'][1:]], ['A2'])
 es('informes', [f[2] for f in P['Informes'][1:]], ['I2'])
 es('contradicciones', len(P['Contradicciones']) - 1, 1)
 es('la matriz sale sin los cambios propuestos', P['Matriz'], [['Orden social', 'Mundial: nivel', 'Estado'], ['2', 'Baja', 'Validado']])
-es('calendario', [f[0] for f in P['Calendario'][1:]], ['r'])
-es('fuentes sin propuestas', [f[0] for f in P['Fuentes'][1:]], ['f'])
+es('calendario, sin las notas del estado', P['Calendario'][1:], [['r', 'Confirmado'], ['t', 'Validado']])
+es('fuentes sin propuestas ni notas', P['Fuentes'][1:], [['f', 'x', 'Verificado 2026-11-22']])
 es('instituciones sin notas internas', P['Fuentes_informes'], [['Institución', 'Escala', 'Clase'], ['i', 'UE', '']])
+
+# 1 ter. Lo que la ficha declara sin comprobar no se publica
+NV = '[NO VERIFICABLE EN BÚSQUEDA - REVISAR MANUALMENTE]'
+for que, t, campo, sale in (('sin marca no se toca', 'Uno. Dos.', '', ('Uno. Dos.', 0)), ('la frase entera', f'El 20% la usa. En EE. UU. sube al 73% {NV}. Baja en Asia.', '', ('El 20% la usa. Baja en Asia.', 1)),
+                             ('un trozo del paréntesis', f'Encuesta (muestra al azar; n exacto {NV}). Fin.', '', ('Encuesta (muestra al azar). Fin.', 1)), ('el paréntesis', f'Naciones Unidas (39 expertos {NV})', '', ('Naciones Unidas', 1)),
+                             ('el acceso', f'Inglés; acceso {NV} (OpenAlex lo marca como cerrado)', 'Idioma y acceso', ('Inglés', 1)), ('sin fuente', 'Baja un 38%. Otra versión da 39,8% [SIN FUENTE VERIFICADA].', '', ('Baja un 38%.', 1)), ('nada queda', f'{NV} Hallazgos por extraer.', '', ('', 1))):
+    es('marcas: ' + que, H.sin_marcas(t, campo), sale)
+f = ficha('I3', '', 'Validado')
+f[7] = f'Dato bueno. Cifras y páginas: {NV}.'
+es('la marca no sale en la web', H.contenido(lee(hoja_de_prueba(Informes=[INF, f])))['Informes'][1][7], 'Dato bueno.')
 
 # 1 bis. Las dos pestañas de libros
 LIB = ['Fecha de detección', 'Fecha de publicación', 'Clase', 'Título exacto', 'Autoría o edición', 'Editorial', 'Colección', 'Referencia APA 7', 'DOI', 'ISBN-13', 'URL', 'De qué trata', 'Clave de duplicado', 'Rigor', 'Evidencia', 'Órdenes sociales', 'Escala', 'Tipo de emisor', 'Estatuto epistémico', 'Idioma y acceso', 'Relación con el Proyecto', 'Estado web', 'Validación']
@@ -97,7 +107,7 @@ es('un correo en una fila sin validar no estorba', len(H.contenido(lee(hoja_de_p
 # 3. La pestaña Validación_web
 CAB = ['Tipo', 'ID', 'Nombre', 'Enlace', 'Validación', 'Fecha', 'Datos']
 enc = {'id': 'e1', 'n': 'Encuesta', 'pub': False, 'nueva': True}
-W = [CAB, ['Revista', '2748-5625', '', '', 'Validado', '2027-01-11', ''], ['Serie', 'pstw', '', '', 'Validado', '2027-01-10', ''], ['Serie', 'aiid', '', '', '', '', ''], ['Encuesta', 'e1', '', '', 'Validado', '', json.dumps(enc)], ['Encuesta', 'e2', '', '', 'Rechazado', '', '{}'], ['Edición', '2026-12-22', '', '', 'Validado', '', '']]
+W = [CAB, ['Revista', "'2748-5625", '', '', 'Validado', "'2027-01-11", ''], ['Serie', 'pstw', '', '', 'Validado', '2027-01-10', ''], ['Serie', 'aiid', '', '', '', '', ''], ['Encuesta', 'e1', '', '', 'Validado', '', json.dumps(enc)], ['Encuesta', 'e2', '', '', 'Rechazado', '', '{}'], ['Edición', '2026-12-22', '', '', 'Validado', '', '']]
 A = H.aprobados(lee(hoja_de_prueba(**{H.WEB: W})))
 es('aprobaciones por tipo', {t: {i: x[0] for i, x in v.items()} for t, v in A.items() if v}, {'serie': {'pstw': True, 'aiid': False}, 'revista': {'2748-5625': True}, 'encuesta': {'e1': True, 'e2': False}, 'edicion': {'2026-12-22': True}})
 es('una encuesta aprobada entra sin los campos de trabajo', H.fichas(A, 'encuesta', 'id', [{'id': 'fija'}, {'id': 'vieja', 'via': 'hoja'}]), [{'id': 'fija'}, {'id': 'e1', 'n': 'Encuesta', 'via': 'hoja'}])

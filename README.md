@@ -16,8 +16,9 @@ Cada día reúne libros, artículos, preprints, informes, encuestas, datos y nor
 | 6. Titulares, reseñas e infografías | Un modelo de lenguaje (Claude) que sigue `EDICION.md` | Una vez al día | `datos/ediciones/AAAA-MM-DD.json` |
 | 7. Libros comprobados | Un modelo de lenguaje (Claude), con `ingesta/comprobados.py` | Por tandas | `datos/base/colecciones.json` y la pestaña Libros de la hoja de trabajo |
 | 8. Construir, comprobar y publicar | `construir.py` y `pruebas/comprobar.py`, en GitHub Actions | Con cada subida | GitHub Pages |
-| 9. Validar | La dirección, en la hoja de trabajo o en la mesa de redacción de la copia privada | Cuando quiera | Hoja de trabajo privada |
-| 10. Traer lo validado | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json`, y la marca `revisada` de series, revistas y ediciones |
+| 9. Cotejar las fichas propuestas | `ingesta/cotejo.py`, dentro de la tarea diaria, sin IA | Cada mañana, las nuevas y las que han cambiado | Pestaña `Comprobación` de la hoja de trabajo |
+| 10. Validar | La dirección, en la mesa de redacción de la copia privada o en la hoja de trabajo | Cuando quiera | Hoja de trabajo privada |
+| 11. Traer lo validado | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json`, y la marca `revisada` de series, revistas y ediciones |
 
 Lo que hacen los pasos 6 y 7 sale con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
 
@@ -38,7 +39,7 @@ GitHub retrasa a menudo sus tareas programadas, a veces varias horas. Por eso la
 | `datos/correcciones.json` | Errores corregidos, con su fecha |
 | `ingesta/` | Lectores de fuentes, cribado, edición y subida. La lista de fuentes está en `ingesta/fuentes.json` |
 | `construir.py` | Hace `_site/`: compila el archivo, crea una página por día y por reseña, los canales RSS y el mapa del sitio |
-| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado |
+| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado. `cotejo.py`, qué se da por encontrado al cotejar una ficha |
 | `apps-script/` | Servidor opcional que entrega solo las filas validadas de la hoja de trabajo |
 | `sitio/` | Ficheros fijos: `CNAME`, `robots.txt`, icono e imagen para compartir |
 
@@ -57,6 +58,7 @@ python3 ingesta/comprobados.py pendientes      # libros que han entrado solos y 
 python3 ingesta/comprobados.py cobertura       # libros por ámbito y lengua, para saber dónde faltan
 python3 ingesta/comprobados.py registros 978…  # qué dicen de un ISBN Crossref y tres catálogos nacionales o universitarios
 python3 ingesta/hoja.py --ensayo lecturas/     # qué saldría de la hoja de trabajo, sin escribir nada
+python3 ingesta/cotejo.py lecturas/            # coteja las fichas nuevas con su documento y prepara lo que hay que escribir en la hoja
 python3 ingesta/subir.py "Edición del día"     # comprueba, construye, prueba y sube datos/
 python3 construir.py && python3 pruebas/comprobar.py && python3 -m http.server -d _site 8000
 ```
@@ -153,13 +155,23 @@ La hoja de trabajo es privada. Cada mañana, la tarea diaria lee sus pestañas y
 - `Registro`, `Informes` y `Contradicciones`: la columna Validación empieza por «Validado» o «Destacado», y el Estado web no empieza por «Descartado» ni por «Duplicado».
 - `Libros`: la misma regla. Un libro comprobado pasa a «Validada»; si se rechaza, sale del catálogo público.
 - `Fuentes_libros`: solo las que dicen «Activa», sin más notas que la fecha. Si dice «Rechazada» o «Baja», la colección deja de vigilarse y sale de la web.
-- `Matriz`: Estado «Validado», y nunca la columna «Cambio propuesto». `Calendario`: Estado «Validado» o «Confirmado».
+- `Matriz`: el Estado empieza por «Validado», y nunca sale la columna «Cambio propuesto». `Calendario`: el Estado empieza por «Validado» o «Confirmado». En las dos, la nota que haya detrás de esa palabra se queda en la hoja.
+- Lo que una ficha marca con `[NO VERIFICABLE…]` o `[SIN FUENTE VERIFICADA]` no se publica: se quita la frase entera o, dentro de un paréntesis, solo ese trozo.
 - `Fuentes` y `Fuentes_informes`: todas menos las propuestas, y sin las notas de la columna Estado.
 - `Validación_web`: lo que se aprueba y no es una fila de las otras, por tipos: Serie, Revista, Edición, Encuesta, Archivo y Obra. En los tres últimos, la columna Datos trae la ficha que se publica.
 - Una serie o una revista validada vuelve a salir «Sin revisar» si su ficha se corrige después.
-- `Cola_libros` y `Propuesta_normalización` no se leen: son de trabajo interno.
+- `Comprobación`, `Cola_series`, `Cola_libros` y `Propuesta_normalización` no salen nunca: son de trabajo interno.
 - Las dos pestañas de libros pueden faltar en una lectura: se avisa y se queda lo que había de ellas.
 - Si falta otra pestaña, si llegan bastantes menos filas que la vez anterior o si aparece un correo electrónico, no se escribe nada y la web se queda como estaba.
+
+### Qué comprueba el cotejo y qué no
+
+`ingesta/cotejo.py` mira las fichas de `Registro`, `Informes` y `Libros` que nadie ha decidido y que son nuevas o han cambiado. De cada una comprueba tres cosas: que el documento existe y se titula igual (en Crossref, en DataCite, en los catálogos de libros o en el propio documento), que la fecha coincide y que las cifras del resumen están en el texto. El resultado es «Pasa», «Falta algo» o «Sin comprobar», con los motivos.
+
+- «Pasa» no quiere decir que la ficha sea buena. El programa no sabe si una cifra significa lo que dice la frase, si el resumen es fiel ni si la clasificación acierta.
+- Un PDF enlazado en la página solo cuenta si su portada lleva el título de la ficha, con su año: las páginas de una serie enlazan también las ediciones anteriores.
+- Muchas webs no se dejan leer por un programa (OCDE, PwC, Banco Interamericano de Desarrollo, CEPAL). Esas fichas quedan como «Sin comprobar» y hay que abrirlas a mano.
+- El programa no escribe en la hoja. Deja en un fichero lo que hay que escribir, y lo hace la tarea diaria con el conector. También añade a `Validación_web` las series y revistas nuevas, siempre sin validar.
 
 ### Lectura directa (opcional)
 

@@ -166,7 +166,10 @@ function abrirPieza(p) {
   par('Ámbitos', p.ords.length ? h('span', null, p.ords.map((n, i) => [i ? ', ' : '', ORDEN(n).largo]).flat(), p.origen !== 'hoja' && p.origen !== 'encuestas' ? h('span', {class: 'nota', text: p.origen === 'diario' ? ' (automáticos, sin revisar)' : ' (propuesta, sin validar)'}) : null) : null);
   par('Escala', p.esc ? ESC[p.esc].n + (p.escDet ? ' (' + p.escDet + ')' : '') : ''); par('Emisor', p.em ? 'Tipo ' + p.em + ', ' + EMISOR[p.em] : ''); par('Estatuto', (p.est || []).map(e => e + ', ' + ESTATUTO[e]).join('; '));
   if (o) { par('Idioma', IDIOMAS[(o.idioma || '').slice(0, 2)]); par('Acceso', ABIERTO[o.acceso] || (o.acceso === 'closed' ? 'Cerrado' : '')); par('ISBN', (o.isbn || [])[0]); par('DOI', o.doi); }
-  else { par('Idioma y acceso', p.idioma); par('Relación', p.relacion); par('Origen', 'Pestaña ' + p.pestana + ', fila ' + p.fila + ', detectada el ' + fechaLarga(p.deteccion)); }
+  else { // al público no le dicen nada la fila de la hoja ni de qué lista salió la ficha
+    const pub = ASE.vista === 'publica'; par('Idioma y acceso', p.idioma); if (!pub || !/^(Semilla|Desdoblada)/.test(p.relacion)) par('Relación', p.relacion);
+    if (pub) par('Detectada', fechaLarga(p.deteccion)); else par('Origen', 'Pestaña ' + p.pestana + ', fila ' + p.fila + ', detectada el ' + fechaLarga(p.deteccion));
+  }
   cuerpo.push(dl);
   if (cita) cuerpo.push(h('div', null, h('h4', {text: 'Cita en APA 7'}), h('p', {class: 'apa', text: cita}), h('button', {class: 'boton', type: 'button', text: 'Copiar la cita', onclick: e => copiar(cita, e.currentTarget)})));
   if (p.accion) cuerpo.push(p.accion(p));
