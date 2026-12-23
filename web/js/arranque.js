@@ -1,6 +1,6 @@
 'use strict';
 /* Arranque: carga los datos, restaura el estado tras una nueva versión y enciende el conector. */
-const FICHEROS = ['personas', 'empresas', 'opinion', 'cifras', 'reglamento', 'biblioteca', 'hoja', 'encuestas', 'series', 'produccion', 'portada', 'glosario'];
+const FICHEROS = ['personas', 'empresas', 'opinion', 'cifras', 'reglamento', 'biblioteca', 'hoja', 'encuestas', 'series', 'colecciones', 'produccion', 'portada', 'glosario'];
 async function arrancar(guardado) {
   if (guardado && guardado.estado) { ASE.estado = guardado.estado; if (!ASE.sitioPublico && guardado.vista) ASE.vista = guardado.vista; }
   document.documentElement.dataset.vista = ASE.vista;

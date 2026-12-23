@@ -12,7 +12,7 @@ import re
 import urllib.parse
 import zipfile
 
-from comun import RAIZ, consulta, doi_limpio, fecha_libre, fecha_partes, guardar, leer, limpiar, norm, pedir, pedir_json, titular
+from comun import RAIZ, consulta, doi_limpio, fecha_libre, fecha_partes, guardar, isbn13, leer, limpiar, norm, pedir, pedir_json, titular
 import clasificar as K
 
 FUENTES = leer(RAIZ / 'ingesta' / 'fuentes.json')
@@ -182,7 +182,7 @@ LIBRO = re.compile(r'\b(?:proceedings|conference|congress|workshop|symposium|lec
 
 def crossref_libros(d1, d2):
     out = {}
-    for q in IA_TITULOS:
+    for q in IA_TITULOS + ['intelligenza artificiale algoritmi', 'intel·ligència artificial algoritmes']:
         for x in _pagina(f'type:book,type:monograph,type:edited-book,type:reference-book,from-created-date:{d1},until-created-date:{d2}', q, 100):
             p = _crossref(x, 'libros')
             # RAND y el Banco Mundial registran sus informes como libros
@@ -219,21 +219,36 @@ def openlibrary(d1, d2):
     return list(out.values())
 
 
-def doab(d1, d2):
-    """Directorio de libros académicos en acceso abierto."""
-    out = []
-    for q in ('"artificial intelligence"', '"inteligencia artificial"', 'algorithmic'):
-        l = pedir_json(consulta('https://directory.doabooks.org/rest/search', query=f'{q} AND dc.date.accessioned:[{d1}T00:00:00Z TO {d2}T23:59:59Z]', expand='metadata', limit=50), intentos=2)
-        for x in l:
-            m = {}
-            for c in x.get('metadata', []):
-                m.setdefault(c['key'], []).append(limpiar(c['value']))
-            g = lambda k: (m.get(k) or [''])[0]
-            doi = doi_limpio(g('oapen.identifier.doi') or g('dc.identifier'))
-            out.append({'titulo': g('dc.title') + (': ' + g('dc.title.alternative') if g('dc.title.alternative') else ''), 'autores': [[p.strip() for p in a.split(',', 1)] for a in m.get('dc.contributor.author', [])], 'editores': [[p.strip() for p in a.split(',', 1)] for a in m.get('dc.contributor.editor', [])],
-                        'fuente': g('publisher.name') or g('dc.publisher'), 'editorial': g('publisher.name') or g('dc.publisher'), 'fecha': g('dc.date.issued')[:10], 'creado': g('dc.date.accessioned')[:10], 'idioma': K.lengua(g('dc.title') + ' ' + g('dc.description.abstract')), 'resumen': g('dc.description.abstract'),
-                        'doi': doi, 'url': 'https://doi.org/' + doi if doi else 'https://directory.doabooks.org' + x.get('link', '').replace('/rest/items', '/handle'), 'abierto': True, 'apartado': 'libros'})
-    return out
+LENGUA3 = {'eng': 'en', 'spa': 'es', 'por': 'pt', 'fre': 'fr', 'fra': 'fr', 'ger': 'de', 'deu': 'de', 'ita': 'it', 'cat': 'ca', 'glg': 'gl', 'baq': 'eu', 'eus': 'eu'}
+
+
+def _oai(base, sitio):
+    """Altas de un directorio de libros en abierto por OAI-PMH, el servicio que ofrece para recolectar sus fichas. Trae resumen y licencia."""
+    def f(d1, d2):
+        out, u = [], consulta(base, verb='ListRecords', metadataPrefix='oai_dc', **{'from': d1})
+        for _ in range(12):
+            t = pedir(u, espera=80).decode('utf-8', 'replace')
+            if '<OAI-PMH' not in t[:900]:
+                raise RuntimeError('la respuesta no es del servicio de recolección')
+            for r in re.findall(r'<record>(.*?)</record>', t, re.S):
+                g = lambda k, at='': [limpiar(x) for x in re.findall(rf'<{k}\b[^>]*{at}[^>]*>(.*?)</{k}>', r, re.S)]
+                alta = min((x[:10] for x in g('dc:date') if re.match(r'\d{4}-\d\d-\d\dT', x)), default='')
+                tit = titular(re.sub(r'\s+([:;,])', r'\1', (g('dc:title') or [''])[0]))
+                if 'book' not in g('oaire:resourceType') or not str(d1) <= alta <= str(d2) or not K.cuenta_ia(tit):
+                    continue  # la fecha del servicio es la del último retoque: vale la de alta en el directorio
+                doi, ed = doi_limpio((g('oapen:identifierdoi') + g('dc:alternateIdentifier', 'type="DOI"') + [''])[0]), next((x for x in g('dc:publisher') if len(x) > 3), '')
+                gente = lambda l: [[y.strip() for y in x.split(' | ')[0].split(',', 1)] for x in l]
+                f = re.match(r'(\d{4})-?(\d\d)?-?(\d\d)?', (g('dc:date', 'type="Issued"') or [''])[0])
+                out.append({'titulo': tit, 'autores': gente(g('dc:creator')), 'editores': gente(g('dc:contributor', 'type="Editor"')), 'fuente': ed, 'editorial': ed, 'fecha': '-'.join(x for x in f.groups() if x) if f else '', 'creado': alta,
+                            'isbn': next((x for x in map(isbn13, g('oapen:relationisbn') + g('dc:alternateIdentifier', 'type="ISBN"')) if x), ''),
+                            'idioma': LENGUA3.get((g('dc:language') or [''])[0][:3].lower(), ''), 'resumen': ' '.join(g('dc:description'))[:6000], 'claves': ' '.join(x for x in g('dc:subject') if '::' not in x)[:600], 'doi': doi,
+                            'url': 'https://doi.org/' + doi if doi else next((x for x in g('dc:identifier', 'type="URL"') if x.startswith('https://' + sitio)), ''), 'abierto': True, 'apartado': 'libros'})
+            sig = re.search(r'<resumptionToken[^>]*>([^<]+)', t)
+            if not sig:
+                break
+            u = consulta(base, verb='ListRecords', resumptionToken=sig[1])
+        return [p for p in out if p['url']]
+    return f
 
 
 # ---------- informes, encuestas y normas: canales de novedades ----------
@@ -432,7 +447,7 @@ def censo_eeuu(d1, d2):
 LECTORES = [
     ('Crossref, revistas de la lista', crossref_revistas), ('Crossref, artículos', crossref_articulos), ('DOAJ', doaj),
     ('arXiv', arxiv), ('OSF (SocArXiv y otros)', osf), ('SSRN', ssrn), ('NBER', nber), ('SciELO Preprints', scielo_preprints), ('Banco Mundial', banco_mundial),
-    ('Crossref, libros', crossref_libros), ('Open Library', openlibrary), ('DOAB', doab),
+    ('Crossref, libros', crossref_libros), ('Open Library', openlibrary), ('DOAB', _oai('https://directory.doabooks.org/oai/request', 'directory.doabooks.org')), ('OAPEN', _oai('https://library.oapen.org/oai/request', 'library.oapen.org')),
     ('Crossref, informes y OCDE', crossref_informes), ('Oficina de Publicaciones de la UE', oficina_publicaciones), ('GOV.UK', govuk),
     ('CIS', cis), ('DataCite', datacite), ('Eurostat', eurostat), ('Censo de EE. UU., BTOS', censo_eeuu), ('BOE', boe),
 ]

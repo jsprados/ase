@@ -33,6 +33,13 @@ Algunas piezas de Encuestas, Datos e Informes llevan `serie`: una de las fuentes
 - El texto dice el límite que indica la ficha. Que un registro crezca no significa que se use más IA: puede que se declare más.
 - Las rupturas mandan: si la ficha dice que dos ediciones no se pueden unir, no se comparan ni se dibujan juntas.
 
+### Libros que vienen de una colección o de un catálogo
+
+- Un libro con `coleccion` es un volumen nuevo de una de las colecciones de `datos/base/colecciones.json`. `candidatas` enseña antes del resumen qué publica la colección y qué garantías declara. Suele merecer reseña.
+- Un libro con `catalogo` viene de una biblioteca o de una librería universitaria, y casi siempre llega solo con el título. Antes de reseñarlo se abre la página de la editorial. Si no se encuentra una presentación, no se reseña.
+- La reseña dice de qué trata y desde dónde lo mira. No dice que el libro «demuestra» nada si solo se ha leído su presentación, y `base` es entonces `pagina`.
+- La revisión por pares se menciona solo si la editorial o la colección la declara para ese libro.
+
 ## Cómo se escribe
 
 - **Titular**: una frase completa que afirma lo que se ha encontrado, en español, sin punto final. De 20 a 125 caracteres. Dice quién y dónde si importa. No exagera: si el estudio asocia, no «demuestra»; si estima, «estima»; si es una muestra pequeña, no habla de «la población».
@@ -84,6 +91,31 @@ Todas llevan `forma`, `titulo` (afirma el hallazgo), `sub` (población, lugar y 
 | `numero` | uno o dos números sueltos | `"datos": [{"v": 1500, "n": "encuestas"}]` |
 
 Solo se dibujan cifras que están en la fuente. No se estiman valores a ojo desde un gráfico, no se inventan los que faltan y no se juntan en un dibujo medidas de estudios distintos.
+
+## Libros comprobados
+
+Los añade la tarea semanal de libros con `ingesta/comprobados.py`. Un libro publicado desde 2019 entra si se ha leído, en la página de la editorial, en un catálogo o en el propio libro, que cumple las cuatro condiciones:
+
+1. **Objeto**: la IA, los sistemas algorítmicos o la decisión automatizada son centrales en la presentación, el resumen o el índice. El título no basta.
+2. **Mirada social**: el problema que analiza pertenece a uno de los doce ámbitos. Un campo de aplicación no es, por sí solo, un problema social. Los manuales técnicos, las guías de uso y los libros de negocio no entran.
+3. **Rigor**: `R1`, la editorial o la colección declara revisión por pares o selección por un comité, y se enlaza dónde lo dice; `R2`, editorial universitaria o académica sin esa declaración; `R3`, ensayo o divulgación de una editorial general que una publicación académica reseña o usa como referencia, con el enlace.
+4. **Existencia**: ISBN con el dígito de control correcto y dos registros independientes que coinciden en título, autoría, editorial y año. Valen el DOI en Crossref o DataCite, un catálogo nacional o universitario y la página de la editorial. Una librería no vale.
+
+```json
+[{
+ "titulo": "…", "titulo_apa": "solo si el título lleva mayúscula en cada palabra", "clase": "monografía",
+ "autores": [["Apellidos", "Nombre"]],
+ "fecha": "2026-10", "editorial": "…", "coleccion": "…", "doi": "10.…", "isbn": ["978…"],
+ "url": "https://… (donde se ha leído de qué trata)", "trata": "de 120 a 420 caracteres, con palabras propias",
+ "rigor": "R1", "garantia": "la colección declara doble ciego", "garantia_url": "https://…",
+ "registros": [["Crossref", "https://…"], ["SBN", "https://…"]],
+ "ambitos": [1, 7], "escala": "ue", "detalle": "", "emisor": "B", "estatuto": ["d"],
+ "idioma": "it", "abierto": true, "licencia": "CC BY 4.0",
+ "relacion": "NUEVA. … (solo para la hoja de trabajo)"
+}]
+```
+
+`clase` es `monografía`, `volumen colectivo`, `manual de referencia` o `ensayo`. Un volumen colectivo lleva `editores` en lugar de `autores`. `python3 ingesta/comprobados.py comprobar nuevas.json` dice qué falta. Lo que no se ha podido comprobar no se inventa: el libro se queda en la cola.
 
 ## Taxonomía
 

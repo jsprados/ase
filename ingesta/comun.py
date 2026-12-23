@@ -27,7 +27,8 @@ APARTADOS = ['libros', 'articulos', 'preprints', 'informes', 'encuestas', 'datos
 
 # Segundos mínimos entre dos peticiones al mismo servidor
 PAUSAS = {'api.crossref.org': 1.2, 'export.arxiv.org': 3.2, 'doaj.org': .7, 'openlibrary.org': .5, 'api.osf.io': .5,
-          'api.openalex.org': .2, 'www.eurofound.europa.eu': 2, 'wikimedia.org': 1.5}
+          'api.openalex.org': .2, 'www.eurofound.europa.eu': 2, 'wikimedia.org': 1.5, 'opac.sbn.it': 1, 'services.dnb.de': 1, 'www.dykinson.com': 1.5, 'unebook.es': 2,
+          'directory.doabooks.org': 10, 'library.oapen.org': 10, 'swisscovery.slsp.ch': 10}  # los tres últimos lo piden en su robots.txt
 # Servidores que solo admiten una petición a la vez
 DE_UNA_EN_UNA = {'api.crossref.org': threading.Lock(), 'export.arxiv.org': threading.Lock(), 'openlibrary.org': threading.Lock()}
 _cerrojo, _ultima = threading.Lock(), {}
@@ -69,7 +70,7 @@ def pedir(url, cabeceras=None, datos=None, espera=45, intentos=4):
             if e.code not in (408, 425, 429, 500, 502, 503, 504) or i == intentos - 1:
                 raise RuntimeError(f'{e.code} de {servidor}') from None
             aviso = e.headers.get('Retry-After') or ''
-            time.sleep(min(int(aviso), 40) if aviso.isdigit() else 4 * 2 ** i)
+            time.sleep(min(int(aviso), 60) if aviso.isdigit() and int(aviso) else (12 if e.code == 429 else 4) * 2 ** i)  # quien pide calma la necesita de verdad
         except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
             if i == intentos - 1:
                 raise RuntimeError(f'sin respuesta de {servidor}: {str(getattr(e, "reason", e))[:80]}') from None
@@ -115,6 +116,7 @@ def titular(t):
         t = t.lower()
         t = re.sub(r'(^|[.?!¿¡]\s*)([a-záéíóúñçàèìòùâêîôûäëïöü])', lambda m: m.group(1) + m.group(2).upper(), t)
         t = re.sub(r'\b(ia|ai|ki|ue|eu|chatgpt|llm|llms|unesco|ocde|oecd)\b', lambda m: {'chatgpt': 'ChatGPT', 'llms': 'LLMs'}.get(m.group(1), m.group(1).upper()), t)
+        t = re.sub(r'\b(españa|europa|américa latina|latinoamérica|iberoamérica|américa|méxico|argentina|colombia|chile|perú|brasil|portugal|italia|francia|alemania|andalucía|cataluña|galicia|euskadi|madrid|barcelona|unión europea)\b', lambda m: m.group(1).title(), t)
     return t
 
 
@@ -131,6 +133,16 @@ def url_clave(u):
 
 def clave_de(p):
     return doi_limpio(p.get('doi')) or url_clave(p.get('url'))
+
+
+def isbn13(x):
+    """El ISBN en trece cifras y con el dígito de control correcto. Devuelve una cadena vacía si no lo es."""
+    m = re.search(r'97[89][-\s]?(?:\d[-\s]?){9}\d|(?<!\d)(?:\d[-\s]?){9}[\dXx](?![\d-])', str(x or ''))
+    s = re.sub(r'[^\dX]', '', m.group(0).upper()) if m else ''
+    if len(s) == 10:
+        s = '978' + s[:9]
+        s += str(-sum(int(c) * (3 if i % 2 else 1) for i, c in enumerate(s)) % 10)
+    return s if len(s) == 13 and s.isdigit() and not sum(int(c) * (3 if i % 2 else 1) for i, c in enumerate(s)) % 10 else ''
 
 
 def huella(clave):

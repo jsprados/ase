@@ -28,6 +28,7 @@ def resumenes(dia, piezas):
     faltan = [p for p in piezas if p.get('serie') or not r.get(p['id'])]  # la ficha de una serie se lee siempre del catálogo
     if faltan:
         from recoger import completar, leer_pagina
+        import colecciones
         import series
         r.update({p['id']: series.para_redactar(p) for p in faltan if p.get('serie')})
         obras = [{**p, 'resumen': ''} for p in faltan if not p.get('serie')]
@@ -40,9 +41,9 @@ def resumenes(dia, piezas):
                     pass
         completar(obras)
         for p in obras:
-            if len(p.get('resumen') or '') < 200 and not re.search(r'boe\.es|eurostat|census\.gov', p['url']):
+            if len(p.get('resumen') or '') < 200 and not re.search(r'boe\.es|eurostat|census\.gov|swisscovery|opac\.sbn|d-nb\.info', p['url']):
                 leer_pagina(p)
-            r[p['id']] = p.get('resumen') or ''
+            r[p['id']] = colecciones.para_redactar(p) + (p.get('resumen') or '')
         guardar(ruta, r)
     return r
 

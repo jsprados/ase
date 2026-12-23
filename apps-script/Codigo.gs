@@ -8,13 +8,15 @@
  * se guarda en GitHub como secreto ASE_HOJA_URL (ver README.md).
  *
  * Reglas (documento de arquitectura, §3):
- *  - Registro e Informes: Validación empieza por «Validado» o «Destacado» y Estado web
+ *  - Registro, Informes y Libros: Validación empieza por «Validado» o «Destacado» y Estado web
  *    no empieza por «Descartado» ni «Duplicado».
  *  - Contradicciones: Validación como arriba.
  *  - Matriz: Estado = «Validado»; nunca sale la columna «Cambio propuesto».
  *  - Calendario: Estado = «Validado» o «Confirmado».
  *  - Fuentes y Fuentes_informes: todas salvo las que contienen una celda «Propuesta…»;
  *    de Fuentes_informes nunca sale la columna H (notas internas).
+ *  - Fuentes_libros: solo las que dicen «Activa» en la columna Estado, sin más notas que la fecha.
+ *  - Cola_libros y Propuesta_normalización no salen nunca: son de trabajo interno.
  * Las columnas se localizan por el nombre de la cabecera: añadir columnas no rompe nada.
  */
 
@@ -102,17 +104,30 @@ function fuentes_(nombre, quitarH) {
   return quitarH ? quitarColumnas_(filas, [7]) : filas;
 }
 
+function colecciones_() {
+  var v = valores_('Fuentes_libros'); if (!v) return [];
+  var iEst = col_(v[0], 'Estado', true);
+  if (iEst < 0) throw new Error('Fuentes_libros: falta la columna Estado');
+  return [v[0]].concat(v.slice(1).filter(function (f) { return norm_(f[iEst]).indexOf('activa') === 0; }).map(function (f) {
+    var fecha = String(f[iEst]).match(/20\d\d-\d\d-\d\d/), g = f.slice();
+    g[iEst] = fecha ? 'Activa ' + fecha[0] : 'Activa';
+    return g;
+  }));
+}
+
 function construir_() {
   return {
     generado: new Date().toISOString(),
     tabs: {
       Registro: fichas_('Registro'),
       Informes: fichas_('Informes'),
+      Libros: fichas_('Libros'),
       Contradicciones: contradicciones_(),
       Matriz: matriz_(),
       Calendario: calendario_(),
       Fuentes: fuentes_('Fuentes', false),
-      Fuentes_informes: fuentes_('Fuentes_informes', true)
+      Fuentes_informes: fuentes_('Fuentes_informes', true),
+      Fuentes_libros: colecciones_()
     }
   };
 }

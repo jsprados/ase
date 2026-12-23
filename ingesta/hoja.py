@@ -7,12 +7,14 @@ conector de Google Sheets, guarda la respuesta en un fichero y llama a este prog
   python3 ingesta/hoja.py /ruta/lecturas              # aplica las reglas y escribe datos/hoja/validado.json
   python3 ingesta/hoja.py --ensayo /ruta/lecturas     # dice qué saldría, sin escribir nada
 
-Hace tres cosas:
-  1. Filtra las siete pestañas de contenido con las reglas de construir.py, que son las del Apps Script.
+Hace cuatro cosas:
+  1. Filtra las pestañas de contenido con las reglas de construir.py, que son las del Apps Script.
   2. Aplica la pestaña «Validación_web»: lo que la dirección aprueba y no es una fila de las otras. Tipos: Serie, Edición,
      Encuesta, Archivo y Obra. Los tres últimos traen en «Datos» lo que se publica.
-  3. Anota en datos/cola.json cuántas fichas hay en la hoja.
-Si falta una pestaña, si viene cortada o si algo no cuadra, sale con error y no escribe nada: la web sigue como estaba.
+  3. Quita del catálogo de libros lo que la dirección ha rechazado en «Libros» o en «Fuentes_libros».
+  4. Anota en datos/cola.json cuántas fichas hay en la hoja.
+Si falta una pestaña, si viene cortada o si algo no cuadra, sale con error y no escribe nada: la web sigue como estaba. Las
+dos de libros pueden faltar: entonces se avisa y se queda lo que había de ellas.
 """
 import argparse
 import json
@@ -26,8 +28,10 @@ sys.path.insert(0, str(RAIZ))
 from construir import PESTANAS, celda, col, segunda_barrera  # noqa: E402
 
 WEB = 'Validación_web'
+PUEDEN_FALTAR = (WEB, 'Libros', 'Fuentes_libros')
 CABECERAS = {'Registro': ['Referencia APA', 'Clave de duplicado', 'Validación', 'Estado web'], 'Informes': ['Título exacto', 'Clave de duplicado', 'Validación', 'Estado web'], 'Contradicciones': ['Indicador', 'Validación'],
-             'Matriz': ['Orden social', 'Estado', 'Cambio propuesto'], 'Calendario': ['Serie', 'Estado'], 'Fuentes': [], 'Fuentes_informes': ['Institución', 'Estado'], WEB: ['Tipo', 'ID', 'Validación', 'Fecha', 'Datos']}
+             'Matriz': ['Orden social', 'Estado', 'Cambio propuesto'], 'Calendario': ['Serie', 'Estado'], 'Fuentes': [], 'Fuentes_informes': ['Institución', 'Estado'],
+             'Libros': ['Título exacto', 'ISBN-13', 'Validación', 'Estado web'], 'Fuentes_libros': ['Colección', 'Estado'], WEB: ['Tipo', 'ID', 'Validación', 'Fecha', 'Datos']}
 CORREO = re.compile(r'[\w.+-]+@[\w-]+\.\w{2,}')
 BASE, SALIDA = RAIZ / 'datos' / 'base', RAIZ / 'datos' / 'hoja' / 'validado.json'
 INTERNOS = ('pub', 'conf', 'nota', 'alta', 'nueva')  # campos de trabajo que no se publican
@@ -72,7 +76,7 @@ def leer_pestanas(rutas):
         tabs[nombre] = filas
     for nombre, cabs in CABECERAS.items():
         if nombre not in tabs:
-            if nombre == WEB:
+            if nombre in PUEDEN_FALTAR:
                 continue
             raise Alto(f'no se ha leído la pestaña {nombre}')
         if not tabs[nombre] or any(col(tabs[nombre][0], c) < 0 for c in cabs):
@@ -81,15 +85,20 @@ def leer_pestanas(rutas):
 
 
 def contar(tabs):
-    return {n: sum(any(c.strip() for c in f) for f in tabs[n][1:]) for n in PESTANAS}
+    return {n: sum(any(c.strip() for c in f) for f in tabs[n][1:]) for n in PESTANAS if n in tabs}
 
 
-def contenido(tabs):
-    """Lo publicable de las siete pestañas, sin las notas de trabajo."""
-    limpio, _ = segunda_barrera({n: tabs[n] for n in PESTANAS})
+def contenido(tabs, dia='', antes=()):
+    """Lo publicable de las pestañas de contenido, sin las notas de trabajo."""
+    limpio, _ = segunda_barrera({n: tabs[n] for n in PESTANAS if n in tabs})
     v = limpio['Fuentes_informes']
     i = col(v[0], 'Estado', True)
     limpio['Fuentes_informes'] = [[c for k, c in enumerate(f) if k != i] for f in v]
+    v = limpio['Fuentes_libros']
+    if v:  # de una colección aprobada sale «Activa» y la fecha: la de la hoja o la del primer día en que se vio
+        i, fecha = col(v[0], 'Estado', True), lambda c: (re.search(r'20\d\d-\d\d-\d\d', str(c)) or [''])[0]
+        ya = {f[0]: fecha(f[i]) for f in antes[1:] if i < len(f)}
+        limpio['Fuentes_libros'] = [v[0]] + [f[:i] + [f'Activa {fecha(f[i]) or ya.get(f[0]) or dia}'.strip()] + f[i + 1:] for f in v[1:]]
     for n, v in limpio.items():
         for f in v:
             if CORREO.search(' '.join(f)):
@@ -113,6 +122,17 @@ def aprobados(tabs):
         fecha = celda(f, ih).strip()
         out[t][i] = (norm(celda(f, iv)).startswith(('validado', 'destacado')), fecha if re.fullmatch(r'20\d\d-\d\d-\d\d', fecha) else '', celda(f, idt).strip())
     return out
+
+
+def rechazados(tabs, C):
+    """El catálogo de libros sin lo que la dirección ha rechazado. En la hoja sigue constando; aquí no se anota."""
+    no = lambda t: norm(t).startswith(('rechazad', 'descartad', 'duplicad', 'baja'))
+    malos = {'Libros': set(), 'Fuentes_libros': set()}
+    for n, clave, cols in (('Libros', 'ISBN-13', ('Validación', 'Estado web')), ('Fuentes_libros', 'Colección', ('Estado',))):
+        if n in tabs:
+            cab = tabs[n][0]
+            malos[n] = {norm(celda(f, col(cab, clave))) for f in tabs[n][1:] if any(no(celda(f, col(cab, c))) for c in cols)} - {''}
+    return {**C, 'colecciones': [c for c in C['colecciones'] if norm(c['nombre']) not in malos['Fuentes_libros']], 'obras': [o for o in C['obras'] if not malos['Libros'] & set(o['isbn'])]}
 
 
 def marcar(d, validada, fecha, dia):
@@ -149,14 +169,22 @@ def fichas(A, tipo, clave, lista):
 def aplicar(tabs, dia):
     """Calcula todo antes de escribir nada. Devuelve [(ruta, datos), …] y el resumen."""
     cambios, avisos = [], []
-    publico, filas = contenido(tabs), contar(tabs)
     antes = leer(SALIDA, {})
+    ya = {'filas': {}, 'tabs': {}, **antes}
+    publico, filas = contenido(tabs, dia, ya['tabs'].get('Fuentes_libros') or ()), contar(tabs)
+    for n in ('Libros', 'Fuentes_libros'):
+        if n not in tabs:
+            avisos.append(f'no se ha leído la pestaña {n}: se queda lo que había de ella')
+            publico[n], filas[n] = ya['tabs'].get(n) or [], ya['filas'].get(n, 0)
     for n, k in (antes.get('filas') or {}).items():
         if filas.get(n, 0) < .9 * k:
             raise Alto(f'{n}: llegan {filas.get(n, 0)} filas y antes había {k}. Parece una lectura incompleta')
     cambios.append((SALIDA, {'leida': dia, 'filas': filas, 'tabs': publico}))
     cola = {'total': 0, 'leida': dia}
-    for n in ('Registro', 'Informes'):
+    for n in ('Registro', 'Informes', 'Libros'):
+        if n not in tabs:
+            cola['total'] += filas[n]
+            continue
         iw = col(tabs[n][0], 'Estado web')
         cola['total'] += sum(any(c.strip() for c in f) and not norm(celda(f, iw)).startswith(('descartado', 'duplicado')) for f in tabs[n][1:])
     cambios.append((RAIZ / 'datos' / 'cola.json', cola))
@@ -184,9 +212,14 @@ def aplicar(tabs, dia):
     e = {**E, 'encuestas': fichas(A, 'encuesta', 'id', E['encuestas']), 'archivos': fichas(A, 'archivo', 'id', E['archivos'])}
     b = {**B, 'obras': fichas(A, 'obra', 'clave', B['obras'])}
     cambios += [(BASE / f'{n}.json', y) for n, x, y in (('encuestas', E, e), ('biblioteca', B, b)) if x != y]
+    K = leer(BASE / 'colecciones.json')
+    k2 = rechazados(tabs, K)
+    if k2 != K:
+        cambios.append((BASE / 'colecciones.json', k2))
+        avisos.append(f'salen del catálogo de libros {len(K["obras"]) - len(k2["obras"])} libros y {len(K["colecciones"]) - len(k2["colecciones"])} colecciones que la dirección ha rechazado')
     val = sum(ok for t in A.values() for ok, *_ in t.values())
     n = {k: max(len(v) - 1, 0) for k, v in publico.items()}
-    return cambios, f'De la hoja salen {n["Registro"]} artículos, {n["Informes"]} informes, {n["Contradicciones"]} contradicciones, {n["Matriz"]} filas de la matriz y {n["Calendario"]} del calendario. Aprobado en {WEB}: {val}. En cola, {cola["total"]} fichas.', avisos
+    return cambios, f'De la hoja salen {n["Registro"]} artículos, {n["Informes"]} informes, {n["Libros"]} libros, {n["Fuentes_libros"]} colecciones, {n["Contradicciones"]} contradicciones, {n["Matriz"]} filas de la matriz y {n["Calendario"]} del calendario. Aprobado en {WEB}: {val}. En cola, {cola["total"]} fichas.', avisos
 
 
 def main():

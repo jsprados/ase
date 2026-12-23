@@ -941,7 +941,7 @@
     "9781526189516"
    ],
    "acceso": "closed",
-   "idioma": "it",
+   "idioma": "en",
    "ords": [
     6
    ]
@@ -1161,7 +1161,7 @@
    ],
    "ol": "/works/OL21659515W",
    "acceso": "closed",
-   "idioma": "it",
+   "idioma": "en",
    "ords": [
     3,
     8
@@ -4345,7 +4345,8 @@
     "0385550979"
    ],
    "ol": "/works/OL45940828W",
-   "ords": []
+   "ords": [],
+   "idioma": "en"
   },
   {
    "clave": "2a526d7f3bb7",
@@ -4441,7 +4442,7 @@
    "acceso": "hybrid",
    "licencia": "cc-by-nc-nd",
    "url_abierta": "https://doi.org/10.1201/9781032695266",
-   "idioma": "it",
+   "idioma": "en",
    "ords": [
     5,
     8,

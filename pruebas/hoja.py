@@ -74,6 +74,20 @@ es('calendario', [f[0] for f in P['Calendario'][1:]], ['r'])
 es('fuentes sin propuestas', [f[0] for f in P['Fuentes'][1:]], ['f'])
 es('instituciones sin notas internas', P['Fuentes_informes'], [['Institución', 'Escala', 'Clase'], ['i', 'UE', '']])
 
+# 1 bis. Las dos pestañas de libros
+LIB = ['Fecha de detección', 'Fecha de publicación', 'Clase', 'Título exacto', 'Autoría o edición', 'Editorial', 'Colección', 'Referencia APA 7', 'DOI', 'ISBN-13', 'URL', 'De qué trata', 'Clave de duplicado', 'Rigor', 'Evidencia', 'Órdenes sociales', 'Escala', 'Tipo de emisor', 'Estatuto epistémico', 'Idioma y acceso', 'Relación con el Proyecto', 'Estado web', 'Validación']
+libro = lambda isbn, validacion, web='Pendiente de validar': [''] * 3 + ['Libro ' + isbn] + [''] * 5 + [isbn] + [''] * 11 + [web, validacion]
+L = {'Libros': [LIB, libro('111', ''), libro('222', 'Validado'), libro('333', 'Rechazado'), libro('444', '', 'Descartado: fuera de alcance')],
+     'Fuentes_libros': [['Colección', 'Editorial', 'Estado'], ['Una', 'X', 'Propuesta 2027-01-02'], ['Dos', 'X', 'Activa, me gusta'], ['Tres', 'X', 'Rechazada'], ['Cuatro', 'X', 'Activa 2027-02-03']]}
+T = lee(hoja_de_prueba(**L))
+P = H.contenido(T, DIA, [['Colección', 'Editorial', 'Estado'], ['Dos', 'X', 'Activa 2027-01-20']])
+es('libros validados', [f[9] for f in P['Libros'][1:]], ['222'])
+es('colecciones activas, sin notas y con la fecha en que se vieron', [(f[0], f[2]) for f in P['Fuentes_libros'][1:]], [('Dos', 'Activa 2027-01-20'), ('Cuatro', 'Activa 2027-02-03')])
+K = {'comprobado': DIA, 'colecciones': [{'nombre': n} for n in ('Una', 'Dos', 'Tres')], 'obras': [{'isbn': [i]} for i in ('111', '222', '333', '444')]}
+es('lo rechazado sale del catálogo, y solo eso', H.rechazados(T, K), {'comprobado': DIA, 'colecciones': [{'nombre': 'Una'}, {'nombre': 'Dos'}], 'obras': [{'isbn': ['111']}, {'isbn': ['222']}]})
+es('sin las pestañas no cambia nada', H.rechazados(lee(hoja_de_prueba()), K), K)
+para('un libro con la cabecera cambiada', lambda: lee(hoja_de_prueba(Libros=[LIB[:-1]])))
+
 # 2. Ante la duda, no se publica nada
 para('falta una pestaña', lambda: lee({k: v for k, v in hoja_de_prueba().items() if k != 'Matriz'}))
 para('cabecera cambiada', lambda: lee(hoja_de_prueba(Registro=[REG[:-1], ficha('A', '', '', 17)])))

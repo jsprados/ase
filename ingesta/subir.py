@@ -3,6 +3,7 @@
 
   python3 ingesta/subir.py "Edición del 2026-12-22"              # comprueba la edición, construye, prueba y sube
   python3 ingesta/subir.py "Recogida del 2026-12-22" --rapido    # solo guarda y sube (lo usa GitHub, que construye después)
+  python3 ingesta/subir.py "Libros comprobados" --sin-edicion    # construye, prueba y sube, sin mirar la edición del día (tarea semanal)
 
 Solo confirma ficheros de datos/. Si alguien ha subido algo mientras tanto, une los dos archivos del día sin perder piezas.
 """
@@ -65,6 +66,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('mensaje')
     ap.add_argument('--rapido', action='store_true')
+    ap.add_argument('--sin-edicion', action='store_true')
     ap.add_argument('--dia')
     a = ap.parse_args()
     fuera = [x[3:] for x in git('status', '--porcelain').stdout.split('\n') if x and not x[3:].startswith('datos/')]
@@ -72,7 +74,7 @@ if __name__ == '__main__':
         sys.exit(f'Hay cambios fuera de datos/ y esta orden no los sube: {fuera[:6]}')
     if not a.rapido:
         from comun import hoy
-        for orden in (['ingesta/edicion.py', 'comprobar', a.dia or str(hoy())], ['construir.py'], ['pruebas/comprobar.py']):
+        for orden in ([] if a.sin_edicion else [['ingesta/edicion.py', 'comprobar', a.dia or str(hoy())]]) + [['construir.py'], ['pruebas/comprobar.py']]:
             r = subprocess.run([sys.executable, *orden], cwd=RAIZ, capture_output=True, text=True)
             print(r.stdout.strip()[-1500:])
             if r.returncode:

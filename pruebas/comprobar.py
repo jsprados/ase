@@ -39,7 +39,7 @@ if any(o.get('pub') is False or 'conf' in o for o in b['obras']) or set(b) - {'f
     mal('La biblioteca trae obras o campos sin publicar')
 if any(e.get('pub') is False for e in enc['encuestas'] + enc['archivos']):
     mal('El directorio de encuestas trae fichas sin validar')
-for nombre in ('Registro', 'Informes', 'Contradicciones'):
+for nombre in ('Registro', 'Informes', 'Libros', 'Contradicciones'):
     t = (hoja.get('tabs') or {}).get(nombre) or []
     if t:
         iv = [norm(c) for c in t[0]].index('validacion')
@@ -81,12 +81,27 @@ for s in S['series'] + S['contexto']:
         mal(f'Falta la página de la serie {s["id"]}')
     if not str(s['ahora'].get('url') or s['url']).startswith('https://'):
         mal(f'{s["id"]}: enlace no seguro')
-for n in ('series', 'hoja'):
+for n in ('series', 'libros', 'hoja'):
     prueba = subprocess.run([sys.executable, str(RAIZ / 'pruebas' / f'{n}.py')], capture_output=True, text=True)
     if prueba.returncode:
         mal(f'Pruebas de {n}: ' + (prueba.stdout.strip() or prueba.stderr.strip())[-600:])
 
-# 5. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
+# 5. Colecciones y libros comprobados: con su página, sin datos de contacto y sin nada interno de la hoja de trabajo
+C = leer('datos/colecciones.json')
+if not C['colecciones'] or not C['obras']:
+    mal('El catálogo de colecciones está incompleto')
+if re.search(r'[\w.+-]+@[\w-]+\.\w+|Pendiente de validar|"lector"', json.dumps(C, ensure_ascii=False)):
+    mal('El catálogo de colecciones trae algo que no se publica')
+for c in C['colecciones']:
+    if not (SITE / 'coleccion' / c['id'] / 'index.html').exists():
+        mal(f'Falta la página de la colección {c["id"]}')
+    if not c['vols'] and not c['espera']:
+        mal(f'{c["id"]}: sin ningún volumen')
+    for v in c['vols'] + c['espera']:
+        if not v['u'].startswith('https://') or not v.get('t'):
+            mal(f'{c["id"]}: volumen sin título o sin enlace seguro')
+
+# 6. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
 for f in SITE.rglob('*.html'):
     t = f.read_text(encoding='utf-8')
     for patron in (r'<link[^>]+rel="stylesheet"[^>]+href="https?://', r'<script[^>]+src="https?://', r'<img[^>]+src="https?://', r'<iframe', r'@import\s+url\(\s*["\']?https?://'):
@@ -104,4 +119,4 @@ for f in SITE.rglob('*.html'):
 if fallos:
     print('\n'.join('FALLO ' + x for x in dict.fromkeys(fallos)))
     sys.exit(1)
-print(f'Comprobaciones superadas: {len(I["dias"])} días, {len(ids)} piezas, {len(S["series"])} series, sin contenido interno ni recursos de terceros.')
+print(f'Comprobaciones superadas: {len(I["dias"])} días, {len(ids)} piezas, {len(S["series"])} series, {len(C["colecciones"])} colecciones, sin contenido interno ni recursos de terceros.')

@@ -51,14 +51,14 @@ function anioDecimal(iso) {
 const sinRaya = t => String(t || '').replace(/\s*—\s*(?=[,.;:)])/g, '').replace(/\(\s*—\s*/g, '(').replace(/\s*—\s*/g, ', ');
 function fichasDeLaHoja(tabs) {
   const out = [];
-  [['Registro', 'entrega'], ['Informes', 'fecha de deteccion']].forEach(([pest, det]) => {
-    const t = tabla(tabs[pest]), c = lector(t);
+  [['Registro', 'entrega'], ['Informes', 'fecha de deteccion'], ['Libros', 'fecha de deteccion']].forEach(([pest, det]) => {
+    const t = tabla(tabs[pest]), c = lector(t), libro = pest === 'Libros';
     t.filas.forEach(f => {
-      const apa = c(f, 'referencia apa'), fuente = c(f, 'fuente', 'institucion'), val = norm(c(f, '=validacion')), web = norm(c(f, 'estado web')), tipo = norm(pest === 'Informes' ? c(f, 'tipo de registro') : c(f, '=tipo'));
+      const apa = c(f, 'referencia apa'), fuente = libro ? c(f, 'editorial') : c(f, 'fuente', 'institucion'), val = norm(c(f, '=validacion')), web = norm(c(f, 'estado web')), tipo = norm(pest === 'Informes' ? c(f, 'tipo de registro') : c(f, '=tipo'));
       const estado = web.startsWith('descartado') ? 'descartada' : web.startsWith('duplicado') ? 'duplicada' : val.startsWith('rechazado') ? 'rechazada' : val.startsWith('destacado') ? 'destacada' : val.startsWith('validado') ? 'validada' : web.startsWith('semilla') ? 'semilla' : 'pendiente';
-      const clase = pest === 'Informes' ? 'informe' : tipo.startsWith('preprint') ? 'preprint' : 'artículo', esc = escalaDe(c(f, '=escala')), fecha = fechaNorm(c(f, 'fecha de publicacion')), hall = sinRaya(c(f, 'ideas principales', 'hallazgos')), met = sinRaya(c(f, 'metodologia'));
+      const clase = libro ? 'libro' : pest === 'Informes' ? 'informe' : tipo.startsWith('preprint') ? 'preprint' : 'artículo', esc = escalaDe(c(f, '=escala')), fecha = fechaNorm(c(f, 'fecha de publicacion')), hall = sinRaya(c(f, 'ideas principales', 'hallazgos', 'de que trata')), met = sinRaya(c(f, 'metodologia', 'evidencia'));
       out.push({id: pest + '-' + f._n, origen: 'hoja', pestana: pest, fila: f._n, firma: f.slice(0, 9).map(x => x == null ? '' : String(x)).join('|'), clase, titulo: (c(f, 'titulo') || tituloDesdeApa(apa, fuente) || cortar(apa, 160) || 'Sin título').replace(/\s*\[[^\]]{3,30}\]\.?$/, ''),
-        firmaTxt: sinRaya(fuente.replace(/\s*\(fuera de la lista de fuentes\)\s*$/i, '')), fecha, anio: Number(fecha.slice(0, 4)) || null, ords: (c(f, 'ordenes').match(/\d+/g) || []).map(Number).filter(n => n >= 1 && n <= 12),
+        ...(libro ? {sub: fuente, rotulos: ['De qué trata', 'Evidencia']} : {}), firmaTxt: libro ? c(f, 'autoria') : sinRaya(fuente.replace(/\s*\(fuera de la lista de fuentes\)\s*$/i, '')), fecha, anio: Number(fecha.slice(0, 4)) || null, ords: (c(f, 'ordenes').match(/\d+/g) || []).map(Number).filter(n => n >= 1 && n <= 12),
         esc: esc.id, escDet: esc.det, em: (/^[ABC]/.exec(c(f, 'tipo de emisor')) || [''])[0], est: norm(c(f, 'estatuto')).match(/\b[a-e]\b/g) || [], idioma: c(f, 'idioma'), apa, doi: c(f, 'doi'), url: c(f, '=url'), hallazgos: hall, metodo: met,
         relacion: c(f, 'relacion'), deteccion: c(f, det), estado, publica: estado === 'validada' || estado === 'destacada', activa: !['descartada', 'duplicada', 'rechazada'].includes(estado), marcas: /\[NO VERIFICABLE/i.test(hall + met + c(f, 'idioma'))});
     });
@@ -101,6 +101,7 @@ function obraDeFicha(p) {
   const RE = /([^,&]+?),\s*(\p{Lu}\.(?:[\s-]*\p{Lu}\.)*)(?=\s*(?:,|&|\sy\s|…|$))/gu; let x, usado = 0;
   while ((x = RE.exec(quien))) { ap.push([x[1].replace(/^[\s,&…]+|^\s*y\s+/g, '').trim(), x[2].trim()]); usado += x[0].length; }
   if (usado < quien.length * .6) { ap.length = 0; quien.replace(/\.$/, '').split(/\s*,?\s*&\s*/).filter(Boolean).forEach(n => ap.push([n])); }
+  if (p.clase === 'libro') return {tipo: 'libro', titulo: p.titulo, ap, autores: ap.map(a => a.join(', ')), anio: p.anio || (m ? Number(m[2]) : ''), fuente: '', editorial: p.sub, doi: p.doi, enlace: p.url, idioma: ''};
   const cola = m ? m[3].slice(Math.max(0, m[3].indexOf(p.firmaTxt)) + p.firmaTxt.length) : '', v = /^,\s*(\d+)?\s*(?:\((\d[^)]*)\))?(?:,\s*([^.[]+?))?\.(?:\s|$)/.exec(cola) || [], doi = (/10\.\d{4,9}\/[^\s;\]]+/.exec(p.doi || '') || /10\.\d{4,9}\/[^\s;\]]+/.exec(apa) || [''])[0].replace(/[.,]+$/, ''), art = p.clase === 'artículo';
   return {tipo: p.clase, titulo: p.titulo, ap, autores: ap.map(a => a.join(', ')), anio: p.anio || (m ? Number(m[2]) : ''), fuente: p.clase === 'informe' ? '' : p.firmaTxt, volumen: art ? v[1] || '' : '', numero: art ? v[2] || '' : '', paginas: art ? (v[3] || '').replace(/^Artículo\s+/i, '').trim() : '', editorial: p.clase === 'informe' ? p.firmaTxt : '', doi, enlace: p.url, idioma: ({ingles: 'en', espanol: 'es', frances: 'fr', aleman: 'de', portugues: 'pt', catalan: 'ca', italiano: 'it'})[(/^[a-z]+/.exec(norm(p.idioma)) || [''])[0]] || (/^(es|en|fr|de|pt|ca|it)\b/.exec(norm(p.idioma)) || [''])[0]};
 }
@@ -125,7 +126,15 @@ function construirCorpus() {
   const enc = D.encuestas.encuestas.map(e => ({id: 'enc-' + e.id, origen: 'encuestas', clase: 'encuesta', titulo: e.n, firmaTxt: e.prod, sub: e.muestra, fecha: fechaNorm(e.campo) || String(e.anio), anio: e.anio, ords: e.ords || [], esc: e.esc, em: e.em, est: e.est || [], publica: e.pub !== false, activa: true, nueva: !!e.nueva, url: e.url, enc: e}));
   ASE.corpus = obras.concat(fichas, enc);
   ASE.corpus.forEach(p => { p.t = anioDecimal(p.fecha) || (p.anio ? p.anio + .5 : null); if (p.t > ASE.ahora) p.t = ASE.ahora; p.busca = norm([p.titulo, p.firmaTxt, p.sub, p.hallazgos, p.doi, p.anio].join(' ')); });
-  ASE.porId = Object.fromEntries(ASE.corpus.map(p => [p.id, p]));
+  ASE.libros = (D.colecciones ? D.colecciones.obras : []).map(libroComprobado); // aparte del fondo de la dirección: están sin validar
+  ASE.porId = Object.fromEntries(ASE.corpus.concat(ASE.libros).map(p => [p.id, p]));
+}
+/* Un libro de la primera tanda comprobada, con el formato común. */
+function libroComprobado(o) {
+  const nom = l => (l || []).map(a => [a[1], a[0]].filter(Boolean).join(' ')), obra = {tipo: 'libro', titulo: o.titulo, ap: o.autores || [], ap_ed: o.editores || [], autores: nom(o.autores), editores: nom(o.editores), anio: o.anio, editorial: o.editorial, doi: o.doi, isbn: o.isbn, idioma: o.idioma, enlace: o.url, acceso: o.abierto ? 'gold' : o.abierto === false ? 'closed' : ''};
+  const p = {id: 'libro-' + o.id, origen: 'libros', clase: 'libro', titulo: o.titulo, firmaTxt: firmar(obra), sub: o.editorial + (o.coleccion ? ', ' + o.coleccion : ''), fecha: o.fecha, anio: o.anio, ords: o.ambitos, esc: o.escala, em: o.emisor, est: o.estatuto, idioma: o.idioma, abierta: !!o.abierto, publica: true, activa: true, url: o.url, obra, libro: o, rotulos: ['De qué trata', 'Garantías'], hallazgos: o.trata, metodo: mayus(o.garantia) + (o.rigor === 'R2' && !/declar/.test(o.garantia) ? ', sin declaración expresa de revisión para este libro.' : '.'),
+    accion: () => h('p', {class: 'nota'}, h('b', {text: 'Dónde consta. '}), (o.registros || []).map((x, i) => [i ? ', ' : '', h('a', {href: x[1], rel: 'noopener', text: x[0]})]), o.garantia_url ? [o.registros && o.registros.length ? '. ' : '', h('a', {href: o.garantia_url, rel: 'noopener', text: 'Dónde se declara la revisión'})] : null, '. ' + (o.validada ? 'Validado por la dirección.' : 'La dirección no lo ha revisado.'))};
+  p.busca = norm([p.titulo, p.firmaTxt, p.sub, o.trata, o.doi, o.isbn.join(' '), p.anio].join(' ')); return p;
 }
 /* En la vista pública solo entra lo publicable: obras con «pub» y fichas validadas por la dirección. */
 const visibles = () => ASE.corpus.filter(p => p.activa && (ASE.vista !== 'publica' || p.publica));
@@ -148,8 +157,9 @@ function abrirPieza(p) {
   cuerpo.push(h('div', {class: 'ficha-alto'}, portadaDe(p), h('div', null, h('p', {class: 'ficha-quien', text: p.firmaTxt}), h('p', {class: 'nota', text: [CLASE_N[p.clase], p.sub, p.fecha ? fechaLarga(p.fecha) : p.anio].filter(Boolean).join('. ')}), h('p', {class: 'chips', style: 'margin-top:10px'}, pildoras(p)),
     h('p', {class: 'chips', style: 'margin-top:12px'}, enlaceSeguro(p.url) ? h('a', {class: 'boton boton--lleno', href: p.url, rel: 'noopener', text: 'Abrir la fuente'}) : null, p.origen !== 'encuestas' ? botonEstante(p) : null))));
   if (p.em === 'C') cuerpo.push(h('p', {class: 'critica'}, h('b', {text: 'Emisor tipo C. '}), 'Consultora, laboratorio o fundación corporativa: conviene separar el dato de cómo lo presenta quien lo publica.'));
-  if (p.hallazgos) cuerpo.push(h('div', null, h('h4', {text: p.pestana === 'Registro' ? 'Ideas principales' : 'Hallazgos'}), h('p', {class: 'prosa', text: p.hallazgos})));
-  if (p.metodo) cuerpo.push(h('div', null, h('h4', {text: 'Metodología y límites'}), h('p', {class: 'prosa', text: p.metodo})));
+  const rot = p.rotulos || [p.pestana === 'Registro' ? 'Ideas principales' : 'Hallazgos', 'Metodología y límites'];
+  if (p.hallazgos) cuerpo.push(h('div', null, h('h4', {text: rot[0]}), h('p', {class: 'prosa', text: p.hallazgos})));
+  if (p.metodo) cuerpo.push(h('div', null, h('h4', {text: rot[1]}), h('p', {class: 'prosa', text: p.metodo})));
   if (p.resena) cuerpo.push(h('div', null, h('h4', {text: 'Reseña'}), h('p', {class: 'prosa', text: p.resena.resena}), h('p', {class: 'nota', style: 'margin-top:6px'}, 'Redactada con IA, ' + (p.resena.revisada ? 'validada por la dirección. ' : 'sin revisar por la dirección. '), h('a', {href: '#resena-' + p.crudo.id, text: 'Abrir su página'}))));
   if (p.motivo) cuerpo.push(h('p', {class: 'nota'}, h('b', {text: 'Por qué está aquí. '}), p.motivo + ' Entró el ' + fechaLarga(p.dia) + '.'));
   if (o && o.nota) cuerpo.push(h('p', {class: 'nota', text: o.nota}));

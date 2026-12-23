@@ -15,9 +15,11 @@ import re
 import time
 import traceback
 
+import catalogos
 import clasificar as K
+import colecciones
 import series
-from comun import (APARTADOS, ARCHIVO, CACHE, RAIZ, ahora_iso, clave_de, consulta, dias, guardar, hoy, huella, leer, limpiar,
+from comun import (APARTADOS, ARCHIVO, CACHE, RAIZ, ahora_iso, clave_de, consulta, dias, guardar, hoy, huella, isbn13, leer, limpiar,
                    pedir, pedir_json, persona, ruta_dia, titulo_clave)
 from lectores import EDIT, LECTORES
 
@@ -43,12 +45,19 @@ CAMPOS_SOCIALES = {'Social Sciences', 'Arts and Humanities', 'Economics, Econome
 
 # ---------- lo ya archivado ----------
 def conocidas():
-    claves, titulos = set(), set()
+    """Claves y títulos de lo archivado, e ISBN de los libros que ya están en el archivo, en la biblioteca o entre los comprobados."""
+    claves, titulos, isbn = set(), set(), set()
     for f in ARCHIVO.glob('*/*.json'):
         for p in leer(f)['piezas']:
             claves.add(p['clave'])
             titulos.add(titulo_clave(p['titulo']))
-    return claves, titulos
+            isbn.add(isbn13(p.get('isbn')))
+    for o in leer(RAIZ / 'datos' / 'base' / 'biblioteca.json', {'obras': []})['obras'] + colecciones.CATALOGO['obras']:
+        if o.get('tipo', 'libro') == 'libro':
+            isbn |= {isbn13(x) for x in o.get('isbn') or []}
+            claves |= {o['doi'].lower()} if o.get('doi') else set()
+            titulos.add(titulo_clave(o['titulo'] + ' ' + (o.get('subtitulo') or '')))
+    return claves, titulos, isbn - {''}
 
 
 # ---------- enriquecimiento con OpenAlex ----------
@@ -125,13 +134,13 @@ ESTATUTOS = [('b', r'\bsurvey(?:ed|s)?\b|\bquestionnaire|\brespondents\b|\bencue
 def valorar(p, rev):
     t, r = p['titulo'], p.get('resumen') or ''
     p['ia'] = [K.cuenta_ia(t), K.cuenta_ia(r)]
-    p['peso'] = p.get('ambitos') and [(n, 5) for n in p['ambitos']] or K.ambitos(t, r, p.get('claves') or '', p['apartado'] in ('informes', 'encuestas', 'datos')) or {'normas': [(12, 2)], 'datos': [(11, 2)], 'encuestas': [(11, 2)] if p.get('fija') else []}.get(p['apartado'], [])
+    p['peso'] = p.get('ambitos') and [(n, 5) for n in p['ambitos']] or K.ambitos(t, r, p.get('claves') or '', p['apartado'] in ('informes', 'encuestas', 'datos'), p['apartado'] == 'libros' and p.get('idioma') != 'en' and K.lengua(t) != 'en') or {'normas': [(12, 2)], 'datos': [(11, 2)], 'encuestas': [(11, 2)] if p.get('fija') else []}.get(p['apartado'], [])
     if p['apartado'] == 'libros' and COMO_INFORME.search(p.get('editorial') or ''):
         p['apartado'] = 'informes'
     if p['apartado'] == 'informes' and p.get('via') in ('Crossref, informes y OCDE', 'Crossref, libros'):
         ent = f"{p.get('fuente')} {p.get('editorial')}"
         p['emisor'] = 'A' if EMISOR_A.search(ent) else 'C' if EMISOR_C.search(ent) else 'B' if re.search(r'universi|institut|centre|center|foundation|fundaci|society|academy|association|college|cesifo|\brand\b|ithaka|sipri|observatoire', ent, re.I) else None
-    p['idioma'] = 'es' if p.get('fuente') == 'BOE' else K.lengua(t + ' ' + r[:600]) or p.get('idioma') or ({'espana': 'es', 'latam': 'es'}.get(p.get('escala')) or 'en')
+    p['idioma'] = 'es' if p.get('fuente') == 'BOE' else K.lengua(t + ' ' + r[:600], p.get('idioma')) or p.get('idioma') or ({'espana': 'es', 'latam': 'es'}.get(p.get('escala')) or 'en')
     if not p.get('escala') and p['apartado'] != 'normas':
         p['escala'], det = K.escala(t, r)
         p['detalle'] = p.get('detalle') or det
@@ -172,8 +181,10 @@ def cribar(p):
         return 'paratexto'
     if p['idioma'] not in K.ADMITIDAS:
         return 'lengua'
-    f, tope = p.get('fecha') or '', dt.date.fromisoformat(p.get('creado') or str(hoy())) - dt.timedelta(150)
-    if (len(f) >= 7 and f[:7] < str(tope)[:7]) or (len(f) == 4 and f < str(tope)[:4]):
+    # cinco meses de margen; un año para los libros, que tardan más en llegar a los catálogos, salvo si solo consta el año
+    f, alta = p.get('fecha') or '', dt.date.fromisoformat(p.get('creado') or str(hoy()))
+    tope = str(alta - dt.timedelta(365 if a == 'libros' and len(f) >= 7 else 150))
+    if (len(f) >= 7 and f[:7] < tope[:7]) or (len(f) == 4 and f < tope[:4]):
         return 'publicada hace meses'
     if a == 'encuestas' and SUPLEMENTO.search(p['titulo']):
         return 'material suplementario'
@@ -184,11 +195,17 @@ def cribar(p):
             return 'sin resumen'
         if p['ia'][1] < 1 or p['ia'][0] + p['ia'][1] < 2:
             return 'la IA no es central'
+    elif a == 'libros' and p.get('coleccion'):
+        return '' if p['ia'][0] or p['ia'][1] > 1 else 'la IA no es central'  # la colección ya pasó su propio examen
     elif a == 'libros':
-        if not (p['ia'][0] and (p['peso'] or r)):
+        social = p['idioma'] != 'en' and K.SOCIAL.search(p['titulo'] + ' ' + (p.get('claves') or ''))
+        if not (p['ia'][0] and (p['peso'] or r or social)):
             return 'la IA no es central'
-        if p['idioma'] == 'en' and not EDIT.search(p.get('editorial') or ''):
+        # UNEbook y SciELO Livros solo tienen editoriales universitarias; las bibliotecas nacionales lo tienen todo
+        if (p['idioma'] == 'en' or p.get('catalogo') not in (None, 'UNEbook', 'SciELO Livros')) and not EDIT.search(p.get('editorial') or ''):
             return 'editorial fuera de la lista'
+        if social:
+            return '' if p['puntos'] >= UMBRAL[a] else 'puntuación baja'
     elif p['ia'][0] < 1 and p['ia'][1] < 3:
         return 'la IA no es central'
     if not p['peso'] and a not in ('normas', 'datos'):
@@ -207,15 +224,15 @@ def publicable(p):
          'fuente': p.get('fuente') or p.get('editorial') or '', 'editorial': p.get('editorial') if p.get('editorial') != p.get('fuente') and p['apartado'] in ('libros', 'normas') else None, 'fecha': p.get('fecha') or '', 'url': p['url'], 'doi': p.get('doi') or None, 'isbn': p.get('isbn') or None,
          'vol': p.get('vol'), 'num': p.get('num'), 'pag': p.get('pag'), 'idioma': p['idioma'], 'ambitos': [n for n, _ in p['peso']], 'escala': p.get('escala') or None, 'detalle': p.get('detalle') or None,
          'emisor': p.get('emisor') or ('B' if p['apartado'] in ('articulos', 'preprints') else None), 'estatuto': p.get('estatuto') or None, 'abierto': True if p.get('abierto') else None, 'ia': p['ia'], 'lista': True if p.get('lista') else None,
-         'solo_titulo': True if p['apartado'] == 'libros' and len(p.get('resumen') or '') < 120 else None, 'muestra': p.get('muestra'), 'preguntas': p.get('preguntas'), 'microdatos': p.get('microdatos'), 'tablas': p.get('tablas'), 'serie': p.get('serie'), 'puntos': p['puntos']}
+         'solo_titulo': True if p['apartado'] == 'libros' and len(p.get('resumen') or '') < 120 else None, 'muestra': p.get('muestra'), 'preguntas': p.get('preguntas'), 'microdatos': p.get('microdatos'), 'tablas': p.get('tablas'), 'serie': p.get('serie'), 'coleccion': p.get('coleccion'), 'catalogo': p.get('catalogo'), 'puntos': p['puntos']}
     return {k: v for k, v in x.items() if v not in (None, '', [])}
 
 
 def recoger(d1, d2, retro=False, solo=None, apartados=None):
     t0 = time.time()
     fuentes, brutas = {}, []
-    # las series solo saben cómo están hoy: no entran en la carga de días pasados ni en una recogida parcial por apartados
-    lectores = LECTORES + ([] if retro or apartados else series.LECTORES)
+    # las series, las colecciones y los catálogos solo saben cómo están hoy: no entran en la carga de días pasados ni en una recogida parcial por apartados
+    lectores = LECTORES + ([] if retro or apartados else series.LECTORES + colecciones.lectores() + catalogos.lectores())
     # un aviso fijo lleva su propia clave y puede repetir título: no se le aplica el control de títulos iguales
     tclave = lambda p: '' if p.get('fija') and p.get('claveurl') else titulo_clave(p['titulo'])
 
@@ -247,20 +264,20 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
             brutas += [p for p in r if not apartados or p['apartado'] in apartados]
     print(f'{len(brutas)} piezas en bruto de {len(fuentes)} fuentes en {time.time() - t0:.0f} s')
 
-    vistas, titulos = conocidas()
+    vistas, titulos, isbns = conocidas()
     motivos, unicas = collections.Counter(), {}
     for p in brutas:
         p['clave'] = p.get('claveurl') or clave_de(p)
         if not p['clave'] or not p.get('titulo'):
             continue
-        tk = tclave(p)
-        if p['clave'] in vistas or (len(tk) > 24 and tk in titulos):
+        tk, isbn = tclave(p), isbn13(p.get('isbn')) if p['apartado'] == 'libros' else ''
+        if p['clave'] in vistas or (len(tk) > 24 and tk in titulos) or isbn in isbns:
             motivos['ya archivada'] += 1
             continue
-        k = next((q for q in (p['clave'], 't:' + tk if len(tk) > 24 else '') if q in unicas), None)
+        k = next((q for q in (p['clave'], 't:' + tk if len(tk) > 24 else '', 'isbn:' + isbn if isbn else '') if q in unicas), None)
         if k:
             q = unicas[k]  # la misma pieza por dos vías: se completa la primera
-            for c in ('resumen', 'idioma', 'issn', 'vol', 'num', 'pag', 'doi', 'autores', 'escala', 'detalle'):
+            for c in ('resumen', 'idioma', 'issn', 'isbn', 'vol', 'num', 'pag', 'doi', 'autores', 'escala', 'detalle', 'coleccion', 'claves'):
                 if p.get(c) and (not q.get(c) or (c == 'resumen' and len(p[c]) > len(q[c]))):
                     q[c] = p[c]
             for c in ('lista', 'doaj', 'abierto'):
@@ -269,6 +286,8 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
         unicas[p['clave']] = p
         if len(tk) > 24:
             unicas['t:' + tk] = p
+        if isbn:
+            unicas['isbn:' + isbn] = p
     piezas = list({id(p): p for p in unicas.values()}.values())
     # primer filtro barato: algo de IA en el título o en el resumen, salvo lo que viene de la lista
     piezas = [p for p in piezas if p.get('fija') or p.get('lista') or K.cuenta_ia(p['titulo'] + ' ' + (p.get('resumen') or ''))]
@@ -313,7 +332,8 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
                 dentro.sort(key=lambda p: (p['idioma'] == 'en', -p['puntos']))
                 motivos['por encima del tope diario'] += len(l) - len(dentro)
                 l = dentro
-            fijas, l = [p for p in l if p.get('serie')], [p for p in l if not p.get('serie')]  # lo de una serie entra siempre
+            propia = lambda p: p.get('serie') or p.get('coleccion')  # lo de una serie o una colección vigilada entra siempre
+            fijas, l = [p for p in l if propia(p)], [p for p in l if not propia(p)]
             hueco = max(0, TOPE[a] - cuenta[a])
             motivos['por encima del tope diario'] += max(0, len(l) - hueco)
             nuevas += fijas + l[:hueco]
@@ -330,6 +350,7 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
         total += len(nuevas)
         print(dia, len(nuevas), 'nuevas:', dict(collections.Counter(p['apartado'] for p in nuevas)))
 
+    parcial = {**series.PARCIAL, **colecciones.PARCIAL, **catalogos.PARCIAL}
     ruta = RAIZ / 'datos' / 'estado' / 'fuentes.json'
     est = leer(ruta, {})
     if not retro:
@@ -344,20 +365,22 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
                 e.pop('parcial', None)
                 e['fallos'] = 0
                 e['ultima_lectura'] = ahora_iso()
-                if series.PARCIAL.get(n):
-                    e['parcial'] = series.PARCIAL[n]
+                if parcial.get(n):
+                    e['parcial'] = parcial[n]
             if f['nuevas']:
                 e['ultima_novedad'] = str(d2)
             e['aportadas'] = e.get('aportadas', 0) + f['nuevas']
         guardar(ruta, est)
-        series.guardar_estado()
+        for m in (series, colecciones, catalogos):
+            m.guardar_estado()
+        catalogos.anotar_dudas(colecciones.DUDAS + catalogos.DUDAS)
     guardar(CACHE / f'cribado-{d2}.json', [{k: p.get(k) for k in ('apartado', 'motivo', 'puntos', 'titulo', 'fuente', 'idioma', 'ia', 'peso', 'via', 'url')} for p in sorted(piezas, key=lambda p: -p['puntos'])])
     print('Cribado:', dict(motivos.most_common()))
     fallos = {n: f['error'] for n, f in fuentes.items() if f.get('error')}
     if fallos:
         print('Sin respuesta:', fallos)
-    if series.PARCIAL:
-        print('Lectura incompleta:', series.PARCIAL)
+    if parcial:
+        print('Lectura incompleta:', parcial)
     print(f'{total} piezas archivadas en {time.time() - t0:.0f} s')
     return total
 

@@ -9,12 +9,12 @@ I = re.I
 
 # ---------- 1. ¿La IA es el objeto central? ----------
 IA_LARGO = re.compile(
-    r"artificial intelligence|intelig[eê]ncias? artificia\w+|inteligencias? artificial\w*|intelligences? artificielles?|k[uü]nstliche[rnsm]? intelligenz|intelligenza artificiale|intel·lig[eè]ncia artificial|intelixencia artificial|adimen artifizial"
+    r"artificial intelligence|intelig[eê]ncias? artificia\w+|inteligencias? artificial\w*|intelligences? artificielles?|k[uü]nstliche[rnsm]? intelligenz|intelligenz[ae] artificial[ei]|inte(?:l[·.]?l|ŀl)ig[eè]nci(?:a|es) artificials?|intelixencia artificial|adimen artifizial"
     r"|\bgenerative (?:ai|models?|tools?)\b|\bgenai\b|gen ai\b|\bchat-?gpts?\b|\bchatbots?\b|conversational agents?|\bai (?:act|agents?|companions?|systems?|tools?)\b"
     r"|\bsuper[- ]?intelligen(?:ce|t)\b|\bsuperinteligencias?\b|\bsuperinteligências?\b"  # desde octubre de 2026, el Gobierno de Estados Unidos llama así a la IA
     r"|(?:large )?language models?|modelos? de (?:lenguaje|linguagem)|mod[eè]les? de langage|sprachmodell\w*"
     r"|machine learning|aprendizaje autom[aá]tico|aprendizado de m[aá]quina|apprentissage automatique|maschinelle[sn]? lernen"
-    r"|algorithm(?:s|ic|ically|es|ique|iques|ization)?\b|algoritm\w+|algor[ií]tm\w+|algorithmisch\w*"
+    r"|algorithm(?:s|us|en|ic|ically|es|ique|iques|ization)?\b|algorism\w+|algoritm\w+|algor[ií]tm\w+|algorithmisch\w*"
     r"|automated decision|decisi(?:ones|ón) automatizad\w+|decis(?:ões|ão) automatizad\w+|d[eé]cisions? automatis[eé]\w+|automated (?:hiring|scoring|facial|content)"
     r"|facial recognition|reconocimiento facial|reconhecimento facial|reconnaissance faciale|predictive policing|deep-?fakes?|ultrafals\w+|synthetic media|recommend(?:er|ation) (?:systems?|algorithms?)|sistemas? de recomendaci[oó]n", I)
 IA_SIGLAS = re.compile(r"\b(?:AI|IA|KI|LLMs?|MLLMs?|AGI|GPT-?\d*)\b(?!-?\d)")
@@ -54,17 +54,36 @@ A = {
         r"|gobernanza|regulaci[oó]n|\bregulatori\w+|\bregular\b|reglamento\b|legislaci[oó]n|\bley(?:es)?\b|geopol[ií]tic\w+|soberan[ií]a|rendici[oó]n de cuentas|transparencia|marco (?:normativo|[eé]tico|legal)|[eé]tica de la|principios [eé]ticos|governan[cç]a|regulamenta[cç][aã]o|regula[cç][aã]o|soberania|\blei\b|gouvernance|r[eé]gulation|r[eé]glement\w*|souverainet[eé]|\bloi\b|\bregulierung\w*|\bki-verordnung|gesetz\w*|geopolitik|souver[aä]nit[aä]t|regolament\w+|governance|sovranit[aà]|governan[cç]a|regulaci[oó]",
 }
 AMBITOS = {n: re.compile(p, I) for n, p in A.items()}
+# En el título de un libro que no está en inglés cuentan además palabras que en un resumen serían ambiguas («este trabajo», «ce travail», «diese Arbeit»)
+TITULO = {n: re.compile(p, I) for n, p in {
+    1: r"\btrabajo\b|\btrabalho\b|\btravail\b|\blavoro\b|\barbeit\w*|\btreball\b|\bberuf\w*|\bprofes(?:i[oó]n|s[aã]o)\w*|\bprofession\w*",
+    2: r"\bpoder\b|\bpouvoirs?\b|\bpotere\b|\bmacht\b|ungerecht\w*|\bcapital\b|\bkapitalis\w+|\bexplota\w+",
+    3: r"\bpol[ií]tic[aeo]s?\b|\bpolitik\b|\bpolitiques?\b|\bmedien\b|\b[oö]ffentlichkeit\w*|\binformazione\b|\bpropagand\w*|\bwahl(?:en|kampf)\b|\bfaschis\w+|\bfascis\w+",
+    4: r"\bderechos?\b|\bdireitos?\b|\bdroits?\b|\bdret(?:s)?\b|\bjuges?\b|\brichter\w*|gerechtigkeit\w*|\bjustice\b|\bgiustizi\w+|\bresponsabil\w+|\bhaftung\w*|\bstrafrecht\w*|\bjuristi\w+|\bregulierung\w*",
+    5: r"\beducazion\w+|\bdidattic\w+|\buniversit\w+|\bschul\w*|\bschulen\b|\b(?:hochschul)?lehre\b|\bforsch\w*|\bwissenschaft\w*|\brecerca\b|\bricerca\b|\brecherche\b|\bp[aä]dagog\w*|\bp[eé]dagog\w*",
+    6: r"\bmedi[zc]in\w*|\bm[eé]decine\b|\bsalut\b|\bsanit\w+|\bcura\b|\bpsicolog\w+|\bpsycholog\w+|\bpsichiatr\w+|\bpsychotherap\w+",
+    7: r"\bfeministi\w+|\bminori\b|\binfanzia\b|\bni[nñ]ez\b|\bkindheit\b|\bjugend\b|\balter(?:n|sbilder)?\b|\bvieill\w+|\bbehinderung\w*|\bteilhabe\w*|\bdisabilit\w+|\bqueere?\b",
+    8: r"\bambiental\w*|\bambiente\b|\bumwelt\w*|\b[oö]kologi\w*|\b[eé]cologi\w+|\benvironnement\w*|\banthropoz[aä]n\w*|\bantropocen\w*|\banthropoc[eè]ne\b|\bclima\b|\bclimat\b",
+    9: r"\barte?s?\b|\bkunst\b|\bk[uü]nste\b|\bcultur\w*|\bkultur\w*|\blitera\w+|\bcin[eé]ma\b|\bmusi[kq]\w*|\best[eé]tic\w+|\b[aä]stheti\w+|\besth[eé]ti\w+",
+    10: r"\bestado\b|\b[eé]tat\b|\bstaat\w*|\bstato\b|\bestat\b|\badministra\w+|\bamministra\w+|\btribut\w+|\bsteuer(?:recht\w*)?\b|\bkommun(?:e|en|al\w*)\b",
+    11: r"\balltag\w*|\bquotidian\w+|\bquotidien\w*|\bcotidian\w+|\bbeziehung\w*|\brelazion\w+|\bamor\b|\bamour\b|\bliebe\b|\bfreundschaft\w*|\bemo[zc]i\w+|\bemotion\w*|\bgef[uü]hl\w*",
+    12: r"\bkrieg\w*|\bguerr\w+|\bmilit\w+|\bethi(?:k|sch\w*)\b|\b[eé]tic[aeo]s?\b|\b[eé]thiques?\b|\bgobern\w+|\bgoverna\w+|\bgouvern\w+|\bregola\w+|\br[eé]gul\w+",
+}.items()}
+# Un libro que habla de la sociedad en general, sin ninguno de los doce ámbitos a la vista, entra sin ámbito y lo dice
+SOCIAL = re.compile(r"\bsociolog\w+|\bsoci(?:edad|edade|edades|[eé]t[eé]s?|et[aà]|etat)\b|\bsocia(?:l|les|is|le|li|ux)\b|soziolog\w+|gesellschaft\w*|\bsozial\w*|\bhumanit\w+|\buman[aeoi]\b|\bhuman[ao]s?\b|\bhumains?\b|menschsein|\bmenschlich\w*|menschheit|\bfilos[oó]f\w+|philosoph\w+|antropolog\w+|anthropolog\w+", I)
 # Solo para informes, encuestas y datos: la adopción por empresas cuenta como economía política
 ECONOMIA = re.compile(r"\beconom(?:y|ies|ic|ics|ía|ico|ica)\b|\bproductivi(?:ty|dad|dade)\b|\bfirms?\b|\bbusiness(?:es)?\b|\benterprises?\b|\bempresas?\b|\bstart-?ups?\b|\binvestment\b|\bentreprises?\b", I)
 # «Law», «education» o «health» solos dicen poco: pesan menos que las palabras propias de cada ámbito
 TECNICO = re.compile(r"deep learning[- ]based|neural networks?|convolutional|transformer[- ]based|segmentation|federated learning|reinforcement learning|benchmark(?:s|ing)?\b|state-of-the-art|classifier|feature extraction|\bIoT\b|edge computing|\bUAVs?\b|wireless|robotic arm|crop|leaf|soil|tumou?r|MRI\b|CT scans?|radiomics|genom|protein|catalyst|battery|concrete|seismic|photovoltaic|smart grid|fault diagnosis|anomaly detection|intrusion detection|object detection|image classification|time series forecasting|prediction model|random forest|XGBoost|redes neuronales|clasificador|predicci[oó]n (?:de|del) (?:precio|demanda|rendimiento)", I)
 
 
-def ambitos(titulo, resumen, clave='', economia=False):
-    """Hasta tres ámbitos, con el peso de cada uno. El título cuenta triple."""
+def ambitos(titulo, resumen, clave='', economia=False, libro=False):
+    """Hasta tres ámbitos, con el peso de cada uno. El título cuenta triple. «libro» añade las palabras de TITULO."""
     r = []
     for n, er in AMBITOS.items():
         t, a = len(er.findall(titulo)), len(er.findall(resumen)) + len(er.findall(clave))
+        if libro and not t:
+            t = len(TITULO[n].findall(titulo))
         p = 3 * min(t, 2) + min(a, 5)
         if p >= 2:
             r.append((n, p))
@@ -107,23 +126,24 @@ def escala(titulo, resumen):
 
 # ---------- 4. ¿En qué lengua? ----------
 LENGUAS = {
-    'es': 'el la los las del al un una que por con para se su sus es son como más este esta entre sobre desde y en de lo',
+    'es': 'el la los las del al un una que por con para se su sus es son como más este esta entre sobre desde y en de lo inteligencia algoritmos',
     'en': 'the of and to in is for on with that by as are this from an at be which these its we our how',
-    'pt': 'o os as do da dos das no na nos nas um uma que por com para se seu sua são como mais este esta entre sobre e em de ao à não pela pelo',
-    'fr': 'le la les des du au aux un une que qui par avec pour se sa son ses est sont comme plus ce cette entre sur et en de dans ne pas',
-    'it': 'il lo la i gli le del della dei delle al alla un una che per con si suo sua è sono come più questo questa tra sul e in di nel nella non',
-    'de': 'der die das den dem des ein eine einer und zu von mit für auf ist sind im als auch wie nicht sich bei durch aus werden zur zum',
-    'ca': "el la els les del dels al als un una que per amb es és són com més aquest aquesta entre sobre i en de l d no pel pels seva seu",
+    'pt': 'o os as do da dos das no na nos nas um uma que por com para se seu sua são como mais este esta entre sobre e em de ao à não pela pelo inteligência algoritmos',
+    'fr': 'le la les des du au aux un une que qui par avec pour se sa son ses est sont comme plus ce cette entre sur et en de dans ne pas l d qu n ou artificielle algorithme algorithmes',
+    'it': 'il lo la i gli le del della dei delle al alla un una che per con si suo sua è sono come più questo questa tra sul e in di nel nella non che senza nell dell all sull dall agli dalla dalle nelle sulla sulle allo dello l d intelligenza artificiale algoritmi',
+    'de': 'der die das den dem des ein eine einer und zu von mit für auf ist sind im als auch wie nicht sich bei durch aus werden zur zum künstliche künstlicher künstlichen algorithmen algorithmus',
+    'ca': "el la els les del dels al als un una que per amb es és són com més aquest aquesta entre sobre i en de l d no pel pels seva seu intel·ligència algorisme algorismes",
 }
 # Lenguas que el observatorio no recoge: se reconocen para no confundirlas con las admitidas
 OTRAS = {'id': 'yang dan dengan untuk dalam pada ini dari di adalah sebagai tidak', 'tr': 've bir bu için ile olarak da de bu çok daha', 'pl': 'w i na z do się jest oraz nie że od przez', 'nl': 'het een van voor met zijn op te dat niet en de is in',
          'ro': 'și în la cu pentru este din care prin sunt mai', 'sv': 'och att det som på för med är av den ett', 'da': 'og at det som på for med er af den et til', 'hu': 'és hogy nem egy ez vagy az', 'cs': 'a je na se že pro jsou nebo z v', 'hr': 'i je u na se da za su od koji', 'fi': 'ja on ei että se ovat', 'vi': 'và của các trong là cho được', 'uz': 'va bilan uchun bu'}
 LENGUAS.update({'x-' + k: v for k, v in OTRAS.items()})
 LENGUAS = {k: set(v.split()) for k, v in LENGUAS.items()}
-PROPIAS = {'es': r'ñ|¿|¡|ción\b|ciones\b|dad\b', 'pt': r'ção\b|ções\b|ã|õ|lh|nh|dade\b', 'fr': r"\b[ldnqs]['’]|œ|é\b|eux\b|ique\b|ê", 'it': r'zione\b|zioni\b|\b[ld]ell|ità\b|gli\b', 'de': r'ß|ä|ö|ü|ung\b|keit\b', 'ca': r"l·l|\bamb\b|ció\b|cions\b|\b[ld]['’]", 'en': r'\bthe\b|tion\b|ing\b'}
+PROPIAS = {'es': r'ñ|¿|¡|ción\b|ciones\b|dad\b', 'pt': r'ção\b|ções\b|ã|õ|lh|nh|dade\b', 'fr': r"\b[ldnqs]['’]|œ|é\b|eux\b|ique\b|ê", 'it': r"zione\b|zioni\b|\b[ld]ell|ità\b|gli\b|\b(?:all|nell|sull|dall|quell)['’]|\b\w{3,}enza\b", 'de': r'ß|ä|ö|ü|ung\b|keit\b', 'ca': r"l·l|\bamb\b|ció\b|cions\b|\b[ld]['’]", 'en': r'\bthe\b|tion\b|ing\b'}
 
 
-def lengua(texto):
+def lengua(texto, declarada=''):
+    """Lengua de un texto. La que declara la fuente solo decide cuando el texto deja dudas: a menudo está mal puesta."""
     t = limpiar(texto).lower()
     if not t:
         return ''
@@ -135,6 +155,8 @@ def lengua(texto):
         return ''
     v = {k: sum(x in s for x in w) / len(w) + (.12 * min(3, len(re.findall(PROPIAS[k], t))) / 3 if k in PROPIAS else 0) for k, s in LENGUAS.items()}
     k = max(v, key=v.get)
+    if declarada in v and v[k] - v[declarada] < .08:
+        k = declarada
     if v[k] < .1:
         return ''  # demasiado breve para saberlo: decide la fuente
     return 'otra' if k.startswith('x-') else k
