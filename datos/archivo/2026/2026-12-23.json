@@ -3,27 +3,6 @@
  "retro": false,
  "pases": [
   {
-   "hora": "2026-12-23T10:01:25+01:00",
-   "nuevas": 14,
-   "cribado": {
-    "ya archivada": 186,
-    "sin resumen": 190,
-    "la IA no es central": 91,
-    "paratexto": 8,
-    "sin dimensión social": 152,
-    "publicada hace meses": 108,
-    "revista": 413,
-    "puntuación baja": 278,
-    "lengua": 23,
-    "editorial fuera de la lista": 26,
-    "por encima del tope diario": 86
-   },
-   "sin_respuesta": [
-    "DOAB",
-    "Real Instituto Elcano"
-   ]
-  },
-  {
    "hora": "2026-12-23T10:11:56+01:00",
    "nuevas": 3,
    "cribado": {},
@@ -118,6 +97,27 @@
     "Encuesta mundial UNESCO-ICOM sobre la IA en los museos (serie)",
     "Fedea"
    ]
+  },
+  {
+   "hora": "2026-12-23T18:37:42+01:00",
+   "nuevas": 5,
+   "cribado": {
+    "ya archivada": 214,
+    "la IA no es central": 237,
+    "paratexto": 18,
+    "sin resumen": 132,
+    "publicada hace meses": 102,
+    "sin dimensión social": 165,
+    "revista": 452,
+    "puntuación baja": 304,
+    "lengua": 22,
+    "editorial fuera de la lista": 30,
+    "por encima del tope diario": 164
+   },
+   "sin_respuesta": [
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Real Instituto Elcano"
+   ]
   }
  ],
  "dato": {
@@ -152,8 +152,10 @@
   }
  },
  "piezas": [
+  {"id":"22fcb512f8","clave":"10.30682/9791254779149","apartado":"libros","titulo":"Intelligenza artificiale e sostenibilità: problema od opportunità?","autores":[["Bellini","Alberto"],["Bartolini","Andrea"]],"fuente":"Bologna University Press","fecha":"2026","url":"https://doi.org/10.30682/9791254779149","doi":"10.30682/9791254779149","isbn":"9791254779149","idioma":"it","ambitos":[8],"ia":[1,3],"puntos":9.5},
   {"id":"78eb86b616","clave":"10.30682/sg362","apartado":"libros","titulo":"Principi costituzionali e Intelligenza artificiale","autores":[["Romano","Stella"]],"fuente":"Bologna University Press","fecha":"2026","url":"https://doi.org/10.30682/sg362","doi":"10.30682/sg362","isbn":"9791254779538","idioma":"it","ambitos":[4],"escala":"ue","estatuto":["e"],"ia":[1,5],"puntos":8.5},
   {"id":"adcd6a5be0","clave":"10.31244/9783818852337","apartado":"libros","titulo":"Künstliche Intelligenz in der Hochschullehre: Best Practice und Konzepte","editores":[["Botzum","Edeltraud"],["Dörr","Madeleine"],["Zimmermann","Germo"],["Karcher","Florian"]],"fuente":"Waxmann Verlag GmbH","fecha":"2026-12","url":"https://doi.org/10.31244/9783818852337","doi":"10.31244/9783818852337","isbn":"9783818802332","idioma":"de","ambitos":[5],"ia":[1,6],"puntos":8.1},
+  {"id":"f7a5b1d0ed","clave":"10.30682/9791258220104","apartado":"libros","titulo":"Human and Artificial Intelligence in Language and Translation: The Role of Humanistic Expertise","autores":[["Zotti","Valeria"]],"fuente":"Bologna University Press","fecha":"2026","url":"https://doi.org/10.30682/9791258220104","doi":"10.30682/9791258220104","isbn":"9791258220098","idioma":"en","ambitos":[5,9],"escala":"ue","estatuto":["d","a"],"ia":[1,11],"puntos":6.5},
   {"id":"62e12b53f5","clave":"10.66170/gjpf7y97","apartado":"libros","titulo":"Estrategias de aprendizaje con inteligencia artificial: responsabilidad, verificación y sistemas inteligentes en educación","editores":[["Aguirre Mejía","Elena Tzetzángary"],["Parada Morado","Lilia"],["Ramírez Aguirre","Dafne Pamela"]],"fuente":"Editorial Ramírez","fecha":"2026-12-22","url":"https://doi.org/10.66170/gjpf7y97","doi":"10.66170/gjpf7y97","isbn":"9789709685961","idioma":"es","ambitos":[5],"ia":[1,2],"puntos":5.5},
   {"id":"c50e584f7b","clave":"10.62688/rpn202610604","apartado":"articulos","titulo":"Réflexions sur l’appréhension (lacunaire) du risque de discrimination par l’AI Act","autores":[["Sereno","Sophie"]],"fuente":"Revue des Plateformes Numériques","fecha":"2026-12-16","url":"https://revue-rpn.fr/article/view/10604","vol":"2","num":"1.2","idioma":"fr","ambitos":[4,12],"escala":"ue","emisor":"B","abierto":true,"ia":[2,8],"lista":true,"revista":"3076-3010","puntos":16.9},
   {"id":"350cd1aede","clave":"10.60923/issn.2421-2695/27521","apartado":"articulos","titulo":"Addestrare l'IA con i dati dei lavoratori: dalla protezione alla distribuzione del valore","autores":[["Peruzzi","Marco"]],"fuente":"Labour & Law Issues","fecha":"2026-12-15","url":"https://doi.org/10.60923/issn.2421-2695/27521","doi":"10.60923/issn.2421-2695/27521","vol":"12","num":"2","pag":"96-124","idioma":"it","ambitos":[1,4],"escala":"ue","emisor":"B","abierto":true,"ia":[1,3],"lista":true,"revista":"2421-2695","puntos":16.0},
@@ -207,6 +209,9 @@
   {"id":"cff7700cc4","clave":"10.2139/ssrn.7816258","apartado":"preprints","titulo":"Other Minds, Other Laws: Conversational AI, Recursive Training, and the Legal Architecture of First Contact","autores":[["Zielinski","Kevin"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7816258","doi":"10.2139/ssrn.7816258","idioma":"en","ambitos":[4],"emisor":"B","abierto":true,"ia":[1,2],"puntos":6.6},
   {"id":"eb39f15886","clave":"10.48550/arxiv.2612.36546","apartado":"preprints","titulo":"Avoidance of appearance-related responses and reduced response diversity in silicon sampling: A comparison of three large language models with Japanese university students","autores":[["Arisawa","Shogo"],["Tanaka","Satoshi"]],"fuente":"arXiv","fecha":"2026-12-22","url":"https://arxiv.org/abs/2612.36546","doi":"10.48550/arxiv.2612.36546","idioma":"en","ambitos":[5,7,11],"escala":"otro","detalle":"Japón","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,5],"puntos":6.5},
   {"id":"eba8766474","clave":"10.48550/arxiv.2612.35786","apartado":"preprints","titulo":"Understanding Interdependent Privacy in LLM Use","autores":[["Zhan","Xiao"],["Kopecka","Hana"],["Sun","Guangzhi"],["Such","Jose"]],"fuente":"arXiv","fecha":"2026-12-21","url":"https://arxiv.org/abs/2612.35786","doi":"10.48550/arxiv.2612.35786","idioma":"en","ambitos":[4],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,5],"puntos":6.5},
+  {"id":"3d851f2831","clave":"10.65864/jopngauv2y","apartado":"informes","titulo":"Raising the Bar: The Impact of Generative AI on Experience Requirements in Job Postings","autores":[["Kang","Hyunjae Jay"],["Kang","TaeYong"],["Kim","Sunham"]],"fuente":"CESifo","fecha":"2026-12-21","url":"https://doi.org/10.65864/jopngauv2y","doi":"10.65864/jopngauv2y","pag":"13266","idioma":"en","ambitos":[1],"escala":"otro","detalle":"Corea del Sur","emisor":"B","ia":[2,5],"puntos":6.5},
+  {"id":"61a7a8ce1c","clave":"10.65864/xn4cpu8an7","apartado":"informes","titulo":"AI and Learning: Teacher AI Adoption and Student Achievement","autores":[["Cruz","Gabriel"],["Sensarma","Satyaki"]],"fuente":"CESifo","fecha":"2026-12-19","url":"https://doi.org/10.65864/xn4cpu8an7","doi":"10.65864/xn4cpu8an7","pag":"13255","idioma":"en","ambitos":[5],"escala":"latam","emisor":"B","estatuto":["a"],"ia":[2,12],"puntos":6.5},
+  {"id":"f501998ecd","clave":"10.65864/uuqyj1oec7","apartado":"informes","titulo":"Productivity Dead-End When Not Everything We Value Can Be Produced: Long-Term Welfare with Scarce Assets and AI Acceleration","autores":[["Hallegatte","Stephane"]],"fuente":"CESifo","fecha":"2026-12-20","url":"https://doi.org/10.65864/uuqyj1oec7","doi":"10.65864/uuqyj1oec7","pag":"13258","idioma":"en","ambitos":[1,2,8],"emisor":"B","estatuto":["a"],"ia":[1,3],"puntos":4.5},
   {"apartado":"encuestas","titulo":"What We Learned About AI in 2026","fuente":"Pew Research Center","fecha":"2026-12-18","url":"https://www.pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026/","idioma":"en","ambitos":[11,8,7],"escala":"eeuu","emisor":"B","estatuto":["b"],"abierto":true,"autores":[["Anderson","Monica"],["Gottfried","Jeffrey"],["McClain","Colleen"]],"clave":"pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026","id":"055d6f9fef","puntos":9,"ia":[1,0],"via":"edición"},
   {"id":"799d824384","clave":"serie:apm-profesion:2026-2026-en-abierto-hasta-2025","apartado":"encuestas","titulo":"La APM presenta el Informe Anual de la Profesión Periodística 2026, con datos sobre IA","fuente":"Asociación de la Prensa de Madrid","fecha":"2026-12-14","url":"https://www.apmadrid.es/comunicado/el-renovado-informe-anual-de-la-profesion-periodistica-2026-alerta-del-deterioro-de-la-confianza-y-la-credibilidad-en-el-periodismo/","idioma":"es","ambitos":[1,3,9],"escala":"espana","emisor":"B","estatuto":["a","b"],"ia":[1,1],"serie":"apm-profesion","puntos":8.1},
   {"id":"281dabed93","clave":"10.57760/sciencedb.01fuh","apartado":"encuestas","titulo":"Questionnaire Dataset on Artificial Intelligence Use Characteristics, Academic Engagement, Academic Stress, Academic Anxiety, Academic Self-Efficacy, and Academic Achievement among College Students","autores":[["Yadong Ding"]],"fuente":"Science Data Bank","fecha":"2026-12-23","url":"https://doi.org/10.57760/sciencedb.01fuh","doi":"10.57760/sciencedb.01fuh","idioma":"en","ambitos":[5,7],"escala":"otro","detalle":"China","emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[1,20],"microdatos":true,"puntos":6.5},

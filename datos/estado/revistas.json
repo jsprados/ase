@@ -13,6 +13,13 @@
   "US",
   0.0
  ],
+ "0001-2092": [
+  "AORN Journal",
+  1,
+  0,
+  "NL",
+  0.1
+ ],
  "0001-2998": [
   "Seminars in Nuclear Medicine",
   1,
@@ -937,6 +944,13 @@
   "TR",
   0.0
  ],
+ "0026-5667": [
+  "Minnesota Review",
+  1,
+  0,
+  "US",
+  1.0
+ ],
  "0026-7902": [
   "Modern Language Journal",
   1,
@@ -950,6 +964,13 @@
   0,
   "GB",
   1.0
+ ],
+ "0027-3171": [
+  "Multivariate Behavioral Research",
+  1,
+  0,
+  "US",
+  0.6
  ],
  "0027-8424": [
   "Proceedings of the National Academy of Sciences",
@@ -1846,6 +1867,13 @@
   0,
   "CO",
   0.1
+ ],
+ "0122-6339": [
+  "Enunciación",
+  0,
+  1,
+  "CO",
+  1.0
  ],
  "0122-9893": [
   "Revista Derecho del Estado",
@@ -3219,6 +3247,13 @@
   "US",
   0.0
  ],
+ "0271-0633": [
+  "New Directions for Teaching and Learning",
+  1,
+  0,
+  "US",
+  1.0
+ ],
  "0271-2075": [
   "Public Administration and Development",
   1,
@@ -3639,6 +3674,13 @@
   "RS",
   0.8
  ],
+ "0353-443X": [
+  "Ekonomika preduzeca",
+  0,
+  1,
+  "RS",
+  1.0
+ ],
  "0354-7132": [
   "Opšta medicina",
   0,
@@ -3926,6 +3968,13 @@
   "DE",
   1.0
  ],
+ "0423-5037": [
+  "Estudios Turísticos",
+  0,
+  0,
+  "ES",
+  1.0
+ ],
  "0424-5512": [
   "Education in the north",
   0,
@@ -4072,6 +4121,13 @@
   0,
   "CL",
   1.0
+ ],
+ "0719-515X": [
+  "Base Diseño e Innovación",
+  0,
+  1,
+  "CL",
+  0.5
  ],
  "0719-6792": [
   "Revista Chilena de Anestesia",
@@ -4738,6 +4794,13 @@
   "US",
   0.0
  ],
+ "0894-8453": [
+  "Journal of Career Development",
+  1,
+  0,
+  "US",
+  1.0
+ ],
  "0894-959X": [
   "American Society for Clinical Laboratory Science",
   1,
@@ -5381,6 +5444,13 @@
   0,
   "GB",
   0.6
+ ],
+ "0951-7367": [
+  "Current Opinion in Psychiatry",
+  1,
+  0,
+  "GB",
+  0.5
  ],
  "0951-8320": [
   "Reliability Engineering & System Safety",
@@ -7818,6 +7888,13 @@
   "",
   0.8
  ],
+ "1135-9250": [
+  "Edutec Revista Electrónica de Tecnología Educativa",
+  1,
+  1,
+  "ES",
+  0.9
+ ],
  "1135-9730": [
   "Quaderns d’Italià",
   0,
@@ -7894,6 +7971,13 @@
   0,
   "FR",
   1.0
+ ],
+ "1166-3413": [
+  "L'Aide-Soignante",
+  0,
+  0,
+  "FR",
+  0.2
  ],
  "1169-8330": [
   "Revue du Rhumatisme",
@@ -8693,6 +8777,13 @@
   "AU",
   0.5
  ],
+ "1329-878X": [
+  "Media International Australia",
+  1,
+  0,
+  "",
+  1.0
+ ],
  "1330-0962": [
   "Biochemia Medica",
   1,
@@ -9364,6 +9455,13 @@
   1,
   "EC",
   1.0
+ ],
+ "1390-6143": [
+  "MASKANA",
+  0,
+  1,
+  "EC",
+  0.9
  ],
  "1390-681X": [
   "CienciAmérica",
@@ -11227,6 +11325,13 @@
   "US",
   0.0
  ],
+ "1473-6578": [
+  "Current Opinion in Psychiatry",
+  1,
+  0,
+  "GB",
+  0.5
+ ],
  "1474-0109": [
   "ReCALL",
   1,
@@ -12466,6 +12571,13 @@
   "US",
   0.4
  ],
+ "1532-7906": [
+  "Multivariate Behavioral Research",
+  1,
+  0,
+  "US",
+  0.6
+ ],
  "1532-7922": [
   "Parenting",
   1,
@@ -12587,6 +12699,13 @@
  ],
  "1536-0725": [
   "Assessment Update",
+  1,
+  0,
+  "US",
+  1.0
+ ],
+ "1536-0768": [
+  "New Directions for Teaching and Learning",
   1,
   0,
   "US",
@@ -13599,6 +13718,13 @@
   0,
   "RU",
   0.0
+ ],
+ "1556-0856": [
+  "Journal of Career Development",
+  1,
+  0,
+  "US",
+  1.0
  ],
  "1556-0864": [
   "Journal of Thoracic Oncology",
@@ -18367,6 +18493,13 @@
   "",
   0.8
  ],
+ "1809-1636": [
+  "Vivências",
+  0,
+  0,
+  "BR",
+  0.8
+ ],
  "1809-3280": [
   "Revista Direito e Liberdade",
   0,
@@ -18961,6 +19094,13 @@
   1,
   "AR",
   1.0
+ ],
+ "1853-2365": [
+  "ARQUISUR Revista",
+  0,
+  1,
+  "AR",
+  0.8
  ],
  "1853-984X": [
   "Temas y Debates",
@@ -19710,6 +19850,13 @@
   0,
   "NL",
   0.0
+ ],
+ "1878-0369": [
+  "AORN Journal",
+  1,
+  0,
+  "NL",
+  0.1
  ],
  "1878-1241": [
   "International Journal of Orthopaedic and Trauma Nursing",
@@ -22406,6 +22553,13 @@
   "BE",
   0.1
  ],
+ "2036-4091": [
+  "European Journal of Pragmatism and American Philosophy",
+  0,
+  1,
+  "IT",
+  1.0
+ ],
  "2036-7392": [
   "Dermatology Reports",
   1,
@@ -23826,6 +23980,13 @@
   0,
   "HK",
   0.0
+ ],
+ "2074-9953": [
+  "Uchenyy Sovet (Academic Council)",
+  0,
+  0,
+  "RU",
+  1.0
  ],
  "2075-0161": [
   "International Journal of Modern Education and Computer Science",
@@ -25472,6 +25633,13 @@
   "US",
   0.5
  ],
+ "2157-4189": [
+  "Minnesota Review",
+  1,
+  0,
+  "US",
+  1.0
+ ],
  "2157-846X": [
   "Nature Biomedical Engineering",
   1,
@@ -26038,6 +26206,13 @@
   0,
   "US",
   0.2
+ ],
+ "2168-6165": [
+  "JAMA Ophthalmology",
+  1,
+  0,
+  "US",
+  0.0
  ],
  "2168-622X": [
   "JAMA Psychiatry",
@@ -27066,6 +27241,13 @@
   1,
   1,
   "CH",
+  1.0
+ ],
+ "2200-467X": [
+  "Media International Australia",
+  1,
+  0,
+  "",
   1.0
  ],
  "2201-6716": [
@@ -28538,6 +28720,13 @@
   "RO",
   0.9
  ],
+ "2248-6798": [
+  "Enunciación",
+  0,
+  1,
+  "CO",
+  1.0
+ ],
  "2248-7638": [
   "Tecnura",
   0,
@@ -28600,6 +28789,13 @@
   0,
   "IN",
   0.0
+ ],
+ "2250-4206": [
+  "ARQUISUR Revista",
+  0,
+  1,
+  "AR",
+  0.8
  ],
  "2250-6101": [
   "Revista de Enseñanza de la Física",
@@ -29209,6 +29405,13 @@
   0,
   "",
   0.2
+ ],
+ "2292-6062": [
+  "Journal of Water Management Modeling",
+  1,
+  0,
+  "CA",
+  0.0
  ],
  "2292-8782": [
   "Biofuel Research Journal",
@@ -30045,6 +30248,13 @@
  ],
  "2316-3100": [
   "Momento",
+  0,
+  0,
+  "BR",
+  1.0
+ ],
+ "2317-0824": [
+  "Anthesis",
   0,
   0,
   "BR",
@@ -31247,6 +31457,13 @@
   "",
   0.9
  ],
+ "2347-0941": [
+  "Revista Estudios Ambientales - Environmental Studies Journal",
+  0,
+  1,
+  "AR",
+  0.2
+ ],
  "2347-193X": [
   "Journal of Cardiovascular Echography",
   1,
@@ -31652,6 +31869,13 @@
   0,
   "NL",
   0.1
+ ],
+ "2353-5601": [
+  "Finanse i Prawo Finansowe",
+  0,
+  1,
+  "PL",
+  1.0
  ],
  "2354-5887": [
   "Al-Ta'rib: Jurnal Ilmiah Program Studi Pendidikan Bahasa Arab IAIN Palangka Raya",
@@ -32542,6 +32766,13 @@
   "",
   0
  ],
+ "2391-6478": [
+  "Finanse i Prawo Finansowe",
+  0,
+  1,
+  "PL",
+  1.0
+ ],
  "2391-6761": [
   "Informatyka, Automatyka, Pomiary w Gospodarce i Ochronie Środowiska",
   0,
@@ -33018,6 +33249,13 @@
   "NL",
   0.0
  ],
+ "2405-4712": [
+  "Cell Systems",
+  1,
+  0,
+  "NL",
+  0.0
+ ],
  "2405-6030": [
   "Perioperative Care and Operating Room Management",
   1,
@@ -33045,6 +33283,13 @@
   1,
   "RS",
   0.0
+ ],
+ "2406-1239": [
+  "Ekonomika preduzeca",
+  0,
+  1,
+  "RS",
+  1.0
  ],
  "2407-0610": [
   "Journal on Mathematics Education",
@@ -33865,6 +34110,13 @@
   "ES",
   1.0
  ],
+ "2446-5763": [
+  "South American Development Society Journal",
+  0,
+  0,
+  "BR",
+  0.6
+ ],
  "2446-6182": [
   "Mural Internacional",
   0,
@@ -34214,6 +34466,13 @@
   0,
   "CL",
   1.0
+ ],
+ "2452-5928": [
+  "Base Diseño e Innovación",
+  0,
+  1,
+  "CL",
+  0.5
  ],
  "2453-9759": [
   "Muzeológia a kultúrne dedičstvo",
@@ -35013,6 +35272,13 @@
   "GB",
   0.0
  ],
+ "2474-3542": [
+  "International Journal of Librarianship",
+  1,
+  1,
+  "US",
+  0.9
+ ],
  "2474-4662": [
   "American Journal of Psychiatry Residents' Journal",
   1,
@@ -35180,6 +35446,13 @@
   0,
   "ID",
   1.0
+ ],
+ "2477-8893": [
+  "MASKANA",
+  0,
+  1,
+  "EC",
+  0.9
  ],
  "2477-9199": [
   "Index revista de arte contemporáneo",
@@ -38436,6 +38709,13 @@
   "",
   1.0
  ],
+ "2583-5300": [
+  "Indian Journal of Computer Science and Technology",
+  0,
+  0,
+  "",
+  0.0
+ ],
  "2583-5440": [
   "Journal of Data Science Informetrics and Citation Studies",
   0,
@@ -40592,6 +40872,13 @@
   "GB",
   0.1
  ],
+ "2634-1581": [
+  "Energy Conversion and Economics",
+  1,
+  1,
+  "US",
+  0.0
+ ],
  "2634-3576": [
   "Journal of Posthumanism",
   1,
@@ -41768,6 +42055,13 @@
   "",
   1.0
  ],
+ "2664-1259": [
+  "REVIEW OF TRANSPORT ECONOMICS AND MANAGEMENT",
+  0,
+  0,
+  "UA",
+  0.9
+ ],
  "2664-2387": [
   "Myanmar Medical Journal",
   0,
@@ -41830,6 +42124,13 @@
   0,
   "PK",
   1.0
+ ],
+ "2664-3871": [
+  "REVIEW OF TRANSPORT ECONOMICS AND MANAGEMENT",
+  0,
+  0,
+  "UA",
+  0.9
  ],
  "2664-4150": [
   "South Asian Research Journal of Engineering and Technology",
@@ -42382,6 +42683,13 @@
   1,
   1,
   "CN",
+  0.0
+ ],
+ "2667-1093": [
+  "Chem Catalysis",
+  1,
+  0,
+  "US",
   0.0
  ],
  "2667-2375": [
@@ -43615,6 +43923,13 @@
   0,
   "US",
   1.0
+ ],
+ "2689-0186": [
+  "JAMA Health Forum",
+  1,
+  1,
+  "US",
+  0.3
  ],
  "2689-0208": [
   "Technology, Mind, and Behavior",
@@ -44850,6 +45165,13 @@
  ],
  "2712-7605": [
   "Economic problems and legal practice",
+  0,
+  0,
+  "RU",
+  1.0
+ ],
+ "2712-8075": [
+  "Uchenyy Sovet (Academic Council)",
   0,
   0,
   "RU",
@@ -48005,6 +48327,13 @@
   "UA",
   1.0
  ],
+ "2786-6610": [
+  "Communication informatization and cybersecurity systems and technologies",
+  0,
+  0,
+  "UA",
+  0.0
+ ],
  "2786-7412": [
   "Public management and digital practices",
   0,
@@ -48102,6 +48431,13 @@
   0,
   "RS",
   0.6
+ ],
+ "2788-4295": [
+  "Revista Científica: BIOTECH AND ENGINEERING",
+  0,
+  0,
+  "PE",
+  0.4
  ],
  "2788-5771": [
   "Journal of Wound Management Official journal of the European Wound Management Association",
@@ -50686,6 +51022,13 @@
   "",
   1.0
  ],
+ "2956-0772": [
+  "International Journal of Management Trends: Key Concepts and Research",
+  0,
+  0,
+  "RS",
+  0.9
+ ],
  "2956-0810": [
   "The Journal Law Review of Public Sector",
   0,
@@ -50718,6 +51061,13 @@
   "Przegląd Strategiczny",
   0,
   0,
+  "PL",
+  1.0
+ ],
+ "2956-6061": [
+  "Journal of Public Governance",
+  0,
+  1,
   "PL",
   1.0
  ],
@@ -51129,6 +51479,13 @@
  ],
  "2962-0848": [
   "Cakrawala: Jurnal Pengabdian Masyarakat Global",
+  0,
+  0,
+  "ID",
+  0.7
+ ],
+ "2962-0902": [
+  "Jurnal Pendidikan Guru Sekolah Dasar Universitas Lamappapoleonro",
   0,
   0,
   "ID",
@@ -51714,6 +52071,13 @@
   1,
   "IT",
   0.0
+ ],
+ "2975-6235": [
+  "Sports law, policy & diplomacy journal",
+  1,
+  1,
+  "HR",
+  1.0
  ],
  "2976-0453": [
   "IJDAM - International Journal of Digitalization and Applied Management",
@@ -53661,6 +54025,13 @@
   "ES",
   1.0
  ],
+ "3020-6723": [
+  "Estudios Turísticos",
+  0,
+  0,
+  "ES",
+  1.0
+ ],
  "3020-8092": [
   "Efímere",
   0,
@@ -54668,6 +55039,13 @@
   0,
   "CH",
   0.0
+ ],
+ "3042-7126": [
+  "Theoretical and Applied Ergonomics",
+  1,
+  0,
+  "CH",
+  0.6
  ],
  "3042-8831": [
   "AI for Engineering",
@@ -55761,6 +56139,13 @@
   "",
   0.2
  ],
+ "3062-4487": [
+  "The Review of Law International Politics and Economics",
+  0,
+  0,
+  "",
+  0.9
+ ],
  "3062-5017": [
   "Damanhour Journal of Intelligent Systems and Informatics",
   0,
@@ -55973,6 +56358,13 @@
  ],
  "3064-1756": [
   "Jurnal Perlindungan Masyarakat: Bestuur Praesidium",
+  0,
+  0,
+  "ID",
+  1.0
+ ],
+ "3064-1780": [
+  "Global Review of Tourism and Social Sciences",
   0,
   0,
   "ID",
