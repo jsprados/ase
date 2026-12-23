@@ -105,6 +105,16 @@ es('lo rechazado sale del catálogo, y solo eso', H.rechazados(T, K), {'comproba
 es('sin las pestañas no cambia nada', H.rechazados(lee(hoja_de_prueba()), K), K)
 para('un libro con la cabecera cambiada', lambda: lee(hoja_de_prueba(Libros=[LIB[:-1]])))
 
+# 1 quinquies. De la relación con otras fichas sale lo que une dos obras; de un libro, sus garantías. Los recados se quedan en la hoja
+sale = lambda cab, c, t: H.publica(cab, cab.index(c), t)
+for t, queda in (('Complementa A (CEPAL, 2026).', 'Complementa A (CEPAL, 2026).'), ('Toca la laguna de España en el orden 9 (obras y pagos). Sin fichas previas relacionadas.', ''), ('Sin fichas previas de la casa; complementa A (CEPAL, 2026).', 'Complementa A (CEPAL, 2026).'),
+                 ('Edición anual; la de 2025 no tiene ficha. Divergencia con B (OIT; NASK) anotada en Contradicciones.', 'Edición anual. Divergencia con B (OIT; NASK).'), ('Primera encuesta en el orden 9; no mide ingresos.', ''), ('Primera fila de C. La web la vigila desde 2026-12-23.', ''),
+                 ('Misma institución que D (informe de 2025; sin ficha).', 'Misma institución que D (informe de 2025).'), ('Relacionada con un estudio de la Universidad de La Laguna.', 'Relacionada con un estudio de la Universidad de La Laguna.')):
+    es('relación: ' + t, (sale(INF, 'Relación con fichas previas', t), sale(INF, 'Relación con fichas previas', queda)), (queda, queda))
+for t, queda in (('Objeto: https://e.org/1 | Marca R1: la colección declara doble ciego | Rigor: https://e.org/2 | Registros: https://e.org/3 ; https://e.org/4 | Otros ISBN: 978', 'la colección declara doble ciego'), ('editorial académica', 'editorial académica'), ('Vista en https://e.org/5', '')):
+    es('garantías: ' + t[:40], sale(LIB, 'Evidencia', t), queda)
+es('qué hueco llena un libro no sale', sale(LIB, 'Relación con el Proyecto', 'NUEVA. Refuerza el orden 7, que tenía dos libros'), '')
+
 # 1 quater. Lo que sale con «Sin revisar»: pasa el cotejo con el texto de hoy, y no es ensayo, ni pide una decisión, ni es una semilla sin releer
 def art(titulo, **c):
     f = [''] * len(REG)

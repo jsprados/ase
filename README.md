@@ -218,11 +218,12 @@ La hoja de trabajo es privada. Cada mañana, la tarea diaria lee sus pestañas, 
 Reglas de lo validado:
 
 - `Registro`, `Informes` y `Contradicciones`: la columna Validación empieza por «Validado» o «Destacado», y el Estado web no empieza por «Descartado» ni por «Duplicado».
-- `Libros`: la misma regla. Un libro comprobado pasa a «Validada»; si se rechaza, sale del catálogo público.
+- `Libros`: la misma regla. Un libro comprobado pasa a «Validada»; si se rechaza, sale del catálogo público. De su columna Evidencia salen solo las garantías que da la editorial o la colección; dónde constan lo enlaza la ficha.
 - `Fuentes_libros`: solo las que dicen «Activa», sin más notas que la fecha. Si dice «Rechazada» o «Baja», la colección deja de vigilarse y sale de la web.
 - `Matriz`: el Estado empieza por «Validado», y nunca sale la columna «Cambio propuesto». `Calendario`: el Estado empieza por «Validado» o «Confirmado». En las dos, la nota que haya detrás de esa palabra se queda en la hoja.
 - Lo que una ficha marca con `[NO VERIFICABLE…]` o `[SIN FUENTE VERIFICADA]` no se publica: se quita la frase entera o, dentro de un paréntesis, solo ese trozo.
 - El Estado web, quién detectó una ficha y de qué semilla viene se quedan en la hoja: en la web, una ficha validada es validada.
+- De la relación con otras fichas sale lo que une una obra con otra. Los recados se quedan en la hoja: qué laguna llena, si había ficha antes, en qué pestaña se anotó algo. Lo hace `sin_apuntes()`, en `construir.py`.
 - `Fuentes` y `Fuentes_informes`: todas menos las propuestas, y sin las notas de la columna Estado.
 - `Validación_web`: lo que se aprueba y no es una fila de las otras, por tipos: Serie, Revista, Edición, Encuesta, Archivo y Obra. En los tres últimos, la columna Datos trae la ficha que se publica. Una encuesta o un archivo que ya salía «Sin revisar» pasa a «Validada» con el contenido que se aprobó, y vuelve a «Sin revisar» si se quita la aprobación. Las obras propuestas para la biblioteca no salen sin validar: es el fondo que elige la dirección.
 - Una serie o una revista validada vuelve a salir «Sin revisar» si su ficha se corrige después.

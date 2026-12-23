@@ -105,7 +105,7 @@ summary::before{content:"";width:9px;height:9px;border:solid currentColor;border
 :root[data-theme=dark] .tip{background:var(--claro);color:var(--oscuro)} @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tip{background:var(--claro);color:var(--oscuro)}}
 .aviso{position:fixed;z-index:90;inset:auto 0 22px;margin-inline:auto;width:fit-content;max-width:min(560px,100% - 32px);background:var(--f-albero);color:var(--oscuro);padding:12px 20px;border-radius:3px;font-weight:600;font-size:15.5px;box-shadow:0 6px 24px rgb(13 18 64/.35)}
 dialog{color:var(--tinta);background:var(--papel);border:0;padding:0} dialog::backdrop{background:rgb(13 18 64/.6)}
-.panel{margin:0 0 0 auto;width:min(560px,100%);height:100dvh;max-height:none;max-width:none;overflow-y:auto}
+.panel{margin:0 0 0 auto;width:min(560px,100%);height:100dvh;max-height:none;max-width:none;overflow-y:auto;overflow-wrap:break-word}
 .panel[open]{animation:entra .22s ease-out} @keyframes entra{from{transform:translateX(40px);opacity:0}}
 .panel__cab{position:sticky;top:0;display:flex;justify-content:flex-end;padding:10px 14px;background:var(--papel);z-index:2} .panel__c{padding:0 clamp(18px,4vw,34px) 40px;display:grid;gap:20px}
 .panel h2{font-size:clamp(25px,3vw,33px)} .cerrar{width:44px;height:44px;border:0;background:var(--cal);border-radius:50%;font-size:22px;line-height:1}

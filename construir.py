@@ -77,10 +77,33 @@ def celda(f, i):
 
 MARCA = re.compile(r'\[(?:NO VERIFICABLE|SIN FUENTE VERIFICADA)[^\]]*\]')
 RECADO = re.compile(r'\bversi[oó]n \w+ .{0,60}no registrada\b|\bsin ficha\b|\bno tienen? ficha\b|\bFuentes_\w|\bCola_\w')  # hablan de la hoja, no de la obra
+APUNTE = re.compile(RECADO.pattern + r'|\blagunas?\b|\b[oó]rden(?:es)? \d|\b[Ff]ichas? previas?\b|\b[Pp]rimera fila\b|\b[Ll]a web la vigila\b|\bCalendario\b|\bContradicciones\b')  # y estos, en la relación de una ficha con otras
+ENLAZA = re.compile(r'(?:relacionad|complementa|mism[oa]s? |divergencia|contradice|contin[uú]a|actualiza|ampl[ií]a|sustituye|replica|usa |cita |toma )', re.I)
 ORIGEN = re.compile(r'\s*\[(?:Recuperada|Payload|VERIFICADO)[^\]]*\]')
 INCOMPLETA = re.compile(r'\s*\[[^\[\]]*\bno disponibles? en [^\[\]]*\]\.?|\s+Sin DOI\.(?=\s)')  # lo que le falta a una cita
 LIBRE = 'Sin revisar'  # en la columna Validación: ha pasado el cotejo y la dirección no la ha mirado
 CORTA = re.compile(r'(?:^|[\s(])(?:EE|UU|[A-ZÁÉÍÓÚÑ]|pp?|n|núm|arts?|vol|eds?|sec|cap|aprox|etc|Dr|Prof)\.$')
+
+
+def en_frases(t):
+    f = re.split(r'(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«\d\[])', t)
+    for i in range(len(f) - 1, 0, -1):
+        if CORTA.search(f[i - 1]):  # «EE. UU. acumula…» es una sola frase
+            f[i - 1:i + 1] = [f[i - 1] + ' ' + f[i]]
+    return f
+
+
+def sin_parentesis(t, marca):
+    """Quita de cada paréntesis solo los trozos que llevan la marca, y el paréntesis si no queda ninguno."""
+    n = 0
+
+    def limpia(m):
+        nonlocal n
+        trozos = re.split(r';\s*', m[1])
+        buenos = [x for x in trozos if not marca.search(x)]
+        n += len(trozos) - len(buenos)
+        return f' ({"; ".join(buenos)})' if buenos else ''
+    return re.sub(r'\s*\(([^()]*)\)', lambda m: limpia(m) if marca.search(m[1]) else m[0], t), n
 
 
 def sin_marcas(t, campo='', marca=MARCA):
@@ -88,23 +111,32 @@ def sin_marcas(t, campo='', marca=MARCA):
     Devuelve el texto que se publica y cuántos trozos se han quitado. En la hoja no cambia nada."""
     if not marca.search(t):
         return t, 0
-    n = 0
     corte = r';\s*' if norm(campo).startswith('idioma') else None
-
-    def parentesis(m):
-        nonlocal n
-        trozos = re.split(r';\s*', m[1])
-        buenos = [x for x in trozos if not marca.search(x)]
-        n += len(trozos) - len(buenos)
-        return f' ({"; ".join(buenos)})' if buenos else ''
-    t = re.sub(r'\s*\(([^()]*)\)', lambda m: parentesis(m) if marca.search(m[1]) else m[0], t)
-    frases = re.split(corte or r'(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«\d\[])', t)
-    if not corte:  # «EE. UU. acumula…» es una sola frase
-        for i in range(len(frases) - 1, 0, -1):
-            if CORTA.search(frases[i - 1]):
-                frases[i - 1:i + 1] = [frases[i - 1] + ' ' + frases[i]]
+    t, n = sin_parentesis(t, marca)
+    frases = re.split(corte, t) if corte else en_frases(t)
     buenas = [x for x in frases if not marca.search(x)]
     return ('; ' if corte else ' ').join(buenas).strip(), n + len(frases) - len(buenas)
+
+
+def sin_apuntes(t):
+    """De «Relación con fichas previas» deja lo que une la obra con otra y quita los recados: el plan de cobertura, si había
+    ficha antes o en qué pestaña se anotó algo. Lo que sigue a un recado en la misma frase solo queda si enlaza con otra obra."""
+    if not APUNTE.search(t):
+        return t
+    frases = []
+    for frase in en_frases(sin_parentesis(re.sub(r'\s+anotada en Contradicciones\b', '', t), APUNTE)[0]):
+        trozos = re.split(r';\s+(?![^(]*\))', frase)  # el punto y coma de dentro de un paréntesis no corta
+        buenos = [x for k, x in enumerate(trozos) if not APUNTE.search(x) and (ENLAZA.match(x) or not any(map(APUNTE.search, trozos[:k])))]
+        if buenos:
+            x = '; '.join(buenos)
+            frases.append(x[0].upper() + x[1:] + ('' if x[-1] in '.!?' else '.'))
+    return ' '.join(frases)
+
+
+def garantia_de(t):
+    """De la «Evidencia» de un libro, solo por qué se tiene por riguroso. Dónde se comprobó lo enlaza su ficha de Colecciones."""
+    m = re.search(r'\bMarca R\d: ([^|]+)', t)
+    return m[1].strip() if m else '' if re.search(r'https?://|\|', t) else t
 
 
 def publica(cab, i, c, libre=False):
@@ -112,11 +144,16 @@ def publica(cab, i, c, libre=False):
     n, c = norm(cab[i]) if i < len(cab) else '', str(c)
     if n in ('estado web', 'detectada por', 'estatus') or n.startswith('relacion con') and (libre or norm(c).startswith(('semilla', 'desdoblada'))):
         return ''  # por qué pasos ha ido una ficha y qué se le corrigió es asunto interno
+    if n == 'relacion con el proyecto':
+        return ''  # qué hueco llena un libro o una colección se lo dice la tarea a la dirección
+    if n == 'evidencia':
+        c = garantia_de(c)
     if n == 'tipo de emisor':
         return c if re.match(r'\s*[ABC]\b', c) else ''
     if n == 'fuente':
         return re.sub(r'\s*\(fuera de la lista de fuentes\)\s*$', '', c)
-    t = ORIGEN.sub('', sin_marcas(sin_marcas(c, n)[0], n, RECADO)[0])
+    t = sin_marcas(c, n)[0]
+    t = ORIGEN.sub('', sin_apuntes(t) if n.startswith('relacion con') else sin_marcas(t, n, RECADO)[0])
     if n.startswith('referencia apa'):
         return INCOMPLETA.sub('', t).strip()
     return re.sub(r'(^|\+ )\([a-e](?:\s*[+,y]\s*[a-e])*\)\s*', r'\1', t) if n.startswith(('metodologia', 'evidencia')) else t  # «(a + b)» ya sale como estatuto
