@@ -56,7 +56,7 @@ const ESTILOS = {
 const txt = (x, y, fill, fam, tam, peso, t, ancla) => s('text', {x, y, fill, style: `font-family:${fam};font-size:${tam}px;font-weight:${peso}`, 'text-anchor': ancla}, t);
 function partir(t, porLinea, max) {
   const lin = []; let act = '';
-  String(t || '').split(/\s+/).forEach(p => { if (act && (act + ' ' + p).length > porLinea) { lin.push(act); act = p; } else act = act ? act + ' ' + p : p; });
+  String(t || '').replace(/\s+([:;?!»])/g, '\u00a0$1').split(/[ \n\t]+/).forEach(p => { if (act && (act + ' ' + p).length > porLinea) { lin.push(act); act = p; } else act = act ? act + ' ' + p : p; });
   if (act) lin.push(act);
   if (lin.length > max) { lin.length = max; lin[max - 1] = lin[max - 1].replace(/[\s,;:.(]*\S*$/, '') + '…'; if (lin[max - 1] === '…') { lin.pop(); lin[max - 2] = lin[max - 2].replace(/[\s,;:.(]+$/, '') + '…'; } }
   return lin;
