@@ -8,12 +8,13 @@ sube nada: compara lo que se acaba de construir con la lista de lo que ya tiene 
   python3 ingesta/copia.py --antes copia.json --hoja /ruta/lecturas --id ID
 
   --antes  el datos/copia.json que tiene ahora la copia privada, con la huella de cada fichero. Sin él se prepara todo.
-  --hoja   la carpeta con las lecturas de la hoja que ha hecho la tarea, y --id, el identificador de la hoja. Con los dos se
+  --hoja   la carpeta con las lecturas de la hoja que ha hecho la tarea y, si hace falta, el fichero con lo que acaba de
+           escribir en ella; --id, el identificador de la hoja. Con los dos se
            renueva también la copia de la hoja que usa la mesa cuando no hay conexión, con la lista de las fichas que ya salen
            en la web «Sin revisar». Ninguno de los dos se guarda aquí.
 
-Tres cosas son solo de la copia privada y no se tocan: la mesa (js/redaccion.js), las obras y encuestas por aprobar y los tríos
-semanales de la biblioteca. Hay que haber construido antes la web, que es lo que hace subir.py.
+Tres cosas son solo de la copia privada y no se tocan: la mesa (js/redaccion.js), las obras y encuestas que no salen en la web sin
+que la dirección las apruebe, y los tríos semanales de la biblioteca. Hay que haber construido antes la web, que es lo que hace subir.py.
 """
 import argparse
 import hashlib
@@ -28,7 +29,7 @@ from comun import RAIZ, leer, pedir_json
 
 SITIO, SALIDA = RAIZ / '_site', RAIZ / '.cache' / 'copia'
 CARPETAS = ('css', 'js', 'fuentes', 'datos', 'en/datos', 'portadas')
-PROPIOS = {'js/redaccion.js', 'datos/hoja.json', 'datos/biblioteca.json', 'datos/encuestas.json', 'datos/portada.json'}
+PROPIOS = {'js/redaccion.js', 'datos/hoja.json', 'datos/biblioteca.json', 'datos/encuestas-por-abrir.json', 'datos/portada.json'}
 LISTA, TANDA = 'datos/copia.json', 200
 OPCIONALES = {'datos/hoja.json', 'datos/boletines.json'}  # si hoy no se tienen, la copia privada conserva los suyos
 TITULO = '<title>Observatorio ASE, versión 3</title>'
@@ -58,7 +59,7 @@ def privada(s):
     return s
 
 
-def ficheros(lecturas='', hoja_id='', dia='', web=''):
+def ficheros(lecturas=(), hoja_id='', dia='', web=''):
     """Lo que ha de tener la copia privada: la ruta con que se sirve, su contenido y dónde está en este disco, si ya está."""
     l = {'index.html': (privada((SITIO / 'index.html').read_text(encoding='utf-8')).encode(), None)}
     for c in CARPETAS:
@@ -78,7 +79,7 @@ def ficheros(lecturas='', hoja_id='', dia='', web=''):
         from hoja import SIN_REVISAR, Alto, leer_pestanas
         try:
             libres = leer(SIN_REVISAR, {}).get('huellas') or []
-            l['datos/hoja.json'] = (json.dumps({'id': hoja_id, 'lectura': dia, 'libres': libres, 'tabs': leer_pestanas([lecturas])}, ensure_ascii=False, separators=(',', ':')).encode(), None)
+            l['datos/hoja.json'] = (json.dumps({'id': hoja_id, 'lectura': dia, 'libres': libres, 'tabs': leer_pestanas(lecturas)}, ensure_ascii=False, separators=(',', ':')).encode(), None)
         except Alto as x:
             print(f'La hoja no se renueva en la copia privada: {x}', file=sys.stderr)
     return l
@@ -118,7 +119,7 @@ def preparar(l, antes, hecha):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--antes')
-    ap.add_argument('--hoja', default='')
+    ap.add_argument('--hoja', nargs='+', default=[])
     ap.add_argument('--id', default='')
     a = ap.parse_args()
     if not (SITIO / 'index.html').exists():

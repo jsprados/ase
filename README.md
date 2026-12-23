@@ -19,14 +19,14 @@ Cada día reúne libros, artículos, preprints, informes, encuestas, datos y nor
 | 9. Construir, comprobar y publicar | `construir.py` y `pruebas/comprobar.py`, en GitHub Actions | Con cada subida | GitHub Pages |
 | 10. Cotejar las fichas propuestas | `ingesta/cotejo.py`, dentro de la tarea diaria, sin IA | Cada mañana, las nuevas y las que han cambiado | Pestaña `Comprobación` de la hoja de trabajo |
 | 11. Validar | La dirección, en la mesa de redacción de la copia privada o en la hoja de trabajo | Cuando quiera | Hoja de trabajo privada |
-| 12. Traer las fichas de la hoja: lo validado y, con «Sin revisar», lo que pasa el cotejo | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json` y `datos/hoja/sin_revisar.json`, y la marca `revisada` de series, revistas y ediciones |
+| 12. Traer las fichas de la hoja: lo validado y, con «Sin revisar», lo que pasa el cotejo | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json` y `datos/hoja/sin_revisar.json`, y la marca `revisada` de series, revistas, ediciones, encuestas y archivos |
 | 13. Renovar la copia privada | `ingesta/copia.py` prepara lo que ha cambiado y la tarea diaria lo sube | Cada mañana | La copia privada, fuera de este repositorio |
 | 14. Portadas | `ingesta/portadas.py`, sin IA | Con la edición y en cada pasada de GitHub, las de obras nuevas | `datos/portadas/`, con la licencia de cada una |
 | 15. Inglés | Un modelo de lenguaje (Claude) que sigue `EDICION.md`, con `ingesta/idioma.py` | Con la edición | `datos/en/` |
 | 16. Boletín en PDF | `prensa/boletin.py`, en GitHub Actions, sin IA | Con cada subida, los que faltan o han cambiado | Rama `boletines` y `https://www.ase.es/boletin/` |
 | 17. Boletín por correo | `ingesta/correo.py`, en GitHub Actions | Apagado hasta que se active en `datos/base/correo.json` | Campañas del servicio de envío |
 
-Lo que hacen los pasos 6, 7 y 8, y las fichas del paso 12 que la dirección todavía no ha decidido, sale con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
+Lo que hacen los pasos 6, 7 y 8, el directorio de encuestas y las fichas del paso 12 que la dirección todavía no ha decidido salen con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
 
 La recogida se corta sola para no perder lo leído por culpa de una fuente lenta: a los 8 minutos y 40 segundos en la tarea diaria, que le da diez, y a los 25 en GitHub. Lo que no da tiempo a leer sale como fuente sin respuesta y se intenta en la pasada siguiente.
 
@@ -39,7 +39,7 @@ GitHub retrasa a menudo sus tareas programadas, a veces varias horas. Por eso la
 | `web/` | La aplicación: HTML, CSS y JavaScript sin dependencias. Los datos se añaden al construir |
 | `datos/archivo/` | Un fichero por día con todas las piezas: metadatos y clasificación propuesta, nunca resúmenes ajenos |
 | `datos/ediciones/` | Titulares, reseñas e infografías de cada día |
-| `datos/base/` | Biblioteca de la dirección, tablas de Eurostat, resultados del CIS y catálogos. `series.json` tiene la ficha de cada serie vigilada, y `colecciones.json`, la de cada colección de libros y los libros comprobados. `revistas.json`, la ficha y la medida de cada revista. Solo las dos tablas de Eurostat (`personas.json` y `empresas.json`) se rehacen solas; lo demás se cambia a mano |
+| `datos/base/` | Biblioteca de la dirección, tablas de Eurostat, resultados del CIS y catálogos. `series.json` tiene la ficha de cada serie vigilada, y `colecciones.json`, la de cada colección de libros y los libros comprobados. `revistas.json`, la ficha y la medida de cada revista. `encuestas.json`, el directorio de encuestas y los archivos donde se han buscado. Solo las dos tablas de Eurostat (`personas.json` y `empresas.json`) se rehacen solas; lo demás se cambia a mano |
 | `datos/estado/` | Última lectura de cada fuente y, en `series.json`, la última edición, el recuento y los cambios vistos en cada serie. `colecciones.json` y `catalogos.json` guardan los libros ya vistos; `dudas-libros.json`, los que un programa no puede decidir. `lista.json`, el último artículo visto de cada revista |
 | `datos/hoja/` | Lo que sale de la hoja de trabajo. `validado.json`, lo que ha validado la dirección. `sin_revisar.json`, las fichas de artículos e informes que pasan el cotejo y la esperan. Los escribe `ingesta/hoja.py`; no se editan. `semillas_releidas.json`, la huella de las fichas de la primera cartografía que se han vuelto a leer con su documento |
 | `datos/correcciones.json` | Errores corregidos, con su fecha |
@@ -83,7 +83,8 @@ Solo hace falta Python 3.10 o posterior; no hay que instalar nada. Las portadas 
 
 - **Un texto o una cifra de una reseña**: se edita `datos/ediciones/AAAA-MM-DD.json` y se anota en `datos/correcciones.json`.
 - **Una pieza mal clasificada**: en su reseña, los campos `ambitos`, `escala`, `detalle`, `emisor`, `estatuto` y `corrige` mandan sobre la clasificación automática.
-- **Dar por revisada una edición, una serie, una revista o una encuesta**: una fila en la pestaña `Validación_web` de la hoja de trabajo, con «Validado» y la fecha. El ID de una revista es su ISSN. Al día siguiente su etiqueta pasa a «Validada».
+- **Dar por revisada una edición, una serie, una revista o una encuesta**: una fila en la pestaña `Validación_web` de la hoja de trabajo, con «Validado» y la fecha. El ID de una revista es su ISSN. Al día siguiente su etiqueta pasa a «Validada». Con «Rechazado», una encuesta o un archivo salen del directorio.
+- **Sumar una encuesta al directorio**: su ficha en `datos/base/encuestas.json`, solo si se ha visto el cuestionario, la ficha técnica, el informe o el registro del archivo. En `fv` se dice cuál, y sale «Sin revisar». Si la fuente está por abrir, espera en la copia privada.
 - **Añadir o quitar una fuente**: `ingesta/fuentes.json`.
 - **Actualizar la ficha de una serie**: `datos/base/series.json`. Cuando sale una edición nueva, la web avisa de que la ficha describe la anterior (`"antigua": true` en `https://www.ase.es/datos/series.json`); el aviso desaparece al cambiar `ultima`. No avisa en los registros cuya `periodicidad` dice «Se actualiza de forma continua», porque ahí lo que cambia es el recuento: su `campo` empieza por «Registro continuo» y no lleva la fecha de una lectura. Al corregir una ficha se pone la fecha en `comprobada`, y la ficha vuelve a salir sin revisar.
 - **Vigilar una colección nueva**: su ficha en `datos/base/colecciones.json`, con un lector de los que explica `ingesta/colecciones.py`. Si la colección registra sus DOI, basta `{"tipo": "crossref", "issn": "…"}`. Después, `python3 ingesta/colecciones.py --base` fija el punto de partida de las que no lo tienen y `python3 pruebas/libros.py` dice si falta algo.
@@ -199,7 +200,7 @@ Reglas de lo validado:
 - Lo que una ficha marca con `[NO VERIFICABLE…]` o `[SIN FUENTE VERIFICADA]` no se publica: se quita la frase entera o, dentro de un paréntesis, solo ese trozo.
 - El Estado web, quién detectó una ficha y de qué semilla viene se quedan en la hoja: en la web, una ficha validada es validada.
 - `Fuentes` y `Fuentes_informes`: todas menos las propuestas, y sin las notas de la columna Estado.
-- `Validación_web`: lo que se aprueba y no es una fila de las otras, por tipos: Serie, Revista, Edición, Encuesta, Archivo y Obra. En los tres últimos, la columna Datos trae la ficha que se publica.
+- `Validación_web`: lo que se aprueba y no es una fila de las otras, por tipos: Serie, Revista, Edición, Encuesta, Archivo y Obra. En los tres últimos, la columna Datos trae la ficha que se publica. Una encuesta o un archivo que ya salía «Sin revisar» pasa a «Validada» con el contenido que se aprobó, y vuelve a «Sin revisar» si se quita la aprobación. Las obras propuestas para la biblioteca no salen sin validar: es el fondo que elige la dirección.
 - Una serie o una revista validada vuelve a salir «Sin revisar» si su ficha se corrige después.
 - `Comprobación`, `Cola_series`, `Cola_libros` y `Propuesta_normalización` no salen nunca: son de trabajo interno.
 - Las dos pestañas de libros pueden faltar en una lectura: se avisa y se queda lo que había de ellas.

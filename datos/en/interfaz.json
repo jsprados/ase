@@ -2000,7 +2000,25 @@
 "Un programa mira cada día las colecciones y los catálogos. Un modelo de lenguaje, cada semana, abre las páginas de los libros, los comprueba uno a uno y los suma con la etiqueta «Sin revisar». Los valida la dirección.": "A program checks the book series and the catalogues every day. Every week, a language model opens the pages of the books, verifies them one by one and adds them with the label “Not reviewed”. The director validates them.",
 "fichas de artículos e informes": "entries on articles and reports",
 "fichas de artículos e informes, sin revisar": "entries on articles and reports, not reviewed",
-"El archivo diario y las series se actualizan solos y lo dicen. Las fichas del observatorio las valida la dirección. Mientras llega ese momento, las que pasan un cotejo automático con su documento salen con la etiqueta «Sin revisar». Las demás no se publican.": "The daily archive and the series update themselves, and say so. The director validates the observatory's entries. Until then, those that pass an automatic check against their document are published with the label “Not reviewed”. The rest are not published."
+"El archivo diario y las series se actualizan solos y lo dicen. Las fichas del observatorio las valida la dirección. Mientras llega ese momento, las que pasan un cotejo automático con su documento salen con la etiqueta «Sin revisar». Las demás no se publican.": "The daily archive and the series update themselves, and say so. The director validates the observatory's entries. Until then, those that pass an automatic check against their document are published with the label “Not reviewed”. The rest are not published.",
+"Tabla #": "Table #",
+"La dirección las ha validado.": "The director has validated them.",
+"La dirección ha validado # de #.": "The director has validated # of #.",
+"En «Comprobado en», la ficha dice con qué documento se ha cotejado.": "Under “Checked in”, the entry says which document it was checked against.",
+"Directorio revisado el @.": "Directory last revised on @.",
+"recoge lo localizado en # archivos y en las fichas del observatorio.": "it gathers what was found in # archives and in the observatory's entries.",
+"# encuestas de las que se ha visto el cuestionario, la ficha técnica, el informe o el registro del archivo.": "# surveys for which the questionnaire, technical sheet, report or archive record has been seen.",
+"La ficha dice cuál.": "Each entry says which.",
+"De # todavía no se han recogido las preguntas.": "The questions of # have not been collected yet.",
+"Preguntas por recoger": "Questions not collected yet",
+"Entran cuando el cuestionario, la ficha técnica, el informe o el registro del archivo muestran que preguntan por la IA.": "They are included when the questionnaire, technical sheet, report or archive record shows that they ask about AI.",
+"Cada ficha dice dónde se ha visto y si la dirección la ha validado.": "Each entry says where this was seen and whether the director has validated it.",
+"Por tandas": "In batches",
+"Modelo de lenguaje, con el cuestionario, la ficha técnica o el registro de cada una": "Language model, using the questionnaire, technical sheet or record of each one",
+"Biblioteca y sello «Validada»": "Library and the “Validated” label",
+"Al día siguiente de cada decisión": "The day after each decision",
+"# encuestas que preguntan por la IA, con la muestra, las fechas y las preguntas resumidas, y los # archivos donde se han buscado.": "# surveys that ask about AI, with the sample, the dates and the questions in summary, and the # archives searched.",
+"Cada ficha dice con qué documento se ha comprobado.": "Each entry says which document it was checked against."
 },
 "patrones": [
 [

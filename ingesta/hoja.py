@@ -41,7 +41,7 @@ BASE, SALIDA = RAIZ / 'datos' / 'base', RAIZ / 'datos' / 'hoja' / 'validado.json
 SIN_REVISAR = SALIDA.with_name('sin_revisar.json')
 RELEIDAS = SALIDA.with_name('semillas_releidas.json')  # huellas de las semillas que se han vuelto a leer con su documento delante
 PIDE_DECISION = re.compile(r'valorar si se admite|conviene una revisi[oó]n humana|pendiente de decisi[oó]n', re.I)
-INTERNOS = ('pub', 'conf', 'nota', 'alta', 'nueva')  # campos de trabajo que no se publican
+INTERNOS = ('pub', 'conf', 'nota', 'alta', 'nueva', 'rel', 'radar')  # campos de trabajo que no se publican
 
 
 class Alto(Exception):
@@ -167,7 +167,7 @@ def libres(tabs, antes=(), releidas=()):
 
 
 def aprobados(tabs):
-    """Las filas de Validación_web, por tipo: {tipo: {id: (validada, fecha, datos)}}. Si un ID se repite, vale la última."""
+    """Las filas de Validación_web, por tipo: {tipo: {id: (validada, fecha, datos, rechazada)}}. Si un ID se repite, vale la última."""
     out = {t: {} for t in ('serie', 'revista', 'edicion', 'encuesta', 'archivo', 'obra')}
     if WEB not in tabs:
         return out
@@ -180,7 +180,7 @@ def aprobados(tabs):
         if t not in out:
             raise Alto(f'{WEB}: tipo desconocido, «{celda(f, it)}»')
         fecha = celda(f, ih).strip().lstrip("'")
-        out[t][i] = (norm(celda(f, iv)).startswith(('validado', 'destacado')), fecha if re.fullmatch(r'20\d\d-\d\d-\d\d', fecha) else '', celda(f, idt).strip())
+        out[t][i] = (norm(celda(f, iv)).startswith(('validado', 'destacado')), fecha if re.fullmatch(r'20\d\d-\d\d-\d\d', fecha) else '', celda(f, idt).strip(), norm(celda(f, iv)).startswith('rechazad'))
     return out
 
 
@@ -205,13 +205,10 @@ def marcar(d, validada, fecha, dia):
     return d.get('revisada') != antes
 
 
-def fichas(A, tipo, clave, lista):
-    """Sustituye en un catálogo lo que llegó de la hoja por lo que hay aprobado ahora. Lo demás no se toca."""
-    fijas = [x for x in lista if x.get('via') != 'hoja']
-    nuevas = []
-    for i, (ok, _, datos) in A[tipo].items():
-        if not ok:
-            continue
+def fichas(A, tipo, clave, lista, dia=''):
+    """Lleva a un catálogo lo que la dirección ha decidido: lo aprobado sustituye a la ficha que hubiera y lo rechazado sale. Las
+    encuestas y los archivos aprobados llevan «revisada»; los que nadie ha decidido se quedan como estaban, «Sin revisar»."""
+    def aprobada(i, fecha, datos, antes):
         try:
             x = json.loads(datos)
         except ValueError:
@@ -220,10 +217,20 @@ def fichas(A, tipo, clave, lista):
             raise Alto(f'{WEB}: los datos de «{i}» son de otra ficha')
         if CORREO.search(datos):
             raise Alto(f'{WEB}: hay un correo electrónico en los datos de «{i}»')
-        if any(y.get(clave) == i for y in fijas):
-            fijas = [y for y in fijas if y.get(clave) != i]
-        nuevas.append({**{k: v for k, v in x.items() if k not in INTERNOS}, 'via': 'hoja'})
-    return fijas + nuevas
+        x = {k: v for k, v in x.items() if k not in INTERNOS and k not in ('via', 'revisada')}
+        if tipo == 'obra':  # la biblioteca es el fondo de la dirección: no lleva sello
+            return {**x, 'via': 'hoja'}
+        return {**x, 'revisada': fecha or antes.get('revisada') or dia, **({} if antes and antes.get('via') != 'hoja' else {'via': 'hoja'})}
+    out, vistas = [], set()
+    for x in lista:
+        i = x.get(clave)
+        ok, fecha, datos, no = A[tipo].get(i, (False, '', '', False))
+        vistas.add(i)
+        if ok:
+            out.append(aprobada(i, fecha, datos, x))
+        elif not no and x.get('via') != 'hoja':  # lo que solo estaba porque se aprobó en la hoja se va con la aprobación
+            out.append({k: v for k, v in x.items() if k != 'revisada'})
+    return out + [aprobada(i, fecha, datos, {}) for i, (ok, fecha, datos, _) in A[tipo].items() if ok and i not in vistas]
 
 
 def aplicar(tabs, dia):
@@ -261,7 +268,7 @@ def aplicar(tabs, dia):
     C = leer(BASE / 'series.json')
     S = {s['id']: s for s in C['series'] + C['contexto']}
     toca = False
-    for i, (ok, fecha, _) in A['serie'].items():
+    for i, (ok, fecha, *_) in A['serie'].items():
         if i not in S:
             avisos.append(f'la serie «{i}» no existe')
             continue
@@ -273,7 +280,7 @@ def aplicar(tabs, dia):
     V = leer(BASE / 'revistas.json')
     R = {r['issn']: r for r in V['revistas']}
     toca = False
-    for i, (ok, fecha, _) in A['revista'].items():
+    for i, (ok, fecha, *_) in A['revista'].items():
         if i not in R:
             avisos.append(f'la revista «{i}» no está en la lista')
             continue
@@ -282,7 +289,7 @@ def aplicar(tabs, dia):
             avisos.append(f'la ficha de la revista «{i}» ha cambiado después de validarla: vuelve a salir sin revisar')
     if toca:
         cambios.append((BASE / 'revistas.json', V))
-    for i, (ok, fecha, _) in A['edicion'].items():
+    for i, (ok, fecha, *_) in A['edicion'].items():
         ruta = EDICIONES / f'{i}.json'
         x = leer(ruta) if re.fullmatch(r'20\d\d-\d\d-\d\d', i) else None
         if not x:
@@ -290,7 +297,7 @@ def aplicar(tabs, dia):
         elif marcar(x, ok, fecha, dia):
             cambios.append((ruta, {k: x[k] for k in ['dia', 'hecha', 'revisada'] if k in x} | {k: v for k, v in x.items() if k not in ('dia', 'hecha', 'revisada')}))
     E, B = leer(BASE / 'encuestas.json'), leer(BASE / 'biblioteca.json')
-    e = {**E, 'encuestas': fichas(A, 'encuesta', 'id', E['encuestas']), 'archivos': fichas(A, 'archivo', 'id', E['archivos'])}
+    e = {**E, 'encuestas': fichas(A, 'encuesta', 'id', E['encuestas'], dia), 'archivos': fichas(A, 'archivo', 'id', E['archivos'], dia)}
     b = {**B, 'obras': fichas(A, 'obra', 'clave', B['obras'])}
     cambios += [(BASE / f'{n}.json', y) for n, x, y in (('encuestas', E, e), ('biblioteca', B, b)) if x != y]
     K = leer(BASE / 'colecciones.json')

@@ -50,9 +50,4060 @@
    "Datos personales y privacidad"
   ]
  ],
- "archivos": [],
- "encuestas": [],
- "radarFecha": "2026-12-13",
- "pistas": [],
- "relacionados": []
+ "archivos": [
+  {
+   "id": "centra",
+   "g": "Andalucía y España",
+   "n": "Barómetro Andaluz, Fundación CENTRA",
+   "url": "https://www.centrodeestudiosandaluces.es/barometro",
+   "como": "Consulta a Zenodo, donde la fundación publica en abierto los microdatos de cada oleada, y lectura de los cuestionarios y del diseño de registro.",
+   "res": "Dos oleadas llevan bloque propio sobre IA: marzo de 2024 y junio de 2026. La descripción de marzo de 2026 en Zenodo también menciona la IA, pero su diseño de registro no contiene ninguna variable sobre ella: es un falso positivo del catálogo.",
+   "est": "con"
+  },
+  {
+   "id": "cis",
+   "g": "Andalucía y España",
+   "n": "Banco de datos del CIS",
+   "url": "https://www.cis.es/es/estudios/acceso-a-datos",
+   "como": "Consulta por código al catálogo de datos.gob.es, donde el banco está federado, usando la palabra clave que asigna el propio CIS. Lectura de cuestionarios y fichas técnicas.",
+   "res": "Un estudio monográfico (3495), un bloque de IA en salud en el Barómetro Sanitario de 2025 y 2026 y preguntas sueltas en otros seis estudios, el más antiguo de 2018. La búsqueda por título o descripción solo encuentra el monográfico: hay que buscar por palabra clave.",
+   "est": "con"
+  },
+  {
+   "id": "ine",
+   "g": "Andalucía y España",
+   "n": "Instituto Nacional de Estadística (INE)",
+   "url": "https://www.ine.es/",
+   "como": "Consulta por código a datos.gob.es por título de tabla. Las notas de prensa de 2026 se han leído en la web del INE.",
+   "res": "Mide uso, no actitudes. La encuesta de empresas (ETICCE) tiene bloque de IA y la de hogares (TIC-H) pregunta por la IA generativa al menos desde 2025.",
+   "est": "con"
+  },
+  {
+   "id": "ieca",
+   "g": "Andalucía y España",
+   "n": "Instituto de Estadística y Cartografía de Andalucía (IECA)",
+   "url": "https://www.juntadeandalucia.es/institutodeestadisticaycartografia/",
+   "como": "Búsqueda web.",
+   "res": "No se ha localizado ninguna encuesta propia sobre actitudes hacia la IA. El instituto explota para Andalucía las encuestas TIC del INE.",
+   "est": "sin"
+  },
+  {
+   "id": "eurobarometro",
+   "g": "Europa",
+   "n": "Portal de Eurobarómetros",
+   "url": "https://eurobarometer.europa.eu/",
+   "como": "Consulta por código al portal de datos de la UE, que publica las tablas de cada Eurobarómetro.",
+   "res": "La serie más larga de Europa: robots en 2012 y 2014, automatización en 2017, módulo de IA en 2019, un monográfico sobre IA y trabajo en 2024 y preguntas sobre IA en la Década Digital de 2025 y 2026. Las ediciones de 2023 y 2024 de la Década Digital y el especial de 2021 sobre derechos digitales no mencionan la IA en la ficha del portal; sus cuestionarios no se han revisado.",
+   "est": "con"
+  },
+  {
+   "id": "gesis-eb",
+   "g": "Europa",
+   "n": "Servicio de datos de Eurobarómetros de GESIS",
+   "url": "https://www.gesis.org/en/eurobarometer-data-service",
+   "como": "Consulta a DataCite por el prefijo de DOI de GESIS.",
+   "res": "Microdatos de las seis oleadas estándar con módulo de robots o IA (77.1, 82.4, 87.1, 92.3, 95.2 y 101.4) y de dos Flash. Los microdatos de los especiales de 2025 y 2026 no se han localizado todavía.",
+   "est": "con"
+  },
+  {
+   "id": "ess",
+   "g": "Europa",
+   "n": "Encuesta Social Europea (ESS)",
+   "url": "https://www.europeansocialsurvey.org/",
+   "como": "Consulta a DataCite por el prefijo de DOI de ESS ERIC.",
+   "res": "Ninguna ronda principal menciona la IA en su registro. Sí la mide su panel web CRONOS-3, con un módulo en 11 países.",
+   "est": "parcial"
+  },
+  {
+   "id": "evs",
+   "g": "Europa",
+   "n": "European Values Study (EVS)",
+   "url": "https://europeanvaluesstudy.eu/",
+   "como": "Consulta al catálogo de GESIS por DataCite y búsqueda web.",
+   "res": "Sin preguntas sobre IA localizadas en las oleadas publicadas. La sexta oleada está en campo en 2026 y su cuestionario no se ha consultado. GESIS publica un fichero armonizado sobre digitalización que combina cinco programas, entre ellos EVS, ESS, ISSP y Eurobarómetro (DOI 10.4232/1.14723).",
+   "est": "sin"
+  },
+  {
+   "id": "wvs",
+   "g": "Mundo",
+   "n": "World Values Survey (WVS)",
+   "url": "https://www.worldvaluessurvey.org/WVSContents.jsp?CMSID=DataDoc",
+   "como": "Consulta a DataCite, sin resultados, y lectura de un cuestionario nacional de la octava oleada.",
+   "res": "La octava oleada (2024-2026) pregunta si la IA es buena o mala para la humanidad. Las oleadas anteriores no se han revisado.",
+   "est": "con"
+  },
+  {
+   "id": "issp",
+   "g": "Mundo",
+   "n": "International Social Survey Programme (ISSP)",
+   "url": "https://issp.org/data-download/",
+   "como": "Lectura del cuestionario fuente de 2024 y consulta a DataCite.",
+   "res": "El módulo de 2024, «Digital Societies I», tiene un bloque sobre IA y robots. Los módulos anteriores no se han revisado.",
+   "est": "con"
+  },
+  {
+   "id": "latinobarometro",
+   "g": "Mundo",
+   "n": "Latinobarómetro",
+   "url": "https://www.latinobarometro.org/",
+   "como": "Tres búsquedas web. No se ha consultado el libro de códigos ni el análisis en línea.",
+   "res": "Sin preguntas sobre IA localizadas. La ausencia no está confirmada. En la región sí hay encuestas nacionales: las de Brasil están en el directorio, y las de Chile y Argentina esperan a que se pueda abrir su fuente.",
+   "est": "sin"
+  },
+  {
+   "id": "pew",
+   "g": "Mundo",
+   "n": "Pew Research Center",
+   "url": "https://www.pewresearch.org/internet/datasets/",
+   "como": "Búsqueda web y lectura de siete cuestionarios o tablas de resultados.",
+   "res": "La serie más densa localizada: seis oleadas del panel estadounidense entre 2024 y 2026 y dos encuestas mundiales, en 2025 y 2026. Las oleadas anteriores a 2024 no se han revisado una a una.",
+   "est": "con"
+  },
+  {
+   "id": "gesis",
+   "g": "Repositorios",
+   "n": "GESIS, Leibniz Institute for the Social Sciences",
+   "url": "https://search.gesis.org/",
+   "como": "Consulta a DataCite por el prefijo de DOI de GESIS, en título y descripción.",
+   "res": "Seis encuestas alemanas con preguntas sobre IA, tres de ellas encargadas por el gobierno federal en 2023 y 2026.",
+   "est": "con"
+  },
+  {
+   "id": "icpsr",
+   "g": "Repositorios",
+   "n": "ICPSR, Universidad de Míchigan",
+   "url": "https://www.icpsr.umich.edu/",
+   "como": "Consulta a DataCite por el prefijo de DOI de ICPSR.",
+   "res": "La mayoría de los registros son depósitos de réplica de artículos. Del archivo principal se han fichado dos encuestas; guarda además una copia del Eurobarómetro 87.1.",
+   "est": "con"
+  },
+  {
+   "id": "dataverse",
+   "g": "Repositorios",
+   "n": "Harvard Dataverse",
+   "url": "https://dataverse.harvard.edu/",
+   "como": "Consulta a la API de búsqueda de Dataverse.",
+   "res": "Casi todo son datos de réplica de artículos. Se han fichado tres conjuntos con una encuesta propia sobre actitudes hacia la IA; el resto está por revisar.",
+   "est": "con"
+  },
+  {
+   "id": "ukds",
+   "g": "Repositorios",
+   "n": "UK Data Service",
+   "url": "https://ukdataservice.ac.uk/",
+   "como": "Consulta a DataCite por el prefijo de DOI del servicio.",
+   "res": "Cinco encuestas británicas, entre ellas la serie del gobierno sobre actitudes ante los datos y la IA, de la que en el catálogo solo se ha localizado la primera oleada.",
+   "est": "con"
+  }
+ ],
+ "encuestas": [
+  {
+   "id": "cis-3495",
+   "n": "Inteligencia artificial (estudio 3495)",
+   "prod": "Centro de Investigaciones Sociológicas (CIS)",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Del 6 al 15 de febrero de 2025",
+   "anio": 2025,
+   "muestra": "4.004 entrevistas telefónicas (CATI) a residentes de 18 y más años",
+   "arch": "cis",
+   "datos": "micro",
+   "acceso": "Cuestionario, ficha técnica y tablas de descarga directa. Microdatos desde la página del estudio; condiciones sin comprobar.",
+   "nivel": "mono",
+   "ords": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    11,
+    12
+   ],
+   "desc": "El único estudio monográfico sobre IA que recoge el catálogo del CIS. Tras un bloque sobre tecnología y privacidad, recorre conocimiento, sentimientos, uso de herramientas generativas, comodidad ante usos concretos, balance de beneficios y perjuicios por ámbitos, riesgos y límites legales.",
+   "url": "https://www.cis.es/es/estudios/inteligencia-artificial",
+   "cues": "https://www.cis.es/documents/20117/13445501/cues3495.zip",
+   "ft": "https://www.cis.es/documents/20117/13445501/FT3495.pdf",
+   "preg": [
+    {
+     "c": "P10",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Si ha oído hablar de las herramientas de IA que crean textos, imágenes, música o código. Filtra el resto del bloque."
+    },
+    {
+     "c": "P11",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Sentimientos que le genera la IA, hasta tres por orden: incertidumbre, preocupación, interés, miedo, optimismo o confianza."
+    },
+    {
+     "c": "P12",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Uso en los últimos doce meses de ChatGPT, Gemini, Microsoft Copilot, Perplexity u otra herramienta."
+    },
+    {
+     "c": "P12a",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Frecuencia de uso de cada herramienta utilizada."
+    },
+    {
+     "c": "P13",
+     "a": "situaciones",
+     "o": [
+      6,
+      11
+     ],
+     "t": "Comodidad, de 1 a 10, ante tres situaciones: una operación hecha por un robot, viajar en un coche autónomo y hablar con una IA en un servicio de atención."
+    },
+    {
+     "c": "P14",
+     "a": "ambitos",
+     "o": [
+      1,
+      2,
+      6,
+      8,
+      9
+     ],
+     "t": "Si la IA aportará más beneficios o más perjuicios en ocho ámbitos: mercado de trabajo, creación y arte, medio ambiente, medicina y salud, industria, agricultura, seguridad y economía."
+    },
+    {
+     "c": "P15",
+     "a": "ambitos",
+     "o": [
+      4,
+      9,
+      11
+     ],
+     "t": "El mismo balance para la capacidad de análisis y reflexión, la protección de los derechos, la cultura y los valores, y la humanidad en conjunto."
+    },
+    {
+     "c": "P16",
+     "a": "actitud",
+     "o": [
+      2,
+      3,
+      4
+     ],
+     "t": "Acuerdo con cinco afirmaciones sobre riesgos: bulos, delitos, desigualdad global, límite frente a la inteligencia humana y amenaza para la humanidad."
+    },
+    {
+     "c": "P17",
+     "a": "regulacion",
+     "o": [
+      9,
+      12
+     ],
+     "t": "Acuerdo con cinco afirmaciones sobre límites legales: regular el entrenamiento, avisar cuando sustituye a personas, regular su uso, riesgo para la propiedad intelectual y urgencia de normas éticas."
+    },
+    {
+     "c": "P18",
+     "a": "conocimiento",
+     "o": [
+      9,
+      12
+     ],
+     "t": "Si ha oído hablar de cuatro hechos recientes: el manifiesto de músicos, la ley europea de IA, la petición de pausa de 2023 y la huelga de guionistas."
+    },
+    {
+     "c": "P18a",
+     "a": "regulacion",
+     "o": [
+      9,
+      12
+     ],
+     "t": "Grado de acuerdo con cada uno de esos cuatro hechos."
+    },
+    {
+     "c": "P19",
+     "a": "conocimiento",
+     "o": [
+      5,
+      11
+     ],
+     "t": "Autoevaluación, de 1 a 10, de sus conocimientos y familiaridad con la IA."
+    }
+   ],
+   "ver": "V",
+   "fv": "Ficha técnica y distribuciones marginales del CIS; registro en datos.gob.es"
+  },
+  {
+   "id": "cis-bs-2026",
+   "n": "Barómetro Sanitario 2026, oleadas primera y segunda (estudios 3551 y 3574)",
+   "prod": "Centro de Investigaciones Sociológicas (CIS)",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Del 26 de marzo al 1 de abril y del 21 al 24 de julio de 2026",
+   "anio": 2026,
+   "muestra": "Diseño anual de 7.800 entrevistas telefónicas (CATI) en tres submuestras de 2.600; residentes de 18 y más años",
+   "arch": "cis",
+   "datos": "micro",
+   "acceso": "Cuestionario, ficha técnica y tablas de descarga directa. Microdatos desde la página del estudio; condiciones sin comprobar.",
+   "nivel": "modulo",
+   "ords": [
+    6
+   ],
+   "desc": "En 2026 el bloque de IA en salud se queda en dos preguntas: conocimiento y comodidad ante los mismos cuatro usos clínicos de 2025. Ya no figuran las de datos clínicos y límites legales.",
+   "url": "https://www.cis.es/es/estudios/barometro-sanitario-2026-segunda-oleada-",
+   "cues": "https://www.cis.es/documents/20117/14436279/cues3574.pdf",
+   "ft": "https://www.cis.es/documents/20117/14436279/FT3574.pdf",
+   "preg": [
+    {
+     "c": "P22",
+     "a": "conocimiento",
+     "o": [
+      6
+     ],
+     "t": "Si ha oído hablar de las herramientas de IA aplicadas a la salud o a los servicios sanitarios."
+    },
+    {
+     "c": "P23",
+     "a": "situaciones",
+     "o": [
+      6
+     ],
+     "t": "Comodidad, de 1 a 10, ante cuatro usos: hablar con un asistente virtual en una consulta, operarse con un robot, que una IA interprete sus radiografías y que un asistente virtual siga su enfermedad."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionarios y fichas técnicas de los estudios 3551 y 3574"
+  },
+  {
+   "id": "cis-bs-2025",
+   "n": "Barómetro Sanitario 2025, tres oleadas (estudios 3509, 3519 y 3531)",
+   "prod": "Centro de Investigaciones Sociológicas (CIS)",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Del 22 al 29 de abril, del 14 al 23 de julio y del 12 al 18 de noviembre de 2025",
+   "anio": 2025,
+   "muestra": "7.800 entrevistas telefónicas (CATI) en tres submuestras de 2.600; residentes de 18 y más años",
+   "arch": "cis",
+   "datos": "micro",
+   "acceso": "Cuestionario, ficha técnica y tablas de descarga directa. Microdatos desde la página del estudio; condiciones sin comprobar.",
+   "nivel": "modulo",
+   "ords": [
+    4,
+    6,
+    10,
+    12
+   ],
+   "desc": "El barómetro anual del sistema sanitario incorpora en 2025 un bloque sobre IA en salud: conocimiento, comodidad ante cuatro usos clínicos, preocupación por el uso de los datos clínicos y límites legales. Hay fichero conjunto de las tres oleadas (estudio 8825).",
+   "url": "https://www.cis.es/es/estudios/barometro-sanitario-2025-total-oleadas-",
+   "cues": "https://www.cis.es/documents/20117/13436746/cues3531.pdf",
+   "ft": "https://www.cis.es/documents/20117/13436746/Ft3531.pdf",
+   "preg": [
+    {
+     "c": "P21",
+     "a": "conocimiento",
+     "o": [
+      6
+     ],
+     "t": "Si ha oído hablar de las herramientas de IA aplicadas a la salud o a los servicios sanitarios."
+    },
+    {
+     "c": "P22",
+     "a": "situaciones",
+     "o": [
+      6
+     ],
+     "t": "Comodidad, de 1 a 10, ante cuatro usos: hablar con un asistente virtual en una consulta, operarse con un robot, que una IA interprete sus radiografías y que un asistente virtual siga su enfermedad."
+    },
+    {
+     "c": "P23",
+     "a": "datos",
+     "o": [
+      4,
+      6
+     ],
+     "t": "Preocupación por que empresas privadas usen sus datos clínicos para desarrollar IA en salud."
+    },
+    {
+     "c": "P24",
+     "a": "datos",
+     "o": [
+      4,
+      6,
+      10
+     ],
+     "t": "La misma preocupación cuando quien usa los datos es una institución pública."
+    },
+    {
+     "c": "P25",
+     "a": "regulacion",
+     "o": [
+      4,
+      6,
+      12
+     ],
+     "t": "Acuerdo con tres obligaciones para las autoridades: legislar de forma específica en salud, informar al paciente cuando se usa IA en su atención y dejarle negarse al uso de sus datos clínicos."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionarios de los estudios 3509, 3519 y 3531 y fichas técnicas, incluida la del fichero conjunto 8825"
+  },
+  {
+   "id": "cis-3586",
+   "n": "Encuesta sobre tendencias sociales (VI) (estudio 3586)",
+   "prod": "Centro de Investigaciones Sociológicas (CIS)",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Del 30 de octubre al 11 de noviembre de 2026",
+   "anio": 2026,
+   "muestra": "8.044 entrevistas telefónicas (CATI, 86,3% a móviles y 13,7% a fijos) a población española de 18 y más años",
+   "arch": "cis",
+   "datos": "micro",
+   "acceso": "Cuestionario, ficha técnica, tablas y microdatos en la página del estudio; condiciones sin comprobar.",
+   "nivel": "items",
+   "ords": [
+    1,
+    11
+   ],
+   "desc": "Encuesta anual de prospectiva social, con el doble de entrevistas que la edición anterior. La IA aparece como un ítem más; lo que mide con detalle son los robots y la automatización del trabajo, con las mismas cuatro preguntas de 2025.",
+   "url": "https://www.cis.es/estudios/encuesta-sobre-tendencias-sociales-vi-",
+   "cues": "https://www.cis.es/documents/20117/14507915/cues3586.pdf",
+   "ft": "https://www.cis.es/documents/20117/14507915/FT3586.pdf",
+   "preg": [
+    {
+     "c": "P11",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Cuánto aumentarán en diez años los robots y los sistemas automáticos de trabajo en las empresas."
+    },
+    {
+     "c": "P12",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Si esa automatización traerá más paro, más puestos de trabajo o no influirá en el empleo."
+    },
+    {
+     "c": "P13",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Cuánto se desarrollarán en diez años varias innovaciones. La IA y los robots industriales figuran en la lista."
+    },
+    {
+     "c": "P19",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Si dentro de diez años habrá más, menos o los mismos robots que sustituyen a trabajadores, dentro de una batería de tendencias."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario y ficha técnica del CIS"
+  },
+  {
+   "id": "cis-3535",
+   "n": "Encuesta sobre tendencias sociales (V) (estudio 3535)",
+   "prod": "Centro de Investigaciones Sociológicas (CIS)",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Del 9 al 15 de diciembre de 2025",
+   "anio": 2025,
+   "muestra": "4.031 entrevistas telefónicas (CATI) a población española de 18 y más años",
+   "arch": "cis",
+   "datos": "micro",
+   "acceso": "Cuestionario, ficha técnica y tablas de descarga directa. Microdatos desde la página del estudio; condiciones sin comprobar.",
+   "nivel": "items",
+   "ords": [
+    1,
+    11
+   ],
+   "desc": "Encuesta anual de prospectiva social. La IA aparece como un ítem más; lo que mide con detalle son los robots y la automatización del trabajo, con preguntas que se repiten de una edición a otra.",
+   "url": "https://www.cis.es/es/estudios/encuesta-sobre-tendencias-sociales-v-",
+   "cues": "https://www.cis.es/documents/20117/13708575/cues3535.pdf",
+   "ft": "https://www.cis.es/documents/20117/13708575/FT3535.pdf",
+   "preg": [
+    {
+     "c": "P11",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Cuánto aumentarán en diez años los robots y los sistemas automáticos de trabajo en las empresas."
+    },
+    {
+     "c": "P12",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Si esa automatización traerá más paro, más puestos de trabajo o no influirá en el empleo."
+    },
+    {
+     "c": "P13",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Cuánto se desarrollarán en diez años varias innovaciones. La IA y los robots industriales figuran en la lista."
+    },
+    {
+     "c": "P19",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Si dentro de diez años habrá más, menos o los mismos robots que sustituyen a trabajadores, dentro de una batería de tendencias."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario y ficha técnica del CIS"
+  },
+  {
+   "id": "cis-3486",
+   "n": "Encuesta sobre tendencias sociales (IV) (estudio 3486)",
+   "prod": "Centro de Investigaciones Sociológicas (CIS)",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Del 8 al 14 de noviembre de 2024",
+   "anio": 2024,
+   "muestra": "3.800 entrevistas telefónicas (CATI) a población española de 18 y más años",
+   "arch": "cis",
+   "datos": "micro",
+   "acceso": "Cuestionario, ficha técnica y tablas de descarga directa. Microdatos desde la página del estudio; condiciones sin comprobar.",
+   "nivel": "items",
+   "ords": [
+    1,
+    11
+   ],
+   "desc": "Edición anterior de la misma encuesta, con las mismas cuatro preguntas sobre robots, automatización e innovaciones. Las ediciones I a III no llevan la palabra clave de IA en el catálogo y no se han revisado.",
+   "url": "https://www.cis.es/es/estudios/encuesta-sobre-tendencias-sociales-iv-",
+   "cues": "https://www.cis.es/documents/20117/13448359/cues3486.pdf",
+   "ft": "https://www.cis.es/documents/20117/13448359/FT3486.pdf",
+   "preg": [
+    {
+     "c": "P14",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Cuánto aumentarán en diez años los robots y los sistemas automáticos de trabajo en las empresas."
+    },
+    {
+     "c": "P15",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Si esa automatización traerá más paro, más puestos de trabajo o no influirá en el empleo."
+    },
+    {
+     "c": "P16",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Cuánto se desarrollarán en diez años varias innovaciones. La IA y los robots industriales figuran en la lista."
+    },
+    {
+     "c": "P22",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Si dentro de diez años habrá más, menos o los mismos robots que sustituyen a trabajadores, dentro de una batería de tendencias."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario y ficha técnica del CIS"
+  },
+  {
+   "id": "cis-3443",
+   "n": "Inseguridad en la red (estudio 3443)",
+   "prod": "Centro de Investigaciones Sociológicas (CIS)",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Del 13 al 20 de febrero de 2024",
+   "anio": 2024,
+   "muestra": "5.916 entrevistas telefónicas (CATI) a residentes de 16 y más años",
+   "arch": "cis",
+   "datos": "micro",
+   "acceso": "Cuestionario, ficha técnica y tablas de descarga directa. Microdatos desde la página del estudio; condiciones sin comprobar.",
+   "nivel": "items",
+   "ords": [
+    1,
+    3,
+    11
+   ],
+   "desc": "Estudio sobre estafas, desinformación y menores en internet. Incluye tres preguntas sobre IA centradas en sus riesgos.",
+   "url": "https://www.cis.es/es/estudios/inseguridad-en-la-red",
+   "cues": "https://www.cis.es/documents/20117/1559546/cues3443.pdf",
+   "ft": "https://www.cis.es/documents/20117/1559546/FT3443.pdf",
+   "preg": [
+    {
+     "c": "P10",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Si ha oído hablar de la IA."
+    },
+    {
+     "c": "P10a",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Si cree que su uso entraña riesgos. Filtra la pregunta siguiente."
+    },
+    {
+     "c": "P11",
+     "a": "desinformacion",
+     "o": [
+      1,
+      3
+     ],
+     "t": "Preocupación por tres riesgos: imágenes manipuladas para crear contenido falso, no poder distinguir lo real en internet y la desaparición de profesiones."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario y ficha técnica del CIS"
+  },
+  {
+   "id": "cis-3406",
+   "n": "Percepción de la ciencia y la tecnología (estudio 3406)",
+   "prod": "Centro de Investigaciones Sociológicas (CIS)",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Del 8 al 11 de mayo de 2023",
+   "anio": 2023,
+   "muestra": "2.924 entrevistas telefónicas (CATI) a población española de 18 y más años",
+   "arch": "cis",
+   "datos": "micro",
+   "acceso": "Cuestionario, ficha técnica y tablas de descarga directa. Microdatos desde la página del estudio; condiciones sin comprobar.",
+   "nivel": "items",
+   "ords": [
+    5,
+    11
+   ],
+   "desc": "La IA es uno de los avances que se valoran en dos baterías, junto a los transgénicos o la energía nuclear.",
+   "url": "https://www.cis.es/es/estudios/percepcion-de-la-ciencia-y-la-tecnologia",
+   "cues": "https://www.cis.es/documents/20117/1557696/cues3406pdf.pdf",
+   "ft": "https://www.cis.es/documents/20117/1557696/Ft3406pdf.pdf",
+   "preg": [
+    {
+     "c": "P10",
+     "a": "actitud",
+     "o": [
+      5,
+      11
+     ],
+     "t": "Acuerdo con que la IA beneficia hoy a la sociedad, dentro de una batería de avances científicos y tecnológicos."
+    },
+    {
+     "c": "P11",
+     "a": "actitud",
+     "o": [
+      5,
+      11
+     ],
+     "t": "Acuerdo con que la IA entraña peligros para la sociedad, en la misma batería."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario y ficha técnica del CIS"
+  },
+  {
+   "id": "cis-3216",
+   "n": "Innovarómetro (estudio 3216)",
+   "prod": "Centro de Investigaciones Sociológicas (CIS)",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Del 19 de junio al 18 de septiembre de 2018",
+   "anio": 2018,
+   "muestra": "6.308 entrevistas personales (CAPI) a residentes de 18 y más años",
+   "arch": "cis",
+   "datos": "micro",
+   "acceso": "Cuestionario, ficha técnica y tablas de descarga directa. Microdatos desde la página del estudio; condiciones sin comprobar.",
+   "nivel": "modulo",
+   "ords": [
+    1,
+    11
+   ],
+   "desc": "Estudio sobre innovación con un bloque de cuatro preguntas sobre robots e IA. Es el antecedente más antiguo que el catálogo del CIS etiqueta con IA.",
+   "url": "https://www.cis.es/es/estudios/innovarometro",
+   "cues": "https://www.cis.es/documents/20117/1556731/cues3216pdf.pdf",
+   "ft": "https://www.cis.es/documents/20117/1556731/FT3216pdf.pdf",
+   "preg": [
+    {
+     "c": "P16",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Si en los últimos doce meses ha oído, leído o visto algo sobre IA o robots."
+    },
+    {
+     "c": "P17",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Punto de vista general sobre los robots y la IA, de muy positivo a muy negativo."
+    },
+    {
+     "c": "P18",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Si las tareas de su empleo actual o último podrían hacerlas robots u otra tecnología en quince años."
+    },
+    {
+     "c": "P19",
+     "a": "empleo",
+     "o": [
+      1,
+      11
+     ],
+     "t": "Acuerdo con afirmaciones sobre robots e IA: destruyen más empleo del que crean, son buenos para la sociedad porque ayudan y son necesarios para trabajos duros o peligrosos."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario y ficha técnica del CIS"
+  },
+  {
+   "id": "ine-tich-2026",
+   "n": "Encuesta sobre equipamiento y uso de TIC en los hogares (TIC-H), 2026",
+   "prod": "Instituto Nacional de Estadística (INE)",
+   "em": "A",
+   "est": [
+    "a"
+   ],
+   "esc": "espana",
+   "campo": "Del 6 de abril al 16 de julio de 2026; publicada el 11 de noviembre de 2026",
+   "anio": 2026,
+   "muestra": "Personas de 16 a 74 años; muestra teórica de 26.858 viviendas, por teléfono e internet",
+   "arch": "ine",
+   "datos": "tablas",
+   "acceso": "Nota de prensa y tablas en INEbase. Disponibilidad de microdatos sin comprobar.",
+   "nivel": "items",
+   "ords": [
+    1,
+    5,
+    11
+   ],
+   "desc": "Estadística oficial que mide uso, no actitudes: quién ha utilizado herramientas de IA generativa en los últimos tres meses y con qué fin.",
+   "url": "https://www.ine.es/dyngs/Prensa/TICH2026.htm",
+   "preg": [
+    {
+     "c": "",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Uso de herramientas de IA generativa en los últimos tres meses."
+    },
+    {
+     "c": "",
+     "a": "uso",
+     "o": [
+      1,
+      5,
+      11
+     ],
+     "t": "Finalidad del uso: privada, profesional o educación formal."
+    }
+   ],
+   "ver": "V",
+   "fv": "Nota de prensa del INE con su nota metodológica, abierta el 21 de diciembre de 2026"
+  },
+  {
+   "id": "ine-eticce-2026",
+   "n": "Encuesta sobre el uso de TIC y del comercio electrónico en las empresas (ETICCE), 2025 y primer trimestre de 2026",
+   "prod": "Instituto Nacional de Estadística (INE)",
+   "em": "A",
+   "est": [
+    "a"
+   ],
+   "esc": "espana",
+   "campo": "Primer trimestre de 2026; publicada el 22 de octubre de 2026",
+   "anio": 2026,
+   "muestra": "Alrededor de 15.000 empresas de 10 o más empleados y 10.000 de menos de 10",
+   "arch": "ine",
+   "datos": "tablas",
+   "acceso": "Nota de prensa y tablas en INEbase. Disponibilidad de microdatos sin comprobar.",
+   "nivel": "modulo",
+   "ords": [
+    1,
+    2
+   ],
+   "desc": "Encuesta oficial a empresas. Su bloque de IA mide adopción, con tablas nacionales y por comunidad autónoma en INEbase tituladas «Inteligencia artificial».",
+   "url": "https://www.ine.es/dyngs/Prensa/ETICCE20251T2026.htm",
+   "preg": [
+    {
+     "c": "",
+     "a": "uso",
+     "o": [
+      1,
+      2
+     ],
+     "t": "Si la empresa utiliza tecnologías de IA."
+    }
+   ],
+   "ver": "V",
+   "fv": "Nota de prensa del INE con su nota metodológica, abierta el 21 de diciembre de 2026, y tablas registradas en datos.gob.es"
+  },
+  {
+   "id": "cnmc-panel-2026",
+   "n": "Panel de Hogares de la CNMC, segundo trimestre de 2026",
+   "prod": "Comisión Nacional de los Mercados y la Competencia (CNMC)",
+   "em": "A",
+   "est": [
+    "a",
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Segundo trimestre de 2026",
+   "anio": 2026,
+   "arch": "fuera",
+   "datos": "informe",
+   "acceso": "Nota de prensa. Acceso a los datos sin comprobar.",
+   "nivel": "items",
+   "ords": [
+    11
+   ],
+   "desc": "Panel periódico del regulador. Esta oleada recoge el uso habitual de herramientas de IA generativa entre internautas, cuál usan, si pagan, cuánto confían en las respuestas y si las comprueban.",
+   "url": "https://www.cnmc.es/sites/default/files/editor_contenidos/Notas%20de%20prensa/2026/20261106_NP_Panel%20hogares_IA%20Generativa.pdf",
+   "preg": [
+    {
+     "c": "",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Uso habitual de herramientas de IA generativa, herramienta utilizada y pago por el servicio."
+    },
+    {
+     "c": "",
+     "a": "confianza",
+     "o": [
+      11
+     ],
+     "t": "Confianza en las respuestas y frecuencia con la que se comprueba su veracidad."
+    }
+   ],
+   "ver": "V",
+   "fv": "Nota de prensa de la CNMC, 6 de noviembre de 2026, abierta el 21 de diciembre",
+   "muestra": "6.009 hogares y 8.853 personas"
+  },
+  {
+   "id": "centra-2026-06",
+   "n": "Barómetro Andaluz, junio de 2026",
+   "prod": "Fundación Centro de Estudios Andaluces (CENTRA)",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "autonomica",
+   "escDet": "Andalucía",
+   "campo": "Del 19 de junio al 2 de julio de 2026",
+   "anio": 2026,
+   "muestra": "3.600 entrevistas telefónicas (CATI, 70% a móviles y 30% a fijos) a población de 18 y más años con ciudadanía española residente en Andalucía",
+   "arch": "centra",
+   "datos": "micro",
+   "acceso": "Microdatos abiertos en Zenodo (CC BY-NC-ND 4.0), con diseño de registro.",
+   "nivel": "modulo",
+   "ords": [
+    1,
+    3,
+    5,
+    6,
+    11,
+    12
+   ],
+   "desc": "Bloque IV, «Inteligencia artificial», con quince preguntas. Se centra en el uso real: quién usa, qué herramientas, para qué y por qué no. Añade fiabilidad, empleo, desinformación y el uso de la IA para informarse de política.",
+   "doi": "10.5281/zenodo.22936620",
+   "url": "https://doi.org/10.54790/barometro.202606",
+   "cues": "https://www.centrodeestudiosandaluces.es/barometro/descargando/360/documento",
+   "ft": "https://www.centrodeestudiosandaluces.es/barometro/descargando/359/documento",
+   "preg": [
+    {
+     "c": "BARIA01",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Si ha utilizado alguna vez una herramienta de IA."
+    },
+    {
+     "c": "BARIA02",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Frecuencia de uso."
+    },
+    {
+     "c": "BARIA03",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Herramientas utilizadas, hasta tres."
+    },
+    {
+     "c": "BARIA04",
+     "a": "uso",
+     "o": [
+      1,
+      5,
+      6,
+      11
+     ],
+     "t": "Temas para los que la usa sobre todo, en respuesta espontánea."
+    },
+    {
+     "c": "BARIA05",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Utilidad que le encuentra."
+    },
+    {
+     "c": "BARIA06",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Motivo principal para no usarla. Solo a quien no la ha usado."
+    },
+    {
+     "c": "BARIA07",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Si piensa usarla en los próximos doce meses. Solo a quien no la ha usado."
+    },
+    {
+     "c": "BARIA08",
+     "a": "confianza",
+     "o": [
+      11
+     ],
+     "t": "Fiabilidad, de 0 a 10, de las respuestas que dan estas herramientas."
+    },
+    {
+     "c": "BARIA09",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Si tendrá un efecto positivo o negativo en la vida de las personas."
+    },
+    {
+     "c": "BARIA10",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Si creará empleo, lo destruirá o cambiará los tipos de empleo."
+    },
+    {
+     "c": "BARIA11",
+     "a": "desinformacion",
+     "o": [
+      3
+     ],
+     "t": "Si ayudará a combatir las noticias falsas o las favorecerá."
+    },
+    {
+     "c": "BARIA12",
+     "a": "confianza",
+     "o": [
+      3,
+      6
+     ],
+     "t": "Cómo trata sus respuestas en asuntos importantes como salud o política: se fía sin comprobar, comprueba, la usa solo como apoyo o no se fía."
+    },
+    {
+     "c": "BARIA13",
+     "a": "confianza",
+     "o": [
+      12
+     ],
+     "t": "Qué le daría plena confianza: que no dependa solo de empresas privadas, que se desarrolle en el propio país o que tenga respaldo y regulación de la UE."
+    },
+    {
+     "c": "BARIA14",
+     "a": "politica",
+     "o": [
+      3
+     ],
+     "t": "Si la ha usado para informarse sobre política, partidos o candidatos."
+    },
+    {
+     "c": "BARIA15",
+     "a": "politica",
+     "o": [
+      3
+     ],
+     "t": "Cuánto ha influido en sus opiniones políticas la información obtenida con IA, de 0 a 10."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario y ficha técnica de la fundación; diseño de registro en Zenodo"
+  },
+  {
+   "id": "centra-2024-03",
+   "n": "Barómetro Andaluz, marzo de 2024",
+   "prod": "Fundación Centro de Estudios Andaluces (CENTRA)",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "autonomica",
+   "escDet": "Andalucía",
+   "campo": "Del 22 de marzo al 9 de abril de 2024",
+   "anio": 2024,
+   "muestra": "3.632 entrevistas telefónicas (CATI, 70% a móviles y 30% a fijos) a población de 18 y más años con ciudadanía española residente en Andalucía",
+   "arch": "centra",
+   "datos": "micro",
+   "acceso": "Microdatos abiertos en Zenodo (CC BY-NC 4.0). La publicación reúne ficha técnica, cuestionario y tablas.",
+   "nivel": "modulo",
+   "ords": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    10,
+    11,
+    12
+   ],
+   "desc": "Bloque III, «Impacto de la inteligencia artificial en la sociedad andaluza», con veintiuna preguntas. Es el bloque más amplio localizado en una encuesta autonómica: expectativas, experiencia, inversión, regulación, decisiones sin intervención humana y aceptación en once usos.",
+   "doi": "10.5281/zenodo.11243091",
+   "url": "https://doi.org/10.54790/barometro.202403",
+   "preg": [
+    {
+     "c": "IA1",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Cuánto cambiará la IA su vida cotidiana en cinco años."
+    },
+    {
+     "c": "IA2",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Si ese cambio mejorará o empeorará su calidad de vida."
+    },
+    {
+     "c": "IA3",
+     "a": "ambitos",
+     "o": [
+      1,
+      5,
+      6,
+      11
+     ],
+     "t": "Ámbito de su vida donde espera más impacto: trabajo, hogar, educación, salud o entretenimiento."
+    },
+    {
+     "c": "IA4",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Cuánto cree que necesitará la IA en su día a día, de 0 a 10."
+    },
+    {
+     "c": "IA5",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Cómo afectará a su puesto de trabajo."
+    },
+    {
+     "c": "IA7",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Principal contacto con la IA hasta ahora: asistentes de voz, recomendadores, chatbots de atención o búsqueda de información."
+    },
+    {
+     "c": "IA7A",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Si la IA que ha usado ha cumplido sus expectativas."
+    },
+    {
+     "c": "IA7B",
+     "a": "confianza",
+     "o": [
+      3
+     ],
+     "t": "Fiabilidad de la información obtenida. Solo a quien la ha usado para informarse."
+    },
+    {
+     "c": "IA8",
+     "a": "regulacion",
+     "o": [
+      12
+     ],
+     "t": "Si es necesario invertir en desarrollar IA."
+    },
+    {
+     "c": "IA9",
+     "a": "regulacion",
+     "o": [
+      12
+     ],
+     "t": "Quién debería invertir."
+    },
+    {
+     "c": "IA10",
+     "a": "datos",
+     "o": [
+      4
+     ],
+     "t": "Transparencia de las empresas con el uso de los datos."
+    },
+    {
+     "c": "IA11",
+     "a": "regulacion",
+     "o": [
+      3,
+      9
+     ],
+     "t": "Qué hacer con los contenidos generados por IA, por ejemplo indicarlo siempre."
+    },
+    {
+     "c": "IA12",
+     "a": "regulacion",
+     "o": [
+      12
+     ],
+     "t": "Si la IA debería estar limitada o al alcance de todo el mundo."
+    },
+    {
+     "c": "IA13",
+     "a": "regulacion",
+     "o": [
+      4,
+      12
+     ],
+     "t": "Qué debe regular el gobierno con más urgencia: privacidad de los datos, uso ético, uso por menores o desarrollo y despliegue."
+    },
+    {
+     "c": "IA14",
+     "a": "regulacion",
+     "o": [
+      12
+     ],
+     "t": "Qué nivel de gobierno debe regular: España, la UE o la Junta de Andalucía."
+    },
+    {
+     "c": "IA15",
+     "a": "actitud",
+     "o": [
+      1,
+      2,
+      11
+     ],
+     "t": "Posición ante cuatro afirmaciones: más poder para las tecnológicas, más desempleo, más mal que bien y mejora de la vida."
+    },
+    {
+     "c": "IA17",
+     "a": "decisiones",
+     "o": [
+      4
+     ],
+     "t": "Si la IA debería poder tomar decisiones importantes que le afecten sin intervención humana."
+    },
+    {
+     "c": "IA16",
+     "a": "regulacion",
+     "o": [
+      4,
+      12
+     ],
+     "t": "Si la legislación actual protege de los riesgos de la IA."
+    },
+    {
+     "c": "IA19",
+     "a": "situaciones",
+     "o": [
+      1,
+      3,
+      6,
+      9,
+      10
+     ],
+     "t": "Si le parece bien o mal usar IA en once casos, entre ellos asistencia médica, trámites administrativos, vehículos sin conductor, redacción de noticias, elaboración de leyes y selección de personal."
+    },
+    {
+     "c": "IA21",
+     "a": "ambitos",
+     "o": [
+      5
+     ],
+     "t": "Si la educación en IA debería entrar ya en los planes de estudio."
+    },
+    {
+     "c": "IA22",
+     "a": "regulacion",
+     "o": [
+      2,
+      12
+     ],
+     "t": "Papel de las grandes tecnológicas en un desarrollo responsable."
+    }
+   ],
+   "ver": "V",
+   "fv": "Publicación de la fundación con ficha técnica y cuestionario; registro en Zenodo"
+  },
+  {
+   "id": "eb-fl578",
+   "n": "Flash Eurobarómetro 578, sobre adopción de IA y gestión algorítmica en pymes y empresas de mediana capitalización",
+   "prod": "Comisión Europea",
+   "em": "A",
+   "est": [
+    "a",
+    "b"
+   ],
+   "esc": "ue",
+   "campo": "Publicado el 14 de octubre de 2026",
+   "anio": 2026,
+   "muestra": "Empresas",
+   "arch": "eurobarometro",
+   "datos": "tablas",
+   "acceso": "Tablas por país en el portal de datos de la UE.",
+   "nivel": "mono",
+   "ords": [
+    1,
+    2
+   ],
+   "desc": "Encuesta a empresas sobre los factores del lugar de trabajo que impulsan o frenan la adopción de IA y de sistemas automatizados de gestión de personal. El cuestionario no se ha leído.",
+   "url": "https://data.europa.eu/data/datasets/s3696_fl578_eng",
+   "ver": "V",
+   "fv": "Registro del portal de datos de la UE"
+  },
+  {
+   "id": "eb-fl564",
+   "n": "Flash Eurobarómetro 564, «Future needs in digital education»",
+   "prod": "Comisión Europea",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "campo": "Publicado el 11 de diciembre de 2025",
+   "anio": 2025,
+   "arch": "eurobarometro",
+   "datos": "tablas",
+   "acceso": "Tablas por país en el portal de datos de la UE.",
+   "nivel": "items",
+   "ords": [
+    5
+   ],
+   "desc": "Opinión de la ciudadanía sobre la educación digital, con preguntas sobre riesgos y beneficios de la tecnología en la enseñanza, incluida la IA.",
+   "url": "https://data.europa.eu/data/datasets/s3352_fl564_eng",
+   "preg": [
+    {
+     "c": "",
+     "a": "ambitos",
+     "o": [
+      5
+     ],
+     "t": "Riesgos y beneficios de usar tecnología en la educación, incluida la IA."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registro del portal de datos de la UE"
+  },
+  {
+   "id": "eb-sp554",
+   "n": "Eurobarómetro especial 554, «Artificial Intelligence and the future of work»",
+   "prod": "Comisión Europea",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "campo": "Del 25 de abril al 22 de mayo de 2024",
+   "anio": 2024,
+   "arch": "eurobarometro",
+   "datos": "micro",
+   "acceso": "Tablas en el portal de datos de la UE y microdatos de la oleada 101.4 en GESIS (ZA8844).",
+   "nivel": "mono",
+   "ords": [
+    1,
+    2,
+    11
+   ],
+   "desc": "Monográfico sobre IA, robots y trabajo: efecto percibido de las tecnologías digitales en el empleo, la economía y la calidad de vida, imagen de los robots y la IA en el trabajo, productividad y apoyo a su uso en decisiones laborales. Las fechas son las de la oleada 101.4, que el identificador del portal asocia a este especial.",
+   "doi": "10.4232/1.14471",
+   "url": "https://data.europa.eu/data/datasets/s3222_101_4_sp554_eng",
+   "preg": [
+    {
+     "c": "",
+     "a": "empleo",
+     "o": [
+      1,
+      2
+     ],
+     "t": "Efecto de las tecnologías digitales, IA incluida, en el propio trabajo, la economía, la sociedad y la calidad de vida."
+    },
+    {
+     "c": "",
+     "a": "actitud",
+     "o": [
+      1
+     ],
+     "t": "Imagen de los robots y la IA en el trabajo y efecto percibido en la productividad."
+    },
+    {
+     "c": "",
+     "a": "decisiones",
+     "o": [
+      1
+     ],
+     "t": "Apoyo al uso de robots e IA para tomar decisiones en el trabajo."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registros del portal de datos de la UE y de GESIS"
+  },
+  {
+   "id": "eb-sp557",
+   "n": "Eurobarómetro especial 557, sobre conocimiento y actitudes hacia la ciencia y la tecnología",
+   "prod": "Comisión Europea",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "campo": "Publicado el 3 de febrero de 2025",
+   "anio": 2025,
+   "arch": "eurobarometro",
+   "datos": "tablas",
+   "acceso": "Tablas por país en el portal de datos de la UE.",
+   "nivel": "items",
+   "ords": [
+    5,
+    11
+   ],
+   "desc": "Entre sus bloques sobre ciencia y tecnología incluye uno de opiniones sobre el uso de la IA en la investigación científica.",
+   "url": "https://data.europa.eu/data/datasets/s3227_102_1_sp557_eng",
+   "preg": [
+    {
+     "c": "",
+     "a": "ambitos",
+     "o": [
+      5
+     ],
+     "t": "Opiniones sobre el uso de la IA en la investigación científica."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registro del portal de datos de la UE"
+  },
+  {
+   "id": "eb-95-2",
+   "n": "Eurobarómetro 95.2 (especial 516), sobre ciencia y tecnología",
+   "prod": "Comisión Europea",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "campo": "Del 13 de abril al 11 de mayo de 2021",
+   "anio": 2021,
+   "arch": "gesis-eb",
+   "datos": "micro",
+   "acceso": "Microdatos en GESIS (ZA7782) y tablas en el portal de datos de la UE.",
+   "nivel": "items",
+   "ords": [
+    5,
+    11
+   ],
+   "desc": "La IA figura en la lista de tecnologías cuyo efecto futuro se valora, junto a la energía solar, las vacunas o la energía nuclear.",
+   "doi": "10.4232/1.13884",
+   "url": "https://data.europa.eu/data/datasets/s2237_95_2_516_eng",
+   "preg": [
+    {
+     "c": "",
+     "a": "actitud",
+     "o": [
+      5,
+      11
+     ],
+     "t": "Efecto esperado de la IA en los próximos años, dentro de una batería de tecnologías."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registros de GESIS y del portal de datos de la UE"
+  },
+  {
+   "id": "eb-sp496",
+   "n": "Eurobarómetro especial 496, sobre movilidad conectada y automatizada",
+   "prod": "Comisión Europea",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "campo": "Publicado el 7 de abril de 2020",
+   "anio": 2020,
+   "arch": "eurobarometro",
+   "datos": "tablas",
+   "acceso": "Tablas por país en el portal de datos de la UE.",
+   "nivel": "modulo",
+   "ords": [
+    11,
+    12
+   ],
+   "desc": "Conocimiento y actitudes de la población ante la conducción conectada y automatizada.",
+   "url": "https://data.europa.eu/data/datasets/s2231_92_1_496_eng",
+   "preg": [
+    {
+     "c": "",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Si ha oído hablar de los vehículos automatizados en el último año."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registro del portal de datos de la UE"
+  },
+  {
+   "id": "eb-fl486",
+   "n": "Flash Eurobarómetro 486, sobre pymes, empresas emergentes y emprendimiento",
+   "prod": "Comisión Europea",
+   "em": "A",
+   "est": [
+    "a"
+   ],
+   "esc": "ue",
+   "campo": "Del 19 de febrero al 5 de mayo de 2020",
+   "anio": 2020,
+   "muestra": "Empresas",
+   "arch": "gesis-eb",
+   "datos": "micro",
+   "acceso": "Microdatos en GESIS (ZA7637).",
+   "nivel": "items",
+   "ords": [
+    1,
+    2
+   ],
+   "desc": "Encuesta a empresas. Pregunta qué tecnologías digitales han adoptado ya, con la IA en la lista junto a la nube, la robótica o el análisis de datos.",
+   "doi": "10.4232/1.13639",
+   "url": "https://search.gesis.org/research_data/ZA7637?doi=10.4232/1.13639",
+   "preg": [
+    {
+     "c": "",
+     "a": "uso",
+     "o": [
+      1,
+      2
+     ],
+     "t": "Tecnologías digitales ya adoptadas por la empresa, entre ellas la IA."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registro de GESIS"
+  },
+  {
+   "id": "eb-92-3",
+   "n": "Eurobarómetro estándar 92.3, módulo «Artificial Intelligence»",
+   "prod": "Comisión Europea",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "campo": "Del 14 de noviembre al 13 de diciembre de 2019",
+   "anio": 2019,
+   "arch": "gesis-eb",
+   "datos": "micro",
+   "acceso": "Microdatos en GESIS (ZA7601).",
+   "nivel": "modulo",
+   "ords": [
+    11
+   ],
+   "desc": "Uno de los siete módulos de la oleada de otoño de 2019 está dedicado a la IA. El registro del catálogo no detalla sus preguntas y el cuestionario no se ha leído.",
+   "doi": "10.4232/1.13564",
+   "url": "https://search.gesis.org/research_data/ZA7601?doi=10.4232/1.13564",
+   "ver": "V",
+   "fv": "Registro de GESIS"
+  },
+  {
+   "id": "eb-87-1",
+   "n": "Eurobarómetro 87.1 (especial 460), sobre el efecto de la digitalización y la automatización en la vida diaria",
+   "prod": "Comisión Europea",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "campo": "Del 18 al 27 de marzo de 2017",
+   "anio": 2017,
+   "arch": "gesis-eb",
+   "datos": "micro",
+   "acceso": "Microdatos en GESIS (ZA6861) y copia en ICPSR (38334).",
+   "nivel": "modulo",
+   "ords": [
+    1,
+    11
+   ],
+   "desc": "Módulo sobre digitalización y automatización. Pregunta, entre otras cosas, si se ha visto, leído u oído algo sobre IA en el último año.",
+   "doi": "10.4232/1.13738",
+   "url": "https://data.europa.eu/data/datasets/s2160_87_1_460_eng",
+   "preg": [
+    {
+     "c": "",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Si ha visto, leído u oído algo sobre IA en los últimos doce meses."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registros de GESIS y del portal de datos de la UE"
+  },
+  {
+   "id": "eb-82-4",
+   "n": "Eurobarómetro 82.4, módulo «Autonomous systems»",
+   "prod": "Comisión Europea",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "campo": "Del 29 de noviembre al 9 de diciembre de 2014",
+   "anio": 2014,
+   "arch": "gesis-eb",
+   "datos": "micro",
+   "acceso": "Microdatos en GESIS (ZA5933).",
+   "nivel": "modulo",
+   "ords": [
+    1,
+    5,
+    6,
+    7,
+    11
+   ],
+   "desc": "Módulo sobre robots: imagen, uso en casa o en el trabajo, acuerdo con cuatro afirmaciones y malestar ante tareas hechas por robots. Ya incluye la situación de la operación médica hecha por un robot, que reaparece en el ISSP de 2024 y en el CIS.",
+   "doi": "10.4232/1.13044",
+   "url": "https://search.gesis.org/research_data/ZA5933?doi=10.4232/1.13044",
+   "preg": [
+    {
+     "c": "",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Uso de robots en casa o en el trabajo y disposición a comprar uno."
+    },
+    {
+     "c": "",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Si un robot podrá hacer en el futuro las tareas de su trabajo actual."
+    },
+    {
+     "c": "",
+     "a": "actitud",
+     "o": [
+      1,
+      11
+     ],
+     "t": "Acuerdo con cuatro afirmaciones: son buenos para la sociedad, quitan empleos, son necesarios para trabajos duros o peligrosos y exigen una gestión cuidadosa."
+    },
+    {
+     "c": "",
+     "a": "situaciones",
+     "o": [
+      1,
+      5,
+      6,
+      7
+     ],
+     "t": "Malestar ante tareas hechas por robots: operaciones médicas, ayuda en el trabajo, educación y compañía o cuidado de personas mayores o enfermas."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registro de GESIS"
+  },
+  {
+   "id": "eb-77-1",
+   "n": "Eurobarómetro 77.1 (especial 382), «Public attitudes towards robots»",
+   "prod": "Comisión Europea",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "campo": "Del 25 de febrero al 12 de marzo de 2012",
+   "anio": 2012,
+   "arch": "gesis-eb",
+   "datos": "micro",
+   "acceso": "Microdatos en GESIS (ZA5597) y tablas en el portal de datos de la UE.",
+   "nivel": "mono",
+   "ords": [
+    1,
+    11,
+    12
+   ],
+   "desc": "Primer Eurobarómetro dedicado a los robots. Es la línea de base de las series posteriores sobre automatización e IA.",
+   "doi": "10.4232/1.12014",
+   "url": "https://search.gesis.org/research_data/ZA5597?doi=10.4232/1.12014",
+   "preg": [
+    {
+     "c": "",
+     "a": "actitud",
+     "o": [
+      1,
+      11
+     ],
+     "t": "Imagen de los robots y acuerdo con afirmaciones: buenos para la sociedad, destruyen empleo, hacen trabajos pesados o peligrosos, exigen manejo cuidadoso y pueden crear oportunidades de empleo."
+    },
+    {
+     "c": "",
+     "a": "ambitos",
+     "o": [
+      11,
+      12
+     ],
+     "t": "Ámbitos preferidos para usar robots y ámbitos en los que deberían prohibirse."
+    },
+    {
+     "c": "",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Uso de robots en casa o en el trabajo."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registro de GESIS"
+  },
+  {
+   "id": "osh-pulse-2025",
+   "n": "OSH Pulse 2025, Flash Eurobarómetro de EU-OSHA",
+   "prod": "Agencia Europea para la Seguridad y la Salud en el Trabajo (EU-OSHA)",
+   "em": "A",
+   "est": [
+    "a",
+    "b"
+   ],
+   "esc": "ue",
+   "campo": "Del 31 de marzo al 14 de abril de 2025",
+   "anio": 2025,
+   "muestra": "Personas trabajadoras",
+   "arch": "gesis-eb",
+   "datos": "micro",
+   "acceso": "Microdatos en GESIS (ZA9142).",
+   "nivel": "items",
+   "ords": [
+    1,
+    6
+   ],
+   "desc": "Encuesta sobre seguridad y salud laboral ante el cambio climático y digital. Recoge si se usan en el trabajo programas o máquinas con IA y robots que interactúan con personas.",
+   "doi": "10.4232/1.14869",
+   "url": "https://search.gesis.org/research_data/ZA9142?doi=10.4232/1.14869",
+   "preg": [
+    {
+     "c": "",
+     "a": "uso",
+     "o": [
+      1
+     ],
+     "t": "Tecnologías usadas en su actividad principal, entre ellas programas con IA, máquinas o robots con IA y robots que interactúan con personas."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registro de GESIS"
+  },
+  {
+   "id": "ess-cronos3",
+   "n": "CRONOS-3, módulo «Make it Digital» (panel web de la Encuesta Social Europea)",
+   "prod": "ESS ERIC, proyecto Infra4NextGen",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "campo": "De octubre de 2024 a mayo de 2025 (oleadas 1, 4 y 5)",
+   "anio": 2025,
+   "muestra": "Panel en 11 países europeos",
+   "arch": "ess",
+   "datos": "informe",
+   "acceso": "Informe de resultados en abierto (CC BY-NC-SA 4.0). Acceso a los microdatos sin comprobar.",
+   "nivel": "modulo",
+   "ords": [
+    1,
+    5,
+    10,
+    11
+   ],
+   "desc": "Las rondas principales de la ESS no preguntan por la IA; su panel web sí. El módulo mide competencias de IA, uso para generar texto, aceptación de la IA en la gestión del trabajo, comodidad con su uso en la administración y riesgo percibido para el propio empleo.",
+   "doi": "10.21338/5pf7-gn40",
+   "url": "https://infra4nextgen.com/resources/topline-reports/digital/",
+   "preg": [
+    {
+     "c": "",
+     "a": "conocimiento",
+     "o": [
+      5,
+      11
+     ],
+     "t": "Competencias digitales y de IA."
+    },
+    {
+     "c": "",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Uso de IA para generar texto."
+    },
+    {
+     "c": "",
+     "a": "decisiones",
+     "o": [
+      1
+     ],
+     "t": "Aceptación de la IA en la gestión del trabajo."
+    },
+    {
+     "c": "",
+     "a": "situaciones",
+     "o": [
+      10
+     ],
+     "t": "Comodidad con el uso de IA en la administración pública."
+    },
+    {
+     "c": "",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Riesgo percibido de la IA para el propio empleo."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registro del informe en DataCite"
+  },
+  {
+   "id": "de-za9179",
+   "n": "Digitalisierung & KI (febrero y marzo de 2026)",
+   "prod": "Oficina de Prensa e Información del Gobierno Federal alemán; campo de Allensbach",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "escDet": "Alemania",
+   "campo": "Del 27 de febrero al 12 de marzo de 2026",
+   "anio": 2026,
+   "muestra": "Entrevistas presenciales a población de 16 y más años, muestra por cuotas",
+   "arch": "gesis",
+   "datos": "micro",
+   "acceso": "Microdatos en GESIS; condiciones en el catálogo.",
+   "nivel": "mono",
+   "ords": [
+    10,
+    11,
+    12
+   ],
+   "desc": "Encuesta del gobierno federal sobre actitudes de fondo y expectativas hacia el Estado en materia de digitalización e IA.",
+   "doi": "10.4232/1.14841",
+   "url": "https://search.gesis.org/research_data/ZA9179?doi=10.4232/1.14841",
+   "ver": "V",
+   "fv": "Registro de GESIS"
+  },
+  {
+   "id": "de-za9156",
+   "n": "Einstellungen zu künstlicher Intelligenz",
+   "prod": "Hirndorf, Neu, Pokorny y Roose",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "escDet": "Alemania",
+   "campo": "Del 9 al 23 de enero de 2024",
+   "anio": 2024,
+   "muestra": "1.522 entrevistas telefónicas (CATI) a población con derecho a voto de 18 y más años, con sobremuestra en el este",
+   "arch": "gesis",
+   "datos": "micro",
+   "acceso": "Microdatos en GESIS; condiciones en el catálogo.",
+   "nivel": "mono",
+   "ords": [
+    11
+   ],
+   "desc": "Encuesta alemana sobre actitudes hacia la IA y la digitalización y sobre el uso de la IA.",
+   "doi": "10.4232/1.14800",
+   "url": "https://search.gesis.org/research_data/ZA9156?doi=10.4232/1.14800",
+   "ver": "V",
+   "fv": "Registro de GESIS"
+  },
+  {
+   "id": "de-za8804",
+   "n": "Wissenschaftsbarometer 2023",
+   "prod": "Wissenschaft im Dialog",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "escDet": "Alemania",
+   "campo": "Del 22 al 24 de agosto de 2023",
+   "anio": 2023,
+   "arch": "gesis",
+   "datos": "micro",
+   "acceso": "Microdatos en GESIS; condiciones en el catálogo.",
+   "nivel": "modulo",
+   "ords": [
+    5,
+    11
+   ],
+   "desc": "Barómetro anual alemán sobre ciencia e investigación. El tema de actualidad de 2023 es el uso de programas como ChatGPT, empezando por si se conocen.",
+   "doi": "10.4232/1.14345",
+   "url": "https://search.gesis.org/research_data/ZA8804?doi=10.4232/1.14345",
+   "preg": [
+    {
+     "c": "",
+     "a": "conocimiento",
+     "o": [
+      5,
+      11
+     ],
+     "t": "Conocimiento de programas como ChatGPT."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registro de GESIS"
+  },
+  {
+   "id": "de-za8719",
+   "n": "Aktuelle Fragen zu KI (junio de 2023)",
+   "prod": "Oficina de Prensa e Información del Gobierno Federal alemán; campo de forsa",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "escDet": "Alemania",
+   "campo": "Del 26 al 28 de junio de 2023",
+   "anio": 2023,
+   "muestra": "Entrevistas telefónicas (CATI) a población de 14 y más años",
+   "arch": "gesis",
+   "datos": "micro",
+   "acceso": "Microdatos en GESIS; condiciones en el catálogo.",
+   "nivel": "mono",
+   "ords": [
+    11,
+    12
+   ],
+   "desc": "Sondeo breve del gobierno federal: interés por la IA, sensación de estar informado, si se ve como oportunidad o como riesgo y deseo de reglas legales.",
+   "doi": "10.4232/1.14223",
+   "url": "https://search.gesis.org/research_data/ZA8719?doi=10.4232/1.14223",
+   "preg": [
+    {
+     "c": "",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Interés por la IA y sensación de estar informado."
+    },
+    {
+     "c": "",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Si la IA se percibe más como oportunidad o como riesgo."
+    },
+    {
+     "c": "",
+     "a": "regulacion",
+     "o": [
+      12
+     ],
+     "t": "Deseo de reglas legales para la IA."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registro de GESIS"
+  },
+  {
+   "id": "de-za8718",
+   "n": "Zukunft der Arbeit (junio de 2023)",
+   "prod": "Oficina de Prensa e Información del Gobierno Federal alemán; campo de Kantar",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "escDet": "Alemania",
+   "campo": "Del 13 al 22 de junio de 2023",
+   "anio": 2023,
+   "muestra": "Encuesta en línea (CAWI) a población de 16 a 67 años",
+   "arch": "gesis",
+   "datos": "micro",
+   "acceso": "Microdatos en GESIS; condiciones en el catálogo.",
+   "nivel": "items",
+   "ords": [
+    1
+   ],
+   "desc": "Encuesta sobre el futuro del trabajo. Pregunta por el uso de la IA y la digitalización del mundo laboral.",
+   "doi": "10.4232/1.14222",
+   "url": "https://search.gesis.org/research_data/ZA8718?doi=10.4232/1.14222",
+   "preg": [
+    {
+     "c": "",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Uso de la IA y digitalización del mundo laboral, vistos como oportunidad o como peligro."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registro de GESIS"
+  },
+  {
+   "id": "de-gip54",
+   "n": "German Internet Panel, oleada 54 (julio de 2021)",
+   "prod": "Blom, Fikel, Gonzalez Ocanto y Krieger",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "escDet": "Alemania",
+   "campo": "Julio de 2021",
+   "anio": 2021,
+   "muestra": "Panel en línea",
+   "arch": "gesis",
+   "datos": "micro",
+   "acceso": "Microdatos en GESIS; condiciones en el catálogo.",
+   "nivel": "items",
+   "ords": [
+    11
+   ],
+   "desc": "Panel académico. Esta oleada pregunta qué términos se conocen: IA, algoritmos informáticos, aprendizaje automático, sistemas de recomendación y publicidad personalizada.",
+   "doi": "10.4232/1.13835",
+   "url": "https://search.gesis.org/research_data/ZA7762?doi=10.4232/1.13835",
+   "preg": [
+    {
+     "c": "",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Conocimiento de cinco términos: IA, algoritmos, aprendizaje automático, sistemas de recomendación y publicidad personalizada."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registro de GESIS"
+  },
+  {
+   "id": "uk-pes",
+   "n": "Public Engagement Survey (serie)",
+   "prod": "Department for Science, Innovation and Technology",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "escDet": "Reino Unido",
+   "campo": "Serie en curso; registro del catálogo de 2026",
+   "anio": 2026,
+   "arch": "ukds",
+   "datos": "micro",
+   "acceso": "Datos en UK Data Service; condiciones en el catálogo.",
+   "nivel": "items",
+   "ords": [
+    5,
+    11
+   ],
+   "desc": "Serie del gobierno británico sobre actitudes hacia la ciencia, la tecnología y los datos. Incluye conocimiento, adopción y percepción de tecnologías emergentes como la IA.",
+   "doi": "10.5255/ukda-series-2000165",
+   "ver": "V",
+   "fv": "Registro de la serie en DataCite"
+  },
+  {
+   "id": "uk-ai-companions-2024",
+   "n": "UK National Survey on Attitudes to AI Companions (2024)",
+   "prod": "McStay y Bakir",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "escDet": "Reino Unido",
+   "campo": "Del 10 al 12 de diciembre de 2024",
+   "anio": 2024,
+   "muestra": "2.073 personas adultas, ómnibus en línea",
+   "arch": "ukds",
+   "datos": "tablas",
+   "acceso": "Datos agregados en UK Data Service.",
+   "nivel": "mono",
+   "ords": [
+    6,
+    7,
+    11
+   ],
+   "desc": "Encuesta representativa sobre lo que siente la población británica ante los compañeros de IA. Hay una segunda encuesta, de 2025, a adolescentes que los usan (DOI 10.5255/ukda-sn-858439).",
+   "doi": "10.5255/ukda-sn-857731",
+   "ver": "V",
+   "fv": "Registro en DataCite"
+  },
+  {
+   "id": "uk-ifow-2023",
+   "n": "Technology, Work and Capabilities Survey (2023)",
+   "prod": "Institute for the Future of Work; Soffia, Skordis y Pissarides",
+   "em": "B",
+   "est": [
+    "a",
+    "b"
+   ],
+   "esc": "ue",
+   "escDet": "Reino Unido",
+   "campo": "2023",
+   "anio": 2023,
+   "muestra": "6.000 personas adultas con empleo, panel en línea no probabilístico",
+   "arch": "ukds",
+   "datos": "micro",
+   "acceso": "Datos en UK Data Service; condiciones en el catálogo.",
+   "nivel": "items",
+   "ords": [
+    1
+   ],
+   "desc": "Relación entre la adopción de tecnología en el puesto de trabajo, incluidas la IA y la automatización, y la calidad del empleo y el bienestar.",
+   "doi": "10.5255/ukda-sn-858369",
+   "ver": "V",
+   "fv": "Registro en DataCite"
+  },
+  {
+   "id": "uk-employers-digital",
+   "n": "Employers’ Digital Practices at Work Survey (2021-2023)",
+   "prod": "Valizade y Stuart",
+   "em": "B",
+   "est": [
+    "a"
+   ],
+   "esc": "ue",
+   "escDet": "Reino Unido",
+   "campo": "De 2021 a 2023",
+   "anio": 2023,
+   "muestra": "Empleadores, muestra representativa",
+   "arch": "ukds",
+   "datos": "micro",
+   "acceso": "Datos en UK Data Service; condiciones en el catálogo.",
+   "nivel": "items",
+   "ords": [
+    1,
+    2
+   ],
+   "desc": "Encuesta a empleadores británicos sobre la adopción y el uso de tecnologías digitales, incluidas la IA y el aprendizaje automático.",
+   "doi": "10.5255/ukda-sn-858096",
+   "ver": "V",
+   "fv": "Registro en DataCite"
+  },
+  {
+   "id": "uk-padai-w1",
+   "n": "Public Attitudes to Data and Artificial Intelligence Tracker Survey, oleada 1",
+   "prod": "Centre for Data Ethics and Innovation (CDEI)",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "ue",
+   "escDet": "Reino Unido",
+   "campo": "Diciembre de 2021",
+   "anio": 2021,
+   "arch": "ukds",
+   "datos": "micro",
+   "acceso": "Datos en UK Data Service; condiciones en el catálogo.",
+   "nivel": "mono",
+   "ords": [
+    4,
+    11
+   ],
+   "desc": "Serie del gobierno británico sobre conocimiento, opiniones y percepciones del uso de los datos y de la IA, con preguntas de comodidad ante usos concretos. En el catálogo solo se ha localizado la primera oleada.",
+   "doi": "10.5255/ukda-sn-8946-1",
+   "preg": [
+    {
+     "c": "",
+     "a": "situaciones",
+     "o": [
+      4,
+      11
+     ],
+     "t": "Comodidad ante usos concretos de los datos y de la IA."
+    },
+    {
+     "c": "",
+     "a": "datos",
+     "o": [
+      4
+     ],
+     "t": "Oportunidades y temores ante el uso de los datos."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registro en DataCite"
+  },
+  {
+   "id": "pew-global-2026",
+   "n": "Pew Global Attitudes Survey, primavera de 2026",
+   "prod": "Pew Research Center",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "mundial",
+   "campo": "Primavera de 2026",
+   "anio": 2026,
+   "muestra": "Muestras nacionales",
+   "arch": "pew",
+   "datos": "informe",
+   "acceso": "Informe y tabla de resultados. Pew publica los microdatos pasado un tiempo.",
+   "nivel": "modulo",
+   "ords": [
+    1,
+    2,
+    11,
+    12
+   ],
+   "desc": "Encuesta mundial de 2026. Repite las preguntas de 2025 sobre conocimiento y sobre entusiasmo o preocupación, y añade el efecto esperado en el empleo y en la distancia entre ricos y pobres.",
+   "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/pg_2026.09.17_global-views-of-ai_report.pdf",
+   "cues": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/pg_2026.09.17_global-views-of-ai_topline.pdf",
+   "preg": [
+    {
+     "c": "Q54",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Cuánto ha oído o leído sobre la IA."
+    },
+    {
+     "c": "Q55",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Si el aumento del uso de la IA en la vida diaria produce más entusiasmo o más preocupación."
+    },
+    {
+     "c": "Q56",
+     "a": "ambitos",
+     "o": [
+      2
+     ],
+     "t": "Si la IA aumentará o reducirá la distancia entre ricos y pobres."
+    },
+    {
+     "c": "Q57",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Efecto de la IA en el empleo del país en los próximos veinte años."
+    },
+    {
+     "c": "Q58",
+     "a": "regulacion",
+     "o": [
+      12
+     ],
+     "t": "Confianza en EE. UU., China, la UE y el propio país para regular el uso de la IA."
+    }
+   ],
+   "ver": "V",
+   "fv": "Tabla de resultados de Pew"
+  },
+  {
+   "id": "pew-global-2025",
+   "n": "Pew Global Attitudes Survey, primavera de 2025",
+   "prod": "Pew Research Center",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "mundial",
+   "campo": "Del 8 de enero al 26 de abril de 2025; en EE. UU., del 24 al 30 de marzo y del 9 al 15 de junio",
+   "anio": 2025,
+   "muestra": "28.333 personas adultas en 24 países y dos muestras en EE. UU., de 3.605 y 5.023",
+   "arch": "pew",
+   "datos": "micro",
+   "acceso": "Microdatos en la web de Pew («Spring 2025 Survey Data»).",
+   "nivel": "modulo",
+   "ords": [
+    11,
+    12
+   ],
+   "desc": "Primera medición comparada de Pew: conocimiento de la IA, preocupación frente a entusiasmo y confianza en el propio país, la UE, EE. UU. y China para regularla.",
+   "url": "https://www.pewresearch.org/global/2025/10/15/how-people-around-the-world-view-ai/",
+   "durl": "https://www.pewresearch.org/dataset/spring-2025-survey-data/",
+   "preg": [
+    {
+     "c": "",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Cuánto ha oído o leído sobre la IA."
+    },
+    {
+     "c": "",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Si el aumento del uso de la IA en la vida diaria produce más entusiasmo o más preocupación."
+    },
+    {
+     "c": "",
+     "a": "regulacion",
+     "o": [
+      12
+     ],
+     "t": "Confianza en el propio país, la UE, EE. UU. y China para regular el uso de la IA."
+    }
+   ],
+   "ver": "V",
+   "fv": "Página del informe, que da la muestra y las fechas; tabla de resultados de 2026, que da la serie de 2025"
+  },
+  {
+   "id": "issp-2024",
+   "n": "ISSP 2024, «Digital Societies I»",
+   "prod": "International Social Survey Programme (ISSP)",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "mundial",
+   "campo": "Módulo de 2024; cada país lo aplica en su propia encuesta",
+   "anio": 2024,
+   "arch": "issp",
+   "datos": "micro",
+   "acceso": "Microdatos en GESIS (ZA10020). Hay ficheros nacionales sueltos de Reino Unido, Escocia y Ucrania.",
+   "nivel": "modulo",
+   "ords": [
+    1,
+    3,
+    6,
+    11
+   ],
+   "desc": "Primer módulo del ISSP sobre sociedades digitales. Su bloque de IA y robots tiene una pregunta obligatoria sobre empleo, dos sobre comodidad y tres opcionales. Tres de sus situaciones coinciden en lo sustancial con la P13 del estudio 3495 del CIS, con otra escala.",
+   "doi": "10.4232/5.za10020.2.0.0",
+   "url": "https://search.gesis.org/research_data/ZA10020?doi=10.4232/5.ZA10020.2.0.0",
+   "cues": "https://issp.org/wp-content/uploads/2023/12/ISSP2024_final-source-questionnaire.pdf",
+   "preg": [
+    {
+     "c": "Q35",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Preocupación por que máquinas, programas e IA asuman en diez años muchos de los trabajos que hoy hacen personas."
+    },
+    {
+     "c": "Q36a",
+     "a": "situaciones",
+     "o": [
+      6
+     ],
+     "t": "Comodidad, de 0 a 10, ante una operación médica hecha por un robot."
+    },
+    {
+     "c": "Q36b",
+     "a": "situaciones",
+     "o": [
+      11
+     ],
+     "t": "Comodidad ante viajar en un coche sin conductor."
+    },
+    {
+     "c": "Q36c-e",
+     "a": "situaciones",
+     "o": [
+      3,
+      11
+     ],
+     "t": "Opcionales: no saber si una información procede de una IA o de una persona, tener que comunicarse con una IA en lugar de con una persona y no poder comprobar lo que genera una IA."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario fuente del ISSP y registro de GESIS"
+  },
+  {
+   "id": "wvs-8",
+   "n": "World Values Survey, octava oleada (2024-2026)",
+   "prod": "World Values Survey Association",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "mundial",
+   "campo": "En campo desde enero de 2024",
+   "anio": 2024,
+   "arch": "wvs",
+   "datos": "sin",
+   "acceso": "Oleada en curso. Publicación de los datos sin comprobar.",
+   "nivel": "items",
+   "ords": [
+    11
+   ],
+   "desc": "La octava oleada incorpora una pregunta general sobre la IA. Se ha comprobado en el cuestionario nacional de Grecia; el cuestionario maestro no se ha abierto.",
+   "cues": "https://www.dianeosis.org/wp-content/uploads/2025/07/WVS-2025_Questionnaire.docx",
+   "preg": [
+    {
+     "c": "Q121",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Si la IA es buena o mala para la humanidad."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario nacional griego de la octava oleada"
+  },
+  {
+   "id": "undp-ai-2025",
+   "n": "AI & Human Development Survey 2025",
+   "prod": "Programa de las Naciones Unidas para el Desarrollo (PNUD)",
+   "em": "A",
+   "est": [
+    "b"
+   ],
+   "esc": "mundial",
+   "campo": "2025",
+   "anio": 2025,
+   "muestra": "21 países, según un informe del PNUD",
+   "arch": "fuera",
+   "datos": "informe",
+   "acceso": "Cuestionario en abierto. Acceso a los datos sin comprobar.",
+   "nivel": "mono",
+   "ords": [
+    4,
+    10,
+    11,
+    12
+   ],
+   "desc": "Encuesta hecha para el Informe sobre Desarrollo Humano 2025. Pregunta por conocimiento, uso, trato con los chatbots, control sobre la propia vida y confianza en el gobierno y en el diseño de los sistemas.",
+   "cues": "https://hdr.undp.org/sites/default/files/2025/AIHDS/2025_AI_Survey_Questionnaire.pdf",
+   "preg": [
+    {
+     "c": "Q8",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Cuánto sabe sobre la IA."
+    },
+    {
+     "c": "Q10",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Frecuencia de uso de herramientas como ChatGPT, Gemini o Copilot en los últimos doce meses."
+    },
+    {
+     "c": "Q11",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Formas en que ha tratado con la IA en los últimos treinta días."
+    },
+    {
+     "c": "Q12",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Probabilidad de usar una herramienta de IA para varios fines en los próximos doce meses."
+    },
+    {
+     "c": "Q15",
+     "a": "decisiones",
+     "o": [
+      4,
+      11
+     ],
+     "t": "Cuánta libertad de elección y control cree que tendrá en cinco años, con la IA más presente en la vida diaria."
+    },
+    {
+     "c": "Q16",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Acuerdo con afirmaciones sobre cómo ha afectado la IA a su vida personal."
+    },
+    {
+     "c": "Q18",
+     "a": "confianza",
+     "o": [
+      10,
+      12
+     ],
+     "t": "Confianza en que su gobierno use y regule la IA para mejorar la vida de la gente."
+    },
+    {
+     "c": "Q19",
+     "a": "confianza",
+     "o": [
+      12
+     ],
+     "t": "Confianza en que los sistemas de IA se diseñan hoy pensando en el interés de la sociedad."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario del PNUD"
+  },
+  {
+   "id": "gpo-ai-2023",
+   "n": "Global Public Opinion on Artificial Intelligence (GPO-AI)",
+   "prod": "Schwartz Reisman Institute y Policy, Elections and Representation Lab, Universidad de Toronto",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "mundial",
+   "campo": "Octubre y noviembre de 2023",
+   "anio": 2023,
+   "muestra": "23.882 encuestas en 21 países, más de 1.000 por país, en 12 idiomas",
+   "arch": "dataverse",
+   "datos": "micro",
+   "acceso": "Datos en Borealis (CC BY-NC 4.0), recolectados por Harvard Dataverse.",
+   "nivel": "mono",
+   "ords": [
+    11
+   ],
+   "desc": "Encuesta comparada sobre percepciones y actitudes hacia la IA. Es el fichero abierto de mayor cobertura geográfica localizado.",
+   "doi": "10.5683/SP3/WCUN0S",
+   "ver": "V",
+   "fv": "Registro en DataCite"
+  },
+  {
+   "id": "pew-w201",
+   "n": "American Trends Panel, oleada 201, «Survey on AI Attitudes»",
+   "prod": "Pew Research Center",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "eeuu",
+   "campo": "Octubre de 2026",
+   "anio": 2026,
+   "arch": "pew",
+   "datos": "informe",
+   "acceso": "Cuestionario en abierto. Pew publica los microdatos de cada oleada pasado un tiempo.",
+   "nivel": "mono",
+   "ords": [
+    4,
+    11
+   ],
+   "desc": "Última oleada localizada. Repite las preguntas de control sobre la IA en la propia vida y de impacto a veinte años, y añade una batería sobre su efecto en distintos ámbitos.",
+   "cues": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/12/PI_2026.12.09_AI-Attitudes_Questionnaire.pdf",
+   "preg": [
+    {
+     "c": "AICONTROL1",
+     "a": "decisiones",
+     "o": [
+      4,
+      11
+     ],
+     "t": "Cuánto control cree tener sobre si se usa IA en su vida."
+    },
+    {
+     "c": "AICONTROL2",
+     "a": "decisiones",
+     "o": [
+      4,
+      11
+     ],
+     "t": "Si está conforme con ese grado de control o querría más."
+    },
+    {
+     "c": "",
+     "a": "ambitos",
+     "o": [
+      11
+     ],
+     "t": "Impacto que tendrá la IA en una serie de ámbitos, y en la sociedad y en uno mismo en veinte años."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario de Pew"
+  },
+  {
+   "id": "pew-w187",
+   "n": "American Trends Panel, oleada 187, «Survey on Artificial Intelligence»",
+   "prod": "Pew Research Center",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "eeuu",
+   "campo": "Del 17 al 23 de febrero de 2026",
+   "anio": 2026,
+   "arch": "pew",
+   "datos": "informe",
+   "acceso": "Cuestionario en abierto. Pew publica los microdatos de cada oleada pasado un tiempo.",
+   "nivel": "mono",
+   "ords": [
+    2,
+    11,
+    12
+   ],
+   "desc": "Conocimiento, primera imagen de la IA en respuesta abierta, confianza en el gobierno y en las empresas, y conocimiento y uso de chatbots, herramienta por herramienta.",
+   "url": "https://www.pewresearch.org/internet/2026/06/17/americans-and-ai-2026-chatbots-smart-devices-and-views-on-impact/",
+   "cues": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/06/PI_2026.06.17_Americans-and-AI_Questionnaire.pdf",
+   "preg": [
+    {
+     "c": "AI_HEARD",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Cuánto ha oído o leído sobre la IA."
+    },
+    {
+     "c": "AIFIRST_OE",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Primer tipo de IA que le viene a la cabeza, en respuesta abierta."
+    },
+    {
+     "c": "REGCONFG",
+     "a": "confianza",
+     "o": [
+      12
+     ],
+     "t": "Confianza en que el gobierno regule la IA con eficacia."
+    },
+    {
+     "c": "REGCONFI",
+     "a": "confianza",
+     "o": [
+      2,
+      12
+     ],
+     "t": "Confianza en que las empresas la desarrollen y usen de forma responsable."
+    },
+    {
+     "c": "CHATAWARE",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Cuánto ha oído sobre chatbots como ChatGPT, Gemini o Copilot."
+    },
+    {
+     "c": "CHATUSEMOD",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Uso de chatbots, con una batería por herramienta."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario de Pew"
+  },
+  {
+   "id": "pew-w173",
+   "n": "American Trends Panel, oleada 173",
+   "prod": "Pew Research Center",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "eeuu",
+   "campo": "Del 9 al 15 de junio de 2025",
+   "anio": 2025,
+   "muestra": "5.023 personas adultas, según el informe mundial de Pew",
+   "arch": "pew",
+   "datos": "informe",
+   "acceso": "Cuestionario en abierto. Pew publica los microdatos de cada oleada pasado un tiempo.",
+   "nivel": "modulo",
+   "ords": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    11
+   ],
+   "desc": "La oleada con más preguntas de situación: cómo cambia la valoración de un cuadro, una canción, una noticia, un tratamiento médico, un discurso electoral o una atención al cliente al saber que los hizo una IA, y qué parece que una IA decida un préstamo.",
+   "cues": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/09/PS_2025.9.17_AI-and-its-impact_questionnaire.pdf",
+   "preg": [
+    {
+     "c": "AI_RECOGIMP",
+     "a": "desinformacion",
+     "o": [
+      3
+     ],
+     "t": "Importancia de poder distinguir si un contenido lo ha hecho una IA o una persona."
+    },
+    {
+     "c": "AI_RECOGCONF",
+     "a": "desinformacion",
+     "o": [
+      3
+     ],
+     "t": "Confianza en la propia capacidad para distinguirlo."
+    },
+    {
+     "c": "AICONTROL2",
+     "a": "decisiones",
+     "o": [
+      4,
+      11
+     ],
+     "t": "Si está conforme con el control que tiene sobre el uso de la IA en su vida."
+    },
+    {
+     "c": "AI_DEAL",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Si a la IA se le está dando más o menos importancia de la que tiene."
+    },
+    {
+     "c": "",
+     "a": "ambitos",
+     "o": [
+      5,
+      7,
+      11
+     ],
+     "t": "Si la IA hará a las personas mejores o peores en pensar con creatividad, tomar decisiones difíciles, resolver problemas y relacionarse."
+    },
+    {
+     "c": "PAINTAI, SONGAI, NEWSAI",
+     "a": "situaciones",
+     "o": [
+      3,
+      9
+     ],
+     "t": "Cómo cambia su valoración de un cuadro, una canción o un artículo al saber que los ha hecho una IA."
+    },
+    {
+     "c": "MEDAI",
+     "a": "situaciones",
+     "o": [
+      6
+     ],
+     "t": "Reacción al saber que un tratamiento médico prometedor lo propuso una IA."
+    },
+    {
+     "c": "REPAI",
+     "a": "situaciones",
+     "o": [
+      11
+     ],
+     "t": "Reacción al descubrir que quien le atendió bien en un servicio de atención era una IA."
+    },
+    {
+     "c": "CIVICAI",
+     "a": "politica",
+     "o": [
+      3
+     ],
+     "t": "Reacción al saber que un candidato escribió su discurso con IA."
+    },
+    {
+     "c": "LOANAI",
+     "a": "decisiones",
+     "o": [
+      2,
+      4
+     ],
+     "t": "Opinión sobre que un programa de IA decida si le conceden un préstamo."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario de Pew"
+  },
+  {
+   "id": "pew-w157",
+   "n": "American Trends Panel, oleada 157, encuesta a personas trabajadoras",
+   "prod": "Pew Research Center",
+   "em": "B",
+   "est": [
+    "a",
+    "b"
+   ],
+   "esc": "eeuu",
+   "campo": "Del 7 al 13 de octubre de 2024",
+   "anio": 2024,
+   "muestra": "Personas con empleo",
+   "arch": "pew",
+   "datos": "informe",
+   "acceso": "Cuestionario en abierto. Pew publica los microdatos de cada oleada pasado un tiempo.",
+   "nivel": "modulo",
+   "ords": [
+    1,
+    5
+   ],
+   "desc": "La IA en el puesto de trabajo: formación recibida, parte del trabajo que se hace o podría hacerse con IA, efecto esperado en las oportunidades de empleo, uso de chatbots y actitud de la empresa.",
+   "cues": "https://pewresearch.org/wp-content/uploads/sites/20/2025/02/ST_2024.2.24_AI-workers_questionnaire.pdf",
+   "preg": [
+    {
+     "c": "AIWRKTRAIN",
+     "a": "conocimiento",
+     "o": [
+      1,
+      5
+     ],
+     "t": "Si la formación recibida en el último año tenía que ver con herramientas de IA."
+    },
+    {
+     "c": "AIWRKDONE1",
+     "a": "uso",
+     "o": [
+      1
+     ],
+     "t": "Qué parte de su trabajo se hace con IA."
+    },
+    {
+     "c": "AIWRKDONE2",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Qué parte de su trabajo podría hacerse con IA."
+    },
+    {
+     "c": "AIWRKOPPO",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Si el uso de IA en el trabajo traerá a la larga más o menos oportunidades de empleo."
+    },
+    {
+     "c": "CHATWRK",
+     "a": "uso",
+     "o": [
+      1
+     ],
+     "t": "Frecuencia con la que usa chatbots para tareas de trabajo, y motivos para no usarlos."
+    },
+    {
+     "c": "",
+     "a": "regulacion",
+     "o": [
+      1
+     ],
+     "t": "Si su empresa anima o disuade de usar chatbots."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario de Pew"
+  },
+  {
+   "id": "pew-w153",
+   "n": "American Trends Panel, oleada 153",
+   "prod": "Pew Research Center",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "eeuu",
+   "campo": "Del 26 de agosto al 2 de septiembre de 2024",
+   "anio": 2024,
+   "muestra": "9.720 personas adultas",
+   "arch": "pew",
+   "datos": "micro",
+   "acceso": "Cuestionario en abierto. Microdatos en la web de Pew, con cuenta y aceptando sus condiciones.",
+   "nivel": "items",
+   "ords": [
+    3
+   ],
+   "desc": "Oleada preelectoral con dos preguntas sobre la IA en la campaña presidencial, hechas a la mitad de la muestra.",
+   "cues": "https://pewresearch.org/wp-content/uploads/sites/20/2024/09/SR_24.09.10_ElectionAndAI_qq_FINAL.pdf",
+   "preg": [
+    {
+     "c": "ELECT_AI1",
+     "a": "politica",
+     "o": [
+      3
+     ],
+     "t": "Si la IA se usará en la campaña sobre todo para bien, sobre todo para mal o por igual."
+    },
+    {
+     "c": "ELECT_AI2",
+     "a": "desinformacion",
+     "o": [
+      3
+     ],
+     "t": "Preocupación por que quienes quieren influir en las elecciones usen IA para crear y difundir información falsa o engañosa."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario de Pew y página del análisis, que da la muestra y las fechas",
+   "url": "https://www.pewresearch.org/short-reads/2024/09/19/concern-over-the-impact-of-ai-on-2024-presidential-campaign/",
+   "durl": "https://www.pewresearch.org/dataset/american-trends-panel-wave-153/"
+  },
+  {
+   "id": "pew-w152",
+   "n": "American Trends Panel, oleada 152",
+   "prod": "Pew Research Center",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "eeuu",
+   "campo": "Del 12 al 18 de agosto de 2024",
+   "anio": 2024,
+   "muestra": "5.410 personas adultas, según la tabla de resultados",
+   "arch": "pew",
+   "datos": "micro",
+   "acceso": "Cuestionario en abierto. La oleada figura en el listado de ficheros de datos de Pew.",
+   "nivel": "mono",
+   "ords": [
+    1,
+    2,
+    4,
+    11,
+    12
+   ],
+   "desc": "La oleada que Pew comparó con una encuesta a personas expertas en IA. Quince preguntas que forman el núcleo de la serie: conocimiento, preocupación o entusiasmo, control, impacto a veinte años, empleo, regulación y chatbots.",
+   "url": "https://www.pewresearch.org/internet/datasets/",
+   "cues": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/03/pi_2025.04.03_us-public-and-ai-experts_questionnaire.pdf",
+   "preg": [
+    {
+     "c": "AI_HEARD",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Cuánto ha oído o leído sobre la IA."
+    },
+    {
+     "c": "CNCEXC",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Si el aumento del uso de la IA en la vida diaria produce más entusiasmo o más preocupación."
+    },
+    {
+     "c": "USEAI",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Frecuencia con la que cree tratar con IA."
+    },
+    {
+     "c": "AICONTROL1",
+     "a": "decisiones",
+     "o": [
+      4,
+      11
+     ],
+     "t": "Cuánto control cree tener sobre si se usa IA en su vida."
+    },
+    {
+     "c": "AICONTROL2",
+     "a": "decisiones",
+     "o": [
+      4,
+      11
+     ],
+     "t": "Si está conforme con ese grado de control o querría más."
+    },
+    {
+     "c": "AICHANGE",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Impacto de la IA en el país en los próximos veinte años."
+    },
+    {
+     "c": "AIJOBS",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Si la IA traerá más o menos empleo en veinte años."
+    },
+    {
+     "c": "PERSBENHRM",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Si el aumento del uso de la IA le beneficiará o le perjudicará personalmente."
+    },
+    {
+     "c": "TRSTAIPRS",
+     "a": "decisiones",
+     "o": [
+      4
+     ],
+     "t": "Si llegará a fiarse de la IA para tomar decisiones importantes por usted."
+    },
+    {
+     "c": "AIREG",
+     "a": "regulacion",
+     "o": [
+      12
+     ],
+     "t": "Si le preocupa más que el gobierno regule demasiado o demasiado poco."
+    },
+    {
+     "c": "REGCONFG",
+     "a": "confianza",
+     "o": [
+      12
+     ],
+     "t": "Confianza en que el gobierno regule la IA con eficacia."
+    },
+    {
+     "c": "REGCONFI",
+     "a": "confianza",
+     "o": [
+      2,
+      12
+     ],
+     "t": "Confianza en que las empresas la desarrollen y usen de forma responsable."
+    },
+    {
+     "c": "CHATAWARE",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Cuánto ha oído sobre chatbots como ChatGPT, Gemini o Copilot."
+    },
+    {
+     "c": "CHATUSE",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Si ha usado alguna vez un chatbot."
+    },
+    {
+     "c": "CHATHELPFUL",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Utilidad de los chatbots para quien los ha usado."
+    }
+   ],
+   "ver": "V",
+   "fv": "Cuestionario de Pew"
+  },
+  {
+   "id": "us-zhang-dafoe-2019",
+   "n": "Artificial Intelligence: American Attitudes and Trends",
+   "prod": "Zhang y Dafoe",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "eeuu",
+   "campo": "Informe de enero de 2019",
+   "anio": 2019,
+   "arch": "dataverse",
+   "datos": "micro",
+   "acceso": "Datos de réplica en Harvard Dataverse (CC0).",
+   "nivel": "mono",
+   "ords": [
+    11,
+    12
+   ],
+   "desc": "Datos y código de un informe académico sobre actitudes de la población estadounidense ante la IA y su gobernanza. Sirve de referencia anterior a la IA generativa.",
+   "doi": "10.7910/DVN/SGFRYA",
+   "ver": "V",
+   "fv": "Registro en DataCite"
+  },
+  {
+   "id": "us-molnar-genai",
+   "n": "A three-wave U.S. survey dataset on the adoption and perception of generative AI in communication, 2024-2026",
+   "prod": "Molnar",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "eeuu",
+   "campo": "Tres oleadas entre 2024 y 2026",
+   "anio": 2026,
+   "arch": "dataverse",
+   "datos": "micro",
+   "acceso": "Datos en Harvard Dataverse (CC BY 4.0).",
+   "nivel": "mono",
+   "ords": [
+    11
+   ],
+   "desc": "Fichero de tres oleadas sobre adopción y percepción de la IA generativa en la comunicación.",
+   "doi": "10.7910/DVN/JOTCMH",
+   "ver": "V",
+   "fv": "Registro en DataCite"
+  },
+  {
+   "id": "us-work-in-america",
+   "n": "Work in America Survey, 2022-2024",
+   "prod": "American Psychological Association; campo de The Harris Poll",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "eeuu",
+   "campo": "Tres ediciones anuales, de 2022 a 2024",
+   "anio": 2024,
+   "muestra": "Encuesta en línea; 2.016 y 2.515 participantes en dos de sus ediciones, según el registro",
+   "arch": "icpsr",
+   "datos": "micro",
+   "acceso": "Datos en ICPSR (estudio 39280); condiciones en el catálogo.",
+   "nivel": "items",
+   "ords": [
+    1,
+    6
+   ],
+   "desc": "Encuesta anual sobre bienestar psicológico en el trabajo. Entre sus temas figuran el uso de la IA en el puesto de trabajo y los sentimientos que despierta.",
+   "doi": "10.3886/icpsr39280",
+   "preg": [
+    {
+     "c": "",
+     "a": "empleo",
+     "o": [
+      1,
+      6
+     ],
+     "t": "Uso de la IA en el puesto de trabajo y sentimientos que despierta."
+    }
+   ],
+   "ver": "V",
+   "fv": "Registro en DataCite"
+  },
+  {
+   "id": "us-dmacs-22",
+   "n": "Detroit Metro Area Communities Study, oleada 22",
+   "prod": "Gerber, Morenoff y Ostfeld",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "eeuu",
+   "campo": "Del 6 de agosto al 1 de octubre de 2025",
+   "anio": 2025,
+   "muestra": "Área metropolitana de Detroit",
+   "arch": "icpsr",
+   "datos": "micro",
+   "acceso": "Datos en ICPSR (estudio 39692); condiciones en el catálogo.",
+   "nivel": "items",
+   "ords": [
+    11
+   ],
+   "desc": "Panel local. La IA figura entre los temas de la oleada según el registro, que no detalla las preguntas.",
+   "doi": "10.3886/icpsr39692",
+   "ver": "V",
+   "fv": "Registro en DataCite"
+  },
+  {
+   "id": "fbbva-ia-2026",
+   "n": "Estudio sobre actitudes hacia la inteligencia artificial en España",
+   "prod": "Fundación BBVA",
+   "em": "C",
+   "est": [
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Enero de 2026",
+   "anio": 2026,
+   "muestra": "2.000 entrevistas telefónicas a personas de 18 y más años",
+   "arch": "",
+   "datos": "informe",
+   "acceso": "Informe en abierto. Microdatos sin localizar.",
+   "nivel": "mono",
+   "ords": [
+    1,
+    6,
+    11
+   ],
+   "desc": "Recorre conocimiento y uso de chatbots, sentimientos, balance de efectos por ámbitos, relación entre IA y trabajo, y efectos no deseados. Trabajo de campo de Imop Insight. Error declarado: 2,2 puntos.",
+   "url": "https://www.fbbva.es/wp-content/uploads/2026/07/DE_2026_estudio-actitudes-hacia-ia-espana_web.pdf",
+   "preg": [
+    {
+     "c": "Uso",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Si ha usado alguna vez chatbots o aplicaciones de IA. Responde que sí el 53%."
+    },
+    {
+     "c": "Comprensión",
+     "a": "conocimiento",
+     "o": [
+      5,
+      11
+     ],
+     "t": "Hasta qué punto comprende lo que es la inteligencia artificial."
+    },
+    {
+     "c": "Sentimiento",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Si la IA le entusiasma, le preocupa o le es indiferente. La preocupación llega al 49%."
+    },
+    {
+     "c": "Balance",
+     "a": "ambitos",
+     "o": [
+      11
+     ],
+     "t": "Si el desarrollo de la IA mejorará o empeorará la sociedad: 47% frente a 39%."
+    },
+    {
+     "c": "Trabajo",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Si la IA tenderá a complementar el trabajo de las personas o a sustituirlo: 58% frente a 37%."
+    },
+    {
+     "c": "Efectos",
+     "a": "desinformacion",
+     "o": [
+      3,
+      4
+     ],
+     "t": "Con qué frecuencia ocurrirán en los próximos años varios efectos no deseados, entre ellos no distinguir lo real de lo que no lo es."
+    }
+   ],
+   "ver": "V",
+   "fv": "Informe completo, julio de 2026"
+  },
+  {
+   "id": "dnr-es-2026",
+   "arch": "",
+   "n": "Digital News Report España 2026",
+   "prod": "Universidad de Navarra, con el Reuters Institute (Universidad de Oxford)",
+   "em": "B",
+   "est": [
+    "a",
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "De mediados de enero a finales de febrero de 2026",
+   "anio": 2026,
+   "muestra": "2.008 personas de 18 y más años con acceso a internet, de un panel en línea de YouGov con cuotas. No es una muestra probabilística",
+   "datos": "informe",
+   "acceso": "Informe en abierto (CC BY 4.0). No publica microdatos.",
+   "nivel": "items",
+   "ords": [
+    3,
+    9,
+    11
+   ],
+   "desc": "Edición española del Digital News Report. Pregunta si se usan chatbots de IA para informarse, para qué y si se abren las fuentes que enlazan. Lo mide con dos preguntas que dan cifras distintas, un 8% y un 5%. Los usos y los motivos los contestan solo 156 personas. Las preguntas sobre IA cambian cada año.",
+   "doi": "10.15581/019.2026",
+   "url": "https://doi.org/10.15581/019.2026",
+   "preg": [
+    {
+     "c": "Q3",
+     "a": "uso",
+     "o": [
+      3,
+      11
+     ],
+     "t": "Si usó chatbots de IA generativa como fuente de noticias en la última semana, dentro de una lista de medios."
+    },
+    {
+     "c": "Q10c_2025",
+     "a": "uso",
+     "o": [
+      3,
+      11
+     ],
+     "t": "Qué chatbots concretos usó para informarse en la última semana."
+    },
+    {
+     "c": "Q_ClickAI",
+     "a": "uso",
+     "o": [
+      3,
+      9
+     ],
+     "t": "Con qué frecuencia abre las fuentes originales que enlaza el chatbot."
+    },
+    {
+     "c": "Q_ClickMotive",
+     "a": "uso",
+     "o": [
+      3
+     ],
+     "t": "Para qué abrió esos enlaces: ampliar, comprobar la noticia o conocer el medio."
+    },
+    {
+     "c": "Q_AI_newstype",
+     "a": "uso",
+     "o": [
+      3
+     ],
+     "t": "Para qué tipo de noticias usa el chatbot."
+    },
+    {
+     "c": "Q_AI_motivations",
+     "a": "uso",
+     "o": [
+      3,
+      11
+     ],
+     "t": "Por qué usa chatbots para informarse."
+    }
+   ],
+   "ver": "V",
+   "fv": "Informe completo y cuestionario internacional de 2026"
+  },
+  {
+   "id": "apm-profesion-2025",
+   "n": "Informe Anual de la Profesión Periodística 2025, Encuesta Profesional",
+   "prod": "Asociación de la Prensa de Madrid (APM), con la FAPE y otras asociaciones de periodistas",
+   "em": "B",
+   "est": [
+    "a",
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Del 15 de septiembre al 13 de octubre de 2025",
+   "anio": 2025,
+   "muestra": "1.312 respuestas de miembros de asociaciones de periodistas; muestra no probabilística",
+   "arch": "",
+   "datos": "informe",
+   "acceso": "Informe completo en PDF gratuito. No publica microdatos.",
+   "nivel": "modulo",
+   "ords": [
+    1,
+    3,
+    9
+   ],
+   "desc": "Dedica once tablas a la IA. Distingue entre periodistas y comunicadores, y entre contratados y autónomos. Pregunta por la IA desde 2023, pero algunas respuestas posibles cambian en 2024. El uso en la empresa solo lo contestan 317 periodistas y 246 comunicadores contratados.",
+   "url": "https://www.apmadrid.es/wp-content/uploads/2026/11/Informe-Anual-de-la-Profesion-Periodistica-2025.pdf",
+   "preg": [
+    {
+     "c": "Tabla 46",
+     "a": "regulacion",
+     "o": [
+      3,
+      9
+     ],
+     "t": "Si el uso de la IA generativa en el periodismo debería restringirse más o prohibirse."
+    },
+    {
+     "c": "Tabla 47",
+     "a": "actitud",
+     "o": [
+      9
+     ],
+     "t": "Qué futuro le ve a la IA generativa en el periodismo y la comunicación."
+    },
+    {
+     "c": "Tabla 48",
+     "a": "desinformacion",
+     "o": [
+      3
+     ],
+     "t": "Si usarla en el periodismo puede favorecer la desinformación."
+    },
+    {
+     "c": "Tabla 49",
+     "a": "regulacion",
+     "o": [
+      3,
+      4
+     ],
+     "t": "Quién debería responder ante la ley por una información hecha con IA y publicada en un medio."
+    },
+    {
+     "c": "Tabla 50",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Si teme que la IA generativa le quite el trabajo o le cambie las funciones."
+    },
+    {
+     "c": "Tabla 51",
+     "a": "uso",
+     "o": [
+      1,
+      9
+     ],
+     "t": "Si su medio o su empresa la usa, de forma habitual o esporádica."
+    },
+    {
+     "c": "Tabla 52",
+     "a": "uso",
+     "o": [
+      1,
+      9
+     ],
+     "t": "En qué contenidos y tareas la usa su medio, y si los profesionales se adaptan bien."
+    },
+    {
+     "c": "Tabla 53",
+     "a": "uso",
+     "o": [
+      1
+     ],
+     "t": "Si su medio usa IA para el marketing y en qué tareas."
+    },
+    {
+     "c": "Tabla 54",
+     "a": "uso",
+     "o": [
+      1,
+      9
+     ],
+     "t": "Si el periodista la usa en su propio trabajo, en qué contenidos y en qué tareas."
+    },
+    {
+     "c": "Tabla 55",
+     "a": "uso",
+     "o": [
+      1
+     ],
+     "t": "En qué contenidos y tareas la usa el departamento de comunicación."
+    },
+    {
+     "c": "Tabla 56",
+     "a": "uso",
+     "o": [
+      1
+     ],
+     "t": "Si el comunicador la usa en su propio trabajo, en qué contenidos y en qué tareas."
+    }
+   ],
+   "ver": "V",
+   "fv": "Informe completo, tablas 46 a 56 (páginas 41 a 46)"
+  },
+  {
+   "id": "ace-autores-2024",
+   "n": "Principales preocupaciones por el uso de las obras para el entrenamiento de los modelos de la IA",
+   "prod": "Asociación Colegial de Escritores de España (ACE), AELC, ACEC, AELG y ACTA",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Noviembre de 2024",
+   "anio": 2024,
+   "muestra": "821 respuestas en línea de escritores y traductores literarios asociados; muestra no probabilística",
+   "arch": "",
+   "datos": "informe",
+   "acceso": "Informe de resultados en PDF. Microdatos sin localizar.",
+   "nivel": "mono",
+   "ords": [
+    4,
+    9
+   ],
+   "desc": "Encuesta a personas asociadas a las entidades de autores, en cinco lenguas. No representa a todos los escritores, porque contesta quien quiere. El margen de error que declara, de 3,42 puntos, solo valdría con una muestra al azar.",
+   "url": "https://acescritores.com/wp-content/uploads/Qbo-ENCUESTA-USO-DE-LAS-OBRAS-PARA-EL-ENTRENAMIENTO-IAG1.pdf",
+   "preg": [
+    {
+     "c": "P1",
+     "a": "regulacion",
+     "o": [
+      4,
+      9
+     ],
+     "t": "Si entrenar modelos de IA con su obra debería exigir su autorización expresa."
+    },
+    {
+     "c": "P2",
+     "a": "actitud",
+     "o": [
+      9
+     ],
+     "t": "Cuánto le preocupan seis aspectos de esa autorización, entre ellos la falta de transparencia y la pérdida de control de los derechos."
+    },
+    {
+     "c": "P4",
+     "a": "regulacion",
+     "o": [
+      9
+     ],
+     "t": "Qué forma de pago preferiría si se remunerase ese uso: por palabras, por libros u otra."
+    },
+    {
+     "c": "P5",
+     "a": "regulacion",
+     "o": [
+      9
+     ],
+     "t": "Si autorizaría el uso de sus obras a cambio de una remuneración."
+    },
+    {
+     "c": "P7 y P8",
+     "a": "regulacion",
+     "o": [
+      9
+     ],
+     "t": "Si aceptaría 10 dólares por libro o 0,001 dólares por palabra."
+    },
+    {
+     "c": "P9",
+     "a": "actitud",
+     "o": [
+      9
+     ],
+     "t": "Cuál es el motivo principal para no autorizarlo."
+    }
+   ],
+   "ver": "V",
+   "fv": "Informe de resultados, diciembre de 2024"
+  },
+  {
+   "id": "esade-publico-2025",
+   "n": "El impacto de la IA en el sector público español, encuesta a empleados públicos",
+   "prod": "EsadeEcPol, con Implement Consulting Group y apoyo de Google. Encuesta de Public First",
+   "em": "B",
+   "est": [
+    "a",
+    "b",
+    "c"
+   ],
+   "esc": "espana",
+   "campo": "Marzo de 2025",
+   "anio": 2025,
+   "muestra": "333 empleados de la Administración, sin sanitarios ni docentes, filtrados de un panel en línea; muestra no probabilística",
+   "arch": "",
+   "datos": "informe",
+   "acceso": "Informe en PDF. No publica el cuestionario ni los microdatos.",
+   "nivel": "mono",
+   "ords": [
+    1,
+    10
+   ],
+   "desc": "El informe la llama representativa, pero su propio anexo explica que no se pudieron aplicar cuotas a estas 333 personas. Google apoya el estudio y vende servicios de IA a las administraciones. El informe añade un modelo sobre las tareas que podría cambiar la IA, que no mide uso.",
+   "url": "https://www.esade.edu/ecpol/es/publicaciones/ia-sector-publico/",
+   "durl": "https://www.esade.edu/ecpol/wp-content/uploads/2025/05/AAFF_EsadeEcPolxGoogle_AIbenefits__ES-final.pdf",
+   "preg": [
+    {
+     "c": "p. 30",
+     "a": "actitud",
+     "o": [
+      10
+     ],
+     "t": "Si espera que el efecto de la IA en el sector público sea positivo o negativo."
+    },
+    {
+     "c": "p. 31",
+     "a": "uso",
+     "o": [
+      1,
+      10
+     ],
+     "t": "Con qué frecuencia usa herramientas de IA en su trabajo y cómo valora su efecto actual."
+    },
+    {
+     "c": "p. 32",
+     "a": "uso",
+     "o": [
+      10
+     ],
+     "t": "Para qué tareas usa la IA su institución."
+    },
+    {
+     "c": "p. 33",
+     "a": "actitud",
+     "o": [
+      10
+     ],
+     "t": "Si es probable que su institución la desarrolle más el año siguiente y en qué tareas aportará valor."
+    },
+    {
+     "c": "p. 34",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Si la IA sería capaz de hacer su trabajo."
+    },
+    {
+     "c": "p. 35",
+     "a": "actitud",
+     "o": [
+      10
+     ],
+     "t": "Si su institución está preparada para usarla a diario."
+    },
+    {
+     "c": "p. 36",
+     "a": "confianza",
+     "o": [
+      4,
+      10
+     ],
+     "t": "Qué frena su implantación: seguridad, dudas legales, fiabilidad y otras barreras."
+    },
+    {
+     "c": "p. 37",
+     "a": "confianza",
+     "o": [
+      4,
+      10
+     ],
+     "t": "Si confía en la privacidad, las normas éticas y la protección de los derechos cuando el sector público usa IA."
+    }
+   ],
+   "ver": "V",
+   "fv": "Informe completo, páginas 28 a 40 y 61"
+  },
+  {
+   "id": "unesco-icom-2026",
+   "n": "Encuesta mundial UNESCO-ICOM sobre el uso de la IA en los museos",
+   "prod": "UNESCO y Consejo Internacional de Museos (ICOM)",
+   "em": "A",
+   "est": [
+    "a",
+    "b"
+   ],
+   "esc": "mundial",
+   "campo": "Del 21 de mayo al 21 de julio de 2026",
+   "anio": 2026,
+   "muestra": "403 museos de 90 países, 18 de ellos en España; participación voluntaria",
+   "arch": "",
+   "datos": "informe",
+   "acceso": "Informe en PDF, con el cuestionario. El cuestionario anuncia la publicación de los datos, que no se han localizado.",
+   "nivel": "mono",
+   "ords": [
+    9
+   ],
+   "desc": "Una respuesta por museo, en seis idiomas. El propio informe advierte de que no representa al conjunto de los museos. Pregunta por el uso institucional, no por el que haga cada empleado por su cuenta.",
+   "url": "https://articles.unesco.org/sites/default/files/medias/fichiers/2026/09/UNESCO%20ICOM%202026%20Report%20on%20Use%20of%20AI%20in%20Museums_0.pdf",
+   "preg": [
+    {
+     "c": "5",
+     "a": "regulacion",
+     "o": [
+      9,
+      12
+     ],
+     "t": "Si el museo tiene política, estrategia o pautas propias sobre la IA."
+    },
+    {
+     "c": "6 y 7",
+     "a": "uso",
+     "o": [
+      9
+     ],
+     "t": "Si el museo usa IA y con qué alcance."
+    },
+    {
+     "c": "8 y 9",
+     "a": "uso",
+     "o": [
+      9
+     ],
+     "t": "Qué tecnologías usa y si son externas o propias."
+    },
+    {
+     "c": "10",
+     "a": "uso",
+     "o": [
+      9
+     ],
+     "t": "En qué áreas la usa, de la administración a la conservación."
+    },
+    {
+     "c": "13",
+     "a": "ambitos",
+     "o": [
+      9
+     ],
+     "t": "Si ha traído mejoras que se puedan medir y en qué actividades."
+    },
+    {
+     "c": "14",
+     "a": "confianza",
+     "o": [
+      9
+     ],
+     "t": "Qué problemas ha encontrado, entre ellos la fiabilidad, los derechos de autor, los datos y la formación."
+    },
+    {
+     "c": "15",
+     "a": "decisiones",
+     "o": [
+      9
+     ],
+     "t": "Si una persona revisa lo que produce la IA antes de usarlo o publicarlo."
+    },
+    {
+     "c": "17 y 18",
+     "a": "regulacion",
+     "o": [
+      9,
+      12
+     ],
+     "t": "Qué recomendaciones y principios éticos sigue."
+    },
+    {
+     "c": "19 y 20",
+     "a": "uso",
+     "o": [
+      9
+     ],
+     "t": "Si dedica dinero a la IA y qué parte del presupuesto supone."
+    },
+    {
+     "c": "21 y 22",
+     "a": "conocimiento",
+     "o": [
+      5,
+      9
+     ],
+     "t": "Si ofrece formación sobre IA a su personal y cuál necesitaría."
+    }
+   ],
+   "ver": "V",
+   "fv": "Informe completo y cuestionario (anexo 2), septiembre de 2026"
+  },
+  {
+   "id": "cetic-tic-governo-2025",
+   "n": "TIC Governo 2025, uso de tecnologías de IA",
+   "prod": "Cetic.br, NIC.br (Brasil)",
+   "em": "A",
+   "est": [
+    "a"
+   ],
+   "esc": "latam",
+   "escDet": "Brasil",
+   "campo": "De julio de 2025 a abril de 2026",
+   "anio": 2025,
+   "muestra": "3.253 ayuntamientos y 576 órganos federales y estatales, por teléfono (CATI)",
+   "arch": "",
+   "datos": "micro",
+   "acceso": "Tablas, microdatos y diccionario de variables en la web de Cetic.br (CC BY 4.0). Los microdatos no se han descargado.",
+   "nivel": "modulo",
+   "ords": [
+    10
+   ],
+   "desc": "Encuesta bienal a administraciones públicas. A los ayuntamientos se les pregunta por la IA desde 2025, así que no permite ver su evolución. El indicador H3D cambia de contenido entre 2023 y 2025.",
+   "url": "https://cetic.br/pt/tics/governo/2025/prefeituras/H3/",
+   "ft": "https://cetic.br/pt/pesquisa/governo/microdados/",
+   "preg": [
+    {
+     "c": "H3",
+     "a": "uso",
+     "o": [
+      10
+     ],
+     "t": "Si usó tecnologías de IA en los últimos doce meses."
+    },
+    {
+     "c": "H3A",
+     "a": "uso",
+     "o": [
+      10
+     ],
+     "t": "Qué tipos de tecnología de IA usó."
+    },
+    {
+     "c": "H3B",
+     "a": "actitud",
+     "o": [
+      10
+     ],
+     "t": "Por qué no la usó."
+    },
+    {
+     "c": "H3C",
+     "a": "conocimiento",
+     "o": [
+      5,
+      10
+     ],
+     "t": "Si ofreció formación sobre IA a su personal de informática."
+    },
+    {
+     "c": "H3D",
+     "a": "uso",
+     "o": [
+      10
+     ],
+     "t": "Con qué fin la usó."
+    },
+    {
+     "c": "H3E",
+     "a": "regulacion",
+     "o": [
+      10
+     ],
+     "t": "Qué iniciativas ha tomado sobre las herramientas de IA generativa."
+    },
+    {
+     "c": "H3F",
+     "a": "uso",
+     "o": [
+      10
+     ],
+     "t": "Con qué tipo de instituciones colabora para desarrollar IA. Solo órganos federales y estatales."
+    }
+   ],
+   "ver": "V",
+   "fv": "Tablas, presentación de resultados y ficha de microdatos de Cetic.br"
+  },
+  {
+   "id": "cetic-tic-cultura-2024",
+   "n": "TIC Cultura 2024, uso de tecnologías de IA",
+   "prod": "Cetic.br, NIC.br (Brasil)",
+   "em": "A",
+   "est": [
+    "a"
+   ],
+   "esc": "latam",
+   "escDet": "Brasil",
+   "campo": "De octubre de 2024 a abril de 2025",
+   "anio": 2024,
+   "muestra": "1.818 centros culturales de siete tipos, por teléfono (CATI); muestra no probabilística",
+   "arch": "",
+   "datos": "micro",
+   "acceso": "Tablas y microdatos en la web de Cetic.br (CC BY 4.0). Los microdatos no se han descargado.",
+   "nivel": "items",
+   "ords": [
+    9
+   ],
+   "desc": "Una sola pregunta sobre IA. Solo la contestan los centros con área de informática: no se aplica al 84% de las bibliotecas ni al 50% de los archivos.",
+   "url": "https://cetic.br/pt/tics/cultura/2024/geral/E1A/",
+   "ft": "https://cetic.br/media/analises/lancamento-pesquisa-tic-cultura-2024.pdf",
+   "preg": [
+    {
+     "c": "E1A",
+     "a": "uso",
+     "o": [
+      9
+     ],
+     "t": "Si el centro usó tecnologías de IA en los últimos doce meses."
+    }
+   ],
+   "ver": "V",
+   "fv": "Tablas y presentación de resultados de Cetic.br"
+  },
+  {
+   "id": "upf-cr13-2025",
+   "n": "Percepción de la inteligencia artificial y credibilidad informativa en los procesos periodísticos",
+   "prod": "Universitat Pompeu Fabra, POLCOM-GRP",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Del 9 al 22 de abril de 2025",
+   "anio": 2025,
+   "muestra": "2.004 personas de 18 a 74 años, panel en línea de YouGov; el informe la declara representativa por sexo, edad, zona y estudios",
+   "arch": "",
+   "datos": "informe",
+   "acceso": "Informe en PDF, CC BY-NC-ND 4.0. Microdatos sin localizar.",
+   "nivel": "mono",
+   "ords": [
+    3,
+    9,
+    11
+   ],
+   "desc": "Pregunta por la familiaridad con la IA y por la confianza en las noticias que hace o verifica. Las dos preguntas sobre neutralidad salen de otra recogida, de julio y agosto de 2025, con 1.695 personas: su cifra no se puede comparar con las demás como si fuera la misma muestra.",
+   "url": "https://doi.org/10.31009/cr.2025.13",
+   "preg": [
+    {
+     "c": "p. 18",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Cuánto dice conocer la IA, de ninguna familiaridad a mucha."
+    },
+    {
+     "c": "p. 19",
+     "a": "conocimiento",
+     "o": [
+      11
+     ],
+     "t": "Con cuál de cuatro definiciones se identifica la IA: un programa que decide, un sistema programado, un robot o una computadora."
+    },
+    {
+     "c": "p. 19",
+     "a": "actitud",
+     "o": [
+      11
+     ],
+     "t": "Acuerdo con frases sobre lo que hace la IA: si se usa sin darse cuenta, si aumenta la productividad y si actúa de forma autónoma."
+    },
+    {
+     "c": "p. 19",
+     "a": "decisiones",
+     "o": [
+      11
+     ],
+     "t": "Si la IA toma decisiones más objetivas que las personas."
+    },
+    {
+     "c": "p. 20",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Qué aplicaciones con IA conoce y usa: asistentes de voz, redes sociales y plataformas de vídeo y audio."
+    },
+    {
+     "c": "p. 20",
+     "a": "uso",
+     "o": [
+      11
+     ],
+     "t": "Cómo valora su experiencia con la IA."
+    },
+    {
+     "c": "p. 21",
+     "a": "ambitos",
+     "o": [
+      9
+     ],
+     "t": "Para qué tareas debería usarse la IA en una redacción, o si no debería usarse en ninguna."
+    },
+    {
+     "c": "p. 21",
+     "a": "situaciones",
+     "o": [
+      3,
+      9
+     ],
+     "t": "Comodidad con noticias hechas por una IA y supervisadas por una persona, y al revés."
+    },
+    {
+     "c": "p. 22",
+     "a": "confianza",
+     "o": [
+      3
+     ],
+     "t": "Quién es más fiable para verificar una noticia: un periodista, un periodista con herramientas de IA o una IA sola."
+    },
+    {
+     "c": "pp. 22 y 24",
+     "a": "confianza",
+     "o": [
+      3
+     ],
+     "t": "Credibilidad y rigor de una noticia verificada por un periodista y de otra verificada por una IA."
+    },
+    {
+     "c": "P9 y P10",
+     "a": "confianza",
+     "o": [
+      3
+     ],
+     "t": "Neutralidad de la IA y de un periodista al verificar noticias (1.695 personas, julio y agosto de 2025)."
+    },
+    {
+     "c": "p. 25",
+     "a": "regulacion",
+     "o": [
+      3,
+      9
+     ],
+     "t": "Si es necesario que los medios informen de su uso de la IA."
+    }
+   ],
+   "ver": "V",
+   "fv": "Informe de resultados, diciembre de 2025"
+  },
+  {
+   "id": "ugt-docentes-2026",
+   "n": "Impacto de la inteligencia artificial en la profesión docente",
+   "prod": "UGT Servicios Públicos, Sector de Enseñanza",
+   "em": "B",
+   "est": [
+    "b"
+   ],
+   "esc": "espana",
+   "campo": "Del 3 de noviembre de 2025 al 12 de enero de 2026",
+   "anio": 2026,
+   "muestra": "1.376 docentes que contestaron a un formulario abierto en línea; muestra no probabilística",
+   "arch": "",
+   "datos": "informe",
+   "acceso": "Informe de resultados en PDF. Microdatos sin localizar.",
+   "nivel": "mono",
+   "ords": [
+    1,
+    5
+   ],
+   "desc": "La difundió el sindicato por correo, webs y redes y contestó quien quiso, así que no representa al profesorado, aunque el informe la llame encuesta estatal. El 96,4% enseña fuera de la universidad y el 83,9% trabaja en la pública.",
+   "url": "https://educacioncyl.ugt-sp.es/wp-content/uploads/informe-resultados-encuesta-IA-web.pdf",
+   "preg": [
+    {
+     "c": "P3",
+     "a": "uso",
+     "o": [
+      1,
+      5
+     ],
+     "t": "Con qué frecuencia usa la IA en su trabajo docente."
+    },
+    {
+     "c": "P4",
+     "a": "uso",
+     "o": [
+      5
+     ],
+     "t": "Para qué la usa."
+    },
+    {
+     "c": "P5",
+     "a": "actitud",
+     "o": [
+      1,
+      5
+     ],
+     "t": "Qué ventajas tiene la IA para su labor."
+    },
+    {
+     "c": "P6",
+     "a": "ambitos",
+     "o": [
+      5
+     ],
+     "t": "Qué ventajas tiene la IA para el aprendizaje del alumnado."
+    },
+    {
+     "c": "P7",
+     "a": "actitud",
+     "o": [
+      1,
+      5
+     ],
+     "t": "Qué inconvenientes o riesgos ve en usarla en la docencia."
+    },
+    {
+     "c": "P8",
+     "a": "ambitos",
+     "o": [
+      5
+     ],
+     "t": "Qué inconvenientes puede tener para el aprendizaje del alumnado."
+    },
+    {
+     "c": "P9",
+     "a": "empleo",
+     "o": [
+      1
+     ],
+     "t": "Cuánto trabajo adicional le supone el uso de la IA."
+    },
+    {
+     "c": "P10",
+     "a": "ambitos",
+     "o": [
+      5
+     ],
+     "t": "Cuánto dificulta la IA que el alumnado adquiera competencias."
+    },
+    {
+     "c": "P11",
+     "a": "ambitos",
+     "o": [
+      5
+     ],
+     "t": "Qué impacto tiene la IA en la enseñanza."
+    },
+    {
+     "c": "P12",
+     "a": "regulacion",
+     "o": [
+      1,
+      5
+     ],
+     "t": "Qué apoyos hacen falta para usarla bien."
+    }
+   ],
+   "ver": "V",
+   "fv": "Informe de resultados, enero de 2026"
+  }
+ ]
 }

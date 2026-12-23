@@ -236,7 +236,7 @@ TEXTOS = {
     'empresas': lambda d: [x for k in ('paises', 'tamanos', 'TEC', 'FIN', 'BAR', 'CCAA', 'SEC') for y in d[k] for x in y[1:] if isinstance(x, str)],
     'revistas': lambda d: [x for r in d['revistas'] for x in [r.get(k) for k in ('nota', 'pais', 'alcance', 'revision', 'acreditacion')] if x],
     'colecciones': lambda d: de(d['colecciones'], 'publica', 'garantias', 'cuota_como', 'cadencia', 'direccion') + de(d['obras'], 'clase', 'trata', 'garantia', 'detalle'),
-    'encuestas': lambda d: seg(d.get('asuntos') or []) + de(d.get('encuestas') or [], 'campo', 'muestra', 'escDet', 'acceso', 'desc') + [x for s in d.get('encuestas') or [] for x in de(s.get('preg') or [], 't', 'c')] + [x for a in d.get('archivos') or [] for k, x in a.items() if isinstance(x, str) and k not in ('n', 'url') and ' ' in x],
+    'encuestas': lambda d: seg(d.get('asuntos') or []) + de(d.get('encuestas') or [], 'n', 'prod', 'campo', 'muestra', 'escDet', 'acceso', 'desc', 'fv') + [x for s in d.get('encuestas') or [] for x in de(s.get('preg') or [], 't') + [c for c in de(s.get('preg') or [], 'c') if re.search(r'^(?:Tabla|[A-Z][a-zó]+$)| y ', c)]] + [x for a in d.get('archivos') or [] for k, x in a.items() if isinstance(x, str) and k not in ('n', 'url') and ' ' in x],
     'series': lambda d: [x for s in d['series'] + d['contexto'] for x in [s.get(k) for k in SERIE] + [(s.get('cifra') or [0, ''])[1], (s.get('ultima') or {}).get('edicion')] if x],
 }
 HOJA = {'Registro': ('Ideas principales', 'Idioma y acceso'), 'Informes': ('Hallazgos clave', 'Metodología y limitaciones', 'Idioma y acceso', 'Relación con fichas previas'), 'Libros': ('De qué trata', 'Evidencia', 'Idioma y acceso'),
@@ -506,13 +506,14 @@ def escribir(f, x):
 def comprobar():
     """Avisos sobre lo traducido. No impide publicar: lo que falla se corrige y, mientras, se ve."""
     malas = []
+    titulos = {e['n'] for e in (leer(RAIZ / 'datos' / 'base' / 'encuestas.json', {}).get('encuestas') or [])}  # el nombre de una encuesta no se traduce
     for f in [EN / 'fichas.json', EN / 'interfaz.json', *sorted((EN / 'ediciones').glob('*.json'))]:
         x = leer(f, {})
         for a, b in (x.get('textos', x) if f.name == 'interfaz.json' else x).items():
             if f.name != 'interfaz.json' and cifras_de(a) != cifras_de(b, True):
                 malas.append(f'{f.name}: no cuadran las cifras de «{a[:70]}»: {cifras_de(a)} y {cifras_de(b, True)}')
             suelto = [x for x in re.findall(r'(?=(\S+ (?:que|para|los|las|una|del|con) \S+))', b) if x not in a]  # lo que está igual en las dos lenguas es un nombre
-            if suelto or re.search(r'[—]', b) or (len(a) > 90 and a == b):
+            if suelto or re.search(r'[—]', b) or (len(a) > 90 and a == b and a not in titulos):
                 malas.append(f'{f.name}: parece quedar español o una raya en «{b[:80]}»')
     for a, b in interfaz()['patrones']:
         re.compile(a)

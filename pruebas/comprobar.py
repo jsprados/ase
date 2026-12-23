@@ -40,8 +40,9 @@ for f in SITE.rglob('*'):
 b, enc, hoja = leer('datos/biblioteca.json'), leer('datos/encuestas.json'), leer('datos/hoja.json')
 if any(o.get('pub') is False or 'conf' in o for o in b['obras']) or set(b) - {'fecha', 'obras'}:
     mal('La biblioteca trae obras o campos sin publicar')
-if any(e.get('pub') is False for e in enc['encuestas'] + enc['archivos']):
-    mal('El directorio de encuestas trae fichas sin validar')
+for e in enc['encuestas'] + enc['archivos']:  # sin revisar sí; con la fuente por abrir o con notas de trabajo, solo si la dirección la aprueba
+    if {'pub', 'conf', 'nota', 'alta', 'nueva', 'rel', 'radar'} & set(e) or e.get('ver') == 'P' and not e.get('revisada'):
+        mal(f'El directorio de encuestas trae algo que no se publica: {e["id"]}')
 INTERNO = re.compile(r'\[(?:NO VERIFICABLE|SIN FUENTE|Recuperada|Payload|VERIFICADO|INFERENCIA|ESPECULACIÓN)|Pendiente de validar|\b(?:Fuentes|Cola)_\w|\bSemilla\b|[\w.+-]+@[\w-]+\.\w{2,}')
 libres = 0
 for nombre in ('Registro', 'Informes', 'Libros', 'Contradicciones'):

@@ -147,9 +147,12 @@ enc = {'id': 'e1', 'n': 'Encuesta', 'pub': False, 'nueva': True}
 W = [CAB, ['Revista', "'2748-5625", '', '', 'Validado', "'2027-01-11", ''], ['Serie', 'pstw', '', '', 'Validado', '2027-01-10', ''], ['Serie', 'aiid', '', '', '', '', ''], ['Encuesta', 'e1', '', '', 'Validado', '', json.dumps(enc)], ['Encuesta', 'e2', '', '', 'Rechazado', '', '{}'], ['Edición', '2026-12-22', '', '', 'Validado', '', '']]
 A = H.aprobados(lee(hoja_de_prueba(**{H.WEB: W})))
 es('aprobaciones por tipo', {t: {i: x[0] for i, x in v.items()} for t, v in A.items() if v}, {'serie': {'pstw': True, 'aiid': False}, 'revista': {'2748-5625': True}, 'encuesta': {'e1': True, 'e2': False}, 'edicion': {'2026-12-22': True}})
-es('una encuesta aprobada entra sin los campos de trabajo', H.fichas(A, 'encuesta', 'id', [{'id': 'fija'}, {'id': 'vieja', 'via': 'hoja'}]), [{'id': 'fija'}, {'id': 'e1', 'n': 'Encuesta', 'via': 'hoja'}])
+es('una encuesta aprobada entra sin los campos de trabajo', H.fichas(A, 'encuesta', 'id', [{'id': 'fija'}, {'id': 'vieja', 'via': 'hoja'}], DIA), [{'id': 'fija'}, {'id': 'e1', 'n': 'Encuesta', 'revisada': DIA, 'via': 'hoja'}])
+l = H.fichas(A, 'encuesta', 'id', [{'id': 'e2', 'n': 'La rechaza'}, {'id': 'e1', 'n': 'Sin revisar'}, {'id': 'e3', 'n': 'Se quita', 'revisada': DIA}], DIA)
+es('la que ya salía cambia de sello, la rechazada se va y la que pierde la aprobación vuelve a «Sin revisar»', l, [{'id': 'e1', 'n': 'Encuesta', 'revisada': DIA}, {'id': 'e3', 'n': 'Se quita'}])
+es('sin cambios se queda igual', H.fichas(A, 'encuesta', 'id', l, '2027-05-05'), l)
 para('tipo desconocido', lambda: H.aprobados(lee(hoja_de_prueba(**{H.WEB: [CAB, ['Libro', 'x', '', '', 'Validado', '', '']]}))))
-para('datos de otra ficha', lambda: H.fichas({'encuesta': {'e9': (True, '', json.dumps(enc))}}, 'encuesta', 'id', []))
+para('datos de otra ficha', lambda: H.fichas({'encuesta': {'e9': (True, '', json.dumps(enc), False)}}, 'encuesta', 'id', []))
 d = {}
 es('se marca con la fecha de la hoja', (H.marcar(d, True, '2027-01-10', DIA), d), (True, {'revisada': '2027-01-10'}))
 es('sin cambios no se vuelve a escribir', H.marcar(d, True, '2027-01-10', DIA), False)

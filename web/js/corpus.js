@@ -138,7 +138,7 @@ function construirCorpus() {
   const D = ASE.datos, tabs = D.hoja ? D.hoja.tabs : {};
   const obras = D.biblioteca.obras.map(o => ({id: 'obra-' + o.clave, origen: 'biblioteca', clase: o.tipo, titulo: tituloObra(o), firmaTxt: firmar(o), sub: procedencia(o), fecha: o.fecha || String(o.anio || ''), anio: o.anio, ords: o.ords || [], idioma: (o.idioma || '').slice(0, 2), abierta: !!ABIERTO[o.acceso], em: o.em || '', publica: o.pub !== false, activa: true, nueva: !!o.nueva, url: enlaceObra(o), obra: o}));
   const fichas = fichasDeLaHoja(tabs);
-  const enc = D.encuestas.encuestas.map(e => ({id: 'enc-' + e.id, origen: 'encuestas', clase: 'encuesta', titulo: e.n, firmaTxt: e.prod, sub: e.muestra, fecha: fechaNorm(e.campo) || String(e.anio), anio: e.anio, ords: e.ords || [], esc: e.esc, em: e.em, est: e.est || [], publica: e.pub !== false, activa: true, nueva: !!e.nueva, url: e.url, enc: e}));
+  const enc = D.encuestas.encuestas.map(e => ({id: 'enc-' + e.id, origen: 'encuestas', clase: 'encuesta', titulo: e.n, firmaTxt: e.prod, sub: e.muestra, fecha: fechaNorm(e.campo) || String(e.anio), anio: e.anio, ords: e.ords || [], esc: e.esc, em: e.em, est: e.est || [], publica: !!e.revisada, libre: !e.revisada && e.pub !== false, activa: true, nueva: !!e.nueva, url: e.url || e.cues || (e.doi ? 'https://doi.org/' + e.doi : ''), enc: e}));
   ASE.corpus = obras.concat(fichas, enc);
   ASE.corpus.forEach(p => { p.t = anioDecimal(p.fecha) || (p.anio ? p.anio + .5 : null); if (p.t > ASE.ahora) p.t = ASE.ahora; p.busca = norm([p.titulo, p.firmaTxt, p.sub, p.hallazgos, p.doi, p.anio].join(' ')); });
   ASE.libros = (D.colecciones ? D.colecciones.obras : []).map(libroComprobado); // aparte del fondo de la dirección: están sin validar
@@ -153,7 +153,7 @@ function libroComprobado(o) {
     accion: () => h('p', {class: 'nota'}, h('b', {text: 'Dónde consta. '}), (o.registros || []).map((x, i) => [i ? ', ' : '', h('a', {href: x[1], rel: 'noopener', text: x[0]})]), o.garantia_url ? [o.registros && o.registros.length ? '. ' : '', h('a', {href: o.garantia_url, rel: 'noopener', text: 'Dónde se declara la revisión'})] : null, '. ' + (o.validada ? 'Validado por la dirección.' : 'La dirección no lo ha revisado.'))};
   p.busca = norm([p.titulo, p.firmaTxt, p.sub, o.trata, o.doi, o.isbn.join(' '), p.anio].join(' ')); return p;
 }
-/* En la vista pública solo entra lo publicable: obras con «pub», fichas validadas por la dirección y, con su etiqueta, las que pasan el cotejo. */
+/* En la vista pública solo entra lo publicable: obras con «pub», fichas y encuestas validadas por la dirección y, con su etiqueta, las que se han cotejado con su fuente. */
 const visibles = () => ASE.corpus.filter(p => p.activa && (ASE.vista !== 'publica' || p.publica || p.libre));
 
 /* Tejuelo: órdenes, escala, emisor y estatuto. */
@@ -166,7 +166,7 @@ const claveFoto = p => p.crudo ? p.crudo.id : p.id;
 const portadaDe = (p, rotulo) => foto(claveFoto(p), p.titulo) || caratula({clase: p.clase === 'dato' ? 'informe' : p.clase, rotulo, titulo: p.obra ? p.obra.titulo : p.titulo, firma: p.obra ? firmar(p.obra, 2) : p.firmaTxt, anio: p.anio, ordenes: p.ords, pie: p.obra ? (/art|pre/.test(p.clase) ? p.obra.fuente : p.obra.editorial) : p.origen === 'hoja' ? p.sub : ''});
 function pildoras(p) {
   const pub = ASE.vista === 'publica', e = ESTADOS[p.estado];
-  return [p.nueva ? h('span', {class: 'pill pill--nueva', text: 'Propuesta nueva'}) : null, p.libre ? h('span', {class: 'sello', 'data-t': 'Sin revisar por la dirección\nUn programa ha cotejado la ficha con su documento: título, fecha y cifras.', text: pub ? 'Sin revisar' : 'En la web, sin revisar'}) : null,
+  return [p.nueva ? h('span', {class: 'pill pill--nueva', text: 'Propuesta nueva'}) : null, p.libre ? h('span', {class: 'sello', 'data-t': 'Sin revisar por la dirección\n' + (p.enc ? 'En «Comprobado en», la ficha dice con qué documento se ha cotejado.' : 'Un programa ha cotejado la ficha con su documento: título, fecha y cifras.'), text: pub ? 'Sin revisar' : 'En la web, sin revisar'}) : null,
     p.origen === 'hoja' && !(pub && p.libre) ? h('span', {class: 'pill' + (e[1] ? ' pill--' + e[1] : ''), text: e[0]}) : null, p.marcas && !pub ? h('span', {class: 'pill pill--marca', text: 'Datos por reverificar'}) : null];
 }
 /* Las ideas de un artículo son apuntes separados por punto y coma: se leen mejor en lista. No se corta dentro de un paréntesis. */
