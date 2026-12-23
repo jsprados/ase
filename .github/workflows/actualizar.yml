@@ -53,7 +53,7 @@ jobs:
           if [ -n "$ASE_HOJA_URL" ]; then
             python construir.py --exigir-hoja
           else
-            echo "::notice::Falta el secreto ASE_HOJA_URL: se publica sin fichas validadas de la hoja."
+            echo "Sin el secreto ASE_HOJA_URL, que es opcional: vale lo validado que copió la tarea diaria en datos/hoja/validado.json."
             python construir.py
           fi
       - name: Comprobar antes de publicar
