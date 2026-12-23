@@ -1602,6 +1602,193 @@
    ],
    "idioma": "en",
    "abierto": false
+  },
+  {
+   "id": "9788413699752",
+   "titulo": "La regulación de la inteligencia artificial en España: una propuesta normativa para su uso en las administraciones públicas",
+   "clase": "volumen colectivo",
+   "editores": [
+    [
+     "Cerrillo i Martínez",
+     "Agustí"
+    ],
+    [
+     "Velasco Rico",
+     "Clara I."
+    ]
+   ],
+   "fecha": "2025-09-25",
+   "anio": 2025,
+   "editorial": "Comares",
+   "coleccion": "Inteligencia Artificial Jurídica",
+   "doi": "10.55323/9788413699752",
+   "isbn": [
+    "9788413699752"
+   ],
+   "url": "https://accesoabiertocomares.com/index.php/coa/catalog/book/101",
+   "trata": "Siete capítulos sobre qué decisiones puede automatizar la Administración española y con qué garantías. Repasa la ley y la práctica actuales, las evaluaciones de impacto, la contratación pública y las competencias del personal, y termina con un proyecto de ley de bases. Sale del proyecto de investigación DIGITAPIA.",
+   "rigor": "R1",
+   "garantia": "COMARES ABIERTO, donde se publica, declara revisión por pares doble ciego",
+   "garantia_url": "https://accesoabiertocomares.com/index.php/coa/proceso",
+   "registros": [
+    [
+     "Crossref",
+     "https://search.crossref.org/search/works?q=10.55323/9788413699752&from_ui=yes"
+    ],
+    [
+     "swisscovery",
+     "https://swisscovery.slsp.ch/discovery/search?query=any,contains,9788413699752&tab=41SLSP_NETWORK&search_scope=DN_and_CI&vid=41SLSP_NETWORK:VU1_UNION"
+    ]
+   ],
+   "ambitos": [
+    10,
+    12
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "e"
+   ],
+   "idioma": "es",
+   "abierto": true,
+   "licencia": "CC BY-SA 4.0",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "9791370477103",
+   "titulo": "Responsabilidad civil derivada del uso de sistemas de inteligencia artificial: especial consideración del riesgo, como criterio de imputación",
+   "clase": "monografía",
+   "autores": [
+    [
+     "Ungureanu Orosz",
+     "Isabela Erika"
+    ]
+   ],
+   "fecha": "2026-12-21",
+   "anio": 2026,
+   "editorial": "Dykinson",
+   "coleccion": "Derecho Digital y Propiedad Intelectual",
+   "doi": "10.14679/5336",
+   "isbn": [
+    "9791370477103",
+    "9791370478438"
+   ],
+   "url": "https://www.dykinson.com/libros/responsabilidad-civil-derivada-del-uso-de-sistemas-de-inteligencia-artificial-9791370477103/",
+   "trata": "Monografía jurídica sobre quién responde de los daños que causa una decisión tomada por un sistema de IA. Parte de que la culpa del artículo 1902 del Código Civil se queda corta ante sistemas opacos y autónomos, estudia el riesgo como criterio de imputación y revisa las propuestas de la Unión Europea.",
+   "rigor": "R2",
+   "garantia": "editorial académica; la colección tiene director y comité, sin declarar pares",
+   "registros": [
+    [
+     "Crossref",
+     "https://search.crossref.org/search/works?q=10.14679/5336&from_ui=yes"
+    ],
+    [
+     "Dykinson",
+     "https://www.dykinson.com/libros/responsabilidad-civil-derivada-del-uso-de-sistemas-de-inteligencia-artificial-9791370477103/"
+    ]
+   ],
+   "ambitos": [
+    4,
+    12
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "idioma": "es",
+   "abierto": false,
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "9791222333519",
+   "titulo": "Quando la macchina sbaglia: capire e contrastare le discriminazioni algoritmiche",
+   "clase": "monografía",
+   "autores": [
+    [
+     "Di Giorgio",
+     "Alfredo"
+    ]
+   ],
+   "fecha": "2026",
+   "anio": 2026,
+   "editorial": "Mimesis",
+   "coleccion": "Tecnologie emergenti e diritto",
+   "isbn": [
+    "9791222333519"
+   ],
+   "url": "https://www.mimesisedizioni.it/libro/9791222333519",
+   "trata": "Trata la discriminación algorítmica como hecho social, y no como un fallo técnico que se corrige. Parte de decisiones que se delegan en sistemas (hipotecas, contratación, atención médica, justicia penal) y estudia con casos cómo agrandan desigualdades previas que las normas contra la discriminación no captan.",
+   "rigor": "R2",
+   "garantia": "la colección tiene directores y comité científico de trece miembros, sin declarar pares",
+   "registros": [
+    [
+     "SBN",
+     "https://opac.sbn.it/bid/PUG0112251"
+    ],
+    [
+     "Mimesis",
+     "https://www.mimesisedizioni.it/libro/9791222333519"
+    ]
+   ],
+   "ambitos": [
+    2,
+    4
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "e"
+   ],
+   "idioma": "it",
+   "abierto": false,
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "9782735131075",
+   "titulo": "Liberté et calcul : la politique des algorithmes",
+   "clase": "ensayo",
+   "autores": [
+    [
+     "Müller-Mall",
+     "Sabine"
+    ]
+   ],
+   "fecha": "2025-11-20",
+   "anio": 2025,
+   "editorial": "Éditions de la Maison des sciences de l'homme",
+   "coleccion": "interventions",
+   "isbn": [
+    "9782735131075"
+   ],
+   "url": "https://www.editions-msh.fr/livre/liberte-et-calcul/",
+   "trata": "Ensayo de teoría política, traducido del alemán. Parte de que los algoritmos influyen en cómo lo social llega a ser político, y contrapone pronóstico y juicio, cálculo y discusión pública. Defiende que su uso se decida por vías democráticas, para no despolitizar la sociedad.",
+   "rigor": "R2",
+   "garantia": "editorial de una institución académica, que somete los proyectos a evaluación científica y editorial",
+   "garantia_url": "https://www.editions-msh.fr/proposer-votre-manuscrit/",
+   "registros": [
+    [
+     "Biblioteca Nacional de Alemania",
+     "https://d-nb.info/1424480140"
+    ],
+    [
+     "swisscovery",
+     "https://swisscovery.slsp.ch/discovery/search?query=any,contains,9782735131075&tab=41SLSP_NETWORK&search_scope=DN_and_CI&vid=41SLSP_NETWORK:VU1_UNION"
+    ]
+   ],
+   "ambitos": [
+    3
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "idioma": "fr",
+   "abierto": false,
+   "comprobada": "2026-12-23"
   }
  ]
 }
