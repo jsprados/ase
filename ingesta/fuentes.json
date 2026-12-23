@@ -1,0 +1,737 @@
+{
+ "nota": "Lista declarada de fuentes de la recogida diaria. Escalas y emisores siguen la taxonomía de ASE y son la propuesta de partida de cada fuente. En «revistas»: oai es la dirección donde la revista reparte sus metadatos (se usa cuando Crossref no la tiene, la tiene tarde o la tiene sin resúmenes); conjunto, su parte dentro de una plataforma compartida; plazo, los días sin artículos nuevos a partir de los cuales se avisa; t, el nombre con el que se cita; apellidos, cuántos lleva cada autor si los nombres vienen sin coma.",
+ "revistas": [
+  {
+   "n": "Big Data & Society",
+   "issn": "2053-9517",
+   "plazo": 60
+  },
+  {
+   "n": "AI & Society",
+   "issn": "0951-5666",
+   "plazo": 60
+  },
+  {
+   "n": "Information, Communication & Society",
+   "issn": "1369-118X",
+   "plazo": 60
+  },
+  {
+   "n": "New Media & Society",
+   "issn": "1461-4448",
+   "plazo": 60
+  },
+  {
+   "n": "Social Studies of Science",
+   "issn": "0306-3127",
+   "plazo": 70
+  },
+  {
+   "n": "Science, Technology, & Human Values",
+   "issn": "0162-2439",
+   "plazo": 60
+  },
+  {
+   "n": "Ethics and Information Technology",
+   "issn": "1388-1957",
+   "plazo": 60
+  },
+  {
+   "n": "Philosophy & Technology",
+   "issn": "2210-5433",
+   "plazo": 60
+  },
+  {
+   "n": "AI and Ethics",
+   "issn": "2730-5953",
+   "plazo": 60
+  },
+  {
+   "n": "Internet Policy Review",
+   "issn": "2197-6775",
+   "plazo": 90
+  },
+  {
+   "n": "Surveillance & Society",
+   "issn": "1477-7487",
+   "plazo": 210
+  },
+  {
+   "n": "Data & Policy",
+   "issn": "2632-3249",
+   "plazo": 60
+  },
+  {
+   "n": "First Monday",
+   "issn": "1396-0466",
+   "plazo": 70
+  },
+  {
+   "n": "Critical AI",
+   "issn": "2834-703X",
+   "plazo": 240
+  },
+  {
+   "n": "Digital Society",
+   "issn": "2731-4650",
+   "plazo": 60
+  },
+  {
+   "n": "Teknokultura",
+   "issn": "1549-2230",
+   "plazo": 210
+  },
+  {
+   "n": "Réseaux",
+   "issn": "0751-7971",
+   "plazo": 170
+  },
+  {
+   "n": "Theory, Culture & Society",
+   "issn": "0263-2764",
+   "plazo": 60
+  },
+  {
+   "n": "Annual Review of Sociology",
+   "issn": "0360-0572",
+   "plazo": 360
+  },
+  {
+   "n": "Annual Review of Law and Social Science",
+   "issn": "1550-3585",
+   "plazo": 360
+  },
+  {
+   "n": "Socius",
+   "issn": "2378-0231",
+   "plazo": 60
+  },
+  {
+   "n": "International Journal of Qualitative Methods",
+   "issn": "1609-4069",
+   "plazo": 60
+  },
+  {
+   "n": "Journal of Risk Research",
+   "issn": "1366-9877",
+   "plazo": 60
+  },
+  {
+   "n": "Communications: The European Journal of Communication Research",
+   "issn": "0341-2059",
+   "plazo": 60
+  },
+  {
+   "n": "Revista Española de Sociología",
+   "issn": "1578-2824",
+   "plazo": 130
+  },
+  {
+   "n": "Revista Española de Investigaciones Sociológicas (REIS)",
+   "issn": "0210-5233",
+   "oai": "https://reis.cis.es/index.php/reis/oai",
+   "plazo": 130
+  },
+  {
+   "n": "Empiria",
+   "issn": "1139-5737",
+   "oai": "https://revistas.uned.es/index.php/empiria/oai",
+   "plazo": 180
+  },
+  {
+   "n": "Revista CIDOB d'Afers Internacionals",
+   "issn": "1133-6595",
+   "plazo": 200
+  },
+  {
+   "n": "Revista Iberoamericana de Ciencia, Tecnología y Sociedad (CTS)",
+   "issn": "1668-0030",
+   "oai": "https://ojs.revistacts.net/index.php/CTS/oai",
+   "plazo": 140
+  },
+  {
+   "n": "Profesional de la Información",
+   "issn": "1386-6710",
+   "oai": "https://revista.profesionaldelainformacion.com/index.php/EPI/oai",
+   "plazo": 180
+  },
+  {
+   "n": "Comunicar",
+   "issn": "1988-3293",
+   "oai": "https://www.revistacomunicar.com/ojs/index.php/comunicar/oai",
+   "apellidos": 2,
+   "plazo": 140
+  },
+  {
+   "n": "Anuário Antropológico",
+   "issn": "0102-4302",
+   "oai": "https://oai.openedition.org/",
+   "conjunto": "journals:aa",
+   "plazo": 230
+  },
+  {
+   "n": "Cambridge Forum on AI: Law and Governance",
+   "issn": "3033-3733",
+   "plazo": 150
+  },
+  {
+   "n": "Human-Machine Communication",
+   "issn": "2638-602X",
+   "plazo": 270
+  },
+  {
+   "n": "Labour & Law Issues",
+   "issn": "2421-2695",
+   "plazo": 260
+  },
+  {
+   "n": "Direito & TI",
+   "issn": "2447-1097",
+   "plazo": 140
+  },
+  {
+   "n": "Law, Technology and Humans",
+   "issn": "2652-4074",
+   "plazo": 70
+  },
+  {
+   "n": "Weizenbaum Journal of the Digital Society",
+   "issn": "2748-5625",
+   "oai": "https://ojs.weizenbaum-institut.de/index.php/wjds/oai",
+   "plazo": 170
+  },
+  {
+   "n": "Revue des Plateformes Numériques (RPN)",
+   "issn": "3076-3010",
+   "oai": "https://revue-rpn.fr/oai",
+   "plazo": 470
+  },
+  {
+   "n": "Rivista italiana di informatica e diritto (RIID)",
+   "issn": "2704-7318",
+   "oai": "https://www.rivistaitalianadiinformaticaediritto.it/index.php/RIID/oai",
+   "plazo": 70
+  },
+  {
+   "n": "JMIR Mental Health",
+   "issn": "2368-7959",
+   "plazo": 60
+  },
+  {
+   "n": "tripleC: Communication, Capitalism & Critique",
+   "issn": "1726-670X",
+   "plazo": 100
+  },
+  {
+   "n": "TATuP. Zeitschrift für Technikfolgenabschätzung in Theorie und Praxis",
+   "issn": "2567-8833",
+   "plazo": 210
+  },
+  {
+   "n": "Revista Vasca de Gestión de Personas y Organizaciones Públicas",
+   "issn": "2173-6405",
+   "plazo": 230
+  },
+  {
+   "n": "RIED. Revista Iberoamericana de Educación a Distancia",
+   "issn": "1138-2783",
+   "plazo": 250
+  },
+  {
+   "n": "Derecom. Derecho de la Comunicación y de Nuevas Tecnologías",
+   "issn": "1988-2629",
+   "oai": "https://revistas.ucm.es/index.php/DERE/oai",
+   "plazo": 240
+  },
+  {
+   "n": "IDP. Revista de Internet, Derecho y Política",
+   "issn": "1699-8154",
+   "plazo": 120
+  },
+  {
+   "n": "Revista Iberoamericana de la Propiedad Intelectual",
+   "issn": "2422-569X",
+   "oai": "https://ojs.austral.edu.ar/index.php/ripi/oai",
+   "plazo": 240
+  },
+  {
+   "n": "Communication Papers. Media Literacy and Gender Studies",
+   "issn": "2014-6752",
+   "plazo": 270
+  },
+  {
+   "n": "Apuntes de Bioética",
+   "issn": "2663-4910",
+   "plazo": 150
+  },
+  {
+   "n": "AAAI/ACM AIES",
+   "t": "Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society",
+   "issn": "3065-8365",
+   "plazo": 400
+  },
+  {
+   "n": "ACM CSCW / PACM HCI",
+   "t": "Proceedings of the ACM on Human-Computer Interaction",
+   "issn": "2573-0142",
+   "plazo": 180
+  },
+  {
+   "n": "ICWSM",
+   "t": "Proceedings of the International AAAI Conference on Web and Social Media",
+   "issn": "2162-3449",
+   "plazo": 460
+  },
+  {
+   "n": "AoIR Selected Papers of Internet Research",
+   "issn": "2162-3317",
+   "plazo": 450
+  }
+ ],
+ "canales": [
+  {
+   "n": "Banco de Pagos Internacionales",
+   "url": "https://www.bis.org/doclist/wppubls.rss",
+   "s": "preprints",
+   "e": "mundial",
+   "ed": "",
+   "m": "A",
+   "si": "",
+   "no": ""
+  },
+  {
+   "n": "CEPR",
+   "url": "https://cepr.org/rss/discussion-paper",
+   "s": "preprints",
+   "e": "mundial",
+   "ed": "",
+   "m": "B",
+   "si": "/publications/dp",
+   "no": ""
+  },
+  {
+   "n": "NBER",
+   "url": "https://www.nber.org/rss/new.xml",
+   "s": "preprints",
+   "e": "eeuu",
+   "ed": "",
+   "m": "B",
+   "si": "/papers/w",
+   "no": ""
+  },
+  {
+   "n": "Pew Research Center",
+   "url": "https://www.pewresearch.org/feed/",
+   "s": "encuestas",
+   "e": "eeuu",
+   "ed": "",
+   "m": "B",
+   "si": "pewresearch\\.org/(?:short-reads|internet|science|global|politics|journalism|religion|social-trends|data-labs|race-ethnicity)/20\\d\\d/",
+   "no": "striking findings|what we (?:learned|know)|newsletter|roundup"
+  },
+  {
+   "n": "KFF",
+   "url": "https://www.kff.org/feed/",
+   "s": "encuestas",
+   "e": "eeuu",
+   "ed": "",
+   "m": "B",
+   "si": "poll|survey|tracking",
+   "no": ""
+  },
+  {
+   "n": "Ipsos",
+   "url": "https://www.ipsos.com/en/rss.xml",
+   "s": "encuestas",
+   "e": "mundial",
+   "ed": "",
+   "m": "C",
+   "si": "survey|poll|\\d+%|index|monitor|tracker",
+   "no": "launches|webinar"
+  },
+  {
+   "n": "Reuters Institute",
+   "url": "https://reutersinstitute.politics.ox.ac.uk/rss.xml",
+   "s": "informes",
+   "e": "mundial",
+   "ed": "",
+   "m": "B",
+   "si": "digital-news-report/20|our-research|/report",
+   "no": "annual report"
+  },
+  {
+   "n": "Parlamento del Reino Unido, POST",
+   "url": "https://post.parliament.uk/feed/",
+   "s": "informes",
+   "e": "ue",
+   "ed": "Reino Unido",
+   "m": "A",
+   "si": "research-briefings",
+   "no": ""
+  },
+  {
+   "n": "AlgorithmWatch",
+   "url": "https://algorithmwatch.org/en/feed/",
+   "s": "informes",
+   "e": "ue",
+   "ed": "",
+   "m": "B",
+   "si": "stud(?:ie|y)|report|publication|policy paper|analysis",
+   "no": "\\bjobs?\\b|press release|event"
+  },
+  {
+   "n": "AlgorithmWatch (alemán)",
+   "url": "https://algorithmwatch.org/de/feed/",
+   "s": "informes",
+   "e": "ue",
+   "ed": "",
+   "m": "B",
+   "si": "studie|bericht|report|publikation",
+   "no": "\\bjobs?\\b|veranstaltung"
+  },
+  {
+   "n": "UGT",
+   "url": "https://www.ugt.es/rss.xml",
+   "s": "informes",
+   "e": "espana",
+   "ed": "",
+   "m": "B",
+   "si": "informe|gu[ií]a|estudio|observatorio",
+   "no": "denuncia|exige|reclama|jornada|resumen|llama a"
+  },
+  {
+   "n": "Fedea",
+   "url": "https://fedea.net/feed/",
+   "s": "informes",
+   "e": "espana",
+   "ed": "",
+   "m": "B",
+   "si": "\\bEEE\\b|documento|apuntes|estudio",
+   "no": ""
+  },
+  {
+   "n": "Real Instituto Elcano",
+   "url": "https://www.realinstitutoelcano.org/feed/",
+   "s": "informes",
+   "e": "espana",
+   "ed": "",
+   "m": "B",
+   "si": "/(?:analisis|documento-de-trabajo|policy-paper|informes?)/",
+   "no": ""
+  },
+  {
+   "n": "OdiseIA",
+   "url": "https://www.odiseia.org/blog-feed.xml",
+   "s": "informes",
+   "e": "espana",
+   "ed": "",
+   "m": "B",
+   "si": "informe|estudio|publicaciones|gu[ií]a",
+   "no": "convenio|jornada|premio"
+  },
+  {
+   "n": "CaixaBank Research",
+   "url": "https://www.caixabankresearch.com/es/rss.xml",
+   "s": "informes",
+   "e": "espana",
+   "ed": "",
+   "m": "C",
+   "si": "/(?:analisis-sectorial|economia-y-mercados|economia)/",
+   "no": "\\bfed\\b|tipos de inter|inflaci"
+  },
+  {
+   "n": "RAND",
+   "url": "https://www.rand.org/pubs/new.xml",
+   "s": "informes",
+   "e": "eeuu",
+   "ed": "",
+   "m": "B",
+   "si": "/pubs/(?:research_reports|perspectives|working_papers)/",
+   "no": ""
+  },
+  {
+   "n": "AI Now Institute",
+   "url": "https://ainowinstitute.org/feed",
+   "s": "informes",
+   "e": "eeuu",
+   "ed": "",
+   "m": "B",
+   "si": "/publications/",
+   "no": "testif|keynote|announcement"
+  },
+  {
+   "n": "Data & Society",
+   "url": "https://datasociety.net/library/feed",
+   "s": "informes",
+   "e": "eeuu",
+   "ed": "",
+   "m": "B",
+   "si": "report|primer|policy brief|mapping|study|researchers? (?:find|examin|map)|literature",
+   "no": "fellowship|year in review|\\bapply\\b|\\bevent\\b"
+  },
+  {
+   "n": "Access Now",
+   "url": "https://www.accessnow.org/feed/",
+   "s": "informes",
+   "e": "mundial",
+   "ed": "",
+   "m": "B",
+   "si": "/publication/",
+   "no": ""
+  },
+  {
+   "n": "GAO",
+   "url": "https://www.gao.gov/rss/reports.xml",
+   "s": "informes",
+   "e": "eeuu",
+   "ed": "",
+   "m": "A",
+   "si": "/products/",
+   "no": ""
+  },
+  {
+   "n": "Epoch AI",
+   "url": "https://epoch.ai/atom.xml",
+   "s": "datos",
+   "e": "mundial",
+   "ed": "",
+   "m": "B",
+   "si": "/data-insights/",
+   "no": "benchmark|\\bmodels? (?:beat|score)|capabilit"
+  },
+  {
+   "n": "Epoch AI",
+   "url": "https://epoch.ai/atom.xml",
+   "s": "informes",
+   "e": "mundial",
+   "ed": "",
+   "m": "B",
+   "si": "/publications/",
+   "no": "distillation|benchmark"
+  },
+  {
+   "n": "INSEE",
+   "url": "https://www.insee.fr/fr/flux/1",
+   "s": "datos",
+   "e": "ue",
+   "ed": "Francia",
+   "m": "A",
+   "si": "/statistiques/",
+   "no": ""
+  },
+  {
+   "n": "Comité Europeo de Protección de Datos",
+   "url": "https://www.edpb.europa.eu/feed/publications_en",
+   "s": "normas",
+   "e": "ue",
+   "ed": "",
+   "m": "A",
+   "si": "",
+   "no": "binding corporate|certification|accreditation"
+  },
+  {
+   "n": "CNIL",
+   "url": "https://www.cnil.fr/fr/rss.xml",
+   "s": "normas",
+   "e": "ue",
+   "ed": "Francia",
+   "m": "A",
+   "si": "r[eè]gles|recommandation|guide|d[eé]lib[eé]ration|sanction|avis|consultation",
+   "no": ""
+  },
+  {
+   "n": "EU-OSHA",
+   "url": "https://osha.europa.eu/en/rss.xml",
+   "s": "informes",
+   "e": "ue",
+   "ed": "",
+   "m": "A",
+   "si": "/publications/",
+   "no": ""
+  },
+  {
+   "n": "Agencia de los Derechos Fundamentales de la UE",
+   "url": "https://fra.europa.eu/en/rss.xml",
+   "s": "informes",
+   "e": "ue",
+   "ed": "",
+   "m": "A",
+   "si": "/publication/",
+   "no": ""
+  },
+  {
+   "n": "Centro Común de Investigación de la UE",
+   "url": "https://joint-research-centre.ec.europa.eu/node/2/rss_en",
+   "s": "informes",
+   "e": "ue",
+   "ed": "",
+   "m": "A",
+   "si": "report|study|survey|index|handbook|publication",
+   "no": "event|workshop|vacanc"
+  },
+  {
+   "n": "R3D (México)",
+   "url": "https://r3d.mx/feed/",
+   "s": "informes",
+   "e": "latam",
+   "ed": "México",
+   "m": "B",
+   "si": "informe|repositorio|investigaci[oó]n|reporte|estudio",
+   "no": ""
+  },
+  {
+   "n": "Hiperderecho (Perú)",
+   "url": "https://hiperderecho.org/feed/",
+   "s": "informes",
+   "e": "latam",
+   "ed": "Perú",
+   "m": "B",
+   "si": "informe|investigaci[oó]n|reporte|estudio|gu[ií]a",
+   "no": ""
+  },
+  {
+   "n": "Fundación Karisma (Colombia)",
+   "url": "https://web.karisma.org.co/feed/",
+   "s": "informes",
+   "e": "latam",
+   "ed": "Colombia",
+   "m": "B",
+   "si": "informe|investigaci[oó]n|an[aá]lisis|reporte|estudio|gu[ií]a",
+   "no": ""
+  },
+  {
+   "n": "TEDIC (Paraguay)",
+   "url": "https://www.tedic.org/feed/",
+   "s": "informes",
+   "e": "latam",
+   "ed": "Paraguay",
+   "m": "B",
+   "si": "informe|investigaci[oó]n|lanzamiento|reporte|estudio",
+   "no": ""
+  },
+  {
+   "n": "CIPESA",
+   "url": "https://cipesa.org/feed/",
+   "s": "informes",
+   "e": "otro",
+   "ed": "África",
+   "m": "B",
+   "si": "\\breport\\b|brief|\\bstudy\\b|research",
+   "no": ""
+  },
+  {
+   "n": "Institute for Government",
+   "url": "https://www.instituteforgovernment.org.uk/rss.xml",
+   "s": "informes",
+   "e": "ue",
+   "ed": "Reino Unido",
+   "m": "B",
+   "si": "/publication/",
+   "no": ""
+  },
+  {
+   "n": "Resolution Foundation",
+   "url": "https://www.resolutionfoundation.org/feed/",
+   "s": "informes",
+   "e": "ue",
+   "ed": "Reino Unido",
+   "m": "B",
+   "si": "/publications/",
+   "no": ""
+  },
+  {
+   "n": "International IDEA",
+   "url": "https://www.idea.int/rss.xml",
+   "s": "informes",
+   "e": "mundial",
+   "ed": "",
+   "m": "A",
+   "si": "/publications/",
+   "no": ""
+  },
+  {
+   "n": "Asociación de la Prensa de Madrid",
+   "url": "https://www.apmadrid.es/feed/",
+   "s": "informes",
+   "e": "espana",
+   "ed": "",
+   "m": "B",
+   "si": "encuesta|estudio|informe",
+   "no": "informe.anual.de.la.profesi"
+  },
+  {
+   "n": "Cetic.br (Brasil)",
+   "url": "https://cetic.br/pt/noticias/feed.rss",
+   "s": "encuestas",
+   "e": "latam",
+   "ed": "Brasil",
+   "m": "A",
+   "si": "aponta|revela|pesquisa|estudo|intelig[eê]ncia|\\bIA\\b",
+   "no": "participe|\\bcurso|inscri[cç]|semin[aá]rio|satisfa[cç]"
+  },
+  {
+   "n": "ACE, escritores",
+   "url": "https://acescritores.com/feed/",
+   "s": "informes",
+   "e": "espana",
+   "ed": "",
+   "m": "B",
+   "si": "encuesta|informe|estudio|inteligencia|\\bIA\\b",
+   "no": ""
+  }
+ ],
+ "listas": [
+  {
+   "n": "Fundación Cotec",
+   "url": "https://cotec.es/wp-json/wp/v2/informes",
+   "s": "informes",
+   "e": "espana",
+   "ed": "",
+   "m": "B"
+  },
+  {
+   "n": "Research ICT Africa",
+   "url": "https://researchictafrica.net/wp-json/wp/v2/research",
+   "s": "informes",
+   "e": "otro",
+   "ed": "África",
+   "m": "B"
+  },
+  {
+   "n": "EsadeEcPol",
+   "url": "https://www.esade.edu/ecpol/wp-json/wp/v2/publicaciones",
+   "s": "informes",
+   "e": "espana",
+   "ed": "",
+   "m": "B",
+   "si": "inteligencia artificial|\\bIA\\b",
+   "no": "",
+   "cambia": [
+    [
+     "http://webecpol.esade.edu/",
+     "https://www.esade.edu/ecpol/"
+    ]
+   ]
+  },
+  {
+   "n": "ICOM",
+   "url": "https://icom.museum/en/wp-json/wp/v2/news",
+   "s": "informes",
+   "e": "mundial",
+   "ed": "",
+   "m": "B",
+   "si": "artificial intelligence|\\bAI\\b",
+   "no": "award|in memoriam|call for|webinar"
+  }
+ ],
+ "editoriales": {
+  "es": "tirant|dykinson|atelier|aranzadi|comares|marcial pons|civitas|\\breus\\b|bosch|colex|catarata|\\bakal\\b|siglo xxi|traficantes|icaria|bellaterra|alianza|\\bariel\\b|paid[oó]s|cr[ií]tica|\\bdebate\\b|taurus|anagrama|galaxia gutenberg|herder|trotta|gedisa|octaedro|gra[oó]\\b|narcea|morata|s[ií]ntesis|pir[aá]mide|tecnos|c[aá]tedra|\\buoc\\b|universi|publicacions|\\bcsic\\b|centro de investigaciones|funcas|instituto nacional|fundaci[oó]n|estudios pol[ií]ticos|caja negra|katz|fondo de cultura|clacso|prometeo|siglo del hombre|penguin|planeta|espasa|destino|edicions|capit[aá]n swing|errata|turner|deusto|lunwerg|ediciones del serbal|plaza y vald[eé]s|biblioteca nueva|vilaweb|comunicaci[oó]n social|ined|biblok|la ley|sepin|fragua|tea ediciones|mcgraw|pearson|errata naturae|melusina|consonni|bauplan|holobionte",
+  "pt": "almedina|edi[cç][oõ]es 70|imprensa|universi|autonomia|\\bubu\\b|boitempo|zahar|companhia das letras|vozes|rel[oó]gio|tinta|presen[cç]a|edufba|edusp|unesp|hucitec|cortez|papirus|elefante|\\bfgv\\b|saraiva|forense|revista dos tribunais|juru[aá]|lumen juris|d.pl[aá]cido|pimenta cultural|crv|appris|pallas|n-1",
+  "fr": "d[eé]couverte|seuil|gallimard|\\bpuf\\b|presses|dunod|flammarion|odile jacob|fayard|albin michel|harmattan|armand colin|dalloz|lgdj|larcier|bruylant|cnrs|amsterdam|la fabrique|zones|divergences|payot|buchet|[eé]rudition|vrin|herm[eè]s|iste|lextenso|lexisnexis|universi|documentation fran|quae|[eé]rès|deboeck|de boeck",
+  "en": "university press|\\bmit press|polity|verso|routledge|\\bsage\\b|palgrave|springer|bloomsbury|edward elgar|bristol|policy press|pluto|penguin|norton|basic books|princeton|harvard|\\byale|oxford|cambridge|gruyter|nomos|emerald|wiley|haymarket|zed books|\\bduke\\b|transcript|meson|punctum|open book|ucl press|lse press|\\bbrill|\\bhart\\b|peter lang|anthem|rowman|lexington|\\bcrown\\b|knopf|random house|harpercollins|simon & schuster|publicaffairs|little, brown|farrar|viking|doubleday|hachette|metropolitan|academic press|elsevier|\\bcrc press|taylor (?:&|and) francis|world scientific|facet|chandos|amsterdam university|manchester university|edinburgh university|canongate|profile books|bodley|allen lane|hurst|repeater|\\bor books|the new press|beacon press|melville|agenda publishing|berghahn|intellect|vernon press|national academies|kogan page|harriman",
+  "it": "franco ?angeli|giappichelli|mimesis|meltemi|carocci|laterza|mulino|einaudi|feltrinelli|raffaello cortina|bollati|donzelli|\\begea\\b|edizioni ets|giuffr[eè]|\\bcedam|pacini|rubbettino|guerini|vita e pensiero|castelvecchi|manifestolibri|ombre corte|deriveapprodi|derive approdi|luiss|editoriale scientifica|jovene|cacucci|quodlibet|adelphi|marsilio|morcelliana|schol[eé]\\b|\\bstudium|\\butet\\b|firenze university|ledizioni|rosenberg|\\btab edizioni|nottetempo|eleuthera|el[eè]uthera|aracne|orthotes|jaca book|codice edizioni|pensa multimedia|armando editore|wolters kluwer|universit",
+  "de": "campus|beltz|juventa|suhrkamp|mohr siebeck|budrich|steiner|b[oö]hlau|velbr[uü]ck|kohlhammer|vandenhoeck|waxmann|metzler|duncker|c\\. ?h\\. ?beck|\\bbeck\\b|reclam|klett-cotta|s\\. fischer|rowohlt|matthes & seitz|passagen|mandelbaum|meiner|alber|wallstein|k[oö]nigshausen|kadmos|merve|harrassowitz|reimer|\\bwbg\\b|seismo|chronos|psychosozial|mabuse|halem|\\bolms\\b|\\butb\\b|barbara budrich|edition moderne|unrast|dietz|bertz|turia|hogrefe|universit",
+  "ca": "iniciativa digital|edicions 62|\\bangle\\b|raig verd|eumo|barcino|pag[eè]s|\\bafers\\b|tigre de paper|\\bvirus\\b|arc[aà]dia|fragmenta|empúries|galaxia|xerais|alberdania|\\belkar|\\berein\\b|pamiela"
+ },
+ "sin_consejo": "epubli|books? on demand|\\bBoD\\b|tredition|bookmundo|neobooks|\\bGRIN\\b|selbstverlag|twentysix|bookrix|diplomica|rediroma|\\bnovum\\b|united p\\.c\\.|romeon|rheinwerk|dpunkt|\\bmitp\\b|haufe|redline|finanzbuch|hanser|data becker|franzis|wek-media|entwickler|plassen|carlsen|kosmos|loewe|bastei|heyne|piper fantasy|youcanprint|ilmiolibro|streetlib|apogeo|hoepli|edizioni lswr|flaccovio|maggioli|\\bepc\\b|bookness|passerino|area 51|\\bpm edizioni|edilivre|librinova|publibook|le lys bleu|eyrolles|\\beni\\b|first interactive|ellipses|foucher|vuibert|studyrama|anaya multimedia|ra-ma|marcombo|editorial inclusi[oó]n|ediciones eni|clube (?:de|dos) autores|alta books|novatec|bookmark|barnes ?& ?noble"
+}

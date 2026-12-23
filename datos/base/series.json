@@ -1,0 +1,1968 @@
+{
+ "comprobado": "2026-12-23",
+ "nota": "Fichas de las series y registros que se vigilan cada día. «vigila» dice qué mira el programa y no se publica. «comprobada» es el día en que la ficha se cotejó con su fuente y se cambia al corregirla. «revisada» lo escribe ingesta/hoja.py cuando la dirección la aprueba, y deja de valer si la ficha se corrige después. Lo que cambia solo (última edición y recuentos) está en datos/estado/series.json.",
+ "sin_respuesta": [
+  "datos.gob.es",
+  "Harvard Dataverse",
+  "GESIS",
+  "Destatis"
+ ],
+ "series": [
+  {
+   "id": "dnr-espana",
+   "nombre": "Digital News Report España",
+   "productor": "Universidad de Navarra, con el Reuters Institute de la Universidad de Oxford. Encuesta de YouGov",
+   "firma": "Universidad de Navarra",
+   "tipo": "encuesta",
+   "apartado": "encuestas",
+   "mide": "Cuánta gente se informa con chatbots de IA y para qué los usa.",
+   "limites": "No representa a quien no usa internet. Los usos y los motivos salen de solo 156 personas.",
+   "naturaleza": "Muestra no probabilística",
+   "poblacion": "Personas de 18 años o más con acceso a internet",
+   "lugar": "España",
+   "cifra": [
+    2008,
+    "personas"
+   ],
+   "muestra": "2.008 personas",
+   "seleccion": "Panel en línea con cuotas de edad, género, región, educación y voto. Datos ponderados. El productor no calcula margen de error y no interpreta diferencias de dos puntos o menos",
+   "modo": "Cuestionario en línea",
+   "campo": "De mediados de enero a finales de febrero de 2026",
+   "pregunta": "Si se han usado chatbots de IA generativa para ver noticias en la última semana, qué noticias se piden, por qué y si se abre el enlace de la respuesta",
+   "definicion": "Sistemas informáticos entrenados para imitar comportamientos humanos inteligentes",
+   "denominador": "Toda la muestra para el uso. Para los usos y los motivos, solo las 156 personas que se informan con chatbots",
+   "primera": "2014. Pregunta por la IA desde 2024",
+   "ultima": {
+    "edicion": "2026",
+    "fecha": "2026-06-16"
+   },
+   "periodicidad": "Anual",
+   "proxima": "Sin fecha localizada",
+   "rupturas": "Las preguntas sobre IA cambian cada año: familiaridad en 2024, comodidad en 2025 y usos en 2026. Solo el uso para noticias se puede comparar entre 2025 y 2026. La misma encuesta da dos medidas de ese uso y no coinciden",
+   "financiacion": "Proyecto PID2024-156034OB-C21 (MICIU/AEI y FEDER)",
+   "microdatos": "No se publican",
+   "acceso": "Informe en abierto, con licencia CC BY 4.0",
+   "url": "https://www.unav.edu/web/digital-news-report",
+   "metodo": "https://www.unav.edu/web/digital-news-report/entradas/-/blogs/metodologia-2",
+   "datos": "https://zenodo.org/records/20759096",
+   "ambitos": [
+    3,
+    9,
+    11
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "b"
+   ],
+   "se_mira": "Si aparece una edición nueva en Zenodo y si su web trae un capítulo sobre inteligencia artificial",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "apm-profesion",
+   "nombre": "Informe Anual de la Profesión Periodística",
+   "productor": "Asociación de la Prensa de Madrid (APM), con la FAPE y otras asociaciones. Encuesta de ODEC",
+   "firma": "Asociación de la Prensa de Madrid",
+   "tipo": "encuesta",
+   "apartado": "encuestas",
+   "mide": "Si los medios y las empresas usan IA generativa y qué efecto le ven los periodistas en la credibilidad y en los bulos.",
+   "limites": "No representa a toda la profesión: contesta quien quiere, entre las personas asociadas. Tampoco conviene unir 2025 y 2026, porque cambian la muestra y el diseño.",
+   "naturaleza": "Muestra no probabilística",
+   "poblacion": "Miembros de la APM, de las asociaciones de la FAPE y de otras organizaciones de periodistas y comunicadores",
+   "lugar": "España",
+   "cifra": [
+    965,
+    "respuestas en 2026"
+   ],
+   "muestra": "965 respuestas en 2026; 1.312 en 2025; 1.341 en 2024; 1.282 en 2023",
+   "seleccion": "Cuestionario enviado a las personas asociadas y, en 2025, también por un enlace abierto. Ponderación sin comprobar",
+   "modo": "Cuestionario en línea",
+   "campo": "Del 15 de septiembre al 13 de octubre de 2025 en la edición de 2025. La de 2026 está sin comprobar, porque el informe es de pago",
+   "pregunta": "Si su medio o empresa usa IA generativa, para qué, cómo afecta a la credibilidad y a los bulos, y si habría que avisar de su uso",
+   "definicion": "IA generativa, la que crea contenidos e imágenes",
+   "denominador": "En 2025, 1.312 respuestas; para el uso en la empresa, 317 periodistas y 246 comunicadores contratados. En 2026, sin comprobar",
+   "primera": "2004. Pregunta por la IA desde 2023",
+   "ultima": {
+    "edicion": "2026",
+    "fecha": "2026-12-14"
+   },
+   "periodicidad": "Anual",
+   "proxima": "Sin fecha localizada",
+   "rupturas": "Las respuestas posibles cambian entre 2023 y 2024. En 2026 cambian el equipo, el diseño y el tamaño de la muestra",
+   "financiacion": "APM, con patrocinadores como AENA, Santander, El Corte Inglés y CaixaBank",
+   "microdatos": "No se publican",
+   "acceso": "La edición de 2026 es de pago. Las de 2023 a 2025 se descargan gratis en PDF",
+   "url": "https://www.apmadrid.es/publicaciones/informe-anual-de-la-profesion/",
+   "metodo": "https://www.apmadrid.es/wp-content/uploads/2026/11/Informe-Anual-de-la-Profesion-Periodistica-2025.pdf",
+   "ambitos": [
+    1,
+    3,
+    9
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "b"
+   ],
+   "se_mira": "Si la APM presenta una edición nueva, si su nota habla de inteligencia artificial y qué ediciones están ya en abierto",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "cis-tendencias",
+   "nombre": "Tendencias sociales del CIS",
+   "productor": "Centro de Investigaciones Sociológicas",
+   "firma": "CIS",
+   "tipo": "encuesta",
+   "apartado": "encuestas",
+   "mide": "Qué efectos espera la población de los robots y la automatización en el empleo, y cuánto cree que se desarrollará la IA en diez años.",
+   "limites": "La IA es solo un elemento de una lista de innovaciones. Lo que se pregunta con detalle son los robots y los sistemas automáticos, que no son lo mismo.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Personas de 18 años o más con nacionalidad española",
+   "lugar": "España",
+   "cifra": [
+    8044,
+    "entrevistas"
+   ],
+   "muestra": "8.044 entrevistas. El doble que en la edición anterior",
+   "seleccion": "Teléfonos al azar, 86,3% móviles y 13,7% fijos, y cuotas de sexo y edad para elegir a la persona. Error declarado de ±1,1%. Hay que ponderar con la variable PESO",
+   "modo": "Teléfono",
+   "campo": "Del 30 de octubre al 11 de noviembre de 2026",
+   "pregunta": "Cuatro preguntas: cuánto crecerán los robots en las empresas (P11), si traerán más paro (P12), cuánto se desarrollará la IA (P13) y si sustituirán a trabajadores (P19)",
+   "definicion": "No la define",
+   "denominador": "Toda la muestra. El CIS deja en el total a quien no sabe o no contesta",
+   "primera": "La sexta edición es la de 2026. Se ha comprobado que las de 2024 (3486), 2025 (3535) y 2026 (3586) nombran la IA",
+   "ultima": {
+    "edicion": "Estudio 3586",
+    "fecha": "2026-12-16"
+   },
+   "periodicidad": "Anual",
+   "proxima": "Sin fecha localizada",
+   "rupturas": "El tamaño de la muestra se duplica en 2026. Las cuatro preguntas son las mismas que en 2025",
+   "financiacion": "CIS",
+   "microdatos": "En la página del estudio, en SPSS y ASCII",
+   "acceso": "Descarga libre. Condiciones sin comprobar",
+   "url": "https://www.cis.es/estudios/encuesta-sobre-tendencias-sociales-vi-",
+   "ambitos": [
+    1,
+    11
+   ],
+   "escala": "espana",
+   "emisor": "A",
+   "estatuto": [
+    "b"
+   ],
+   "se_mira": "Si el catálogo del CIS trae otra encuesta de esta serie y si alguna de sus preguntas nombra la IA",
+   "vigila": {
+    "tipo": "cis",
+    "busca": "tendencias sociales",
+    "si": "^encuesta sobre tendencias sociales",
+    "frase": "El CIS publica otra encuesta de tendencias sociales, con preguntas sobre robots e IA"
+   },
+   "original": "Encuesta sobre tendencias sociales",
+   "metodo": "https://www.cis.es/documents/20117/14507915/FT3586.pdf",
+   "datos": "https://www.cis.es/documents/20117/14507915/cues3586.pdf",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "barometro-andaluz",
+   "nombre": "Barómetro Andaluz, bloque sobre IA",
+   "productor": "Fundación Centro de Estudios Andaluces (CENTRA)",
+   "firma": "Fundación Centro de Estudios Andaluces",
+   "tipo": "encuesta",
+   "apartado": "encuestas",
+   "mide": "Qué herramientas de IA usa la población andaluza, para qué, cuánto se fía de ellas y qué efectos espera.",
+   "limites": "No forma una serie: las preguntas de 2024 y las de 2026 son distintas. Deja fuera a quien no tiene la nacionalidad española.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Personas de 18 años o más con ciudadanía española que viven en Andalucía",
+   "lugar": "Andalucía",
+   "cifra": [
+    3600,
+    "entrevistas"
+   ],
+   "muestra": "3.600 entrevistas en junio de 2026 y 3.632 en marzo de 2024",
+   "seleccion": "Estratos de provincia y tamaño de municipio, con 200 entrevistas como mínimo por provincia. Selección al azar, con cuotas de sexo y edad en el último paso. Error declarado de ±1,63%",
+   "modo": "Teléfono: 70% a móviles y 30% a fijos",
+   "campo": "Del 19 de junio al 2 de julio de 2026. El bloque anterior, del 22 de marzo al 9 de abril de 2024",
+   "pregunta": "Quince preguntas en 2026: uso, frecuencia, herramientas, temas, utilidad, fiabilidad, empleo, desinformación e influencia en la opinión política",
+   "definicion": "No la define. Nombra herramientas, como ChatGPT, Gemini o Copilot",
+   "denominador": "Toda la muestra. Dos preguntas, solo para quienes nunca han usado IA. Ponderación sin comprobar",
+   "primera": "Marzo de 2024",
+   "ultima": {
+    "edicion": "Junio de 2026",
+    "fecha": "2026-09-24"
+   },
+   "periodicidad": "El barómetro es trimestral. El bloque sobre IA no tiene calendario",
+   "proxima": "Sin fecha localizada para el bloque sobre IA",
+   "rupturas": "Los bloques de 2024 y de 2026 no comparten ninguna pregunta",
+   "financiacion": "Fundación CENTRA",
+   "microdatos": "En Zenodo, en SAV, CSV y XLSX",
+   "acceso": "Descarga libre, con licencia CC BY-NC-ND 4.0",
+   "url": "https://doi.org/10.54790/barometro.202606",
+   "datos": "https://doi.org/10.5281/zenodo.22936620",
+   "ambitos": [
+    1,
+    3,
+    5,
+    6,
+    11,
+    12
+   ],
+   "escala": "autonomica",
+   "detalle": "Andalucía",
+   "emisor": "A",
+   "estatuto": [
+    "a",
+    "b"
+   ],
+   "se_mira": "Cada barómetro nuevo de Zenodo: se abre su libro de códigos y se cuentan las preguntas que nombran la IA",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "ace-autores",
+   "nombre": "Encuesta sobre el uso de las obras para entrenar modelos de IA",
+   "productor": "ACE, AELC, ACEC, AELG y ACTA, asociaciones de escritores. Elaborada por Qbo",
+   "firma": "ACE y otras asociaciones de escritores",
+   "tipo": "encuesta",
+   "apartado": "encuestas",
+   "unica": true,
+   "mide": "Si los escritores y traductores literarios autorizarían que sus obras entrenen modelos de IA, y a cambio de qué.",
+   "limites": "No representa a todos los escritores: contesta quien quiere, entre las personas asociadas. El error de ±3,42% que declara solo valdría con una muestra al azar.",
+   "naturaleza": "Muestra no probabilística",
+   "poblacion": "Escritores y traductores literarios de las asociaciones participantes",
+   "lugar": "España",
+   "cifra": [
+    821,
+    "respuestas"
+   ],
+   "muestra": "821 respuestas: 575 en castellano, 146 en catalán, 63 en gallego, 31 en asturiano y 6 en euskera",
+   "seleccion": "Participación voluntaria. No se publica la tasa de respuesta",
+   "modo": "Cuestionario en línea",
+   "campo": "Noviembre de 2024",
+   "pregunta": "Si debe pedirse autorización expresa, qué preocupa más, qué tipo de pago y si se autorizaría a cambio de él",
+   "definicion": "No la define. Habla de modelos de IA y de IA generativa",
+   "denominador": "821 respuestas y, para quienes autorizarían, 411. La página 9 da 421 para esa misma base, una errata probable",
+   "primera": "Diciembre de 2024",
+   "ultima": {
+    "edicion": "2024",
+    "fecha": "2024-12"
+   },
+   "periodicidad": "Una sola vez",
+   "proxima": "Ninguna anunciada",
+   "rupturas": "No procede: es una edición única",
+   "financiacion": "Sin comprobar. Es un encargo de las propias asociaciones",
+   "microdatos": "No se publican",
+   "acceso": "PDF en abierto. No indica licencia",
+   "url": "https://acescritores.com/wp-content/uploads/Qbo-ENCUESTA-USO-DE-LAS-OBRAS-PARA-EL-ENTRENAMIENTO-IAG1.pdf",
+   "ambitos": [
+    9
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "se_mira": "Si el documento sigue en su dirección y si la asociación anuncia otra encuesta",
+   "vigila": {
+    "tipo": "documento"
+   },
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "esade-publico",
+   "nombre": "El impacto de la IA en el sector público español",
+   "productor": "EsadeEcPol, con Implement Consulting Group y apoyo de Google. Encuesta de Public First",
+   "firma": "EsadeEcPol",
+   "tipo": "encuesta",
+   "apartado": "informes",
+   "unica": true,
+   "mide": "Con qué frecuencia usan herramientas de IA los empleados de la Administración, qué esperan de ellas y qué frenos ven. Añade un modelo sobre las tareas que podría cambiar la IA.",
+   "limites": "No representa a los empleados públicos: son 333 personas sacadas de un panel general, sin cuotas, y no incluye a sanitarios ni a docentes. Google, que apoya el estudio, vende servicios de IA a las administraciones.",
+   "naturaleza": "Muestra no probabilística",
+   "poblacion": "Trabajadores en activo de la Administración pública, sin personal sanitario ni docente",
+   "lugar": "España",
+   "cifra": [
+    333,
+    "personas"
+   ],
+   "muestra": "333 personas",
+   "seleccion": "Submuestra de un panel en línea de la población general, sin cuotas propias, según su anexo. El informe la llama representativa y no lo es",
+   "modo": "Cuestionario en línea",
+   "campo": "Marzo de 2025",
+   "pregunta": "Frecuencia de uso en el trabajo, expectativas, preparación de la institución y barreras",
+   "definicion": "Sin comprobar. El informe no reproduce el cuestionario",
+   "denominador": "333 personas. Algunas preguntas, solo quienes trabajan en instituciones que han invertido en IA. El modelo se refiere a 1,44 millones de empleados y mide exposición de tareas, no uso",
+   "primera": "2025",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2025-09-01"
+   },
+   "periodicidad": "Una sola vez",
+   "proxima": "Ninguna anunciada",
+   "rupturas": "No procede: es una edición única",
+   "financiacion": "Apoyo de Google",
+   "microdatos": "No se publican",
+   "acceso": "PDF en abierto. No indica licencia",
+   "url": "https://www.esade.edu/ecpol/es/publicaciones/ia-sector-publico/",
+   "metodo": "https://www.esade.edu/ecpol/wp-content/uploads/2025/05/AAFF_EsadeEcPolxGoogle_AIbenefits__ES-final.pdf",
+   "ambitos": [
+    1,
+    10
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "b",
+    "c"
+   ],
+   "se_mira": "Si la página del informe sigue abierta y si el centro publica otro sobre IA",
+   "vigila": {
+    "tipo": "documento",
+    "enlace": "https://www.esade.edu/ecpol/wp-content/uploads/2025/05/AAFF_EsadeEcPolxGoogle_AIbenefits__ES-final.pdf"
+   },
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "unesco-icom",
+   "nombre": "Encuesta mundial UNESCO-ICOM sobre la IA en los museos",
+   "productor": "UNESCO y Consejo Internacional de Museos (ICOM)",
+   "firma": "UNESCO e ICOM",
+   "tipo": "encuesta",
+   "apartado": "encuestas",
+   "unica": true,
+   "mide": "Si los museos usan IA, en qué áreas, con qué normas internas y con qué preocupaciones.",
+   "limites": "No representa a los museos del mundo: contestan 403 de forma voluntaria, 18 de ellos en España. El propio informe lo advierte.",
+   "naturaleza": "Muestra no probabilística",
+   "poblacion": "Museos, según la definición del ICOM de 2022",
+   "lugar": "90 países",
+   "cifra": [
+    403,
+    "museos"
+   ],
+   "muestra": "403 respuestas válidas de 466, una por museo",
+   "seleccion": "Participación voluntaria a través de las redes de la UNESCO y del ICOM",
+   "modo": "Cuestionario en línea, en seis idiomas",
+   "campo": "Del 21 de mayo al 21 de julio de 2026",
+   "pregunta": "22 preguntas sobre uso, áreas, política interna, preocupaciones, formación y necesidades",
+   "definicion": "No la define",
+   "denominador": "403 museos. Algunas preguntas, solo los que usan IA",
+   "primera": "2026",
+   "ultima": {
+    "edicion": "2026",
+    "fecha": "2026-09-17"
+   },
+   "periodicidad": "Se presenta como primera encuesta, sin calendario",
+   "proxima": "Ninguna anunciada",
+   "rupturas": "No procede: es una edición única",
+   "financiacion": "UNESCO e ICOM",
+   "microdatos": "El cuestionario promete publicarlos. No se han localizado",
+   "acceso": "PDF en abierto. Licencia sin comprobar",
+   "url": "https://articles.unesco.org/sites/default/files/medias/fichiers/2026/09/UNESCO%20ICOM%202026%20Report%20on%20Use%20of%20AI%20in%20Museums_0.pdf",
+   "ambitos": [
+    9
+   ],
+   "escala": "mundial",
+   "emisor": "A",
+   "estatuto": [
+    "a",
+    "b"
+   ],
+   "se_mira": "Si el documento sigue en su dirección y si el ICOM anuncia otra edición o los datos",
+   "vigila": {
+    "tipo": "documento"
+   },
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "ons-empresas",
+   "nombre": "Uso de la IA en las empresas británicas",
+   "productor": "Office for National Statistics, encuesta BICS",
+   "firma": "ONS, Reino Unido",
+   "tipo": "estadistica",
+   "apartado": "datos",
+   "mide": "Cuántas empresas del Reino Unido usan IA, con qué intensidad, para qué y qué efectos ven en el empleo.",
+   "limites": "Una empresa cuenta igual si la usa mucho o poco. Respondió el 26,7% de las empresas. No es comparable sin más con Eurostat, que no incluye al Reino Unido.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Empresas del Reino Unido, sin agricultura, energía, finanzas, Administración, ni educación y sanidad públicas",
+   "lugar": "Reino Unido",
+   "cifra": [
+    38637,
+    "empresas"
+   ],
+   "muestra": "38.637 empresas en la oleada 159",
+   "seleccion": "Al azar, con el mismo marco que la encuesta mensual de empresas. Ponderada",
+   "modo": "Cuestionario en línea",
+   "campo": "Del 15 al 28 de junio de 2026, oleada 159. La serie empieza en septiembre de 2023",
+   "pregunta": "Qué tecnologías de IA usa la empresa, cuánto las usa, qué parte de la plantilla las usa y qué efectos tienen",
+   "definicion": "No la define: enumera tecnologías y cuenta a quien usa al menos una",
+   "denominador": "Empresas de 10 o más personas en la serie principal. Las más pequeñas se dan aparte, porque su peso puede distorsionar el total",
+   "primera": "Septiembre de 2023",
+   "ultima": {
+    "edicion": "2023 a 2026",
+    "fecha": "2026-07-20"
+   },
+   "periodicidad": "Artículo sin periodicidad fija; la encuesta es quincenal",
+   "proxima": "Sin fecha localizada",
+   "rupturas": "En junio de 2026 se añaden la intensidad del uso y la parte de la plantilla que la usa",
+   "financiacion": "Office for National Statistics",
+   "microdatos": "Sin comprobar. Cuestionario y tablas por oleada",
+   "acceso": "Artículo y tablas en abierto. Licencia sin comprobar",
+   "url": "https://www.ons.gov.uk/businessindustryandtrade/business/businessservices/articles/artificialintelligenceinukbusinesses/2023to2026",
+   "ambitos": [
+    1
+   ],
+   "escala": "ue",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si el instituto publica otro artículo de esta serie",
+   "vigila": {
+    "tipo": "lista",
+    "url": "https://api.beta.ons.gov.uk/v1/search?q=artificial%20intelligence%20in%20UK%20businesses&limit=30",
+    "en": "items",
+    "titulo": "title",
+    "fecha": "release_date",
+    "enlace": "uri",
+    "base": "https://www.ons.gov.uk",
+    "si": "^artificial intelligence in uk businesses\\s*$",
+    "edicion": "/(20\\d\\dto20\\d\\d|20\\d\\d)$",
+    "frase": "El instituto de estadística británico actualiza su análisis del uso de la IA en las empresas"
+   },
+   "original": "Artificial intelligence in UK businesses",
+   "detalle": "Reino Unido",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "cultura-dinamarca",
+   "nombre": "Encuesta de hábitos culturales de Dinamarca",
+   "productor": "Statistics Denmark",
+   "firma": "Statistics Denmark",
+   "tipo": "estadistica",
+   "apartado": "datos",
+   "mide": "Con qué frecuencia usa la IA la población de Dinamarca, desde varias veces al día hasta nunca.",
+   "limites": "La pregunta va en una de las cuatro partes del cuestionario: la contesta cerca de una cuarta parte de quienes responden por internet, y nadie de quienes responden por teléfono.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Personas de 16 años o más que viven en Dinamarca",
+   "lugar": "Dinamarca",
+   "cifra": [
+    4800,
+    "respuestas por trimestre"
+   ],
+   "muestra": "Unas 4.800 respuestas por trimestre. A la IA contesta una parte menor, que la tabla no detalla",
+   "seleccion": "Personas al azar del registro de población. Ponderada para corregir la falta de respuesta",
+   "modo": "Internet y, después, teléfono",
+   "campo": "Todo el año, por trimestres. La tabla es anual",
+   "pregunta": "Con qué frecuencia se ha usado la IA como herramienta en los últimos doce meses y en qué situaciones",
+   "definicion": "No la define. Pide pensar en herramientas de IA generativa y da ejemplos, como ChatGPT o Midjourney",
+   "denominador": "Porcentaje de la población",
+   "primera": "1964. Pregunta por la IA desde 2024, con un cuestionario nuevo",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2026-03-04"
+   },
+   "periodicidad": "Anual",
+   "proxima": "Sin fecha localizada. La de 2025 salió en marzo",
+   "rupturas": "Dos opciones de respuesta cambian entre 2024 y 2025, y en 2025 se añade «nunca»",
+   "financiacion": "Statistics Denmark, con el Ministerio de Cultura",
+   "microdatos": "Sin comprobar",
+   "acceso": "Tabla en abierto. Licencia sin comprobar",
+   "url": "https://www.statbank.dk/KV2AI1",
+   "ambitos": [
+    2,
+    9,
+    11
+   ],
+   "escala": "ue",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Qué años trae la tabla y qué porcentaje usa la IA a diario",
+   "vigila": {
+    "tipo": "tabla",
+    "url": "https://api.statbank.dk/v1/tableinfo/KV2AI1?lang=en&format=JSON",
+    "casilla": "https://api.statbank.dk/v1/data/KV2AI1/JSONSTAT?lang=en&K%C3%98N=10&ALDER=TOT&HYP=110100&Tid={periodo}",
+    "que": "por ciento de la población usa la IA a diario",
+    "frase": "En Dinamarca, el {0}% de la población usa la IA a diario en {edicion}"
+   },
+   "original": "Kulturvaneundersøgelsen",
+   "detalle": "Dinamarca",
+   "metodo": "https://www.dst.dk/documentationofstatistics/9f9e5f52-5586-46d1-b868-e13036d207ae",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "confianza-irlanda",
+   "nombre": "Encuesta de confianza de Irlanda",
+   "productor": "Central Statistics Office, con la OCDE",
+   "firma": "CSO, Irlanda",
+   "tipo": "estadistica",
+   "apartado": "encuestas",
+   "mide": "Cuánto conoce la IA la población de Irlanda y si confía en que los organismos públicos la usen bien.",
+   "limites": "No es una muestra al azar, aunque la haga el instituto de estadística: sale de un panel voluntario en línea. Deja fuera a quien no dio un correo.",
+   "naturaleza": "Muestra no probabilística",
+   "poblacion": "Personas de 18 años o más que viven en Irlanda",
+   "lugar": "Irlanda",
+   "cifra": [
+    2197,
+    "personas"
+   ],
+   "muestra": "2.197 respuestas válidas de 6.000 personas invitadas (37%)",
+   "seleccion": "Panel en línea de inscripción voluntaria, emparejado por sexo, edad, estudios, hogar y trabajo con una muestra simulada del registro censal. Ponderada",
+   "modo": "Cuestionario en línea",
+   "campo": "Del 29 de septiembre al 15 de noviembre de 2025",
+   "pregunta": "Si se conoce el término y si se confía en que la Administración use la IA para dar mejores servicios, ahorrar, proteger los datos, mantener la decisión en manos de personas, ser transparente y tratar por igual",
+   "definicion": "Sin comprobar en el cuestionario",
+   "denominador": "Personas encuestadas",
+   "primera": "2021. Pregunta por la IA en 2025; en las ediciones anteriores, sin comprobar",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2026-06-29"
+   },
+   "periodicidad": "Cada dos años",
+   "proxima": "Edición de 2027, sin fecha localizada",
+   "rupturas": "Sin comprobar",
+   "financiacion": "CSO. La encuesta es de la OCDE y se hizo en 38 países",
+   "microdatos": "Sin comprobar",
+   "acceso": "Tablas en abierto. Licencia sin comprobar",
+   "url": "https://data.cso.ie/table/TRA226",
+   "ambitos": [
+    3,
+    4,
+    10,
+    11
+   ],
+   "escala": "ue",
+   "emisor": "A",
+   "estatuto": [
+    "b"
+   ],
+   "se_mira": "Si la tabla trae otro año y qué porcentaje dice entender bien qué es la IA",
+   "vigila": {
+    "tipo": "tabla",
+    "url": "https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadMetadata/TRA226/JSON-stat/2.0/en",
+    "casilla": "https://ws.cso.ie/public/api.jsonrpc?data=%7B%22jsonrpc%22%3A%222.0%22%2C%22method%22%3A%22PxStat.Data.Cube_API.ReadDataset%22%2C%22params%22%3A%7B%22class%22%3A%22query%22%2C%22id%22%3A%5B%22C03919V04671%22%2C%22C04647V05432%22%2C%22TLIST%28A1%29%22%5D%2C%22dimension%22%3A%7B%22C03919V04671%22%3A%7B%22category%22%3A%7B%22index%22%3A%5B%2225%22%5D%7D%7D%2C%22C04647V05432%22%3A%7B%22category%22%3A%7B%22index%22%3A%5B%2210%22%5D%7D%7D%2C%22TLIST%28A1%29%22%3A%7B%22category%22%3A%7B%22index%22%3A%5B%22{periodo}%22%5D%7D%7D%7D%2C%22extension%22%3A%7B%22pivot%22%3Anull%2C%22codes%22%3Afalse%2C%22language%22%3A%7B%22code%22%3A%22en%22%7D%2C%22format%22%3A%7B%22type%22%3A%22JSON-stat%22%2C%22version%22%3A%222.0%22%7D%2C%22matrix%22%3A%22TRA226%22%7D%2C%22version%22%3A%222.0%22%7D%2C%22id%22%3A1%7D",
+    "que": "por ciento dice entender bien qué es la IA",
+    "frase": "En Irlanda, el {0}% dice entender bien qué es la IA, según la encuesta de confianza de {edicion}"
+   },
+   "original": "Trust Survey",
+   "detalle": "Irlanda",
+   "metodo": "https://www.cso.ie/en/releasesandpublications/ep/p-trsu/trustsurvey2025/backgroundnotes/",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "ons-opinion",
+   "nombre": "Opinión pública sobre la IA en Gran Bretaña",
+   "productor": "Office for National Statistics",
+   "firma": "ONS, Reino Unido",
+   "tipo": "estadistica",
+   "apartado": "encuestas",
+   "mide": "Si la población cree que la IA le beneficia, qué riesgos ve, en qué ámbitos la usa y para qué se fiaría de ella.",
+   "limites": "Pide el uso «a sabiendas»: quien usa la IA sin saberlo no cuenta. La definición que se lee antes de preguntar ha cambiado varias veces.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Personas de 16 años o más que viven en Gran Bretaña",
+   "lugar": "Gran Bretaña",
+   "cifra": [
+    3480,
+    "personas"
+   ],
+   "muestra": "Unas 3.480 personas",
+   "seleccion": "Personas al azar, por edad, sexo y región, entre quienes ya contestaron otra encuesta del instituto. Ponderada, con intervalos de confianza del 95%",
+   "modo": "Internet y teléfono",
+   "campo": "Del 3 al 28 de junio de 2026",
+   "pregunta": "Beneficio y riesgo de la IA, uso en los últimos doce meses por ámbitos, tareas para las que se confiaría en ella y efectos esperados en la propia vida",
+   "definicion": "Tecnología que aprende a hacer tareas procesando muchos datos. Se lee antes de preguntar, con ejemplos",
+   "denominador": "Toda la muestra, salvo quien no contesta a esa pregunta",
+   "primera": "La serie sobre IA empieza en noviembre de 2023",
+   "ultima": {
+    "edicion": "3 al 28 de junio de 2026",
+    "fecha": "2026-07-17"
+   },
+   "periodicidad": "Irregular. En 2024, casi cada mes; en 2025 y 2026, una vez al año",
+   "proxima": "Sin fecha localizada",
+   "rupturas": "La definición de IA que se lee cambia en marzo y noviembre de 2024 y en agosto de 2025",
+   "financiacion": "Office for National Statistics",
+   "microdatos": "Anonimizados, en el UK Data Service, para personal investigador acreditado",
+   "acceso": "XLSX en abierto. Licencia sin comprobar",
+   "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/publicopinionsandsocialtrendsgreatbritainartificialintelligenceai",
+   "ambitos": [
+    3,
+    11
+   ],
+   "escala": "ue",
+   "emisor": "A",
+   "estatuto": [
+    "a",
+    "b"
+   ],
+   "se_mira": "Si la página enlaza las tablas de otra oleada",
+   "vigila": {
+    "tipo": "pagina",
+    "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/wellbeing/datasets/publicopinionsandsocialtrendsgreatbritainartificialintelligenceai",
+    "edicion": "Edition in this dataset\\s+(.{6,45}?) edition of this dataset",
+    "fecha": "Release date:\\s*(\\d{1,2} \\w+ \\d{4})",
+    "frase": "Sale otra oleada de la encuesta británica sobre la IA, del {edicion}"
+   },
+   "original": "Public opinions and social trends, Great Britain: artificial intelligence (AI)",
+   "detalle": "Reino Unido",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "tic-domicilios",
+   "nombre": "TIC Domicílios",
+   "productor": "Cetic.br, NIC.br",
+   "firma": "Cetic.br",
+   "tipo": "estadistica",
+   "apartado": "datos",
+   "mide": "Cuántas personas usan IA generativa en Brasil, para qué la usan y por qué no la usan las demás.",
+   "limites": "El porcentaje es de quienes usan internet, no de toda la población. Hay una sola medida, la de 2025: aún no permite ver la evolución.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Hogares de Brasil y personas de 10 años o más",
+   "lugar": "Brasil",
+   "cifra": [
+    24535,
+    "personas"
+   ],
+   "muestra": "27.177 hogares y 24.535 personas. Respondió el 67% de los hogares",
+   "seleccion": "Al azar en varias etapas: municipios, sectores censales, hogares y una persona de cada hogar",
+   "modo": "Entrevista presencial",
+   "campo": "De marzo a septiembre de 2025. La presentación dice agosto; vale el informe de recogida",
+   "pregunta": "Si en los tres últimos meses se ha usado una herramienta de IA, con qué fin y, si no se ha usado, por qué (indicadores M1 a M3)",
+   "definicion": "No la define. Nombra ejemplos: ChatGPT, Copilot, Gemini y la IA de WhatsApp",
+   "denominador": "Personas que usan internet. En los motivos, solo quienes no han usado IA",
+   "primera": "2005. Pregunta por la IA desde 2025",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2025-12-09"
+   },
+   "periodicidad": "Anual",
+   "proxima": "Edición de 2026, sin fecha localizada",
+   "rupturas": "En 2025 la muestra se rehace con el censo de 2022",
+   "financiacion": "CGI.br y NIC.br",
+   "microdatos": "Publicados, con diccionario de variables",
+   "acceso": "Descarga libre, con licencia CC BY 4.0",
+   "url": "https://cetic.br/pt/pesquisa/domicilios/",
+   "metodo": "https://cetic.br/media/microdados/1027/tic_domicilios_2025_relatorio_metodologico_v1.0.pdf",
+   "datos": "https://cetic.br/pt/tics/domicilios/2025/individuos/M1/",
+   "ambitos": [
+    2,
+    11
+   ],
+   "escala": "latam",
+   "detalle": "Brasil",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si hay una edición nueva de los microdatos y si conserva el indicador sobre IA",
+   "vigila": {
+    "tipo": "cetic",
+    "encuesta": "domicilios",
+    "nombre": "TIC Domicílios",
+    "indicador": "individuos/M1",
+    "donde": "los hogares"
+   },
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "tic-empresas",
+   "nombre": "TIC Empresas",
+   "productor": "Cetic.br, NIC.br",
+   "firma": "Cetic.br",
+   "tipo": "estadistica",
+   "apartado": "datos",
+   "mide": "Cuántas empresas de Brasil usan IA, de qué tipo, cómo la consiguen, para qué y qué se lo impide a las demás.",
+   "limites": "Solo se pregunta a las empresas con área o especialista de informática, aunque el porcentaje se da sobre todas. Respondió cerca del 8% de las empresas contactadas.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Empresas de 10 o más personas ocupadas",
+   "lugar": "Brasil",
+   "cifra": [
+    4174,
+    "empresas"
+   ],
+   "muestra": "4.174 empresas, de 49.331 contactadas",
+   "seleccion": "Al azar dentro de estratos de región, tamaño y actividad",
+   "modo": "Teléfono",
+   "campo": "De febrero de 2025 a enero de 2026, en tres oleadas",
+   "pregunta": "Si la empresa usa alguna de siete tecnologías de IA, cómo la consiguió, para qué la usa y qué obstáculos ve (indicadores H9, H9A a H9C, H10 y H13)",
+   "definicion": "No da una definición única. Enumera siete tecnologías",
+   "denominador": "Todas las empresas de 10 o más personas, también las que no tienen área ni especialista de informática",
+   "primera": "2005. Pregunta por la IA en 2021, 2023, 2024 y 2025",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2026-06-15"
+   },
+   "periodicidad": "Anual desde 2023",
+   "proxima": "Edición de 2026, sin fecha localizada",
+   "rupturas": "Sin comprobar si la pregunta es la misma desde 2021",
+   "financiacion": "CGI.br y NIC.br",
+   "microdatos": "Publicados, con diccionario de variables",
+   "acceso": "Descarga libre, con licencia CC BY 4.0",
+   "url": "https://cetic.br/pt/pesquisa/empresas/",
+   "metodo": "https://cetic.br/media/microdados/1084/tic_empresas_2025_relatorio_metodologico_v1.0.pdf",
+   "datos": "https://cetic.br/pt/tics/pesquisa/2025/empresas/H9/",
+   "ambitos": [
+    1
+   ],
+   "escala": "latam",
+   "detalle": "Brasil",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si hay una edición nueva de los microdatos y si conserva el indicador sobre IA",
+   "vigila": {
+    "tipo": "cetic",
+    "encuesta": "empresas",
+    "nombre": "TIC Empresas",
+    "indicador": "empresas/H9",
+    "donde": "las empresas",
+    "ruta": "pesquisa"
+   },
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "tic-educacao",
+   "nombre": "TIC Educação",
+   "productor": "Cetic.br, NIC.br",
+   "firma": "Cetic.br",
+   "tipo": "estadistica",
+   "apartado": "datos",
+   "mide": "Cuántas escuelas de Brasil tienen una guía sobre el uso de la IA, cuántas dejan usarla al alumnado y para qué la usa la dirección.",
+   "limites": "Contesta la dirección del centro, no el alumnado ni el profesorado. Respondió el 26% de las escuelas elegidas y tres estratos se quedaron sin ninguna.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Escuelas públicas y privadas, urbanas y rurales, con enseñanza fundamental y media",
+   "lugar": "Brasil",
+   "cifra": [
+    2404,
+    "escuelas"
+   ],
+   "muestra": "2.404 escuelas, de 9.359 elegidas",
+   "seleccion": "Al azar dentro de estratos, con más probabilidad cuantos más alumnos tiene la escuela",
+   "modo": "Teléfono",
+   "campo": "De agosto de 2025 a abril de 2026",
+   "pregunta": "Si la escuela tiene guía sobre IA, si permite usarla y si la dirección la usa en la gestión (indicadores E5A, E5B, D9A y D9B)",
+   "definicion": "No la define. Nombra ejemplos, como ChatGPT",
+   "denominador": "Escuelas y gestores de escuelas de enseñanza fundamental y media",
+   "primera": "2010. En 2025 pregunta por la IA a la dirección; en 2024, al profesorado",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2026-08-04"
+   },
+   "periodicidad": "Anual",
+   "proxima": "Edición de 2026, sin fecha localizada",
+   "rupturas": "Cada edición entrevista a personas distintas: en 2024 al profesorado y en 2025 a la dirección. No se pueden comparar",
+   "financiacion": "CGI.br y NIC.br",
+   "microdatos": "Publicados, con diccionario de variables",
+   "acceso": "Descarga libre, con licencia CC BY 4.0",
+   "url": "https://cetic.br/pt/pesquisa/educacao/",
+   "metodo": "https://cetic.br/media/microdados/1053/tic_educacao_2025_relatorio_metodologico_v1.0.pdf",
+   "datos": "https://cetic.br/pt/tics/educacao/2025/escolas/E5A/",
+   "ambitos": [
+    5
+   ],
+   "escala": "latam",
+   "detalle": "Brasil",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si hay una edición nueva de los microdatos y si conserva el indicador sobre IA",
+   "vigila": {
+    "tipo": "cetic",
+    "encuesta": "educacao",
+    "nombre": "TIC Educação",
+    "indicador": "escolas/E5A",
+    "donde": "las escuelas"
+   },
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "tic-saude",
+   "nombre": "TIC Saúde",
+   "productor": "Cetic.br, NIC.br",
+   "firma": "Cetic.br",
+   "tipo": "estadistica",
+   "apartado": "datos",
+   "mide": "Qué tipos de IA usan los centros sanitarios de Brasil, para qué y por qué no la usan los demás.",
+   "limites": "Respondió el 21% de los centros elegidos. Dice qué declara la persona responsable, no cuánto se usa la IA con pacientes.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Centros sanitarios públicos y privados del registro nacional",
+   "lugar": "Brasil",
+   "cifra": [
+    3270,
+    "centros"
+   ],
+   "muestra": "3.270 centros, de 15.750 elegidos",
+   "seleccion": "Al azar dentro de estratos de estado, titularidad y tipo de centro",
+   "modo": "Teléfono o cuestionario en la web",
+   "campo": "De febrero a noviembre de 2025",
+   "pregunta": "Si el centro ha usado IA en los últimos doce meses, de qué tipo, para qué y qué motivos hay para no usarla (indicadores D6 a D8)",
+   "definicion": "No da una definición única. Enumera tipos de tecnología",
+   "denominador": "Para los tipos y los usos, solo los centros que usan IA. Para los motivos, solo los que no la usan",
+   "primera": "2013. Pregunta a los centros por la IA desde 2023 y, en 2024, también a médicos y enfermeros",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2026-05-12"
+   },
+   "periodicidad": "Anual",
+   "proxima": "Edición de 2026, sin fecha localizada",
+   "rupturas": "La edición de 2024 entrevistó además a profesionales; la de 2025, solo a centros",
+   "financiacion": "CGI.br y NIC.br",
+   "microdatos": "Publicados, con diccionario de variables",
+   "acceso": "Descarga libre, con licencia CC BY 4.0",
+   "url": "https://cetic.br/pt/pesquisa/saude/",
+   "metodo": "https://cetic.br/media/microdados/1023/tic_saude_2025_relatorio_metodologico_v1.0.pdf",
+   "datos": "https://cetic.br/pt/tics/saude/2025/estabelecimentos/D6/",
+   "ambitos": [
+    6
+   ],
+   "escala": "latam",
+   "detalle": "Brasil",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si hay una edición nueva de los microdatos y si conserva el indicador sobre IA",
+   "vigila": {
+    "tipo": "cetic",
+    "encuesta": "saude",
+    "nombre": "TIC Saúde",
+    "indicador": "estabelecimentos/D6",
+    "donde": "los centros sanitarios"
+   },
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "tic-governo",
+   "nombre": "TIC Governo",
+   "productor": "Cetic.br, NIC.br",
+   "firma": "Cetic.br",
+   "tipo": "estadistica",
+   "apartado": "datos",
+   "mide": "Cuántos órganos públicos y ayuntamientos de Brasil usan IA, con qué técnicas y para qué.",
+   "limites": "No permite ver la evolución en los ayuntamientos: se les pregunta desde 2025. El indicador H3D cambia de contenido entre 2023 y 2025.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Órganos públicos federales y estatales de los tres poderes y del Ministerio Público, y los 5.570 ayuntamientos",
+   "lugar": "Brasil",
+   "cifra": [
+    3253,
+    "ayuntamientos"
+   ],
+   "muestra": "3.253 ayuntamientos (respondió el 58%) y 576 órganos federales y estatales (el 74%)",
+   "seleccion": "Se pregunta a todos, salvo en una parte de los órganos del poder ejecutivo, donde se toma una muestra",
+   "modo": "Teléfono",
+   "campo": "De julio de 2025 a abril de 2026",
+   "pregunta": "Si usaron tecnologías de IA en los últimos doce meses, qué tipos y con qué fin (indicadores H3 y H3A a H3F)",
+   "definicion": "No da una definición única. Enumera tipos de tecnología",
+   "denominador": "Todos los órganos o todos los ayuntamientos, también en las preguntas que solo contestan los que usan IA",
+   "primera": "2013. Pregunta por la IA desde 2021 a los órganos y desde 2025 a los ayuntamientos",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2026-07-23"
+   },
+   "periodicidad": "Cada dos años",
+   "proxima": "Edición de 2027, sin fecha localizada",
+   "rupturas": "En 2023, H3D era la institución que da la formación. En 2025 es la finalidad del uso. Las preguntas a los ayuntamientos son nuevas en 2025",
+   "financiacion": "CGI.br y NIC.br",
+   "microdatos": "Publicados, con diccionario de variables",
+   "acceso": "Descarga libre, con licencia CC BY 4.0",
+   "url": "https://cetic.br/pt/pesquisa/governo/",
+   "metodo": "https://cetic.br/pt/pesquisa/governo/microdados/",
+   "datos": "https://cetic.br/pt/tics/governo/2025/prefeituras/H3/",
+   "ambitos": [
+    10
+   ],
+   "escala": "latam",
+   "detalle": "Brasil",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si hay una edición nueva de los microdatos y si conserva el indicador sobre IA",
+   "vigila": {
+    "tipo": "cetic",
+    "encuesta": "governo",
+    "nombre": "TIC Governo",
+    "indicador": "prefeituras/H3",
+    "donde": "la Administración"
+   },
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "tic-cultura",
+   "nombre": "TIC Cultura",
+   "productor": "Cetic.br, NIC.br",
+   "firma": "Cetic.br",
+   "tipo": "estadistica",
+   "apartado": "datos",
+   "mide": "Cuántos archivos, bibliotecas, museos, cines y teatros de Brasil usan IA.",
+   "limites": "No representa a todos los centros culturales: la muestra no es al azar. Solo contestan los que tienen área de informática, y la pregunta no se aplica al 84% de las bibliotecas.",
+   "naturaleza": "Muestra no probabilística",
+   "poblacion": "Archivos, bienes protegidos, bibliotecas, cines, museos, puntos de cultura y teatros",
+   "lugar": "Brasil",
+   "cifra": [
+    1818,
+    "centros culturales"
+   ],
+   "muestra": "1.818 centros, de 17.154 en los registros oficiales",
+   "seleccion": "No probabilística, según la ficha del propio productor",
+   "modo": "Teléfono",
+   "campo": "De octubre de 2024 a abril de 2025",
+   "pregunta": "Si usaron tecnologías de IA en los últimos doce meses (indicador E1A)",
+   "definicion": "Da ejemplos: chatbots, reconocimiento facial o de imágenes y predicción con aprendizaje automático",
+   "denominador": "Todos los centros, aunque solo responde el que tiene área de informática. «No se aplica» va del 50% en archivos al 84% en bibliotecas",
+   "primera": "2024 para la IA. No está en la edición de 2022",
+   "ultima": {
+    "edicion": "2024",
+    "fecha": "2025-10-07"
+   },
+   "periodicidad": "Cada dos años",
+   "proxima": "Edición de 2026, sin fecha localizada",
+   "rupturas": "Indicador nuevo en 2024",
+   "financiacion": "CGI.br y NIC.br",
+   "microdatos": "Publicados",
+   "acceso": "Descarga libre, con licencia CC BY 4.0",
+   "url": "https://cetic.br/pt/pesquisa/cultura/",
+   "metodo": "https://cetic.br/media/analises/lancamento-pesquisa-tic-cultura-2024.pdf",
+   "datos": "https://cetic.br/pt/tics/cultura/2024/geral/E1A/",
+   "ambitos": [
+    9
+   ],
+   "escala": "latam",
+   "detalle": "Brasil",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si hay una edición nueva de los microdatos y si conserva el indicador sobre IA",
+   "vigila": {
+    "tipo": "cetic",
+    "encuesta": "cultura",
+    "nombre": "TIC Cultura",
+    "indicador": "geral/E1A",
+    "donde": "los centros culturales"
+   },
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "tic-kids",
+   "nombre": "TIC Kids Online Brasil",
+   "productor": "Cetic.br, NIC.br",
+   "firma": "Cetic.br",
+   "tipo": "estadistica",
+   "apartado": "datos",
+   "mide": "Cuántos menores de 9 a 17 años usan IA generativa en Brasil para informarse, estudiar, hablar de sus problemas o crear contenido.",
+   "limites": "Solo cuenta a los menores que usan internet. Hay una sola medida, la de 2025: aún no permite ver la evolución.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Menores de 9 a 17 años que usan internet, y uno de sus padres o responsables",
+   "lugar": "Brasil",
+   "cifra": [
+    2370,
+    "menores"
+   ],
+   "muestra": "2.370 menores y 2.370 padres o responsables",
+   "seleccion": "Al azar en varias etapas, dentro de la muestra de hogares de TIC Domicílios",
+   "modo": "Entrevista presencial",
+   "campo": "De marzo a septiembre de 2025",
+   "pregunta": "Si se ha usado IA generativa para cuatro fines: informarse, estudiar, hablar de problemas o emociones y crear contenido (indicador B3)",
+   "definicion": "Sin comprobar en el cuestionario",
+   "denominador": "Menores de 9 a 17 años que usan internet",
+   "primera": "2012. Pregunta por la IA desde 2025",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2025-10-22"
+   },
+   "periodicidad": "Anual",
+   "proxima": "Edición de 2026, sin fecha localizada",
+   "rupturas": "En 2025 la muestra se rehace con el censo de 2022",
+   "financiacion": "CGI.br y NIC.br",
+   "microdatos": "Publicados, con diccionario de variables",
+   "acceso": "Descarga libre, con licencia CC BY 4.0",
+   "url": "https://cetic.br/pt/pesquisa/kids-online/",
+   "metodo": "https://cetic.br/media/microdados/1032/tic_kids_online_2025_relatorio_metodologico_v1.0.pdf",
+   "datos": "https://cetic.br/pt/tics/kidsonline/2025/criancas/B3/",
+   "ambitos": [
+    5,
+    7,
+    11
+   ],
+   "escala": "latam",
+   "detalle": "Brasil",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si hay una edición nueva de los microdatos y si conserva el indicador sobre IA",
+   "vigila": {
+    "tipo": "cetic",
+    "encuesta": "kids-online",
+    "nombre": "TIC Kids Online Brasil",
+    "indicador": "criancas/B3",
+    "donde": "los menores",
+    "ruta": "kidsonline"
+   },
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "tic-osfil",
+   "nombre": "TIC Organizações Sem Fins Lucrativos",
+   "productor": "Cetic.br, NIC.br",
+   "firma": "Cetic.br",
+   "tipo": "estadistica",
+   "apartado": "datos",
+   "mide": "Cuántas organizaciones sin ánimo de lucro de Brasil usan IA y cuántas tienen herramientas de IA generativa.",
+   "limites": "Respondió cerca del 4% de las organizaciones contactadas. Dice si se usa, no para qué ni con qué efectos.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Organizaciones sin ánimo de lucro del registro central de empresas",
+   "lugar": "Brasil",
+   "cifra": [
+    1306,
+    "organizaciones"
+   ],
+   "muestra": "1.306 organizaciones, de 30.051 contactadas",
+   "seleccion": "Al azar dentro de estratos de región, actividad y tamaño",
+   "modo": "Teléfono",
+   "campo": "De junio a noviembre de 2025",
+   "pregunta": "Si la organización ha usado IA en los últimos doce meses y si ofrece herramientas para crear contenido (indicadores B15 y B16)",
+   "definicion": "No la define. Nombra ejemplos: asistentes virtuales, reconocimiento de imágenes y predicción",
+   "denominador": "Todas las organizaciones. Las que no usan internet salen como «no se aplica»",
+   "primera": "2012. Pregunta por la IA desde 2025",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2026-07-07"
+   },
+   "periodicidad": "Irregular: 2012, 2014, 2016, 2022 y 2025",
+   "proxima": "Sin fecha localizada",
+   "rupturas": "No procede para la IA: es la primera vez que se pregunta",
+   "financiacion": "CGI.br y NIC.br",
+   "microdatos": "Publicados, con diccionario de variables",
+   "acceso": "Descarga libre, con licencia CC BY 4.0",
+   "url": "https://cetic.br/pt/pesquisa/osfil/",
+   "metodo": "https://cetic.br/media/microdados/1089/tic_organizacoes_sem_fins_lucrativos_2025_relatorio_metodologico_v1.0.pdf",
+   "datos": "https://cetic.br/pt/tics/osfil/2025/geral/B15/",
+   "ambitos": [
+    3,
+    12
+   ],
+   "escala": "latam",
+   "detalle": "Brasil",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si hay una edición nueva de los microdatos y si conserva el indicador sobre IA",
+   "vigila": {
+    "tipo": "cetic",
+    "encuesta": "osfil",
+    "nombre": "TIC Organizações Sem Fins Lucrativos",
+    "indicador": "geral/B15",
+    "donde": "las organizaciones sin ánimo de lucro"
+   },
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "subtel-internet",
+   "nombre": "Encuesta de acceso y usos de internet de Chile",
+   "productor": "Subsecretaría de Telecomunicaciones de Chile. Encuesta de Cadem",
+   "firma": "Subtel",
+   "tipo": "estadistica",
+   "apartado": "datos",
+   "mide": "Cuántas personas saben usar la IA por sí mismas, dentro de una lista de tareas digitales.",
+   "limites": "No pregunta si se usa la IA, sino si se sabe usar. Es un elemento de una lista, sin detalle sobre para qué.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Hogares de Chile y personas de 16 años o más, en municipios de más de 50.000 habitantes y capitales de región",
+   "lugar": "Chile",
+   "cifra": [
+    5000,
+    "entrevistas"
+   ],
+   "muestra": "5.000 entrevistas previstas. Margen de error declarado de ±1,4%",
+   "seleccion": "Al azar en todas las etapas, con estratos de región y de zona urbana o rural",
+   "modo": "Entrevista presencial",
+   "campo": "Del 16 de julio al 7 de septiembre de 2025",
+   "pregunta": "Qué tareas sabe hacer la persona por sí misma; una de ellas es usar la IA (pregunta Q8)",
+   "definicion": "No la define. Da un ejemplo, ChatGPT",
+   "denominador": "Personas encuestadas",
+   "primera": "La duodécima edición es la de 2025. La IA aparece en 2024; en 2023 no estaba",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2026-02"
+   },
+   "periodicidad": "Anual desde 2023",
+   "proxima": "Sin fecha localizada",
+   "rupturas": "En 2025 el enunciado añade «ChatGPT, etc.», que en 2024 no estaba: parte de la subida puede venir de ahí",
+   "financiacion": "Gobierno de Chile",
+   "microdatos": "La página enlaza un fichero SAV de la décima edición. De las dos últimas, sin comprobar",
+   "acceso": "PDF en abierto. Licencia sin comprobar",
+   "url": "https://www.subtel.gob.cl/estudios/internet-y-sociedad-de-la-informacion/",
+   "ambitos": [
+    2,
+    11
+   ],
+   "escala": "latam",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si la página de la Subsecretaría enlaza el informe de otro año",
+   "vigila": {
+    "tipo": "pagina",
+    "url": "https://www.subtel.gob.cl/estudios/internet-y-sociedad-de-la-informacion/",
+    "codigo": true,
+    "edicion": "Informe[_-]Final[^\"]*Internet[_-](20\\d\\d)[^\"]*\\.pdf",
+    "ia": "(?i)inteligencia artificial",
+    "frase": "Chile publica la encuesta de acceso y usos de internet de {edicion}"
+   },
+   "detalle": "Chile",
+   "metodo": "https://www.subtel.gob.cl/wp-content/uploads/2026/02/Informe-Final-Acceso-y-Uso-Internet-2025_03.pdf",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "eutic-uruguay",
+   "nombre": "Encuesta de usos de las tecnologías de Uruguay (EUTIC)",
+   "productor": "Instituto Nacional de Estadística y Agesic, de Uruguay",
+   "firma": "INE y Agesic",
+   "tipo": "estadistica",
+   "apartado": "datos",
+   "mide": "Cuántas personas que usan internet en Uruguay han utilizado herramientas de IA, por edad, estudios y región.",
+   "limites": "Es un solo dato dentro de una lista de actividades en internet: no dice para qué se usa ni con qué frecuencia.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Personas de 14 años o más que viven en hogares particulares",
+   "lugar": "Uruguay",
+   "cifra": [
+    2487,
+    "personas"
+   ],
+   "muestra": "2.487 personas, de 3.831 elegidas. Tasa de respuesta del 85,7%",
+   "seleccion": "Hogares al azar de la encuesta continua de hogares y una persona al azar de cada hogar",
+   "modo": "Teléfono",
+   "campo": "Seis meses después de la encuesta de hogares del primer trimestre de 2024. Fechas exactas sin comprobar",
+   "pregunta": "Si se han utilizado herramientas de IA en los tres últimos meses",
+   "definicion": "No la define. Da dos ejemplos, ChatGPT y DALL-E",
+   "denominador": "Personas que usan internet",
+   "primera": "2010. La IA aparece en 2024; en 2022, sin comprobar",
+   "ultima": {
+    "edicion": "2024",
+    "fecha": "2025-11"
+   },
+   "periodicidad": "Irregular: 2010, 2013, 2016, 2019, 2022 y 2024",
+   "proxima": "Sin fecha localizada",
+   "rupturas": "Sin comprobar entre 2022 y 2024. La ponderación es la misma, según el informe",
+   "financiacion": "INE y Agesic",
+   "microdatos": "Sin comprobar",
+   "acceso": "PDF en abierto. Licencia sin comprobar",
+   "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/sites/agencia-gobierno-electronico-sociedad-informacion-conocimiento/files/2025-11/_Informe_EUTIC_2025.pdf",
+   "ambitos": [
+    2,
+    11
+   ],
+   "escala": "latam",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si el informe sigue en su dirección. La edición siguiente hay que buscarla a mano",
+   "vigila": {
+    "tipo": "documento"
+   },
+   "detalle": "Uruguay",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "statcan-empresas",
+   "nombre": "Uso de la IA en las empresas de Canadá",
+   "productor": "Statistics Canada, encuesta sobre la situación de las empresas",
+   "firma": "Statistics Canada",
+   "tipo": "estadistica",
+   "apartado": "datos",
+   "mide": "Cuántas empresas de Canadá han usado IA para producir bienes o prestar servicios en los últimos doce meses.",
+   "limites": "No cuenta a las empresas sin personal asalariado y excluye la Administración, la enseñanza y parte de la sanidad. Contestar es voluntario.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Establecimientos con personal asalariado del registro de empresas",
+   "lugar": "Canadá",
+   "cifra": [
+    19.2,
+    "por ciento de las empresas en 2026"
+   ],
+   "muestra": "Sin comprobar en la edición de 2026",
+   "seleccion": "Al azar dentro de estratos de zona, sector y tamaño",
+   "modo": "Cuestionario en línea",
+   "campo": "Del 1 de abril al 6 de mayo de 2026",
+   "pregunta": "Si se ha usado IA, qué cambios de plantilla o de formación ha traído y qué lo impide. En el tercer trimestre se pregunta por los planes",
+   "definicion": "Sin comprobar en el cuestionario",
+   "denominador": "Empresas de la población. El instituto suprime las estimaciones poco fiables",
+   "primera": "Segundo trimestre de 2024, con el 6,1%. En 2025 fue el 12,2%",
+   "ultima": {
+    "edicion": "2026",
+    "fecha": "2026-05-27"
+   },
+   "periodicidad": "Anual para esta pregunta; la encuesta es trimestral",
+   "proxima": "Segundo trimestre de 2027, sin fecha localizada",
+   "rupturas": "Las tablas que acompañan a la pregunta principal cambian cada año",
+   "financiacion": "Statistics Canada",
+   "microdatos": "Sin comprobar",
+   "acceso": "Tablas en abierto. Licencia sin comprobar",
+   "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310116701",
+   "ambitos": [
+    1
+   ],
+   "escala": "otro",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si el catálogo de tablas trae la de otro año",
+   "vigila": {
+    "tipo": "lista",
+    "url": "https://www150.statcan.gc.ca/t1/wds/rest/getAllCubesListLite",
+    "titulo": "cubeTitleEn",
+    "fecha": "releaseTime",
+    "enlace": "productId",
+    "base": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid={}01",
+    "si": "^use of artificial intelligence by businesses and organizations in producing goods or delivering services over the last 12 months",
+    "edicion": "quarter of (20\\d\\d)",
+    "frase": "Canadá publica el uso de la IA en las empresas de {edicion}"
+   },
+   "original": "Canadian Survey on Business Conditions",
+   "detalle": "Canadá",
+   "metodo": "https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&SDDS=5318",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "registro-cataluna",
+   "nombre": "Registro catalán de sistemas de IA y otros algoritmos",
+   "original": "Registre de sistemes d'intel·ligència artificial i altres algorismes",
+   "productor": "Generalitat de Catalunya, Dirección General de Servicios Digitales y Experiencia Ciudadana",
+   "firma": "Generalitat de Catalunya",
+   "tipo": "registro",
+   "apartado": "datos",
+   "mide": "Los sistemas de IA y otros algoritmos que inscriben la Generalitat y su sector público, con su tipo y su nivel de riesgo.",
+   "limites": "No son todos los que se usan, solo los inscritos. Muchas casillas están sin rellenar: en diciembre de 2026, faltaba la evaluación en 34 de 37 sistemas.",
+   "naturaleza": "Registro por avisos",
+   "poblacion": "Sistemas de IA y otros algoritmos de los servicios de la Generalitat y de su sector público",
+   "lugar": "Cataluña",
+   "cifra": [
+    33,
+    "sistemas de IA"
+   ],
+   "muestra": "37 sistemas: 33 de IA y 4 algoritmos sin IA",
+   "seleccion": "Cada unidad inscribe los suyos, con prioridad para los que afectan a la ciudadanía. Sin comprobar si están todos",
+   "modo": "Inscripción administrativa",
+   "campo": "Registro continuo: el recuento es del día en que se lee",
+   "pregunta": "El tipo de sistema y el nivel de riesgo, según el Reglamento europeo de IA",
+   "definicion": "La del Reglamento europeo de IA",
+   "denominador": "Sistemas inscritos, no todos los que se usan",
+   "primera": "2025. Datos abiertos desde el 19 de enero de 2026",
+   "ultima": {
+    "edicion": "14 de diciembre de 2026",
+    "fecha": "2026-12-14"
+   },
+   "periodicidad": "Se actualiza de forma continua",
+   "proxima": "No procede",
+   "rupturas": "Sin comprobar",
+   "financiacion": "Generalitat de Catalunya",
+   "microdatos": "JSON y CSV con una fila por sistema",
+   "acceso": "Descarga libre, con las condiciones de datos abiertos de la Generalitat",
+   "url": "https://analisi.transparenciacatalunya.cat/d/2auv-ctwd",
+   "metodo": "https://canigo.ctti.gencat.cat/plataformes/ptd/related/PDF/MarcRiscosIA_v2.0.0.pdf",
+   "ambitos": [
+    4,
+    10
+   ],
+   "escala": "autonomica",
+   "detalle": "Cataluña",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Cuántos sistemas hay en el fichero abierto y cuántos son de riesgo alto",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "registro-valencia",
+   "nombre": "GVA ConfIA, registro valenciano de algoritmos",
+   "productor": "Generalitat Valenciana",
+   "firma": "Generalitat Valenciana",
+   "tipo": "registro",
+   "apartado": "datos",
+   "mide": "Los sistemas con IA de la Generalitat Valenciana, y los que no la llevan si influyen en decisiones públicas o en los derechos de la ciudadanía.",
+   "limites": "No son todos: la numeración tiene huecos, así que hay altas sin publicar. Tampoco se puede comparar con Cataluña, porque la regla para inscribir es otra.",
+   "naturaleza": "Registro por avisos",
+   "poblacion": "Sistemas con IA, o sin ella si influyen en decisiones públicas o en la esfera jurídica de la ciudadanía",
+   "lugar": "Comunitat Valenciana",
+   "cifra": [
+    9,
+    "sistemas con IA"
+   ],
+   "muestra": "26 sistemas publicados: 9 con IA y 17 sin ella",
+   "seleccion": "Inscripción de cada órgano. La comisión que fija los criterios no estaba constituida en la fecha de comprobación",
+   "modo": "Inscripción administrativa",
+   "campo": "Registro continuo: el recuento es del día en que se lee. Hay altas desde el 14 de mayo de 2025",
+   "pregunta": "Si el algoritmo usa inteligencia artificial, de qué tipo y con qué riesgo, según el Reglamento europeo de IA",
+   "definicion": "Sistemas capaces de aprender, reconocer patrones o adaptar sus reglas",
+   "denominador": "Sistemas publicados, no todos los registrados ni los que se usan",
+   "primera": "14 de mayo de 2025",
+   "ultima": {
+    "edicion": "11 de noviembre de 2026",
+    "fecha": "2026-11-11"
+   },
+   "periodicidad": "Se actualiza de forma continua",
+   "proxima": "No procede",
+   "rupturas": "Sin comprobar",
+   "financiacion": "Generalitat Valenciana",
+   "microdatos": "CSV con una fila por sistema y 71 columnas",
+   "acceso": "Descarga libre. Licencia sin comprobar",
+   "url": "https://gvaoberta.gva.es/es/confia",
+   "datos": "https://gvaoberta.gva.es/es/confia/cerca",
+   "ambitos": [
+    4,
+    10
+   ],
+   "escala": "autonomica",
+   "detalle": "Comunitat Valenciana",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Cuántos sistemas hay en el fichero abierto y cuántos usan IA. No se guarda ningún dato de contacto",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "pstw",
+   "nombre": "Public Sector Tech Watch",
+   "productor": "Comisión Europea, Centro Común de Investigación (JRC) y DG DIGIT",
+   "firma": "Comisión Europea",
+   "tipo": "registro",
+   "apartado": "datos",
+   "mide": "Casos de uso de IA y de otras tecnologías en las administraciones europeas, uno por uno, con país, región y función.",
+   "limites": "No dice cuántas administraciones usan IA. Reúne casos declarados o encontrados: un país con más casos puede ser un país que informa más.",
+   "naturaleza": "Registro por avisos",
+   "poblacion": "Casos de uso de tecnologías emergentes en administraciones públicas",
+   "lugar": "Europa",
+   "cifra": [
+    1843,
+    "casos de IA"
+   ],
+   "muestra": "2.350 casos, 1.843 de IA. En España, 193 y 137",
+   "seleccion": "Casos que declaran las administraciones, que recogen encuestas o que se encuentran en documentos",
+   "modo": "Formulario y revisión de documentos",
+   "campo": "Fichas actualizadas entre el 25 de agosto de 2025 y el 24 de septiembre de 2026",
+   "pregunta": "La tecnología principal de cada caso y, si es IA, su clase",
+   "definicion": "Clasificación propia en ocho dominios, como aprendizaje, comunicación, percepción o razonamiento",
+   "denominador": "Casos registrados, no administraciones",
+   "primera": "2022, como inventario de 686 casos de IA. La actualización de 2023 llegó a 720",
+   "ultima": {
+    "edicion": "Septiembre de 2026",
+    "fecha": "2026-09"
+   },
+   "periodicidad": "Mensual, según el catálogo europeo de datos",
+   "proxima": "Sin fecha localizada",
+   "rupturas": "Sin comprobar entre la versión de 2022 y la actual",
+   "financiacion": "Comisión Europea",
+   "microdatos": "CSV con una fila por caso y 59 columnas",
+   "acceso": "Descarga libre, con licencia CC BY 4.0",
+   "url": "https://interoperable-europe.ec.europa.eu/collection/public-sector-tech-watch",
+   "datos": "https://data.europa.eu/data/datasets/e8e7bddd-8510-4936-9fa6-7e1b399cbd92?locale=es",
+   "ambitos": [
+    4,
+    10,
+    12
+   ],
+   "escala": "ue",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si el catálogo europeo enlaza un fichero nuevo. Entonces se descarga y se cuentan los casos de IA, en total y en España",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "algoritmos-paises-bajos",
+   "nombre": "Registro de algoritmos de los Países Bajos",
+   "productor": "Gobierno de los Países Bajos",
+   "firma": "Gobierno de los Países Bajos",
+   "tipo": "registro",
+   "apartado": "datos",
+   "mide": "Los algoritmos que publican los organismos neerlandeses, con su fin, su base legal y si son sistemas de IA de riesgo alto.",
+   "limites": "No es obligatorio todavía, así que faltan sistemas. La mayoría de las fichas no dice si el sistema lleva IA: solo una categoría la nombra.",
+   "naturaleza": "Registro por avisos",
+   "poblacion": "Algoritmos de organismos públicos neerlandeses",
+   "lugar": "Países Bajos",
+   "cifra": [
+    43,
+    "sistemas de IA de riesgo alto"
+   ],
+   "muestra": "1.720 algoritmos: 43 sistemas de IA de riesgo alto, 757 con impacto en las personas y 920 de otro tipo",
+   "seleccion": "Cada organismo publica los suyos",
+   "modo": "Inscripción administrativa",
+   "campo": "Registro continuo: el recuento es del día en que se lee",
+   "pregunta": "La categoría de cada algoritmo; la de «sistema de IA de riesgo alto» es la única que nombra la IA",
+   "definicion": "La del Reglamento europeo de IA para la categoría de riesgo alto. Sin comprobar en la guía",
+   "denominador": "Algoritmos publicados, no todos los que se usan",
+   "primera": "Sin comprobar",
+   "ultima": {
+    "edicion": "23 de diciembre de 2026",
+    "fecha": "2026-12-23"
+   },
+   "periodicidad": "Se actualiza de forma continua",
+   "proxima": "No procede",
+   "rupturas": "Sin comprobar",
+   "financiacion": "Gobierno de los Países Bajos",
+   "microdatos": "CSV con una fila por algoritmo. Incluye correos de contacto, que no se guardan",
+   "acceso": "Descarga libre. Licencia sin comprobar",
+   "url": "https://algoritmes.overheid.nl/",
+   "ambitos": [
+    4,
+    10
+   ],
+   "escala": "ue",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Cuántos algoritmos hay publicados y cuántos son sistemas de IA de riesgo alto",
+   "vigila": {
+    "tipo": "pagina",
+    "url": "https://algoritmes.overheid.nl/nl/algoritme",
+    "cuenta": [
+     [
+      "([\\d.]+) resultaten gevonden",
+      "sistemas de IA de riesgo alto",
+      "https://algoritmes.overheid.nl/nl/algoritme?publicationcategory=Hoog-risico%20AI-systeem"
+     ],
+     [
+      "([\\d.]+) resultaten gevonden",
+      "algoritmos publicados"
+     ]
+    ],
+    "pausa": 30,
+    "ia": ".",
+    "frase": "El registro neerlandés recoge {0} sistemas de IA de riesgo alto, de {1} algoritmos",
+    "cambia": "El registro neerlandés pasa de {antes} a {0} sistemas de IA de riesgo alto"
+   },
+   "original": "Algoritmeregister",
+   "detalle": "Países Bajos",
+   "metodo": "https://algoritmes.overheid.nl/nl/footer/over-algoritmes",
+   "datos": "https://algoritmes.overheid.nl/api/downloads/NLD?filetype=csv",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "atrs-reino-unido",
+   "nombre": "Registro británico de transparencia algorítmica",
+   "productor": "Gobierno del Reino Unido",
+   "firma": "Gobierno del Reino Unido",
+   "tipo": "registro",
+   "apartado": "datos",
+   "mide": "Fichas de los sistemas algorítmicos que usan los organismos británicos: para qué sirven, qué datos usan y quién decide.",
+   "limites": "Solo obliga a los ministerios y a los organismos que tratan con el público. Una ficha no dice cuánto se usa el sistema ni si funciona bien.",
+   "naturaleza": "Declaración obligatoria",
+   "poblacion": "Sistemas algorítmicos con efecto en decisiones o que tratan con el público",
+   "lugar": "Reino Unido",
+   "cifra": [
+    162,
+    "fichas"
+   ],
+   "muestra": "162 fichas, la última del 18 de diciembre de 2026",
+   "seleccion": "Cada organismo publica las suyas",
+   "modo": "Declaración administrativa con un modelo común",
+   "campo": "Registro continuo: el recuento es del día en que se lee",
+   "pregunta": "Para qué sirve el sistema, cómo decide, con qué datos y qué riesgos tiene",
+   "definicion": "Habla de sistemas algorítmicos, con IA o sin ella",
+   "denominador": "Fichas publicadas, no todos los sistemas en uso",
+   "primera": "2022",
+   "ultima": {
+    "edicion": "18 de diciembre de 2026",
+    "fecha": "2026-12-18"
+   },
+   "periodicidad": "Se actualiza de forma continua",
+   "proxima": "No procede",
+   "rupturas": "Desde diciembre de 2024 se define qué organismos están obligados",
+   "financiacion": "Gobierno del Reino Unido",
+   "microdatos": "Una página por ficha. Sin fichero conjunto",
+   "acceso": "Consulta libre. Licencia sin comprobar",
+   "url": "https://www.gov.uk/algorithmic-transparency-records",
+   "ambitos": [
+    4,
+    10
+   ],
+   "escala": "ue",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Cuántas fichas hay publicadas",
+   "vigila": {
+    "tipo": "lista",
+    "url": "https://www.gov.uk/api/search.json?filter_document_type=algorithmic_transparency_record&count=1&order=-public_timestamp&fields=title,public_timestamp,link",
+    "en": "results",
+    "titulo": "title",
+    "fecha": "public_timestamp",
+    "enlace": "link",
+    "total": "total",
+    "que": "fichas",
+    "ia": ".",
+    "pausa": 30,
+    "frase": "El registro británico de algoritmos reúne {0} fichas",
+    "cambia": "El registro británico de algoritmos pasa de {antes} a {0} fichas"
+   },
+   "original": "Algorithmic transparency records",
+   "detalle": "Reino Unido",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "cplt-chile",
+   "nombre": "Evaluación de la transparencia algorítmica en Chile",
+   "productor": "Consejo para la Transparencia de Chile",
+   "firma": "Consejo para la Transparencia",
+   "tipo": "registro",
+   "apartado": "informes",
+   "mide": "Qué organismos del Gobierno central de Chile usan sistemas que deciden, del todo o en parte, sin una persona, y si informan de ellos.",
+   "limites": "No dice cuántos hay en toda la Administración: mira 18 organismos elegidos por la revisión de documentos. No mide solo la IA: entra cualquier decisión automatizada.",
+   "naturaleza": "Muestra no probabilística",
+   "poblacion": "Organismos de la Administración central que podrían usar decisiones automatizadas para dar subsidios, beneficios o servicios",
+   "lugar": "Chile",
+   "cifra": [
+    14,
+    "sistemas declarados por 10 organismos"
+   ],
+   "muestra": "18 organismos: 10 declararon 14 sistemas, uno ya sin uso. De los otros ocho, cuatro dijeron que no tenían ninguno; dos, que lo pedido no lo era; uno, que el suyo ya no estaba vigente, y otro, que no lo sabía",
+   "seleccion": "Revisión de documentos: respuestas a un oficio enviado en 2025 a 1.254 organismos, webs oficiales y el repositorio de la Universidad Adolfo Ibáñez",
+   "modo": "Solicitudes de información como un ciudadano más y revisión de las webs",
+   "campo": "Solicitudes del 16 de septiembre de 2025 y revisión de webs del 22 al 30 de septiembre",
+   "pregunta": "Si el organismo usa sistemas de decisión automatizada, si lo cuenta en su web y si responde a quien pregunta",
+   "definicion": "Habla de sistemas de decisión automatizada o semiautomatizada. No separa los que llevan IA",
+   "denominador": "Organismos revisados. Seis de los 18 incumplieron el derecho de acceso y seis de los nueve con sistemas en uso no informaban en el apartado previsto",
+   "primera": "2026",
+   "ultima": {
+    "edicion": "2026",
+    "fecha": "2026-06-11"
+   },
+   "periodicidad": "No anuncia otra edición",
+   "proxima": "Ninguna anunciada",
+   "rupturas": "No procede: es la primera edición",
+   "financiacion": "Consejo para la Transparencia",
+   "microdatos": "No hay fichero de datos. El anexo detalla cada organismo",
+   "acceso": "PDF en abierto. Licencia sin comprobar",
+   "url": "https://www.consejotransparencia.cl/wp-content/uploads/2026/06/Evaluacio%CC%81n-de-Transparencia-Algoritmica.pdf",
+   "ambitos": [
+    4,
+    10
+   ],
+   "escala": "latam",
+   "emisor": "A",
+   "estatuto": [
+    "a",
+    "d"
+   ],
+   "se_mira": "Si el Consejo publica otra evaluación o un informe de fiscalización sobre algoritmos",
+   "vigila": {
+    "tipo": "lista",
+    "url": "https://www.consejotransparencia.cl/wp-json/wp/v2/posts?search=algoritmica&per_page=20&_fields=date,link,title,content",
+    "titulo": "title.rendered",
+    "cuerpo": "content.rendered",
+    "fecha": "date",
+    "enlace": "link",
+    "si": "href=\"([^\"]+/[^\"/]*(?:evaluaci|fiscalizaci|informe)[^\"/]*algor[ií]tmic[^\"/]*\\.pdf)\"",
+    "edicion": "/(20\\d\\d)/",
+    "frase": "Chile publica otra evaluación de la transparencia de los algoritmos públicos, la de {edicion}"
+   },
+   "original": "Evaluación Transparencia Algorítmica",
+   "detalle": "Chile",
+   "metodo": "https://www.consejotransparencia.cl/el-consejo-para-la-transparencia-cplt-evaluo-en-septiembre-de-2025-el-nivel-de-acceso-a-la-informacion-sobre-sistemas-de-decisiones-automatizadas-y-semiautomatizadas-en-organismos-de-la-administraci/",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "uniandes-latam",
+   "nombre": "Sistemas de IA en el sector público de América Latina y el Caribe",
+   "productor": "Universidad de los Andes (Colombia), Sistemas de Algoritmos Públicos",
+   "firma": "Universidad de los Andes",
+   "tipo": "registro",
+   "apartado": "datos",
+   "mide": "Sistemas de IA de entidades públicas de la región, uno por uno, con su función, su estado y el poder del Estado que los usa.",
+   "limites": "No mide cuánto se usa la IA en cada país: depende de lo transparente que sea cada gobierno. Tampoco permite hablar de aumento, porque los criterios cambian entre versiones.",
+   "naturaleza": "Registro por avisos",
+   "poblacion": "Sistemas de IA de entidades públicas",
+   "lugar": "América Latina y el Caribe",
+   "cifra": [
+    1400,
+    "sistemas de IA"
+   ],
+   "muestra": "1.400 sistemas en 26 países y territorios: 1.095 en funcionamiento y 251 en el poder judicial",
+   "seleccion": "Búsqueda del equipo en documentos y en repositorios anteriores",
+   "modo": "Revisión de documentos",
+   "campo": "Versión del 2 de diciembre de 2026",
+   "pregunta": "Qué tarea hace cada sistema, según la clasificación de la OCDE: reconocer, detectar, predecir y otras",
+   "definicion": "Marco de la OCDE para clasificar sistemas de IA, de 2022",
+   "denominador": "Sistemas localizados. Los autores advierten de que no mide prevalencia",
+   "primera": "18 de marzo de 2025, con 735 sistemas",
+   "ultima": {
+    "edicion": "V3.3",
+    "fecha": "2026-12-02"
+   },
+   "periodicidad": "Varias versiones al año, sin calendario",
+   "proxima": "Sin fecha localizada",
+   "rupturas": "La versión 3.0 (18 de marzo de 2026) eliminó sistemas por decisión editorial. Las siguientes añaden columnas y categorías",
+   "financiacion": "Sin comprobar",
+   "microdatos": "XLSX con libro de códigos y control de versiones",
+   "acceso": "Descarga libre, con cita propuesta. Licencia sin comprobar",
+   "url": "https://algoritmos.uniandes.edu.co/sistemas-de-ia-en-america-latina/",
+   "ambitos": [
+    4,
+    10
+   ],
+   "escala": "latam",
+   "emisor": "B",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "El número de versión. Si cambia, se descarga la base y se cuentan los sistemas, los países y los del poder judicial",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "uniandes-regulacion",
+   "nombre": "Regulación de la IA en América Latina",
+   "productor": "Universidad de los Andes, Escuela de Gobierno (Colombia)",
+   "firma": "Universidad de los Andes",
+   "tipo": "registro",
+   "apartado": "datos",
+   "mide": "Las normas y los proyectos de norma sobre IA de América Latina y el Caribe, uno por uno, con su país, su tipo y su estado.",
+   "limites": "La mayoría son proyectos, no normas en vigor. Un país con más proyectos no regula más: legisla con más textos, y muchos se archivan.",
+   "naturaleza": "Registro por avisos",
+   "poblacion": "Leyes, decretos, resoluciones y proyectos, nacionales y de regiones o ciudades",
+   "lugar": "América Latina y el Caribe",
+   "cifra": [
+    791,
+    "normas y proyectos sobre IA"
+   ],
+   "muestra": "791 textos: 136 aprobados, 461 en trámite, 177 archivados, 12 retirados y 5 derogados",
+   "seleccion": "Búsqueda del equipo en webs legislativas y oficiales, prensa, artículos e informes",
+   "modo": "Revisión de documentos",
+   "campo": "Versión del 2 de diciembre de 2026",
+   "pregunta": "Si la IA es el objeto central de la norma, un complemento de otra materia o una medida para ponerla en marcha",
+   "definicion": "Sin comprobar",
+   "denominador": "Textos localizados, no todos los que existen",
+   "primera": "17 de marzo de 2025",
+   "ultima": {
+    "edicion": "V3.4",
+    "fecha": "2026-12-02"
+   },
+   "periodicidad": "Irregular: ocho versiones entre marzo de 2025 y diciembre de 2026",
+   "proxima": "Sin fecha localizada",
+   "rupturas": "Sin comprobar entre versiones",
+   "financiacion": "Sin comprobar",
+   "microdatos": "XLSX con diccionario y control de versiones",
+   "acceso": "Descarga libre, con cita propuesta. Licencia sin comprobar",
+   "url": "https://algoritmos.uniandes.edu.co/regulacion-sobre-ia-en-america-latina/",
+   "ambitos": [
+    12
+   ],
+   "escala": "latam",
+   "emisor": "B",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "El número de versión. Si cambia, se descarga la base y se cuentan los textos, los aprobados y los países",
+   "original": "Regulación sobre inteligencia artificial en América Latina y el Caribe",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "cnj-judicial",
+   "nombre": "Inteligencia artificial en el poder judicial de Brasil",
+   "original": "Pesquisa Inteligência Artificial no Poder Judiciário",
+   "productor": "Consejo Nacional de Justicia de Brasil (CNJ) y PNUD",
+   "firma": "Consejo Nacional de Justicia de Brasil",
+   "tipo": "registro",
+   "apartado": "datos",
+   "mide": "Qué proyectos de IA tienen los tribunales brasileños, en qué fase están y para qué sirven.",
+   "limites": "No permite medir el aumento entre ediciones: en 2024 el formulario pasa de una respuesta por proyecto a una por tribunal. El recuento de noviembre de 2025 usa otro cuestionario.",
+   "naturaleza": "Registro por avisos",
+   "poblacion": "Tribunales y consejos del poder judicial, y sus proyectos de IA",
+   "lugar": "Brasil",
+   "cifra": [
+    178,
+    "proyectos en 2024"
+   ],
+   "muestra": "En 2024, 178 proyectos y 92 tribunales y consejos; en 2023, 140 y 94; en 2022, 111 y 88",
+   "seleccion": "Cuestionario a todos los tribunales y consejos. Sin comprobar si es obligatorio",
+   "modo": "Formulario en línea",
+   "campo": "Edición de 2024, sin comprobar. Recuento aparte, del 6 al 18 de noviembre de 2025",
+   "pregunta": "Si hay proyectos de IA, su estado y su finalidad. Desde 2024, un apartado sobre IA generativa",
+   "definicion": "Sin comprobar",
+   "denominador": "El proyecto de IA o el tribunal que responde, según la pregunta",
+   "primera": "2020",
+   "ultima": {
+    "edicion": "2024",
+    "fecha": "2025-09-16"
+   },
+   "periodicidad": "Anual",
+   "proxima": "Sin fecha localizada",
+   "rupturas": "En 2024 cambia la unidad de respuesta. El recuento de 2025 tiene otra participación: 157 proyectos y 51 tribunales, o 43 según otro informe del mismo Consejo",
+   "financiacion": "CNJ y PNUD",
+   "microdatos": "Paneles públicos por año. Descarga sin comprobar",
+   "acceso": "Informes en abierto. Licencia sin comprobar",
+   "url": "https://www.cnj.jus.br/sistemas/plataforma-sinapses/paineis-e-publicacoes/",
+   "metodo": "https://www.cnj.jus.br/wp-content/uploads/2025/09/relatorio-ia-2024-resumo-executivo-set2025.pdf",
+   "ambitos": [
+    4,
+    10
+   ],
+   "escala": "latam",
+   "detalle": "Brasil",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si el Consejo abre el panel de otro año o cuelga un informe nuevo",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "omb-federal",
+   "nombre": "Inventario federal de casos de uso de IA de Estados Unidos",
+   "productor": "Oficina de Gestión y Presupuesto de Estados Unidos (OMB)",
+   "firma": "Oficina de Gestión y Presupuesto de Estados Unidos",
+   "tipo": "registro",
+   "apartado": "datos",
+   "mide": "Los casos de uso de IA que declaran las agencias federales, con su fase y las salvaguardas de los de alto impacto.",
+   "limites": "No incluye seguridad nacional, inteligencia, el Departamento de Guerra ni la investigación. En 2025 cambian las preguntas y el alcance, así que la subida no es solo aumento de uso.",
+   "naturaleza": "Declaración obligatoria",
+   "poblacion": "Casos de uso de IA de las agencias federales, con exclusiones",
+   "lugar": "Estados Unidos",
+   "cifra": [
+    3611,
+    "casos de uso"
+   ],
+   "muestra": "3.611 casos de 41 agencias, 445 de alto impacto. Declararon 56 agencias",
+   "seleccion": "Declaración anual obligatoria",
+   "modo": "Envío administrativo de cada agencia",
+   "campo": "Envío hasta el 22 de diciembre de 2025. Recopilación del 13 de abril de 2026",
+   "pregunta": "Fase del caso, tema, si es de alto impacto y qué salvaguardas tiene",
+   "definicion": "El repositorio no la reproduce. Sin comprobar en la guía de la OMB",
+   "denominador": "Casos en cualquier fase. El resumen cuenta 1.818 desplegados o en piloto, pero en el fichero solo 1.480 llevan esa fase y 338 la tienen vacía",
+   "primera": "2023 es la primera con fichero conjunto",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2026-04-13"
+   },
+   "periodicidad": "Anual",
+   "proxima": "Inventario de 2026, sin fecha publicada",
+   "rupturas": "En 2025 hay menos preguntas y los productos comerciales comunes pasan a otro fichero. Desde octubre de 2026 las agencias lo llaman inventario de «Super Intelligence (SI)»",
+   "financiacion": "Gobierno federal",
+   "microdatos": "CSV y XLS con diccionario. Incluyen correos con nombre y apellido, que no se descargan",
+   "acceso": "Descarga libre. No indica licencia",
+   "url": "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory",
+   "ambitos": [
+    4,
+    10
+   ],
+   "escala": "eeuu",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Las cifras de la portada del inventario y si la oficina abre un repositorio para otro año",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "ocde-incidentes",
+   "nombre": "Monitor de incidentes de IA de la OCDE",
+   "productor": "OCDE, OECD.AI",
+   "firma": "OCDE",
+   "tipo": "registro",
+   "apartado": "datos",
+   "mide": "Incidentes y peligros de la IA que cuenta la prensa internacional, con el daño, el país y el sector.",
+   "limites": "Cuenta noticias, no daños: donde hay más prensa hay más incidentes. Los elige y los resume un modelo de lenguaje, y la OCDE no comprueba cada caso.",
+   "naturaleza": "Recuento automático de noticias",
+   "poblacion": "Sucesos en los que la IA causó un daño o pudo causarlo",
+   "lugar": "Mundial",
+   "cifra": [
+    30,
+    "incidentes y peligros al día, de media"
+   ],
+   "muestra": "Unos 30 al día, de media, según la OCDE",
+   "seleccion": "Noticias de un agregador que procesa más de 150.000 al día. Varios modelos de OpenAI deciden cuáles tratan de un incidente",
+   "modo": "Clasificación automática",
+   "campo": "Se procesa cada día",
+   "pregunta": "Si el suceso es un incidente (hubo daño) o un peligro (pudo haberlo), y qué daño, sector y país",
+   "definicion": "La de la OCDE, de 2019, revisada en 2024",
+   "denominador": "Sucesos que recoge la prensa. No sirve para calcular tasas",
+   "primera": "Sin comprobar",
+   "ultima": {
+    "edicion": "Noviembre de 2024",
+    "fecha": "2024-11"
+   },
+   "periodicidad": "Se actualiza cada día",
+   "proxima": "No procede",
+   "rupturas": "En noviembre de 2024 cambia el método. Lo anterior se está volviendo a clasificar",
+   "financiacion": "OCDE, con apoyo de la fundación Patrick J. McGovern",
+   "microdatos": "Sin comprobar",
+   "acceso": "Consulta libre, con las condiciones de uso de la OCDE",
+   "url": "https://oecd.ai/en/incidents",
+   "ambitos": [
+    4,
+    12
+   ],
+   "escala": "mundial",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "Si la OCDE cambia el método del monitor. El total de incidentes no se puede leer sin navegador",
+   "vigila": {
+    "tipo": "pagina",
+    "url": "https://oecd.ai/en/incidents-methodology",
+    "edicion": "Since (\\w+ \\d{4}), incidents and hazards are identified",
+    "frase": "La OCDE cambia el método de su monitor de incidentes de IA"
+   },
+   "original": "AI Incidents and Hazards Monitor (AIM)",
+   "metodo": "https://oecd.ai/en/incidents-methodology",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "aiid",
+   "nombre": "Base de datos de incidentes de IA",
+   "productor": "Responsible AI Collaborative",
+   "firma": "AI Incident Database",
+   "tipo": "registro",
+   "apartado": "datos",
+   "mide": "Sucesos en los que un sistema de IA causó un daño o estuvo a punto, uno por uno, con las noticias que los cuentan.",
+   "limites": "Depende de que alguien avise y de lo que publique la prensa, sobre todo en inglés. Un año con más casos puede ser un año con más avisos.",
+   "naturaleza": "Registro por avisos",
+   "poblacion": "Sucesos con daño, o con riesgo de daño, por un sistema de IA",
+   "lugar": "Mundial",
+   "cifra": [
+    1910,
+    "último incidente registrado"
+   ],
+   "muestra": "El último incidente lleva el número 1.910. Puede haber números sin usar",
+   "seleccion": "Avisos de cualquier persona, que revisa el equipo",
+   "modo": "Formulario y revisión editorial",
+   "campo": "Registro continuo: el recuento es del día en que se lee",
+   "pregunta": "Qué pasó, qué sistema lo causó, quién lo hizo y a quién afectó",
+   "definicion": "Definición propia y amplia a propósito, según el proyecto",
+   "denominador": "Incidentes registrados. No sirve para calcular tasas",
+   "primera": "Sin comprobar. El artículo que la presenta es de 2021",
+   "ultima": {
+    "edicion": "23 de diciembre de 2026",
+    "fecha": "2026-12-23"
+   },
+   "periodicidad": "Se actualiza de forma continua",
+   "proxima": "No procede",
+   "rupturas": "Sin comprobar",
+   "financiacion": "Donaciones y aportaciones. Detalle sin comprobar",
+   "microdatos": "Copias semanales de la base completa, de unos 170 MB. No se han descargado",
+   "acceso": "Consulta libre. La consulta automática está reservada a dominios autorizados: aquí solo se lee la portada",
+   "url": "https://incidentdatabase.ai/",
+   "ambitos": [
+    4
+   ],
+   "escala": "mundial",
+   "emisor": "B",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "El número del último incidente, en la portada",
+   "vigila": {
+    "tipo": "pagina",
+    "url": "https://incidentdatabase.ai/",
+    "codigo": true,
+    "cuenta": [
+     [
+      "/cite/(\\d+)",
+      "es el número del último incidente"
+     ]
+    ],
+    "pausa": 30,
+    "frase": "La base de datos de incidentes de IA llega al número {0}",
+    "cambia": "La base de datos de incidentes de IA pasa del número {antes} al {0}"
+   },
+   "original": "AI Incident Database",
+   "metodo": "https://incidentdatabase.ai/about/",
+   "comprobada": "2026-12-23"
+  },
+  {
+   "id": "data-center-bombs",
+   "nombre": "Data Center Bombs",
+   "productor": "Data for Good, Hubblo e Investigate Europe",
+   "firma": "Data for Good, Hubblo e Investigate Europe",
+   "tipo": "estimacion",
+   "apartado": "datos",
+   "mide": "Cuántos centros de datos hay o se proyectan en Europa, uno por uno, y cuánta electricidad y agua podrían gastar.",
+   "limites": "No mide el consumo real: lo calcula con la potencia y un factor de carga. Tampoco separa la parte de la IA, salvo en los centros de supercomputación y de IA generativa.",
+   "naturaleza": "Estimación con un modelo",
+   "poblacion": "Centros de datos en funcionamiento o proyectados",
+   "lugar": "32 países y territorios de Europa",
+   "cifra": [
+    84,
+    "centros en funcionamiento en España"
+   ],
+   "muestra": "2.948 instalaciones: 2.129 en funcionamiento y 819 proyectadas. En España, 84 y 24",
+   "seleccion": "Registros públicos, operadores, prensa e imágenes de satélite. El número de cada país es un mínimo",
+   "modo": "Revisión de documentos",
+   "campo": "Versión del 3 de diciembre de 2026",
+   "pregunta": "Separa los centros de supercomputación y de IA generativa, con una carga supuesta del 80%",
+   "definicion": "No la define",
+   "denominador": "La instalación. La electricidad es la potencia total por 8.760 horas y por un factor de carga",
+   "primera": "3 de diciembre de 2026",
+   "ultima": {
+    "edicion": "3 de diciembre de 2026",
+    "fecha": "2026-12-03"
+   },
+   "periodicidad": "Promete actualizarse, sin calendario",
+   "proxima": "Sin fecha localizada",
+   "rupturas": "Primera versión. Cuando se sumen los consumos que declaran los operadores, las cifras cambiarán",
+   "financiacion": "Fundación Luminate",
+   "microdatos": "Mapa por instalación y totales por país en ficheros públicos",
+   "acceso": "El productor se contradice: las condiciones de uso dicen CC BY-NC 4.0 y la metodología, que la licencia está por decidir",
+   "url": "https://datacenterbombs.org/",
+   "metodo": "https://datacenterbombs.org/methodology/",
+   "ambitos": [
+    8
+   ],
+   "escala": "ue",
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "c"
+   ],
+   "se_mira": "La fecha de la versión. Si cambia, se leen los totales de Europa y de España",
+   "comprobada": "2026-12-23"
+  }
+ ],
+ "contexto": [
+  {
+   "id": "eurostat-centros",
+   "nombre": "Consumo eléctrico de los centros de datos",
+   "productor": "Eurostat",
+   "firma": "Eurostat",
+   "tipo": "estadistica",
+   "mide": "La electricidad que consumen los centros de datos, según las autoridades que elaboran las estadísticas de energía de cada país.",
+   "limites": "No nombra la IA ni separa su parte. Varios países figuran con cero, así que conviene comprobarlo antes de sumar.",
+   "naturaleza": "Estadística oficial",
+   "lugar": "Europa, por países",
+   "cifra": [
+    716.263,
+    "GWh en España en 2024"
+   ],
+   "ultima": {
+    "edicion": "2024",
+    "fecha": "2026-07-27"
+   },
+   "periodicidad": "Anual",
+   "acceso": "Descarga libre",
+   "url": "https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_ENV_ICT_NRG",
+   "ambitos": [
+    8
+   ],
+   "escala": "ue",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "El último año con dato de España",
+   "comprobada": "2026-12-23"
+  }
+ ]
+}

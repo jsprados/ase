@@ -1,0 +1,1023 @@
+{
+ "co-opting-ai": {
+  "lectura": "2026-12-23",
+  "vistos": [
+   "ai-at-the-table",
+   "predicted"
+  ],
+  "vols": [
+   {
+    "id": "predicted",
+    "t": "Predicted: How AI Is Restructuring Social Life",
+    "a": "Mona Sloane",
+    "f": "2026-05",
+    "u": "https://www.ucpress.edu/books/predicted/paper",
+    "isbn": "9780520416345",
+    "ia": true
+   }
+  ],
+  "espera": [
+   {
+    "id": "ai-at-the-table",
+    "t": "AI at the Table: What Automation Means for Our Food System",
+    "a": "Sarah-Louise Ruder y Kelly Bronson",
+    "f": "2027-02",
+    "u": "https://www.ucpress.edu/books/ai-at-the-table/paper",
+    "isbn": "9780520423480",
+    "ia": true
+   }
+  ]
+ },
+ "elements-ai-ethics-society": {
+  "lectura": "2026-12-23",
+  "vistos": [
+   "2BDDC44C4F0082E1B73C64582D565B80",
+   "582EA5CDF27A65824C2F578503D30127"
+  ],
+  "vols": [
+   {
+    "id": "2BDDC44C4F0082E1B73C64582D565B80",
+    "t": "Why AI Needs Critical Design",
+    "a": "Tomasz Hollanek",
+    "f": "2026-12-07",
+    "u": "https://doi.org/10.1017/9781009680981",
+    "isbn": "9781009680981",
+    "ia": true
+   },
+   {
+    "id": "582EA5CDF27A65824C2F578503D30127",
+    "t": "Responsible AI and Structural Justice",
+    "a": "Swati Srivastava",
+    "f": "2026-11-12",
+    "u": "https://doi.org/10.1017/9781009680882",
+    "isbn": "9781009680882",
+    "ia": true
+   }
+  ],
+  "espera": []
+ },
+ "data-science-machine-intelligence-law": {
+  "lectura": "2026-12-23",
+  "vistos": [
+   "10.1007/978-3-030-50559-2",
+   "10.1007/978-3-031-19667-6",
+   "10.1007/978-3-031-41992-8",
+   "10.1007/978-3-031-47946-5",
+   "10.1007/978-3-031-61999-1",
+   "10.1007/978-3-031-86813-9",
+   "10.1007/978-3-031-99709-9",
+   "10.1007/978-3-032-02762-7",
+   "10.1007/978-3-032-47421-6"
+  ],
+  "vols": [
+   {
+    "id": "10.1007/978-3-032-47421-6",
+    "t": "Maritime Autonomous Surface Ships and the Law of the Sea: Is the Legal Framework Fit for Purpose?",
+    "a": "Hamza Çorum",
+    "f": "2026-12-20",
+    "u": "https://doi.org/10.1007/978-3-032-47421-6",
+    "isbn": "9783032474209"
+   },
+   {
+    "id": "10.1007/978-3-031-99709-9",
+    "t": "Enabling and Safeguarding Personalized Medicine",
+    "a": "Federica Casarosa, Francesca Gennari y Arianna Rossi",
+    "f": "2025-08-28",
+    "u": "https://doi.org/10.1007/978-3-031-99709-9",
+    "isbn": "9783031997082"
+   },
+   {
+    "id": "10.1007/978-3-031-86813-9",
+    "t": "The Challenges of Artificial Intelligence for Law in Europe",
+    "a": "Marton Varju y Kitti Mezei",
+    "f": "2025-05-10",
+    "u": "https://doi.org/10.1007/978-3-031-86813-9",
+    "isbn": "9783031868122",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-3-032-02762-7",
+    "t": "The Quest for AI Sovereignty, Transparency and Accountability: Official Outcome of the UN IGF Data and Artificial Intelligence Governance Coalition",
+    "a": "Luca Belli y Walter B. Gaspar",
+    "f": "2025",
+    "u": "https://doi.org/10.1007/978-3-032-02762-7",
+    "isbn": "9783032027610",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-3-031-61999-1",
+    "t": "A Framework for AI-Made Mistakes in German and English Contract Law: A Legal, Psychological and Technical Inquiry",
+    "a": "Turkhan Ismayilzada",
+    "f": "2024-06-19",
+    "u": "https://doi.org/10.1007/978-3-031-61999-1",
+    "isbn": "9783031619984",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-3-031-41992-8",
+    "t": "Autonomous Vehicles and Civil Liability in a Global Perspective: Liability Law Study across the World in relation to SAE J3016 Standard for Driving Automation",
+    "a": "Hans Steege y 3 más",
+    "f": "2024-04-30",
+    "u": "https://doi.org/10.1007/978-3-031-41992-8",
+    "isbn": "9783031419911"
+   },
+   {
+    "id": "10.1007/978-3-031-47946-5",
+    "t": "Legal Aspects of Autonomous Systems: A Comparative Approach",
+    "a": "Dário Moura Vicente, Rui Soares Pereira y Ana Alves Leal",
+    "f": "2024-01-02",
+    "u": "https://doi.org/10.1007/978-3-031-47946-5",
+    "isbn": "9783031479458"
+   },
+   {
+    "id": "10.1007/978-3-031-19667-6",
+    "t": "Artificial Intelligence and Machine Learning Powered Public Service Delivery in Estonia: Opportunities and Legal Challenges",
+    "a": "Martin Ebers y Paloma Krõõt Tupay",
+    "f": "2023-01-13",
+    "u": "https://doi.org/10.1007/978-3-031-19667-6",
+    "isbn": "9783031196669",
+    "ia": true
+   }
+  ],
+  "espera": []
+ },
+ "ia-robots-bioderecho": {
+  "lectura": "2026-12-23",
+  "vistos": [
+   "aspectos-legales-de-la-inteligencia-artificial-9788411221092",
+   "bioderecho-y-retos-m-health-genetica-ia-robotica-y-criogenizacion-9788411223386",
+   "derecho-y-medicina-desafios-tecnologicos-y-cientificos-9788411702218",
+   "e-salud-autonomia-y-datos-clinicos-9788413778761",
+   "el-derecho-penal-robots-ia-y-cibercriminalidad-desafios-eticos-y-juridicos-9788413776811",
+   "etica-de-la-inteligencia-artificial-9791370471590",
+   "etica-y-derecho-en-la-inteligencia-artificial-y-en-la-edicion-del-genoma-humano-9788410703018",
+   "inteligencia-artificial-desafios-eticos-sociales-y-juridicos-9791370471781",
+   "inteligencia-artificial-los-derechos-humanos-en-el-centro-9788411707046",
+   "inteligencia-artificial-y-chatgpt-9791370066697",
+   "inteligencia-artificial-y-derechos-fundamentales-9788411700788",
+   "la-gobernanza-etica-de-la-inteligencia-artificial-en-las-organizaciones-9791370069049",
+   "la-privacidad-en-el-metaverso-la-inteligencia-artificial-y-el-big-data-9788411227667",
+   "la-proteccion-juridica-de-la-persona-en-el-ambito-de-la-biotecnologia-y-del-big-data-9788413779737",
+   "la-robotica-y-la-inteligencia-artificial-en-la-nueva-era-de-la-revolucion-industrial-4-0-9788413248028",
+   "la-union-europea-y-la-regulacion-de-los-mundos-virtuales-9788410701427",
+   "los-nuevos-esclavos-digitales-del-siglo-xxi-y-la-superacion-del-hombre-optimo-9788411222198",
+   "medicina-personalizada-genetica-y-criogenizacion-9791370065157",
+   "proteccion-de-datos-personales-redes-sociales-y-menores-de-edad-9788410709768",
+   "retos-inminentes-de-derecho-digital-9788410706422",
+   "salud-digital-aplicaciones-moviles-telemedicina-y-chatbots-9788410705449",
+   "tecnologia-robotica-y-sus-implicaciones-eticas-9788411703680",
+   "vehiculos-automatizados-y-seguro-obligatorio-de-automoviles-9788413775326",
+   "vigilancia-biometrica-masiva-inteligencia-artificial-y-derechos-fundamentales-9791370063900"
+  ],
+  "vols": [
+   {
+    "id": "etica-de-la-inteligencia-artificial-9791370471590",
+    "t": "Ética de la inteligencia artificial",
+    "a": "Rafael Amos Usanos, Sara Lumbreras Sancho y Íñigo Navarro Mendizábal",
+    "f": "2026-05-07",
+    "u": "https://doi.org/10.14679/4908",
+    "isbn": "9791370471590",
+    "ia": true
+   },
+   {
+    "id": "inteligencia-artificial-desafios-eticos-sociales-y-juridicos-9791370471781",
+    "t": "Inteligencia Artificial. Desafíos éticos, sociales y jurídicos",
+    "a": "Ana María Marcos del Cano",
+    "f": "2026-04-24",
+    "u": "https://doi.org/10.14679/4920",
+    "isbn": "9791370471781",
+    "ia": true
+   },
+   {
+    "id": "la-gobernanza-etica-de-la-inteligencia-artificial-en-las-organizaciones-9791370069049",
+    "t": "La gobernanza ética de la inteligencia artificial en las organizaciones",
+    "a": "Blanca Escribano Cañas",
+    "f": "2025-12-30",
+    "u": "https://doi.org/10.14679/4631",
+    "isbn": "9791370069049",
+    "ia": true
+   },
+   {
+    "id": "inteligencia-artificial-y-chatgpt-9791370066697",
+    "t": "Inteligencia artificial y chatgpt",
+    "a": "Daniel Fernández Bermejo y Javiermaría Ijalba Pérez",
+    "f": "2025-11-18",
+    "u": "https://doi.org/10.14679/4475",
+    "isbn": "9791370066697",
+    "ia": true
+   },
+   {
+    "id": "medicina-personalizada-genetica-y-criogenizacion-9791370065157",
+    "t": "Medicina personalizada genética y criogenización",
+    "a": "Javier Vidán Peña",
+    "f": "2025-10-27",
+    "u": "https://doi.org/10.14679/4309",
+    "isbn": "9791370065157",
+    "ia": false
+   },
+   {
+    "id": "vigilancia-biometrica-masiva-inteligencia-artificial-y-derechos-fundamentales-9791370063900",
+    "t": "Vigilancia biométrica masiva, inteligencia artificial y derechos fundamentales",
+    "a": "Francisco Balaguer Callejón y Leire Escajedo San-Epifanio",
+    "f": "2025-07-10",
+    "u": "https://doi.org/10.14679/4208",
+    "isbn": "9791370063900",
+    "ia": true
+   },
+   {
+    "id": "proteccion-de-datos-personales-redes-sociales-y-menores-de-edad-9788410709768",
+    "t": "Protección de datos personales, redes sociales y menores de edad",
+    "a": "Estela Brión Berdote",
+    "f": "2025",
+    "u": "https://doi.org/10.14679/3782",
+    "isbn": "9788410709768",
+    "ia": false
+   },
+   {
+    "id": "etica-y-derecho-en-la-inteligencia-artificial-y-en-la-edicion-del-genoma-humano-9788410703018",
+    "t": "Ética y derecho en la inteligencia artificial y en la edición del genoma humano",
+    "a": "Covadonga Torres Assiego",
+    "f": "2024-12-09",
+    "u": "https://doi.org/10.14679/3454",
+    "isbn": "9788410703018",
+    "ia": true
+   },
+   {
+    "id": "retos-inminentes-de-derecho-digital-9788410706422",
+    "t": "Retos inminentes de derecho digital",
+    "a": "Alberto Hidalgo Cerezo",
+    "f": "2024-12-09",
+    "u": "https://doi.org/10.14679/3465",
+    "isbn": "9788410706422",
+    "ia": false
+   },
+   {
+    "id": "salud-digital-aplicaciones-moviles-telemedicina-y-chatbots-9788410705449",
+    "t": "Salud Digital. Aplicaciones móviles, telemedicina y chatbots",
+    "a": "Cristina Gil Membrado y Raquel Luquin Bergareche",
+    "f": "2024-10-24",
+    "u": "https://doi.org/10.14679/3371",
+    "isbn": "9788410705449",
+    "ia": true
+   },
+   {
+    "id": "la-union-europea-y-la-regulacion-de-los-mundos-virtuales-9788410701427",
+    "t": "La Unión Europea y la regulación de los mundos virtuales",
+    "a": "Jonatán Cruz Ángeles",
+    "f": "2024-04-05",
+    "u": "https://doi.org/10.14679/3076",
+    "isbn": "9788410701427",
+    "ia": false
+   },
+   {
+    "id": "inteligencia-artificial-los-derechos-humanos-en-el-centro-9788411707046",
+    "t": "Inteligencia artificial: los derechos humanos en el centro",
+    "f": "2023",
+    "u": "https://www.dykinson.com/libros/inteligencia-artificial-los-derechos-humanos-en-el-centro-9788411707046/",
+    "isbn": "9788411707046",
+    "ia": true
+   },
+   {
+    "id": "tecnologia-robotica-y-sus-implicaciones-eticas-9788411703680",
+    "t": "Tecnología, robótica y sus implicaciones éticas",
+    "f": "2023",
+    "u": "https://www.dykinson.com/libros/tecnologia-robotica-y-sus-implicaciones-eticas-9788411703680/",
+    "isbn": "9788411703680",
+    "ia": true
+   },
+   {
+    "id": "derecho-y-medicina-desafios-tecnologicos-y-cientificos-9788411702218",
+    "t": "Derecho y medicina: desafíos tecnológicos y científicos",
+    "f": "2023",
+    "u": "https://www.dykinson.com/libros/derecho-y-medicina-desafios-tecnologicos-y-cientificos-9788411702218/",
+    "isbn": "9788411702218",
+    "ia": true
+   },
+   {
+    "id": "inteligencia-artificial-y-derechos-fundamentales-9788411700788",
+    "t": "Inteligencia artificial y Derechos fundamentales",
+    "f": "2023",
+    "u": "https://www.dykinson.com/libros/inteligencia-artificial-y-derechos-fundamentales-9788411700788/",
+    "isbn": "9788411700788",
+    "ia": true
+   },
+   {
+    "id": "la-privacidad-en-el-metaverso-la-inteligencia-artificial-y-el-big-data-9788411227667",
+    "t": "La privacidad en el metaverso, la inteligencia artificial y el big data",
+    "f": "2022",
+    "u": "https://www.dykinson.com/libros/la-privacidad-en-el-metaverso-la-inteligencia-artificial-y-el-big-data-9788411227667/",
+    "isbn": "9788411227667",
+    "ia": true
+   },
+   {
+    "id": "bioderecho-y-retos-m-health-genetica-ia-robotica-y-criogenizacion-9788411223386",
+    "t": "Bioderecho y retos. M-Health, genética, IA, robótica y criogenización",
+    "f": "2022",
+    "u": "https://www.dykinson.com/libros/bioderecho-y-retos-m-health-genetica-ia-robotica-y-criogenizacion-9788411223386/",
+    "isbn": "9788411223386",
+    "ia": true
+   },
+   {
+    "id": "los-nuevos-esclavos-digitales-del-siglo-xxi-y-la-superacion-del-hombre-optimo-9788411222198",
+    "t": "Los nuevos esclavos digitales del siglo XXI y la superación del hombre óptimo",
+    "f": "2022",
+    "u": "https://www.dykinson.com/libros/los-nuevos-esclavos-digitales-del-siglo-xxi-y-la-superacion-del-hombre-optimo-9788411222198/",
+    "isbn": "9788411222198",
+    "ia": true
+   },
+   {
+    "id": "aspectos-legales-de-la-inteligencia-artificial-9788411221092",
+    "t": "Aspectos legales de la inteligencia artificial",
+    "f": "2022",
+    "u": "https://www.dykinson.com/libros/aspectos-legales-de-la-inteligencia-artificial-9788411221092/",
+    "isbn": "9788411221092",
+    "ia": true
+   },
+   {
+    "id": "el-derecho-penal-robots-ia-y-cibercriminalidad-desafios-eticos-y-juridicos-9788413776811",
+    "t": "El derecho penal, robots, IA y cibercriminalidad: desafíos éticos y jurídicos",
+    "f": "2022",
+    "u": "https://www.dykinson.com/libros/el-derecho-penal-robots-ia-y-cibercriminalidad-desafios-eticos-y-juridicos-9788413776811/",
+    "isbn": "9788413776811",
+    "ia": true
+   }
+  ],
+  "espera": []
+ },
+ "ia-juridica": {
+  "lectura": "2026-12-23",
+  "vistos": [
+   "concepto-y-extension-de-la-inteligencia-artificial-juridica_168965",
+   "contextos-juridicos-de-la-inteligencia-artificial_184764",
+   "derecho-a-la-educacion-e-inteligencia-artificial_156018",
+   "digitalizacion-y-seguro_156642",
+   "impacto-de-la-revolucion-tecnologica-en-la-ciudadania_184767",
+   "inteligencia-artificial-robotizacion-y-sistema-tributario-interno_202616",
+   "la-regulacion-de-la-inteligencia-artificial-en-espana_166066"
+  ],
+  "vols": [
+   {
+    "id": "inteligencia-artificial-robotizacion-y-sistema-tributario-interno_202616",
+    "t": "Inteligencia artificial, robotización y sistema tributario interno",
+    "a": "Pedro Ángel Colao Marín",
+    "f": "2026-11-17",
+    "u": "https://www.comares.com/libro/inteligencia-artificial-robotizacion-y-sistema-tributario-interno_202616/",
+    "isbn": "9791370332099",
+    "ia": true
+   },
+   {
+    "id": "contextos-juridicos-de-la-inteligencia-artificial_184764",
+    "t": "Contextos jurídicos de la inteligencia artificial",
+    "a": "José Ignacio Solar Cayón y M.ª Olga Sánchez Martínez",
+    "f": "2026-04-27",
+    "u": "https://www.comares.com/libro/contextos-juridicos-de-la-inteligencia-artificial_184764/",
+    "isbn": "9791370331016",
+    "ia": true
+   },
+   {
+    "id": "impacto-de-la-revolucion-tecnologica-en-la-ciudadania_184767",
+    "t": "Impacto de la revolución tecnológica en la ciudadanía: Inteligencia artificial y decisiones judiciales",
+    "a": "Fernando Galindo Ayuda",
+    "f": "2026-04-21",
+    "u": "https://www.comares.com/libro/impacto-de-la-revolucion-tecnologica-en-la-ciudadania_184767/",
+    "isbn": "9791370331030",
+    "ia": true
+   },
+   {
+    "id": "concepto-y-extension-de-la-inteligencia-artificial-juridica_168965",
+    "t": "Concepto y extensión de la inteligencia artificial jurídica",
+    "a": "Miguel de Asis Pulido",
+    "f": "2025-12-04",
+    "u": "https://www.comares.com/libro/concepto-y-extension-de-la-inteligencia-artificial-juridica_168965/",
+    "isbn": "9791370330248",
+    "ia": true
+   },
+   {
+    "id": "la-regulacion-de-la-inteligencia-artificial-en-espana_166066",
+    "t": "La regulación de la inteligencia artificial en España: Una propuesta normativa para su uso en las administraciones públicas",
+    "a": "Agustí Cerrillo i Martínez y Clara I. Velasco Rico",
+    "f": "2025-10-01",
+    "u": "https://www.comares.com/libro/la-regulacion-de-la-inteligencia-artificial-en-espana_166066/",
+    "isbn": "9788413699752",
+    "ia": true
+   },
+   {
+    "id": "digitalizacion-y-seguro_156642",
+    "t": "Digitalización y seguro",
+    "a": "María Luisa Muñoz Paredes y Covadonga Díaz Llavona",
+    "f": "2024-06-20",
+    "u": "https://www.comares.com/libro/digitalizacion-y-seguro_156642/",
+    "isbn": "9788413698120",
+    "ia": true
+   },
+   {
+    "id": "derecho-a-la-educacion-e-inteligencia-artificial_156018",
+    "t": "Derecho a la educación e inteligencia artificial",
+    "a": "Leonor Moral Soriano",
+    "f": "2024-05-09",
+    "u": "https://www.comares.com/libro/derecho-a-la-educacion-e-inteligencia-artificial_156018/",
+    "isbn": "9788413697413",
+    "ia": true
+   }
+  ],
+  "espera": []
+ },
+ "tecnologie-emergenti-diritto": {
+  "lectura": "2026-12-23",
+  "vistos": [
+   "9788857586670",
+   "9788857590349",
+   "9791222304243",
+   "9791222306698",
+   "9791222333519",
+   "9791222336763"
+  ],
+  "vols": [
+   {
+    "id": "9791222336763",
+    "t": "L'era dei veicoli autonomi: Diritto, economia e società tra Unione europea, Cina, Giappone e Stati Uniti d'America",
+    "a": "Ugo Pagallo",
+    "f": "2026-10-23",
+    "u": "https://www.mimesisedizioni.it/libro/9791222336763",
+    "isbn": "9791222336763",
+    "ia": false
+   },
+   {
+    "id": "9791222333519",
+    "t": "Quando la macchina sbaglia: Capire e contrastare le discriminazioni algoritmiche",
+    "a": "Alfredo Di Giorgio",
+    "f": "2026-07-24",
+    "u": "https://www.mimesisedizioni.it/libro/9791222333519",
+    "isbn": "9791222333519",
+    "ia": true
+   },
+   {
+    "id": "9791222306698",
+    "t": "Ecodesign: Le sfide filosofico-giuridiche della progettazione sostenibile",
+    "a": "Jacopo Ciani Sciolla",
+    "f": "2025-04-04",
+    "u": "https://www.mimesisedizioni.it/libro/9791222306698",
+    "isbn": "9791222306698",
+    "ia": false
+   },
+   {
+    "id": "9791222304243",
+    "t": "Scienza aperta: Politiche europee per un nuovo paradigma della ricerca",
+    "a": "Ludovica Paseri",
+    "f": "2024-09-27",
+    "u": "https://www.mimesisedizioni.it/libro/9791222304243",
+    "isbn": "9791222304243",
+    "ia": false
+   },
+   {
+    "id": "9788857586670",
+    "t": "Il dovere alla salute: Sul rischio di sottoutilizzo dell’intelligenza artificiale in ambito sanitario",
+    "a": "Ugo Pagallo",
+    "f": "2022-03-10",
+    "u": "https://www.mimesisedizioni.it/libro/9788857586670",
+    "isbn": "9788857586670",
+    "ia": true
+   },
+   {
+    "id": "9788857590349",
+    "t": "La politica dei dati: Il governo delle nuove tecnologie tra diritto, economia e società",
+    "a": "Massimo Durante y Ugo Pagallo",
+    "f": "2022",
+    "u": "https://www.mimesisedizioni.it/libro/9788857590349",
+    "isbn": "9788857590349",
+    "ia": false
+   }
+  ],
+  "espera": []
+ },
+ "derecho-digital-propiedad-intelectual": {
+  "lectura": "2026-12-23",
+  "vistos": [
+   "digitalizacion-acceso-a-contenidos-y-propiedad-intelectual-9788411700795",
+   "el-necesario-reequilibrio-de-la-compensacion-equitativa-por-copia-privada-en-el-mercado-unico-digital-9788411224017",
+   "inteligencia-artificial-y-derecho-de-danos-cuestiones-actuales-9788410707085",
+   "la-secuela-en-el-marco-de-la-propiedad-intelectual-9788411223027",
+   "los-datos-como-contraprestacion-para-el-suministro-de-contenidos-digitales-9791370060749",
+   "los-retos-de-la-propiedad-intelectual-en-el-entorno-digital-9788411705684",
+   "prevencion-y-reparacion-de-danos-ocasionados-por-la-discriminacion-algoritmica-9791370063221",
+   "propiedad-intelectual-prensa-y-mercado-unico-digital-9791370065546",
+   "repercusiones-juridico-civiles-de-la-actividad-de-los-influencers-digitales-9788411706674",
+   "responsabilidad-civil-derivada-del-uso-de-sistemas-de-inteligencia-artificial-9791370477103",
+   "responsabilidad-por-los-danos-causados-por-productos-y-sistemas-de-inteligencia-artificial-9788411704373",
+   "uso-de-inteligencia-artificial-en-la-cirugia-4-0-y-salud-digital-incidencias-juridicas-9791370475482"
+  ],
+  "vols": [
+   {
+    "id": "responsabilidad-civil-derivada-del-uso-de-sistemas-de-inteligencia-artificial-9791370477103",
+    "t": "Responsabilidad civil derivada del uso de sistemas de inteligencia artificial",
+    "a": "Isabela Erika Ungureanu Orosz",
+    "f": "2026-12-21",
+    "u": "https://doi.org/10.14679/5336",
+    "isbn": "9791370477103",
+    "ia": true
+   },
+   {
+    "id": "uso-de-inteligencia-artificial-en-la-cirugia-4-0-y-salud-digital-incidencias-juridicas-9791370475482",
+    "t": "Uso de inteligencia artificial en la cirugía 4.0 y salud digital: incidencias jurídicas",
+    "a": "Juan Antonio Moreno Martínez",
+    "f": "2026-10-06",
+    "u": "https://doi.org/10.14679/5091",
+    "isbn": "9791370475482",
+    "ia": true
+   },
+   {
+    "id": "propiedad-intelectual-prensa-y-mercado-unico-digital-9791370065546",
+    "t": "Propiedad intelectual, prensa y mercado único digital",
+    "a": "Javier Fernández-Lasquetty Martín",
+    "f": "2025-09-23",
+    "u": "https://doi.org/10.14679/4318",
+    "isbn": "9791370065546",
+    "ia": true
+   },
+   {
+    "id": "prevencion-y-reparacion-de-danos-ocasionados-por-la-discriminacion-algoritmica-9791370063221",
+    "t": "Prevención y reparación de daños ocasionados por la discriminación algorítmica",
+    "a": "Mª Cristina Berenguer Albaladejo",
+    "f": "2025-06-19",
+    "u": "https://doi.org/10.14679/4148",
+    "isbn": "9791370063221",
+    "ia": true
+   },
+   {
+    "id": "los-datos-como-contraprestacion-para-el-suministro-de-contenidos-digitales-9791370060749",
+    "t": "Los datos como contraprestación para el suministro de contenidos digitales",
+    "a": "Beatriz Ana Serrano Sánchez",
+    "f": "2025-03-13",
+    "u": "https://doi.org/10.14679/3894",
+    "isbn": "9791370060749",
+    "ia": false
+   },
+   {
+    "id": "inteligencia-artificial-y-derecho-de-danos-cuestiones-actuales-9788410707085",
+    "t": "Inteligencia artificial y derecho de daños: cuestiones actuales",
+    "a": "Pedro J. Femenía López",
+    "f": "2024-11-29",
+    "u": "https://doi.org/10.14679/3532",
+    "isbn": "9788410707085",
+    "ia": true
+   },
+   {
+    "id": "repercusiones-juridico-civiles-de-la-actividad-de-los-influencers-digitales-9788411706674",
+    "t": "Repercusiones jurídico-civiles de la actividad de los ‘influencers’ digitales",
+    "f": "2023",
+    "u": "https://www.dykinson.com/libros/repercusiones-juridico-civiles-de-la-actividad-de-los-influencers-digitales-9788411706674/",
+    "isbn": "9788411706674",
+    "ia": false
+   },
+   {
+    "id": "los-retos-de-la-propiedad-intelectual-en-el-entorno-digital-9788411705684",
+    "t": "Los retos de la propiedad intelectual en el entorno digital",
+    "f": "2023",
+    "u": "https://www.dykinson.com/libros/los-retos-de-la-propiedad-intelectual-en-el-entorno-digital-9788411705684/",
+    "isbn": "9788411705684",
+    "ia": false
+   },
+   {
+    "id": "responsabilidad-por-los-danos-causados-por-productos-y-sistemas-de-inteligencia-artificial-9788411704373",
+    "t": "Responsabilidad por los daños causados por productos y sistemas de inteligencia artificial",
+    "f": "2023",
+    "u": "https://www.dykinson.com/libros/responsabilidad-por-los-danos-causados-por-productos-y-sistemas-de-inteligencia-artificial-9788411704373/",
+    "isbn": "9788411704373",
+    "ia": true
+   },
+   {
+    "id": "digitalizacion-acceso-a-contenidos-y-propiedad-intelectual-9788411700795",
+    "t": "Digitalización, acceso a contenidos y propiedad intelectual",
+    "f": "2023",
+    "u": "https://www.dykinson.com/libros/digitalizacion-acceso-a-contenidos-y-propiedad-intelectual-9788411700795/",
+    "isbn": "9788411700795",
+    "ia": false
+   },
+   {
+    "id": "la-secuela-en-el-marco-de-la-propiedad-intelectual-9788411223027",
+    "t": "La secuela en el marco de la propiedad intelectual",
+    "f": "2022",
+    "u": "https://www.dykinson.com/libros/la-secuela-en-el-marco-de-la-propiedad-intelectual-9788411223027/",
+    "isbn": "9788411223027",
+    "ia": false
+   },
+   {
+    "id": "el-necesario-reequilibrio-de-la-compensacion-equitativa-por-copia-privada-en-el-mercado-unico-digital-9788411224017",
+    "t": "El necesario reequilibrio de la compensación equitativa por copia privada en el mercado único digital",
+    "f": "2022",
+    "u": "https://www.dykinson.com/libros/el-necesario-reequilibrio-de-la-compensacion-equitativa-por-copia-privada-en-el-mercado-unico-digital-9788411224017/",
+    "isbn": "9788411224017",
+    "ia": false
+   }
+  ],
+  "espera": []
+ },
+ "information-technology-law": {
+  "lectura": "2026-12-23",
+  "vistos": [
+   "10.1007/978-90-6704-467-7",
+   "10.1007/978-90-6704-469-1",
+   "10.1007/978-90-6704-493-6",
+   "10.1007/978-90-6704-503-2",
+   "10.1007/978-90-6704-545-2",
+   "10.1007/978-90-6704-553-7",
+   "10.1007/978-90-6704-579-7",
+   "10.1007/978-90-6704-589-6",
+   "10.1007/978-90-6704-595-7",
+   "10.1007/978-90-6704-635-0",
+   "10.1007/978-90-6704-653-4",
+   "10.1007/978-90-6704-657-2",
+   "10.1007/978-90-6704-659-6",
+   "10.1007/978-90-6704-661-9",
+   "10.1007/978-90-6704-665-7",
+   "10.1007/978-90-6704-711-1",
+   "10.1007/978-90-6704-715-9",
+   "10.1007/978-90-6704-723-4",
+   "10.1007/978-90-6704-731-9",
+   "10.1007/978-90-6704-814-9",
+   "10.1007/978-90-6704-846-0",
+   "10.1007/978-90-6704-870-5",
+   "10.1007/978-94-6265-005-3",
+   "10.1007/978-94-6265-026-8",
+   "10.1007/978-94-6265-096-1",
+   "10.1007/978-94-6265-132-6",
+   "10.1007/978-94-6265-228-6",
+   "10.1007/978-94-6265-261-3",
+   "10.1007/978-94-6265-279-8",
+   "10.1007/978-94-6265-282-8",
+   "10.1007/978-94-6265-288-0",
+   "10.1007/978-94-6265-407-5",
+   "10.1007/978-94-6265-503-4",
+   "10.1007/978-94-6265-523-2",
+   "10.1007/978-94-6265-531-7",
+   "10.1007/978-94-6265-579-9",
+   "10.1007/978-94-6265-635-2",
+   "10.1007/978-94-6265-639-0",
+   "10.1007/978-94-6265-691-8",
+   "10.1007/978-94-6265-703-8",
+   "10.1007/978-94-6265-755-7"
+  ],
+  "vols": [
+   {
+    "id": "10.1007/978-94-6265-755-7",
+    "t": "The Algorithmic State of Mind: A Human Rights Frame for Governing News Recommendation",
+    "a": "Judith Vermeulen",
+    "f": "2026-06-09",
+    "u": "https://doi.org/10.1007/978-94-6265-755-7",
+    "isbn": "9789462657540",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-94-6265-703-8",
+    "t": "Protecting Artificial Intelligence-generated Works in Indonesia: Insights from the European Union Approach",
+    "a": "Laurensia Andrini",
+    "f": "2025-09-30",
+    "u": "https://doi.org/10.1007/978-94-6265-703-8",
+    "isbn": "9789462657021",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-94-6265-691-8",
+    "t": "Ready to Play? A Children’s Rights Analysis of Gambling-like Elements in Videogames",
+    "a": "Pieterjan Declerck",
+    "f": "2025-08-05",
+    "u": "https://doi.org/10.1007/978-94-6265-691-8",
+    "isbn": "9789462656901"
+   },
+   {
+    "id": "10.1007/978-94-6265-635-2",
+    "t": "From Encryption to Quantum Computing: The Governance of Information Security and Human Rights",
+    "a": "Ot van Daalen",
+    "f": "2025",
+    "u": "https://doi.org/10.1007/978-94-6265-635-2",
+    "isbn": "9789462656345"
+   },
+   {
+    "id": "10.1007/978-94-6265-639-0",
+    "t": "Digital Governance: Confronting the Challenges Posed by Artificial Intelligence",
+    "a": "Kostina Prifti y 4 más",
+    "f": "2024-12-17",
+    "u": "https://doi.org/10.1007/978-94-6265-639-0",
+    "isbn": "9789462656383",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-94-6265-579-9",
+    "t": "Blockchain and the Law: Dogmatics and Dynamics",
+    "a": "Francisco Pereira Coutinho, Martinho Lucas Pires y Bernardo Correia Barradas",
+    "f": "2024",
+    "u": "https://doi.org/10.1007/978-94-6265-579-9",
+    "isbn": "9789462655782"
+   },
+   {
+    "id": "10.1007/978-94-6265-523-2",
+    "t": "Law and Artificial Intelligence: Regulating AI and Applying AI in Legal Practice",
+    "a": "Bart Custers y Eduard Fosch-Villaronga",
+    "f": "2022-07-05",
+    "u": "https://doi.org/10.1007/978-94-6265-523-2",
+    "isbn": "9789462655225",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-94-6265-531-7",
+    "t": "Beyond Data: Human Rights, Ethical and Social Impact Assessment in AI",
+    "a": "Alessandro Mantelero",
+    "f": "2022-06-08",
+    "u": "https://doi.org/10.1007/978-94-6265-531-7",
+    "isbn": "9789462655300",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-94-6265-503-4",
+    "t": "The Right to Data Protection: Individual and Structural Dimensions of Data Protection in EU Law",
+    "a": "Felix Bieker",
+    "f": "2022-05-06",
+    "u": "https://doi.org/10.1007/978-94-6265-503-4",
+    "isbn": "9789462655027"
+   }
+  ],
+  "espera": []
+ },
+ "ethics-law-technology": {
+  "lectura": "2026-12-23",
+  "vistos": [
+   "10.1007/978-1-4020-6662-7",
+   "10.1007/978-1-4020-6817-1",
+   "10.1007/978-1-4020-8852-0",
+   "10.1007/978-3-030-11977-5",
+   "10.1007/978-3-030-13643-7",
+   "10.1007/978-3-030-29053-5",
+   "10.1007/978-3-030-56134-5",
+   "10.1007/978-3-030-86201-5",
+   "10.1007/978-3-031-34804-4",
+   "10.1007/978-3-031-48135-2",
+   "10.1007/978-3-031-51560-6",
+   "10.1007/978-3-031-55744-6",
+   "10.1007/978-3-031-72837-2",
+   "10.1007/978-3-032-22150-6",
+   "10.1007/978-3-319-23282-9",
+   "10.1007/978-3-319-32240-7",
+   "10.1007/978-3-319-32414-2",
+   "10.1007/978-90-481-2229-5",
+   "10.1007/978-90-481-3021-4",
+   "10.1007/978-90-481-8647-1",
+   "10.1007/978-90-481-9784-2",
+   "10.1007/978-94-007-1330-7",
+   "10.1007/978-94-007-1356-7",
+   "10.1007/978-94-007-1673-5",
+   "10.1007/978-94-007-3892-8",
+   "10.1007/978-94-017-8996-7",
+   "10.1007/978-94-017-9103-8",
+   "10.1007/978-94-017-9573-9",
+   "10.1007/978-94-024-1150-8"
+  ],
+  "vols": [
+   {
+    "id": "10.1007/978-3-032-22150-6",
+    "t": "Normative Ethics, Artificial Intelligence, and Value Alignment: From Normative Theory to Engineering Practices",
+    "a": "Nicholas Kluge Corrêa",
+    "f": "2026-05-19",
+    "u": "https://doi.org/10.1007/978-3-032-22150-6",
+    "isbn": "9783032221490",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-3-031-72837-2",
+    "t": "The Ethics of Artificial Intelligence in Healthcare: From Hands-on Practice to Policy-making",
+    "a": "Eike-Henner W. Kluge",
+    "f": "2024-09-28",
+    "u": "https://doi.org/10.1007/978-3-031-72837-2",
+    "isbn": "9783031728365",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-3-031-55744-6",
+    "t": "Ethics of Medical AI",
+    "a": "Giovanni Rubeis",
+    "f": "2024-03-20",
+    "u": "https://doi.org/10.1007/978-3-031-55744-6",
+    "isbn": "9783031557439",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-3-031-51560-6",
+    "t": "Building Inclusive Ethical Cultures in STEM",
+    "a": "Elisabeth Hildt y 3 más",
+    "f": "2024-02-22",
+    "u": "https://doi.org/10.1007/978-3-031-51560-6",
+    "isbn": "9783031515590"
+   },
+   {
+    "id": "10.1007/978-3-031-34804-4",
+    "t": "Recommender Systems: Legal and Ethical Issues",
+    "a": "Sergio Genovesi, Katharina Kaesling y Scott Robbins",
+    "f": "2023-08-03",
+    "u": "https://doi.org/10.1007/978-3-031-34804-4",
+    "isbn": "9783031348037",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-3-031-48135-2",
+    "t": "Ethics of Artificial Intelligence",
+    "a": "Francisco Lara y Jan Deckers",
+    "f": "2023",
+    "u": "https://doi.org/10.1007/978-3-031-48135-2",
+    "isbn": "9783031481345",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-3-030-86201-5",
+    "t": "Codes of Ethics and Ethical Guidelines: Emerging Technologies, Changing Fields",
+    "a": "Kelly Laas, Michael Davis y Elisabeth Hildt",
+    "f": "2022-01-03",
+    "u": "https://doi.org/10.1007/978-3-030-86201-5",
+    "isbn": "9783030862008"
+   }
+  ],
+  "espera": []
+ },
+ "philosophy-engineering-technology": {
+  "lectura": "2026-12-23",
+  "vistos": [
+   "10.1007/978-3-030-35967-6",
+   "10.1007/978-3-030-52313-8",
+   "10.1007/978-3-030-54522-2",
+   "10.1007/978-3-030-70099-7",
+   "10.1007/978-3-030-84570-4",
+   "10.1007/978-3-031-07877-4",
+   "10.1007/978-3-031-08424-9",
+   "10.1007/978-3-031-11601-8",
+   "10.1007/978-3-031-14630-5",
+   "10.1007/978-3-031-25233-4",
+   "10.1007/978-3-031-50085-5",
+   "10.1007/978-3-031-77857-5",
+   "10.1007/978-3-031-83549-0",
+   "10.1007/978-3-031-86581-7",
+   "10.1007/978-3-031-87974-6",
+   "10.1007/978-3-032-17371-3",
+   "10.1007/978-3-032-22214-5",
+   "10.1007/978-3-032-22672-3",
+   "10.1007/978-3-319-16169-3",
+   "10.1007/978-3-319-16172-3",
+   "10.1007/978-3-319-18260-5",
+   "10.1007/978-3-319-33717-3",
+   "10.1007/978-3-319-39075-8",
+   "10.1007/978-3-319-45193-0",
+   "10.1007/978-3-319-45538-9",
+   "10.1007/978-3-319-56466-1",
+   "10.1007/978-3-319-71958-0",
+   "10.1007/978-3-319-89518-5",
+   "10.1007/978-3-319-91029-1",
+   "10.1007/978-3-319-93779-3",
+   "10.1007/978-3-319-99636-3",
+   "10.1007/978-3-662-64088-3",
+   "10.1007/978-90-481-2804-4",
+   "10.1007/978-90-481-3900-2",
+   "10.1007/978-94-007-0820-4",
+   "10.1007/978-94-007-1640-7",
+   "10.1007/978-94-007-3879-9",
+   "10.1007/978-94-007-3940-6",
+   "10.1007/978-94-007-4249-9",
+   "10.1007/978-94-007-4292-5",
+   "10.1007/978-94-007-5243-6",
+   "10.1007/978-94-007-5282-5",
+   "10.1007/978-94-007-6025-7",
+   "10.1007/978-94-007-6350-0",
+   "10.1007/978-94-007-6658-7",
+   "10.1007/978-94-007-7554-1",
+   "10.1007/978-94-007-7762-0",
+   "10.1007/978-94-007-7844-3",
+   "10.1007/978-94-007-7914-3",
+   "10.1007/978-94-017-9762-7",
+   "10.1007/978-94-017-9831-0",
+   "10.1007/978-981-15-1952-9",
+   "10.1007/978-981-95-8023-1"
+  ],
+  "vols": [
+   {
+    "id": "10.1007/978-3-032-22672-3",
+    "t": "Transhumanism in Africa: The Prospects of Moral Enhancement and Its Challenges",
+    "a": "Amara Esther Chimakonam",
+    "f": "2026-10-19",
+    "u": "https://doi.org/10.1007/978-3-032-22672-3",
+    "isbn": "9783032226716"
+   },
+   {
+    "id": "10.1007/978-3-032-22214-5",
+    "t": "What Went Wrong with the West: Carl Mitcham’s Critique of Western Philosophy of Technology",
+    "a": "Levi Checketts",
+    "f": "2026-07-04",
+    "u": "https://doi.org/10.1007/978-3-032-22214-5",
+    "isbn": "9783032222138"
+   },
+   {
+    "id": "10.1007/978-981-95-8023-1",
+    "t": "AI Ethics: A Cross-Cultural Dialogue",
+    "a": "Guoyu Wang, Carl Mitcham y Alfred Nordmann",
+    "f": "2026-06-30",
+    "u": "https://doi.org/10.1007/978-981-95-8023-1",
+    "isbn": "9789819580224",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-3-032-17371-3",
+    "t": "Arrangements of Power: Tracing Langdon Winner’s Legacy Within and Beyond the Philosophy of Technology",
+    "a": "Alice Fox y Darryl Cressman",
+    "f": "2026-04-30",
+    "u": "https://doi.org/10.1007/978-3-032-17371-3",
+    "isbn": "9783032173706"
+   },
+   {
+    "id": "10.1007/978-3-031-83549-0",
+    "t": "Engineering and Value Change",
+    "a": "Christelle Didier y 4 más",
+    "f": "2025-05-26",
+    "u": "https://doi.org/10.1007/978-3-031-83549-0",
+    "isbn": "9783031835483"
+   },
+   {
+    "id": "10.1007/978-3-031-86581-7",
+    "t": "Bildung for Engineering Education and Practice: A New Agenda",
+    "a": "Anders Buch y Steen Hyldgaard Christensen",
+    "f": "2025-05-20",
+    "u": "https://doi.org/10.1007/978-3-031-86581-7",
+    "isbn": "9783031865800"
+   },
+   {
+    "id": "10.1007/978-3-031-87974-6",
+    "t": "Computer Ethics Across Disciplines: Deborah G. Johnson and Algorithmic Accountability",
+    "a": "Merel Noorman y Mario Verdicchio",
+    "f": "2025-04-29",
+    "u": "https://doi.org/10.1007/978-3-031-87974-6",
+    "isbn": "9783031879739",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-3-031-50085-5",
+    "t": "Diachronic Perspectives on Embodiment and Technology: Gestures and Artefacts",
+    "a": "Thiemo Breyer y 3 más",
+    "f": "2024-03-12",
+    "u": "https://doi.org/10.1007/978-3-031-50085-5",
+    "isbn": "9783031500848"
+   },
+   {
+    "id": "10.1007/978-3-031-77857-5",
+    "t": "Social and Ethical Considerations of AI in East Asia and Beyond",
+    "a": "Levi Checketts y Benedict S. B. Chan",
+    "f": "2024",
+    "u": "https://doi.org/10.1007/978-3-031-77857-5",
+    "isbn": "9783031778568",
+    "ia": true
+   },
+   {
+    "id": "10.1007/978-3-031-25233-4",
+    "t": "Rethinking Technology and Engineering: Dialogues Across Disciplines and Geographies",
+    "a": "Albrecht Fritzsche y Andrés Santa-María",
+    "f": "2023-04-28",
+    "u": "https://doi.org/10.1007/978-3-031-25233-4",
+    "isbn": "9783031252327"
+   },
+   {
+    "id": "10.1007/978-3-031-14630-5",
+    "t": "Portuguese Philosophy of Technology: Legacies and contemporary work from the Portuguese-Speaking Community",
+    "a": "Helena Mateus Jerónimo",
+    "f": "2023",
+    "u": "https://doi.org/10.1007/978-3-031-14630-5",
+    "isbn": "9783031146299"
+   },
+   {
+    "id": "10.1007/978-3-031-07877-4",
+    "t": "The Necessity of Critique: Andrew Feenberg and the Philosophy of Technology",
+    "a": "Darryl Cressman",
+    "f": "2022-09-27",
+    "u": "https://doi.org/10.1007/978-3-031-07877-4",
+    "isbn": "9783031078767"
+   },
+   {
+    "id": "10.1007/978-3-031-08424-9",
+    "t": "Values for a Post-Pandemic Future",
+    "a": "Matthew J. Dennis y 3 más",
+    "f": "2022-09-13",
+    "u": "https://doi.org/10.1007/978-3-031-08424-9",
+    "isbn": "9783031084232"
+   },
+   {
+    "id": "10.1007/978-3-031-11601-8",
+    "t": "Engineering, Social Sciences, and the Humanities: Have Their Conversations Come of Age?",
+    "a": "Steen Hyldgaard Christensen y 5 más",
+    "f": "2022",
+    "u": "https://doi.org/10.1007/978-3-031-11601-8",
+    "isbn": "9783031116001"
+   },
+   {
+    "id": "10.1007/978-3-030-84570-4",
+    "t": "Continental Philosophy of Technoscience",
+    "a": "Hub Zwart",
+    "f": "2022",
+    "u": "https://doi.org/10.1007/978-3-030-84570-4",
+    "isbn": "9783030845698"
+   }
+  ],
+  "espera": []
+ }
+}

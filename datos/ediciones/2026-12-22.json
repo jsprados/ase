@@ -1,0 +1,194 @@
+{
+ "dia": "2026-12-22",
+ "hecha": "2026-12-22T06:08:31+01:00",
+ "piezas": [
+  {
+   "id": "e4c52d1a71",
+   "lugar": "apertura",
+   "base": "pagina",
+   "ambitos": [
+    12,
+    2,
+    1
+   ],
+   "escala": "mundial",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "titular": "Más de la mitad de las empresas de robots humanoides están en China y solo el 8% en la UE",
+   "resena": "El Centro Común de Investigación de la Comisión Europea ha contado qué empresas llevan la IA a robots y máquinas que actúan en el mundo físico. Localiza más de 36.000 en la industria avanzada. China, Estados Unidos y la UE reúnen el 73% de las que trabajan en ese cruce. En un recuento más concreto, identifica 207 que hacen robots humanoides: el 56% está en China, el 13% en Estados Unidos y el 8% en la UE. Según el centro, las firmas europeas tienen buena tecnología, pero las estadounidenses gastan más y las chinas son más numerosas. El recuento mide empresas, no ventas, empleo ni calidad. Quien lo publica es un servicio de la propia Comisión, que enlaza el diagnóstico con sus planes industriales. Hemos leído la presentación oficial, no el documento completo.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "%",
+    "titulo": "Por cada empresa de robots humanoides en la UE hay siete en China",
+    "sub": "Reparto de las 207 empresas de robots humanoides localizadas en el mundo. JRC, diciembre de 2026",
+    "datos": [
+     {
+      "n": "China",
+      "v": 56
+     },
+     {
+      "n": "Estados Unidos",
+      "v": 13
+     },
+     {
+      "n": "Unión Europea",
+      "v": 8,
+      "d": 1
+     }
+    ],
+    "leer": "El total son 207 empresas identificadas por el JRC. El resto, hasta cien, está en otros países. Una empresa pequeña cuenta igual que una grande. No dice cuántos robots se fabrican ni se debe leer como cuota de mercado.",
+    "fuente": "Comisión Europea, JRC",
+    "url": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/physical-ai-manufacturing-eu-has-world-class-know-how-risks-falling-behind-2026-12-21_en",
+    "donde": "presentación oficial del 21 de diciembre de 2026"
+   }
+  },
+  {
+   "id": "78cf9cc81f",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    2,
+    11
+   ],
+   "escala": "ue",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Entre los europeos que no usan IA, no saber manejarla es más común con menos estudios",
+   "resena": "Cuatro investigadores analizan la encuesta de Eurostat de 2025 en 36 países, seis de ellos de los Balcanes Occidentales. Miran solo a quienes no usan IA generativa y el motivo que dan. Entre las personas con estudios altos, el 10,4% dice que no sabe usarla. Con estudios bajos, la cifra sube 6,8 puntos. También es más frecuente no saber que estas herramientas existen y menos frecuente decir que no hacen falta. La comparación se hace dentro del mismo país y tramo de edad. Es una asociación con lo que la gente declara, y no prueba que un curso cambiaría el uso.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "puntos",
+    "dec": 1,
+    "titulo": "Con menos estudios, es más común no conocer la IA o no saber usarla",
+    "sub": "Puntos de diferencia entre estudios bajos y altos, entre quienes no usan IA generativa. 36 países europeos, 2025",
+    "datos": [
+     {
+      "n": "No sabía que existían estas herramientas",
+      "v": 10.9,
+      "d": 1
+     },
+     {
+      "n": "No sabía cómo usarlas",
+      "v": 6.8
+     }
+    ],
+    "leer": "Son puntos porcentuales de diferencia, no porcentajes de personas. El total son quienes no usan IA generativa. Otro motivo va al revés: decir que no hace falta es 15,6 puntos menos frecuente con estudios bajos.",
+    "fuente": "Zhang y otros, Business & IT, 2026, con datos de Eurostat",
+    "url": "https://doi.org/10.14311/bit.2026.02.13"
+   }
+  },
+  {
+   "id": "e06af1b36b",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    10,
+    12,
+    4
+   ],
+   "escala": "ue",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "La primacía de la ley juega en contra de que una IA dicte sola actos administrativos, según una jurista",
+   "resena": "Claudia Wutscher estudia qué exige a la Administración estar sujeta a la ley cuando usa IA generativa. Repasa el derecho de la Unión Europea y las constituciones de Alemania y Austria. Su tesis es que estos sistemas, por su forma de funcionar, no aplican normas. De ahí deduce que la primacía de la ley, común a los tres ordenamientos, juega en contra de automatizar por completo una resolución. Pide además leyes lo bastante precisas para que el margen de decisión no pase a la máquina. Es un argumento jurídico, no un estudio de casos reales. Está en alemán."
+  },
+  {
+   "id": "3a25ed66d0",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    5,
+    4
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Los detectores de IA fallan y la sospecha puede marcar al alumnado, según una revisión",
+   "resena": "El artículo reúne 24 estudios empíricos publicados entre 2023 y 2025 sobre la detección de IA en la enseñanza. Encuentra cuatro pautas: los detectores yerran y su error depende del contexto; verse detectado o acusado puede ir unido a respuestas psicológicas y cambios de conducta; no hay acuerdo sobre qué uso es legítimo; y el poder del centro condiciona la posibilidad de defenderse de una acusación. El autor lo interpreta como un estigma y propone pasar de la detección a la declaración del uso. Esa lectura es suya, y se apoya en pruebas que él mismo describe como dispersas."
+  },
+  {
+   "id": "5be7c823fc",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    12,
+    6,
+    11
+   ],
+   "escala": "noterritorial",
+   "estatuto": [
+    "e"
+   ],
+   "titular": "Una IA de compañía que se adelanta a los deseos puede dañar aunque funcione bien, plantea un ensayo",
+   "resena": "Seiichi Igaya cree que satisfacer un deseo antes de que se exprese debilita la capacidad de formarlo. Propone tratarlo como un asunto de salud pública, no como un fallo del producto. Es una tesis filosófica, sin datos propios."
+  },
+  {
+   "id": "eecc17fef6",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    9
+   ],
+   "escala": "noterritorial",
+   "estatuto": [
+    "e"
+   ],
+   "titular": "Con IA, cada diseño mejora pero el conjunto se parece más, según una revisión de 72 trabajos",
+   "resena": "La publica la revista Arte, Individuo y Sociedad. Separa lo medido de lo que solo se supone y avisa de que los resultados se contradicen. También señala que sentirse explorador no equivale a ser original."
+  },
+  {
+   "id": "b9514403fe",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    4,
+    2,
+    7
+   ],
+   "escala": "eeuu",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "En EE. UU., filtrar inquilinos con algoritmos puede chocar con los derechos por discapacidad",
+   "resena": "Un preprint repasa leyes y sentencias federales sobre vivienda. Sostiene que los plazos rígidos y los informes opacos pueden acabar negando adaptaciones obligatorias. Pide evaluar cada caso. No mide cuántas personas pierden su casa y falta la revisión por pares."
+  },
+  {
+   "id": "155e4e653c",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    12,
+    9
+   ],
+   "escala": "mundial",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Qué país juzga el uso de obras para entrenar IA: un jurista defiende la regla del territorio",
+   "resena": "Alexander Peukert examina cuatro vías para actuar contra entrenamientos hechos en otro país. Solo ve base suficiente en una, la que parte de la norma europea de IA. Es un preprint, sin revisión por pares."
+  },
+  {
+   "id": "84d5a2f656",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    5
+   ],
+   "escala": "eeuu",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Los pilotos de IA en escuelas de Texas dan resultados desiguales",
+   "resena": "Digital Promise resume lo que contaron los propios distritos en el curso 2025-26 sobre lectura, escritura y matemáticas. Midió mejor quien partía de un problema concreto. La entidad acompañó los pilotos junto a la fundación que los respaldaba, así que no es una evaluación independiente."
+  }
+ ]
+}

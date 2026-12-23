@@ -1,0 +1,410 @@
+{
+ "dia": "2026-12-17",
+ "hecha": "2026-12-22T02:43:20+01:00",
+ "piezas": [
+  {
+   "id": "26bfdcaf67",
+   "lugar": "apertura",
+   "base": "datos",
+   "ambitos": [
+    11,
+    2,
+    7
+   ],
+   "escala": "ue",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "titular": "Casi la mitad de los europeos usa ya IA generativa, y en España más de la mitad",
+   "resena": "Eurostat ha publicado los datos de 2026. En la UE-27, el 47,9% de las personas de 16 a 74 años había usado IA generativa en los tres meses anteriores a la encuesta; un año antes era el 32,7%. En España pasa del 37,9% al 54,8%. La edad abre la mayor distancia: en la Unión la usa el 75,3% de quienes tienen de 16 a 24 años y el 14,9% de quienes tienen de 65 a 74. Los estudios también cuentan, con un 66,4% en el nivel superior y un 32,0% en el más bajo. El uso privado (41,0%) casi dobla al laboral (22,6%). El dato no dice con qué frecuencia se usa.",
+   "cifra": {
+    "forma": "pares",
+    "titulo": "La edad marca la distancia: usa IA generativa el 75% de quienes tienen 16 a 24 años y el 6% de quienes tienen 75 a 89 años",
+    "sub": "UE-27. Personas que usaron IA generativa en los tres meses anteriores",
+    "series": [
+     "2025",
+     "2026"
+    ],
+    "datos": [
+     {
+      "n": "16 a 24 años",
+      "a": 63.81,
+      "b": 75.25
+     },
+     {
+      "n": "25 a 34 años",
+      "a": 50.65,
+      "b": 68.21
+     },
+     {
+      "n": "35 a 44 años",
+      "a": 38.96,
+      "b": 58.1
+     },
+     {
+      "n": "45 a 54 años",
+      "a": 28.35,
+      "b": 47.22
+     },
+     {
+      "n": "55 a 64 años",
+      "a": 16.49,
+      "b": 30.76
+     },
+     {
+      "n": "65 a 74 años",
+      "a": 6.5,
+      "b": 14.86
+     },
+     {
+      "n": "75 a 89 años",
+      "a": 2.44,
+      "b": 5.75
+     }
+    ],
+    "leer": "Cuenta a las personas de 16 a 74 años, salvo que se indique otra edad, que dicen haber usado herramientas de IA generativa en los tres meses anteriores a la encuesta. No mide cuánto ni para qué la usan. No se puede comparar con encuestas que preguntan por «alguna vez».",
+    "unidad": "%",
+    "fuente": "Eurostat, tabla isoc_ai_iaiu",
+    "url": "https://ec.europa.eu/eurostat/databrowser/product/view/isoc_ai_iaiu",
+    "donde": "actualizada el 17 de diciembre de 2026"
+   },
+   "cifras": [
+    {
+     "forma": "barras",
+     "unidad": "%",
+     "dec": 1,
+     "titulo": "España está por encima de la media europea; Italia, muy por debajo",
+     "sub": "Personas de 16 a 74 años que usaron IA generativa en los tres meses anteriores. 2026",
+     "datos": [
+      {
+       "n": "Noruega",
+       "v": 71.03
+      },
+      {
+       "n": "Dinamarca",
+       "v": 67.67
+      },
+      {
+       "n": "España",
+       "v": 54.76,
+       "d": 1
+      },
+      {
+       "n": "Francia",
+       "v": 54.58
+      },
+      {
+       "n": "Portugal",
+       "v": 54.37
+      },
+      {
+       "n": "UE-27",
+       "v": 47.85
+      },
+      {
+       "n": "Alemania",
+       "v": 41.87
+      },
+      {
+       "n": "Italia",
+       "v": 31.19
+      }
+     ],
+     "leer": "Compara el mismo indicador en ocho territorios de la tabla, que incluye países de fuera de la Unión, como Noruega. Cuenta a quienes la usaron al menos una vez en tres meses, no con qué frecuencia. Diferencias de pocas décimas no son relevantes.",
+     "fuente": "Eurostat, tabla isoc_ai_iaiu",
+     "url": "https://ec.europa.eu/eurostat/databrowser/product/view/isoc_ai_iaiu",
+     "donde": "actualizada el 17 de diciembre de 2026"
+    },
+    {
+     "forma": "pares",
+     "titulo": "La edad marca la distancia: usa IA generativa el 83% de quienes tienen 16 a 24 años y el 6% de quienes tienen 75 a 89 años",
+     "sub": "España. Personas que usaron IA generativa en los tres meses anteriores",
+     "series": [
+      "2025",
+      "2026"
+     ],
+     "datos": [
+      {
+       "n": "16 a 24 años",
+       "a": 75.56,
+       "b": 83.27
+      },
+      {
+       "n": "25 a 34 años",
+       "a": 57.47,
+       "b": 76.34
+      },
+      {
+       "n": "35 a 44 años",
+       "a": 43.7,
+       "b": 64.61
+      },
+      {
+       "n": "45 a 54 años",
+       "a": 32.71,
+       "b": 53.86
+      },
+      {
+       "n": "55 a 64 años",
+       "a": 19.3,
+       "b": 36.01
+      },
+      {
+       "n": "65 a 74 años",
+       "a": 7.34,
+       "b": 19.48
+      },
+      {
+       "n": "75 a 89 años",
+       "a": 2.47,
+       "b": 6.3
+      }
+     ],
+     "leer": "Cuenta a las personas de 16 a 74 años, salvo que se indique otra edad, que dicen haber usado herramientas de IA generativa en los tres meses anteriores a la encuesta. No mide cuánto ni para qué la usan. No se puede comparar con encuestas que preguntan por «alguna vez».",
+     "unidad": "%",
+     "fuente": "Eurostat, tabla isoc_ai_iaiu",
+     "url": "https://ec.europa.eu/eurostat/databrowser/product/view/isoc_ai_iaiu",
+     "donde": "actualizada el 17 de diciembre de 2026"
+    },
+    {
+     "forma": "pares",
+     "titulo": "Con estudios altos usa IA generativa el 66%; con estudios bajos, el 32%",
+     "sub": "UE-27. Personas que usaron IA generativa en los tres meses anteriores",
+     "series": [
+      "2025",
+      "2026"
+     ],
+     "datos": [
+      {
+       "n": "Estudios bajos",
+       "a": 22.27,
+       "b": 32.0
+      },
+      {
+       "n": "Estudios medios",
+       "a": 25.71,
+       "b": 41.8
+      },
+      {
+       "n": "Estudios altos",
+       "a": 48.98,
+       "b": 66.38
+      }
+     ],
+     "leer": "Cuenta a las personas de 16 a 74 años, salvo que se indique otra edad, que dicen haber usado herramientas de IA generativa en los tres meses anteriores a la encuesta. No mide cuánto ni para qué la usan. No se puede comparar con encuestas que preguntan por «alguna vez».",
+     "unidad": "%",
+     "fuente": "Eurostat, tabla isoc_ai_iaiu",
+     "url": "https://ec.europa.eu/eurostat/databrowser/product/view/isoc_ai_iaiu",
+     "donde": "actualizada el 17 de diciembre de 2026"
+    }
+   ]
+  },
+  {
+   "id": "f211fdbc6b",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    4,
+    10
+   ],
+   "escala": "eeuu",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "a"
+   ],
+   "titular": "Una de cada cincuenta sentencias federales de EE. UU. llevaría texto escrito con IA",
+   "resena": "El estudio busca rastros de IA en las resoluciones de 2026 disponibles en CourtListener. Los encuentra en todos los niveles menos en el Tribunal Supremo. En las sentencias señaladas, el texto asistido va del 10% al 99%, y un tercio de los fragmentos aplica la ley a los hechos del caso. Todo depende de un detector, que puede equivocarse, y por eso hay que mirar los márgenes. Detectar IA en el texto no significa que decidiera ella. Es un preprint.",
+   "cifra": {
+    "forma": "rango",
+    "unidad": "%",
+    "dec": 2,
+    "titulo": "Los supremos de los estados, donde más se detecta",
+    "sub": "Sentencias de 2026 con texto asistido por IA en Estados Unidos, estimación y margen",
+    "datos": [
+     {
+      "n": "Supremos de los estados",
+      "v": 3.22,
+      "lo": 2.02,
+      "hi": 4.43,
+      "d": 1
+     },
+     {
+      "n": "Distrito federal",
+      "v": 2.02,
+      "lo": 0.93,
+      "hi": 3.1
+     },
+     {
+      "n": "Apelación federal",
+      "v": 1.95,
+      "lo": 0.89,
+      "hi": 3.02
+     },
+     {
+      "n": "Apelación de los estados",
+      "v": 1.22,
+      "lo": 0.41,
+      "hi": 2.03
+     }
+    ],
+    "leer": "El punto es la estimación y la barra, el margen con un 95% de confianza. Cuenta sentencias de 2026 publicadas en CourtListener en las que un detector halla texto asistido por IA. Los márgenes se solapan, así que las diferencias entre tribunales no son seguras.",
+    "fuente": "Liu, Liao y Saebo, SSRN, 2026",
+    "url": "https://doi.org/10.2139/ssrn.7837679"
+   }
+  },
+  {
+   "id": "86eb129bb3",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    8,
+    11
+   ],
+   "escala": "eeuu",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Centros de datos sí, pero no al lado de casa: el apoyo cae cuando se acercan",
+   "resena": "Encuesta a 1.012 personas adultas de Estados Unidos sobre centros de datos y pequeños reactores nucleares. Los dos gustan bastante más como idea para el país que a menos de cinco millas de casa, unos ocho kilómetros. La opinión sobre la IA pesa mucho en el apoyo nacional a los centros de datos. Cerca de casa manda otra cosa: los riesgos que cada cual percibe. Es un preprint, y el resumen no dice cómo se eligió la muestra.",
+   "cifra": {
+    "forma": "pares",
+    "unidad": "",
+    "dec": 1,
+    "titulo": "La opinión sobre la IA pesa en los centros de datos; la confianza, en los reactores",
+    "sub": "Puntos de variación del apoyo nacional que explica cada factor. EE. UU., 1.012 personas",
+    "series": [
+     "Centros de datos",
+     "Reactores pequeños"
+    ],
+    "datos": [
+     {
+      "n": "Uso y opinión de la IA",
+      "a": 30.2,
+      "b": 5.8
+     },
+     {
+      "n": "Confianza en las instituciones",
+      "a": 10.7,
+      "b": 24.0
+     }
+    ],
+    "leer": "Cada punto es un porcentaje de la variación entre personas que se explica al añadir ese grupo de preguntas al modelo. No es el porcentaje de gente a favor. Se refiere al apoyo a escala nacional, no al apoyo cerca de casa.",
+    "fuente": "Kuular, Luther y Dutta, SSRN, 2026",
+    "url": "https://doi.org/10.2139/ssrn.7795960"
+   }
+  },
+  {
+   "id": "8df46a1fad",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    7,
+    6,
+    4
+   ],
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Las empresas de IA para residencias pintan a los mayores como incapaces de decidir",
+   "resena": "El estudio analiza las webs de 19 empresas que venden IA para cuidados de larga duración y 18 entrevistas con desarrolladores, personal y defensores de residentes. Se repiten dos imágenes: plantillas desbordadas, que justificarían vigilar, y personas mayores torpes con la tecnología y demasiado frágiles para elegir. Parte del personal duda de ese relato. El artículo lo llama edadismo y advierte de que perjudica los derechos de quienes reciben los cuidados. Es un trabajo cualitativo, con pocos casos."
+  },
+  {
+   "id": "cdf8474344",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    11,
+    2,
+    4
+   ],
+   "escala": "otro",
+   "detalle": "China",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "«Hacerse el pobre»: así plantan cara los usuarios chinos a los precios algorítmicos",
+   "resena": "En la red social Weibo, muchas personas denuncian que las aplicaciones cobran más a quien creen que puede pagar. También comparten trucos para parecer peores clientes y lograr precios bajos. El artículo analiza esos mensajes. En ellos el algoritmo aparece como explotador, pero también como una máquina a la que se puede engañar. La gente se fía más de sus estrategias que de la ley, aunque ya hay normas. El trabajo recoge lo que se cuenta en la red, no comprueba si los precios cambian de verdad."
+  },
+  {
+   "id": "601a7eb006",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    5,
+    7
+   ],
+   "escala": "espana",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Cuarenta mayores prueban la IA creativa en un aula universitaria española",
+   "resena": "Valoran la rapidez y la ayuda entre compañeros. Les cuesta lograr la imagen que tenían en la cabeza y dudan de la fiabilidad y de la privacidad. Es un estudio exploratorio de un solo grupo."
+  },
+  {
+   "id": "e492b30011",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    1
+   ],
+   "escala": "ue",
+   "detalle": "Austria",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Austria abre los datos de una encuesta sobre IA generativa a 1.016 empresas",
+   "resena": "Se recogieron en diciembre de 2025 e incluyen pequeñas y medianas empresas. El fichero está anonimizado y se puede volver a analizar. La ficha no da resultados ni explica el muestreo."
+  },
+  {
+   "id": "aa0b5bea41",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    3,
+    2,
+    12
+   ],
+   "escala": "mundial",
+   "estatuto": [
+    "e"
+   ],
+   "titular": "El peligro no es que la IA tome el poder, sino quien la use para tomarlo, escribe Philip Torr",
+   "resena": "Ensayo publicado por la Royal Society. Teme empresas que financien partidos con lo ganado en IA y una vigilancia sin contrapesos, y pide capacidad pública propia. Es una opinión, no un estudio."
+  },
+  {
+   "id": "7ec5c03851",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    2,
+    1
+   ],
+   "escala": "noterritorial",
+   "estatuto": [
+    "c"
+   ],
+   "titular": "Facilitar la IA a candidatos con menos recursos puede no reducir la desigualdad",
+   "resena": "Modelo matemático de procesos de selección. Si todo el mundo presenta mejores textos, esos textos dejan de servir como señal y la criba se endurece. Es teoría, sin datos de empresas reales."
+  },
+  {
+   "id": "01f512cec4",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    1,
+    7
+   ],
+   "escala": "noterritorial",
+   "estatuto": [
+    "e"
+   ],
+   "titular": "Cuidados invisibles y jefes algorítmicos: una lectura feminista de la IA en la empresa",
+   "resena": "Artículo teórico. Señala el trabajo feminizado que no se ve, el mando reforzado por los algoritmos y las emociones convertidas en mercancía. Propone reconocer, redistribuir, representar y asumir responsabilidades."
+  }
+ ]
+}
