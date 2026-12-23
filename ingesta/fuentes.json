@@ -1,137 +1,291 @@
 {
- "nota": "Lista declarada de fuentes de la recogida diaria. Escalas y emisores siguen la taxonomía de ASE y son la propuesta de partida de cada fuente.",
+ "nota": "Lista declarada de fuentes de la recogida diaria. Escalas y emisores siguen la taxonomía de ASE y son la propuesta de partida de cada fuente. En «revistas»: oai es la dirección donde la revista reparte sus metadatos (se usa cuando Crossref no la tiene, la tiene tarde o la tiene sin resúmenes); conjunto, su parte dentro de una plataforma compartida; plazo, los días sin artículos nuevos a partir de los cuales se avisa; t, el nombre con el que se cita; apellidos, cuántos lleva cada autor si los nombres vienen sin coma.",
  "revistas": [
   {
    "n": "Big Data & Society",
-   "issn": "2053-9517"
+   "issn": "2053-9517",
+   "plazo": 60
   },
   {
    "n": "AI & Society",
-   "issn": "0951-5666"
+   "issn": "0951-5666",
+   "plazo": 60
   },
   {
    "n": "Information, Communication & Society",
-   "issn": "1369-118X"
+   "issn": "1369-118X",
+   "plazo": 60
   },
   {
    "n": "New Media & Society",
-   "issn": "1461-4448"
+   "issn": "1461-4448",
+   "plazo": 60
   },
   {
    "n": "Social Studies of Science",
-   "issn": "0306-3127"
+   "issn": "0306-3127",
+   "plazo": 70
   },
   {
    "n": "Science, Technology, & Human Values",
-   "issn": "0162-2439"
+   "issn": "0162-2439",
+   "plazo": 60
   },
   {
    "n": "Ethics and Information Technology",
-   "issn": "1388-1957"
+   "issn": "1388-1957",
+   "plazo": 60
   },
   {
    "n": "Philosophy & Technology",
-   "issn": "2210-5433"
+   "issn": "2210-5433",
+   "plazo": 60
   },
   {
    "n": "AI and Ethics",
-   "issn": "2730-5953"
+   "issn": "2730-5953",
+   "plazo": 60
   },
   {
    "n": "Internet Policy Review",
-   "issn": "2197-6775"
+   "issn": "2197-6775",
+   "plazo": 90
   },
   {
    "n": "Surveillance & Society",
-   "issn": "1477-7487"
+   "issn": "1477-7487",
+   "plazo": 210
   },
   {
    "n": "Data & Policy",
-   "issn": "2632-3249"
+   "issn": "2632-3249",
+   "plazo": 60
   },
   {
    "n": "First Monday",
-   "issn": "1396-0466"
+   "issn": "1396-0466",
+   "plazo": 70
   },
   {
    "n": "Critical AI",
-   "issn": "2834-703X"
+   "issn": "2834-703X",
+   "plazo": 240
   },
   {
    "n": "Digital Society",
-   "issn": "2731-4650"
+   "issn": "2731-4650",
+   "plazo": 60
   },
   {
    "n": "Teknokultura",
-   "issn": "1549-2230"
+   "issn": "1549-2230",
+   "plazo": 210
   },
   {
    "n": "Réseaux",
-   "issn": "0751-7971"
+   "issn": "0751-7971",
+   "plazo": 170
   },
   {
    "n": "Theory, Culture & Society",
-   "issn": "0263-2764"
+   "issn": "0263-2764",
+   "plazo": 60
   },
   {
    "n": "Annual Review of Sociology",
-   "issn": "0360-0572"
+   "issn": "0360-0572",
+   "plazo": 360
   },
   {
    "n": "Annual Review of Law and Social Science",
-   "issn": "1550-3585"
+   "issn": "1550-3585",
+   "plazo": 360
   },
   {
    "n": "Socius",
-   "issn": "2378-0231"
+   "issn": "2378-0231",
+   "plazo": 60
   },
   {
    "n": "International Journal of Qualitative Methods",
-   "issn": "1609-4069"
+   "issn": "1609-4069",
+   "plazo": 60
   },
   {
    "n": "Journal of Risk Research",
-   "issn": "1366-9877"
+   "issn": "1366-9877",
+   "plazo": 60
   },
   {
    "n": "Communications: The European Journal of Communication Research",
-   "issn": "0341-2059"
+   "issn": "0341-2059",
+   "plazo": 60
   },
   {
    "n": "Revista Española de Sociología",
-   "issn": "1578-2824"
+   "issn": "1578-2824",
+   "plazo": 130
   },
   {
    "n": "Revista Española de Investigaciones Sociológicas (REIS)",
-   "issn": "0210-5233"
+   "issn": "0210-5233",
+   "oai": "https://reis.cis.es/index.php/reis/oai",
+   "plazo": 130
   },
   {
    "n": "Empiria",
-   "issn": "1139-5737"
+   "issn": "1139-5737",
+   "oai": "https://revistas.uned.es/index.php/empiria/oai",
+   "plazo": 180
   },
   {
    "n": "Revista CIDOB d'Afers Internacionals",
-   "issn": "1133-6595"
+   "issn": "1133-6595",
+   "plazo": 200
   },
   {
    "n": "Revista Iberoamericana de Ciencia, Tecnología y Sociedad (CTS)",
-   "issn": "1668-0030"
+   "issn": "1668-0030",
+   "oai": "https://ojs.revistacts.net/index.php/CTS/oai",
+   "plazo": 140
   },
   {
    "n": "Profesional de la Información",
-   "issn": "1386-6710"
+   "issn": "1386-6710",
+   "oai": "https://revista.profesionaldelainformacion.com/index.php/EPI/oai",
+   "plazo": 180
   },
   {
    "n": "Comunicar",
-   "issn": "1988-3293"
+   "issn": "1988-3293",
+   "oai": "https://www.revistacomunicar.com/ojs/index.php/comunicar/oai",
+   "apellidos": 2,
+   "plazo": 140
   },
   {
    "n": "Anuário Antropológico",
-   "issn": "0102-4302"
+   "issn": "0102-4302",
+   "oai": "https://oai.openedition.org/",
+   "conjunto": "journals:aa",
+   "plazo": 230
+  },
+  {
+   "n": "Cambridge Forum on AI: Law and Governance",
+   "issn": "3033-3733",
+   "plazo": 150
+  },
+  {
+   "n": "Human-Machine Communication",
+   "issn": "2638-602X",
+   "plazo": 270
+  },
+  {
+   "n": "Labour & Law Issues",
+   "issn": "2421-2695",
+   "plazo": 260
+  },
+  {
+   "n": "Direito & TI",
+   "issn": "2447-1097",
+   "plazo": 140
+  },
+  {
+   "n": "Law, Technology and Humans",
+   "issn": "2652-4074",
+   "plazo": 70
+  },
+  {
+   "n": "Weizenbaum Journal of the Digital Society",
+   "issn": "2748-5625",
+   "oai": "https://ojs.weizenbaum-institut.de/index.php/wjds/oai",
+   "plazo": 170
+  },
+  {
+   "n": "Revue des Plateformes Numériques (RPN)",
+   "issn": "3076-3010",
+   "oai": "https://revue-rpn.fr/oai",
+   "plazo": 470
+  },
+  {
+   "n": "Rivista italiana di informatica e diritto (RIID)",
+   "issn": "2704-7318",
+   "oai": "https://www.rivistaitalianadiinformaticaediritto.it/index.php/RIID/oai",
+   "plazo": 70
+  },
+  {
+   "n": "JMIR Mental Health",
+   "issn": "2368-7959",
+   "plazo": 60
+  },
+  {
+   "n": "tripleC: Communication, Capitalism & Critique",
+   "issn": "1726-670X",
+   "plazo": 100
+  },
+  {
+   "n": "TATuP. Zeitschrift für Technikfolgenabschätzung in Theorie und Praxis",
+   "issn": "2567-8833",
+   "plazo": 210
+  },
+  {
+   "n": "Revista Vasca de Gestión de Personas y Organizaciones Públicas",
+   "issn": "2173-6405",
+   "plazo": 230
+  },
+  {
+   "n": "RIED. Revista Iberoamericana de Educación a Distancia",
+   "issn": "1138-2783",
+   "plazo": 250
+  },
+  {
+   "n": "Derecom. Derecho de la Comunicación y de Nuevas Tecnologías",
+   "issn": "1988-2629",
+   "oai": "https://revistas.ucm.es/index.php/DERE/oai",
+   "plazo": 240
+  },
+  {
+   "n": "IDP. Revista de Internet, Derecho y Política",
+   "issn": "1699-8154",
+   "plazo": 120
+  },
+  {
+   "n": "Revista Iberoamericana de la Propiedad Intelectual",
+   "issn": "2422-569X",
+   "oai": "https://ojs.austral.edu.ar/index.php/ripi/oai",
+   "plazo": 240
+  },
+  {
+   "n": "Communication Papers. Media Literacy and Gender Studies",
+   "issn": "2014-6752",
+   "plazo": 270
+  },
+  {
+   "n": "Apuntes de Bioética",
+   "issn": "2663-4910",
+   "plazo": 150
   },
   {
    "n": "AAAI/ACM AIES",
-   "issn": "3065-8365"
+   "t": "Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society",
+   "issn": "3065-8365",
+   "plazo": 400
+  },
+  {
+   "n": "ACM CSCW / PACM HCI",
+   "t": "Proceedings of the ACM on Human-Computer Interaction",
+   "issn": "2573-0142",
+   "plazo": 180
+  },
+  {
+   "n": "ICWSM",
+   "t": "Proceedings of the International AAAI Conference on Web and Social Media",
+   "issn": "2162-3449",
+   "plazo": 460
+  },
+  {
+   "n": "AoIR Selected Papers of Internet Research",
+   "issn": "2162-3317",
+   "plazo": 450
   }
  ],
  "canales": [

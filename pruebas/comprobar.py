@@ -81,7 +81,7 @@ for s in S['series'] + S['contexto']:
         mal(f'Falta la página de la serie {s["id"]}')
     if not str(s['ahora'].get('url') or s['url']).startswith('https://'):
         mal(f'{s["id"]}: enlace no seguro')
-for n in ('series', 'libros', 'hoja'):
+for n in ('series', 'libros', 'revistas', 'hoja'):
     prueba = subprocess.run([sys.executable, str(RAIZ / 'pruebas' / f'{n}.py')], capture_output=True, text=True)
     if prueba.returncode:
         mal(f'Pruebas de {n}: ' + (prueba.stdout.strip() or prueba.stderr.strip())[-600:])
@@ -101,7 +101,19 @@ for c in C['colecciones']:
         if not v['u'].startswith('https://') or not v.get('t'):
             mal(f'{c["id"]}: volumen sin título o sin enlace seguro')
 
-# 6. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
+# 6. Revistas que se leen cada día: con su medida o el motivo de no tenerla, y sin nada interno
+V = leer('datos/revistas.json')
+if len(V['revistas']) < 30 or not (SITE / 'revistas' / 'index.html').exists():
+    mal('La lista de revistas está incompleta')
+if re.search(r'[\w.+-]+@[\w-]+\.\w+|Pendiente de validar|openalex\.org/S|"oai"', json.dumps(V, ensure_ascii=False)):
+    mal('La lista de revistas trae algo que no se publica')
+for r in V['revistas']:
+    if not r['url'].startswith('https://') or not (r.get('indice') or r.get('nota')) or not r['vias']:
+        mal(f'{r["issn"]}: ficha de revista incompleta')
+    if not r['ultimo']:
+        print(f'aviso, {r["n"]}: todavía no se ha visto ningún artículo')
+
+# 7. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
 for f in SITE.rglob('*.html'):
     t = f.read_text(encoding='utf-8')
     for patron in (r'<link[^>]+rel="stylesheet"[^>]+href="https?://', r'<script[^>]+src="https?://', r'<img[^>]+src="https?://', r'<iframe', r'@import\s+url\(\s*["\']?https?://'):
@@ -119,4 +131,4 @@ for f in SITE.rglob('*.html'):
 if fallos:
     print('\n'.join('FALLO ' + x for x in dict.fromkeys(fallos)))
     sys.exit(1)
-print(f'Comprobaciones superadas: {len(I["dias"])} días, {len(ids)} piezas, {len(S["series"])} series, {len(C["colecciones"])} colecciones, sin contenido interno ni recursos de terceros.')
+print(f'Comprobaciones superadas: {len(I["dias"])} días, {len(ids)} piezas, {len(S["series"])} series, {len(C["colecciones"])} colecciones, {len(V["revistas"])} revistas, sin contenido interno ni recursos de terceros.')

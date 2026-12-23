@@ -6,6 +6,7 @@ nunca se guarda en el archivo público.
 """
 import csv
 import datetime as dt
+import html
 import io
 import json
 import re
@@ -16,8 +17,9 @@ from comun import RAIZ, consulta, doi_limpio, fecha_libre, fecha_partes, guardar
 import clasificar as K
 
 FUENTES = leer(RAIZ / 'ingesta' / 'fuentes.json')
+LISTA = {r['issn']: r for r in FUENTES['revistas']}
 CR = 'https://api.crossref.org/works'
-CAMPOS = 'DOI,title,subtitle,author,editor,container-title,ISSN,ISBN,created,published,issued,abstract,publisher,volume,issue,page,article-number,type'
+CAMPOS = 'DOI,title,subtitle,author,editor,container-title,ISSN,ISBN,created,published,published-online,issued,abstract,publisher,volume,issue,page,article-number,type'
 IA_TITULOS = ['artificial intelligence', 'inteligencia artificial', 'inteligência artificial', 'intelligence artificielle', 'künstliche intelligenz', 'generative AI ChatGPT', 'algorithmic algorithms', 'algoritmos algorítmica', 'large language models chatbots', 'automated decision-making', 'AI governance ethics society']
 
 
@@ -35,9 +37,9 @@ def _crossref(x, apartado):
     t = titular(limpiar((x.get('title') or [''])[0]))
     sub = titular(limpiar((x.get('subtitle') or [''])[0]))
     if sub and norm(sub) not in norm(t):
-        t = t.rstrip(' .') + (' ' if t[-1:] in '?!' else ': ') + sub
+        t = t.rstrip(' .:') + (' ' if t[-1:] in '?!' else ': ') + sub
     return {'titulo': t, 'autores': nombres(x.get('author')), 'editores': nombres(x.get('editor')), 'fuente': limpiar((x.get('container-title') or [''])[0]),
-            'editorial': limpiar(x.get('publisher')), 'issn': x.get('ISSN') or [], 'isbn': (x.get('ISBN') or [''])[0], 'fecha': fecha_partes(x.get('published') or x.get('issued')),
+            'editorial': limpiar(x.get('publisher')), 'issn': x.get('ISSN') or [], 'isbn': (x.get('ISBN') or [''])[0], 'fecha': fecha_partes(x.get('published-online') or x.get('published') or x.get('issued')),  # «published» trae a veces la del volumen anual
             'creado': (x.get('created') or {}).get('date-time', '')[:10], 'idioma': (x.get('language') or '')[:2].lower(), 'resumen': re.sub(r'^\s*(?:abstract|resumen|resumo|r[eé]sum[eé])[\s:.]+', '', limpiar(x.get('abstract')), flags=re.I),
             'doi': doi_limpio(x.get('DOI')), 'url': 'https://doi.org/' + doi_limpio(x.get('DOI')), 'vol': x.get('volume'), 'num': x.get('issue'), 'pag': x.get('page') or x.get('article-number'), 'apartado': apartado, 'tipo_cr': x.get('type')}
 
@@ -47,14 +49,113 @@ def _pagina(filtro, q=None, filas=200, campos=CAMPOS):
     return d['message']['items']
 
 
-# ---------- artículos ----------
+def _todas(filtro, filas=400):
+    """Una consulta a Crossref entera, página a página: unas actas pueden registrar cientos de artículos el mismo día."""
+    out, total = [], 1
+    while len(out) < total:
+        d = pedir_json(consulta(CR, filter=filtro, rows=filas, offset=len(out) or None, select=CAMPOS), espera=70)['message']
+        if not d['items']:
+            break
+        out, total = out + d['items'], d['total-results']
+    return out
+
+
+# ---------- revistas de la lista ----------
 def crossref_revistas(d1, d2):
     """Las revistas de la lista del observatorio, por ISSN: todo lo registrado en esos días."""
-    issn = [r['issn'] for r in FUENTES['revistas']]
-    out = []
-    for i in range(0, len(issn), 17):
-        out += _pagina(','.join(['issn:' + x for x in issn[i:i + 17]] + [f'from-created-date:{d1}', f'until-created-date:{d2}']), filas=400)
-    return [{**_crossref(x, 'articulos'), 'lista': True} for x in out if x.get('type') == 'journal-article']
+    issn, out = list(LISTA), []
+    for i in range(0, len(issn), 18):
+        for x in _todas(','.join(['issn:' + x for x in issn[i:i + 18]] + ['type:journal-article', f'from-created-date:{d1}', f'until-created-date:{d2}'])):
+            p = _crossref(x, 'articulos')
+            r = next((LISTA[n] for n in p['issn'] if n in LISTA), None)
+            if r:
+                out.append({**p, 'fuente': titulo_revista(r), 'lista': True, 'revista': r['issn']})
+    return out
+
+
+# Muchas revistas reparten sus metadatos con OAI-PMH, un protocolo hecho para eso. Leerlas en su propia web trae el resumen
+# el mismo día y lo que Crossref no tiene, tiene tarde o tiene a medias. Son las que llevan «oai» en ingesta/fuentes.json.
+SIN_PARES = re.compile(r'\b(?:no|non|not|nicht)\b.{0,20}(?:\bpeer|\bpares\b|\bpairs\b)', re.I)
+RETRASO = 45  # días como mucho entre la publicación y el último cambio de la ficha: más allá, es una corrección de algo antiguo
+
+
+def nombre_revista(r):
+    return r['n'] + ' (revista)'
+
+
+def titulo_revista(r):
+    """El nombre con el que se cita: sin las siglas que lleva detrás en la lista."""
+    return r.get('t') or re.sub(r'\s*\([A-ZÑ]{2,6}\)$', '', r['n'])
+
+
+def paginas_oai(r, desde, tope=12):
+    """Las páginas de fichas que la revista ha creado o cambiado desde ese día."""
+    u = consulta(r['oai'], verb='ListRecords', metadataPrefix='oai_dc', set=r.get('conjunto'), **{'from': str(desde)})
+    for _ in range(tope):
+        t = pedir(u, espera=75, intentos=2).decode('utf-8', 'replace')
+        if '<OAI-PMH' not in t[:4000]:
+            raise RuntimeError('la dirección ya no responde por OAI-PMH')
+        e = re.search(r'<error code="(\w+)"[^>]*>([^<]*)', t)
+        if e and e[1] != 'noRecordsMatch':
+            raise RuntimeError(('OAI-PMH: ' + (limpiar(e[2]) or e[1]))[:120])
+        yield t
+        m = re.search(r'<resumptionToken[^>]*>([^<]+)</resumptionToken>', t)
+        if not m:
+            return
+        u = consulta(r['oai'], verb='ListRecords', resumptionToken=html.unescape(m[1].strip()))
+
+
+def _dublin(x, campo):
+    """Los valores de un campo Dublin Core con su lengua: [(lengua, texto), …]."""
+    return [((re.search(r'xml:lang="([a-z]{2})', a) or [None, ''])[1], limpiar(v)) for a, v in re.findall(rf'<dc:{campo}\b([^>]*)>(.*?)</dc:{campo}>', x, re.S)]
+
+
+def _en(valores, lenguas):
+    """De un campo en varias lenguas, el texto de la primera que se pide. Si no está, el primero que haya."""
+    return next((t for g in lenguas for q, t in valores if q == g and t), next((t for _, t in valores if t), ''))
+
+
+def _autor(t, apellidos=1):
+    """«PÉREZ, Ana; Universidad» o «Ana Pérez» como [apellidos, nombre], sin tratamientos ni mayúsculas de imprenta."""
+    ape, _, nom = (x.strip() for x in re.sub(r'^(?:Dra?|Prof)\.\s*', '', t.split(';')[0].strip(' ,')).partition(','))
+    if not nom and ' ' in ape:
+        l = ape.split()
+        k = apellidos if len(l) > 2 and not re.fullmatch(r'\w\.?', l[-2]) else 1
+        ape, nom = ' '.join(l[-k:]), ' '.join(l[:-k])
+    if not nom:
+        return [ape]
+    return [ape.title() if len(ape) > 1 and ape.isupper() else ape, nom.title() if len(nom) > 3 and nom.isupper() else nom]
+
+
+def obra_oai(x, r, hasta):
+    """Una ficha de OAI-PMH como pieza en bruto, o None si no es un artículo nuevo revisado por pares."""
+    d = {c: _dublin(x, c) for c in ('title', 'creator', 'description', 'publisher', 'date', 'type', 'identifier', 'source', 'language', 'rights')}
+    sello = (re.search(r'<datestamp>(\d{4}-\d\d-\d\d)', x) or [None, ''])[1]
+    fecha = next((t[:10] for _, t in d['date'] if re.match(r'\d{4}-\d\d-\d\d', t)), '')  # sin el día no se sabe si es nuevo
+    if not d['title'] or not sello or not fecha or fecha > str(hasta) or any(SIN_PARES.search(t) for _, t in d['type']):
+        return None
+    if (dt.date.fromisoformat(sello) - dt.date.fromisoformat(fecha)).days > RETRASO:
+        return None
+    lenguas = [LENGUA3.get(t.lower()[:3], t.lower()[:2]) for _, t in d['language']]
+    ids = [t for _, t in d['identifier']]
+    doi = next((y for y in map(doi_limpio, ids) if y), '')
+    url = next((t for t in ids if re.match(r'https?://', t) and 'doi.org/' not in t), 'https://doi.org/' + doi if doi else '')
+    res = _en(d['description'], lenguas)
+    de = _en([s for s in d['source'] if ';' in s[1]], lenguas)
+    num = lambda er: (re.search(er, de, re.I) or [None, None])[1]
+    autores = [a for i, a in enumerate(d['creator']) if a[1] and a[1] not in [b[1] for b in d['creator'][:i]]]
+    return {'titulo': titular(_en(d['title'], lenguas)), 'autores': [_autor(t, r.get('apellidos', 1)) for _, t in autores], 'fuente': titulo_revista(r), 'editorial': _en(d['publisher'], lenguas), 'issn': [r['issn']], 'revista': r['issn'], 'fecha': fecha, 'creado': sello,
+            'idioma': lenguas[0] if lenguas else '', 'resumen': res if len(res) >= 200 else max([res] + [t for _, t in d['description']], key=len), 'doi': doi, 'url': re.sub(r'^http://', 'https://', url),
+            'vol': num(r';\s*(?:vol\w*\.?|v\.|jg\.?|bd\.?|anno|a[nñ]o|tome|t\.)\s*(\d+)'), 'num': num(r'\b(?:no\.?|n[uú]m\.?|n[.º°]+|issue|fascicolo|heft|h\.)\s*([\w./–-]+)'), 'pag': num(r';\s*(\d+(?:\s*[-–]\s*\d+)?)\s*$'),
+            'abierto': any(re.search(r'creativecommons|open ?access', t, re.I) for _, t in d['rights']) or None, 'apartado': 'articulos', 'lista': True, 'oai': True}
+
+
+def revista_oai(r, d1, d2):
+    """Lo nuevo de una revista de la lista, leído en su propia web."""
+    return [p for t in paginas_oai(r, d1) for x in re.findall(r'<record\b[^>]*>(.*?)</record>', t, re.S) if (p := obra_oai(x, r, d2))]
+
+
+# ---------- artículos de otras revistas ----------
 
 
 def crossref_articulos(d1, d2):
@@ -444,8 +545,9 @@ def censo_eeuu(d1, d2):
 
 
 # ---------- registro de lectores ----------
-LECTORES = [
-    ('Crossref, revistas de la lista', crossref_revistas), ('Crossref, artículos', crossref_articulos), ('DOAJ', doaj),
+DE_LISTA = [('Crossref, revistas de la lista', crossref_revistas)] + [(nombre_revista(r), (lambda d1, d2, r=r: revista_oai(r, d1, d2))) for r in FUENTES['revistas'] if r.get('oai')]
+LECTORES = DE_LISTA + [
+    ('Crossref, artículos', crossref_articulos), ('DOAJ', doaj),
     ('arXiv', arxiv), ('OSF (SocArXiv y otros)', osf), ('SSRN', ssrn), ('NBER', nber), ('SciELO Preprints', scielo_preprints), ('Banco Mundial', banco_mundial),
     ('Crossref, libros', crossref_libros), ('Open Library', openlibrary), ('DOAB', _oai('https://directory.doabooks.org/oai/request', 'directory.doabooks.org')), ('OAPEN', _oai('https://library.oapen.org/oai/request', 'library.oapen.org')),
     ('Crossref, informes y OCDE', crossref_informes), ('Oficina de Publicaciones de la UE', oficina_publicaciones), ('GOV.UK', govuk),

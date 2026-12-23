@@ -14,23 +14,27 @@ import datetime as dt
 import re
 import time
 import traceback
+from urllib.parse import quote
 
 import catalogos
 import clasificar as K
 import colecciones
+import revistas as vigia
 import series
 from comun import (APARTADOS, ARCHIVO, CACHE, RAIZ, ahora_iso, clave_de, consulta, dias, guardar, hoy, huella, isbn13, leer, limpiar,
                    pedir, pedir_json, persona, ruta_dia, titulo_clave)
-from lectores import EDIT, LECTORES
+from lectores import DE_LISTA, EDIT, LECTORES
 
 VENTANA = 4          # días hacia atrás que se releen en cada pase diario
 VENTANA_LISTA = 10   # las revistas de la lista se releen durante más tiempo: el resumen tarda en llegar a los índices
+LARGA = {n for n, _ in DE_LISTA}
 # En la carga de días pasados, cuántos días se piden de una vez a las fuentes que devuelven listas largas
 TRAMO = {'Crossref, revistas de la lista': 4, 'Crossref, artículos': 1, 'DOAJ': 2, 'arXiv': 2, 'SSRN': 1, 'Crossref, libros': 3, 'Crossref, informes y OCDE': 6, 'OSF (SocArXiv y otros)': 4, 'GOV.UK': 5, 'DataCite': 15}
 TOPE = {'articulos': 42, 'preprints': 20, 'libros': 20, 'informes': 20, 'encuestas': 12, 'datos': 10, 'normas': 10}
 UMBRAL = {'articulos': 8.0, 'preprints': 6.5, 'libros': 4.5, 'informes': 3.0, 'encuestas': 2.5, 'datos': 1.0, 'normas': 1.0}
 TOPE_AMBITO = {5: 6, 6: 5}  # artículos en inglés por día con ese ámbito como principal; el resto, 6
 HUECO_LENGUAS = 14          # sitio reservado cada día para artículos que no están en inglés
+TOPE_REVISTA = 8            # artículos por día de una misma revista; si registra más de golpe, los demás esperan al día siguiente
 # Editoriales de actas y libros por encargo con revisión dudosa
 VETO_ED = re.compile(r'\bEWA\b|deep science|bentham|gbp publications|igi global|psyforu|scientific research publishing|crown academic|clausius|cineforum|restitution law review|iterative international|redshine|prakhar|garch press|\brfm\b|clube dos autores|resnova|world academic press|open christian|sophia editions'
                      # informes: cursos, protocolos, laboratorios nacionales y sellos sin equipo reconocible
@@ -85,6 +89,14 @@ def revistas(issn):
     return r
 
 
+def doi_vivo(doi):
+    """Si doi.org ya conoce ese DOI. Muchas revistas lo anuncian en su web semanas antes de registrarlo."""
+    try:
+        return pedir_json('https://doi.org/api/handles/' + quote(doi, safe='/'), espera=25, intentos=2).get('responseCode') == 1
+    except (RuntimeError, ValueError):
+        return False
+
+
 def completar(piezas):
     """Busca en OpenAlex el resumen, la lengua y el acceso de lo que no los trae."""
     faltan = [p for p in piezas if p.get('doi') and p['apartado'] in ('articulos', 'preprints', 'libros') and (len(p.get('resumen') or '') < 200 or p['apartado'] == 'articulos')]
@@ -107,6 +119,28 @@ def completar(piezas):
             p['abierto'] = p.get('abierto') or (x.get('open_access') or {}).get('is_oa')
             p['campo'] = ((x.get('primary_topic') or {}).get('field') or {}).get('display_name', '')
             p['retractada'] = x.get('is_retracted')
+
+
+# Springer deja sin resumen en Crossref más de la mitad de sus artículos y OpenAlex tampoco los tiene. Su web, en cambio, lo
+# lleva en una etiqueta de la página de cada artículo, y su robots.txt permite leerla.
+PAGINA_ARTICULO = {'10.1007/': 'https://link.springer.com/article/'}
+
+
+def leer_resumen(p):
+    """El resumen que falta de un artículo de la lista, de la etiqueta que lleva su propia página."""
+    base = next((u for d, u in PAGINA_ARTICULO.items() if (p.get('doi') or '').startswith(d)), '')
+    if not base:
+        return
+    try:
+        t = pedir(base + quote(p['doi'], safe='/'), espera=40, intentos=2).decode('utf-8', 'replace')
+    except RuntimeError as e:
+        print(f'  aviso, {p["doi"]} sigue sin resumen: {e}')
+        return
+    if re.search(r'<meta name="citation_article_type" content="(?:book review|correction|editorial|erratum|retraction|obituary)', t, re.I):
+        return
+    m = re.search(r'<meta name="dc\.description" content="([^"]+)"', t, re.I)
+    if m and len(limpiar(m[1])) > len(p.get('resumen') or ''):
+        p['resumen'] = limpiar(m[1])
 
 
 def leer_pagina(p):
@@ -134,7 +168,7 @@ ESTATUTOS = [('b', r'\bsurvey(?:ed|s)?\b|\bquestionnaire|\brespondents\b|\bencue
 def valorar(p, rev):
     t, r = p['titulo'], p.get('resumen') or ''
     p['ia'] = [K.cuenta_ia(t), K.cuenta_ia(r)]
-    p['peso'] = p.get('ambitos') and [(n, 5) for n in p['ambitos']] or K.ambitos(t, r, p.get('claves') or '', p['apartado'] in ('informes', 'encuestas', 'datos'), p['apartado'] == 'libros' and p.get('idioma') != 'en' and K.lengua(t) != 'en') or {'normas': [(12, 2)], 'datos': [(11, 2)], 'encuestas': [(11, 2)] if p.get('fija') else []}.get(p['apartado'], [])
+    p['peso'] = p.get('ambitos') and [(n, 5) for n in p['ambitos']] or K.ambitos(t, r, p.get('claves') or '', p['apartado'] in ('informes', 'encuestas', 'datos'), p['apartado'] == 'libros' and p.get('idioma') != 'en' and K.lengua(t) != 'en') or p.get('lista') and K.ambitos(t, r, minimo=1) or {'normas': [(12, 2)], 'datos': [(11, 2)], 'encuestas': [(11, 2)] if p.get('fija') else []}.get(p['apartado'], [])
     if p['apartado'] == 'libros' and COMO_INFORME.search(p.get('editorial') or ''):
         p['apartado'] = 'informes'
     if p['apartado'] == 'informes' and p.get('via') in ('Crossref, informes y OCDE', 'Crossref, libros'):
@@ -169,7 +203,7 @@ def valorar(p, rev):
     return p
 
 
-PARATEXTO = re.compile(r'^(?:correction|corrigendum|erratum|editorial board|front matter|back matter|index|contents|retraction|book review|call for papers|table of contents|introduction$|editorial$|pr[oó]logo$|presentaci[oó]n$|reviewers?|issue information|author index|cover)\b|^(?:correction|retraction) (?:to|note)\b', re.I)
+PARATEXTO = re.compile(r'^(?:correction|corrigendum|erratum|editorial board|front matter|back matter|index|contents|retraction|book review|call for papers|table of contents|introduction$|editorial$|pr[oó]logo$|presentaci[oó]n$|reviewers?|issue information|author index|cover)\b|^(?:correction|retraction) (?:to|note)\b|\beditorial$|\bpress, \d{4}\b|\bISBN\b|\b\d{2,4} ?pp\b', re.I)
 
 
 def cribar(p):
@@ -193,7 +227,8 @@ def cribar(p):
     if a in ('articulos', 'preprints'):
         if len(r) < 200:
             return 'sin resumen'
-        if p['ia'][1] < 1 or p['ia'][0] + p['ia'][1] < 2:
+        # las revistas de la lista entran con ventaja: si el título no nombra la IA, el resumen tiene que hacerlo tres veces
+        if p['ia'][1] < 1 or p['ia'][0] + p['ia'][1] < (3 if p.get('lista') and not p['ia'][0] else 2):
             return 'la IA no es central'
     elif a == 'libros' and p.get('coleccion'):
         return '' if p['ia'][0] or p['ia'][1] > 1 else 'la IA no es central'  # la colección ya pasó su propio examen
@@ -223,7 +258,7 @@ def publicable(p):
     x = {'id': huella(p['clave']), 'clave': p['clave'], 'apartado': p['apartado'], 'titulo': p['titulo'], 'autores': corto, 'n_autores': len(au) if len(au) > 20 else None, 'editores': (p.get('editores') or [])[:8] if not au else None,
          'fuente': p.get('fuente') or p.get('editorial') or '', 'editorial': p.get('editorial') if p.get('editorial') != p.get('fuente') and p['apartado'] in ('libros', 'normas') else None, 'fecha': p.get('fecha') or '', 'url': p['url'], 'doi': p.get('doi') or None, 'isbn': p.get('isbn') or None,
          'vol': p.get('vol'), 'num': p.get('num'), 'pag': p.get('pag'), 'idioma': p['idioma'], 'ambitos': [n for n, _ in p['peso']], 'escala': p.get('escala') or None, 'detalle': p.get('detalle') or None,
-         'emisor': p.get('emisor') or ('B' if p['apartado'] in ('articulos', 'preprints') else None), 'estatuto': p.get('estatuto') or None, 'abierto': True if p.get('abierto') else None, 'ia': p['ia'], 'lista': True if p.get('lista') else None,
+         'emisor': p.get('emisor') or ('B' if p['apartado'] in ('articulos', 'preprints') else None), 'estatuto': p.get('estatuto') or None, 'abierto': True if p.get('abierto') else None, 'ia': p['ia'], 'lista': True if p.get('lista') else None, 'revista': p.get('revista'),
          'solo_titulo': True if p['apartado'] == 'libros' and len(p.get('resumen') or '') < 120 else None, 'muestra': p.get('muestra'), 'preguntas': p.get('preguntas'), 'microdatos': p.get('microdatos'), 'tablas': p.get('tablas'), 'serie': p.get('serie'), 'coleccion': p.get('coleccion'), 'catalogo': p.get('catalogo'), 'puntos': p['puntos']}
     return {k: v for k, v in x.items() if v not in (None, '', [])}
 
@@ -245,7 +280,7 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
                     r += f(d, min(d + paso, d2))
                     d += paso + dt.timedelta(1)
             else:
-                r = f(d1 - dt.timedelta(VENTANA_LISTA - VENTANA) if not retro and nombre == 'Crossref, revistas de la lista' else d1, d2)
+                r = f(d1 - dt.timedelta(VENTANA_LISTA - VENTANA) if not retro and nombre in LARGA else d1, d2)
             return nombre, r, ''
         except RuntimeError as e:
             return nombre, [], str(e)[:140]
@@ -263,6 +298,8 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
                 p['via'] = nombre
             brutas += [p for p in r if not apartados or p['apartado'] in apartados]
     print(f'{len(brutas)} piezas en bruto de {len(fuentes)} fuentes en {time.time() - t0:.0f} s')
+    if not retro:
+        vigia.anotar(brutas, d2)
 
     vistas, titulos, isbns = conocidas()
     motivos, unicas = collections.Counter(), {}
@@ -280,7 +317,7 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
             for c in ('resumen', 'idioma', 'issn', 'isbn', 'vol', 'num', 'pag', 'doi', 'autores', 'escala', 'detalle', 'coleccion', 'claves'):
                 if p.get(c) and (not q.get(c) or (c == 'resumen' and len(p[c]) > len(q[c]))):
                     q[c] = p[c]
-            for c in ('lista', 'doaj', 'abierto'):
+            for c in ('lista', 'revista', 'doaj', 'abierto'):
                 q[c] = q.get(c) or p.get(c)
             continue
         unicas[p['clave']] = p
@@ -296,6 +333,7 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
     cortas = [p for p in piezas if p['apartado'] in ('informes', 'encuestas', 'datos') and not p.get('fija') and not p.get('microdatos') and len(p.get('resumen') or '') < 700 and K.cuenta_ia(p['titulo'] + ' ' + (p.get('resumen') or ''))]
     with cf.ThreadPoolExecutor(6) as ex:
         list(ex.map(leer_pagina, cortas))
+        list(ex.map(leer_resumen, [p for p in piezas if p.get('lista') and len(p.get('resumen') or '') < 200 and not PARATEXTO.search(p['titulo'])]))
 
     por_dia = collections.defaultdict(list)
     for p in piezas:
@@ -319,8 +357,13 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
             if a == 'articulos':
                 ya = collections.Counter((p.get('ambitos') or [0])[0] for p in previo['piezas'] if p['apartado'] == a and p['idioma'] == 'en')
                 otras, dentro = sum(p['apartado'] == a and p['idioma'] != 'en' for p in previo['piezas']), []
+                de = collections.Counter(p.get('revista') for p in previo['piezas'])
                 for p in l:
                     m = p['peso'][0][0] if p['peso'] else 0
+                    if p.get('revista'):
+                        de[p['revista']] += 1
+                        if de[p['revista']] > TOPE_REVISTA:
+                            continue
                     if p['idioma'] != 'en':
                         otras += 1
                         cabe = otras <= HUECO_LENGUAS
@@ -339,6 +382,9 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
             nuevas += fijas + l[:hueco]
         for p in nuevas:
             fuentes[p['via']]['nuevas'] += 1
+            if p.get('oai') and p.get('doi'):  # la clave conserva el DOI: cuando se registre, no entrará otra vez
+                vivo = doi_vivo(p['doi'])
+                p['url'], p['doi'] = ('https://doi.org/' + p['doi'], p['doi']) if vivo else (p['url'], '')
         previo['piezas'] = sorted(previo['piezas'] + [publicable(p) for p in nuevas], key=lambda x: (APARTADOS.index(x['apartado']), -x['puntos']))
         previo['pases'] = previo.get('pases', []) + [{'hora': ahora_iso(), 'nuevas': len(nuevas), **({'cribado': {k: v for k, v in motivos.items() if v and k != 'entra'}} if not retro else {}), 'sin_respuesta': sorted(n for n, f in fuentes.items() if f.get('error'))}]
         previo['pases'] = previo['pases'][-6:]
@@ -374,6 +420,9 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
         for m in (series, colecciones, catalogos):
             m.guardar_estado()
         catalogos.anotar_dudas(colecciones.DUDAS + catalogos.DUDAS)
+        if not solo and not apartados:
+            vigia.repasar(d2)
+        vigia.guardar_estado()
     guardar(CACHE / f'cribado-{d2}.json', [{k: p.get(k) for k in ('apartado', 'motivo', 'puntos', 'titulo', 'fuente', 'idioma', 'ia', 'peso', 'via', 'url')} for p in sorted(piezas, key=lambda p: -p['puntos'])])
     print('Cribado:', dict(motivos.most_common()))
     fallos = {n: f['error'] for n, f in fuentes.items() if f.get('error')}

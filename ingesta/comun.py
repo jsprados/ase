@@ -27,7 +27,7 @@ APARTADOS = ['libros', 'articulos', 'preprints', 'informes', 'encuestas', 'datos
 
 # Segundos mínimos entre dos peticiones al mismo servidor
 PAUSAS = {'api.crossref.org': 1.2, 'export.arxiv.org': 3.2, 'doaj.org': .7, 'openlibrary.org': .5, 'api.osf.io': .5,
-          'api.openalex.org': .2, 'www.eurofound.europa.eu': 2, 'wikimedia.org': 1.5, 'opac.sbn.it': 1, 'services.dnb.de': 1, 'www.dykinson.com': 1.5, 'unebook.es': 2,
+          'api.openalex.org': .2, 'www.eurofound.europa.eu': 2, 'wikimedia.org': 1.5, 'link.springer.com': 1.5, 'opac.sbn.it': 1, 'services.dnb.de': 1, 'www.dykinson.com': 1.5, 'unebook.es': 2,
           'directory.doabooks.org': 10, 'library.oapen.org': 10, 'swisscovery.slsp.ch': 10}  # los tres últimos lo piden en su robots.txt
 # Servidores que solo admiten una petición a la vez
 DE_UNA_EN_UNA = {'api.crossref.org': threading.Lock(), 'export.arxiv.org': threading.Lock(), 'openlibrary.org': threading.Lock()}

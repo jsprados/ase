@@ -97,9 +97,9 @@ es('un correo en una fila sin validar no estorba', len(H.contenido(lee(hoja_de_p
 # 3. La pestaña Validación_web
 CAB = ['Tipo', 'ID', 'Nombre', 'Enlace', 'Validación', 'Fecha', 'Datos']
 enc = {'id': 'e1', 'n': 'Encuesta', 'pub': False, 'nueva': True}
-W = [CAB, ['Serie', 'pstw', '', '', 'Validado', '2027-01-10', ''], ['Serie', 'aiid', '', '', '', '', ''], ['Encuesta', 'e1', '', '', 'Validado', '', json.dumps(enc)], ['Encuesta', 'e2', '', '', 'Rechazado', '', '{}'], ['Edición', '2026-12-22', '', '', 'Validado', '', '']]
+W = [CAB, ['Revista', '2748-5625', '', '', 'Validado', '2027-01-11', ''], ['Serie', 'pstw', '', '', 'Validado', '2027-01-10', ''], ['Serie', 'aiid', '', '', '', '', ''], ['Encuesta', 'e1', '', '', 'Validado', '', json.dumps(enc)], ['Encuesta', 'e2', '', '', 'Rechazado', '', '{}'], ['Edición', '2026-12-22', '', '', 'Validado', '', '']]
 A = H.aprobados(lee(hoja_de_prueba(**{H.WEB: W})))
-es('aprobaciones por tipo', {t: {i: x[0] for i, x in v.items()} for t, v in A.items() if v}, {'serie': {'pstw': True, 'aiid': False}, 'encuesta': {'e1': True, 'e2': False}, 'edicion': {'2026-12-22': True}})
+es('aprobaciones por tipo', {t: {i: x[0] for i, x in v.items()} for t, v in A.items() if v}, {'serie': {'pstw': True, 'aiid': False}, 'revista': {'2748-5625': True}, 'encuesta': {'e1': True, 'e2': False}, 'edicion': {'2026-12-22': True}})
 es('una encuesta aprobada entra sin los campos de trabajo', H.fichas(A, 'encuesta', 'id', [{'id': 'fija'}, {'id': 'vieja', 'via': 'hoja'}]), [{'id': 'fija'}, {'id': 'e1', 'n': 'Encuesta', 'via': 'hoja'}])
 para('tipo desconocido', lambda: H.aprobados(lee(hoja_de_prueba(**{H.WEB: [CAB, ['Libro', 'x', '', '', 'Validado', '', '']]}))))
 para('datos de otra ficha', lambda: H.fichas({'encuesta': {'e9': (True, '', json.dumps(enc))}}, 'encuesta', 'id', []))

@@ -9,8 +9,8 @@ conector de Google Sheets, guarda la respuesta en un fichero y llama a este prog
 
 Hace cuatro cosas:
   1. Filtra las pestañas de contenido con las reglas de construir.py, que son las del Apps Script.
-  2. Aplica la pestaña «Validación_web»: lo que la dirección aprueba y no es una fila de las otras. Tipos: Serie, Edición,
-     Encuesta, Archivo y Obra. Los tres últimos traen en «Datos» lo que se publica.
+  2. Aplica la pestaña «Validación_web»: lo que la dirección aprueba y no es una fila de las otras. Tipos: Serie, Revista
+     (su ID es el ISSN), Edición, Encuesta, Archivo y Obra. Los tres últimos traen en «Datos» lo que se publica.
   3. Quita del catálogo de libros lo que la dirección ha rechazado en «Libros» o en «Fuentes_libros».
   4. Anota en datos/cola.json cuántas fichas hay en la hoja.
 Si falta una pestaña, si viene cortada o si algo no cuadra, sale con error y no escribe nada: la web sigue como estaba. Las
@@ -108,7 +108,7 @@ def contenido(tabs, dia='', antes=()):
 
 def aprobados(tabs):
     """Las filas de Validación_web, por tipo: {tipo: {id: (validada, fecha, datos)}}. Si un ID se repite, vale la última."""
-    out = {t: {} for t in ('serie', 'edicion', 'encuesta', 'archivo', 'obra')}
+    out = {t: {} for t in ('serie', 'revista', 'edicion', 'encuesta', 'archivo', 'obra')}
     if WEB not in tabs:
         return out
     cab = tabs[WEB][0]
@@ -201,6 +201,18 @@ def aplicar(tabs, dia):
             avisos.append(f'la ficha de «{S[i]["nombre"]}» ha cambiado después de validarla: vuelve a salir sin revisar')
     if toca:
         cambios.append((BASE / 'series.json', C))
+    V = leer(BASE / 'revistas.json')
+    R = {r['issn']: r for r in V['revistas']}
+    toca = False
+    for i, (ok, fecha, _) in A['revista'].items():
+        if i not in R:
+            avisos.append(f'la revista «{i}» no está en la lista')
+            continue
+        toca |= marcar(R[i], ok, fecha, dia)
+        if ok and R[i]['revisada'] < R[i].get('comprobada', ''):
+            avisos.append(f'la ficha de la revista «{i}» ha cambiado después de validarla: vuelve a salir sin revisar')
+    if toca:
+        cambios.append((BASE / 'revistas.json', V))
     for i, (ok, fecha, _) in A['edicion'].items():
         ruta = EDICIONES / f'{i}.json'
         x = leer(ruta) if re.fullmatch(r'20\d\d-\d\d-\d\d', i) else None

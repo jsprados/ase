@@ -232,6 +232,45 @@ def compilar(dias, por_id, ediciones):
     return I, resenas
 
 
+# ---------- revistas ----------
+def compilar_revistas(por_id):
+    """La lista de revistas que se leen cada día: su ficha, su último artículo y lo que han dado al archivo."""
+    from lectores import FUENTES, nombre_revista, titulo_revista
+    from revistas import ESTADO, dias_callada
+    cat, lec = leer(RAIZ / 'datos' / 'base' / 'revistas.json'), leer(RAIZ / 'datos' / 'estado' / 'fuentes.json', {})
+    fichas, hoy = {f['issn']: f for f in cat['revistas']}, dt.datetime.now(ZoneInfo('Europe/Madrid')).date()
+    por_nombre = {norm(x): r['issn'] for r in FUENTES['revistas'] for x in (r['n'], titulo_revista(r))}  # lo archivado antes de anotar el ISSN
+    suyas = collections.defaultdict(list)
+    for p in por_id.values():
+        i = p.get('revista') or (por_nombre.get(norm(p['fuente'])) if p['apartado'] == 'articulos' else None)
+        if i:
+            suyas[i].append(p)
+
+    def una(r):
+        f, e, n = fichas.get(r['issn']) or {}, ESTADO.get(r['issn']) or {}, dias_callada(r, hoy)
+        vias = [('Crossref', lec.get('Crossref, revistas de la lista'))] + ([('su web', lec.get(nombre_revista(r)))] if r.get('oai') else [])
+        malas = [v for v, x in vias if x and x.get('error') and (hoy - dt.date.fromisoformat((x.get('ultima_lectura') or '2026-01-01')[:10])).days > 2]
+        l = sorted(suyas[r['issn']], key=lambda p: (p['dia'], p.get('fecha') or ''), reverse=True)
+        return {'n': r.get('t') or r['n'], **{k: v for k, v in f.items() if k != 'issn' and not (k == 'revisada' and v < f.get('comprobada', ''))}, 'issn': r['issn'], 'vias': [v for v, _ in vias], 'ultimo': e.get('ultimo', ''), 'plazo': r.get('plazo'), **({'callada': n} if n else {}), **({'fallan': malas} if malas else {}),
+                'archivo': len(l), 'recientes': [{'titulo': p['titulo'], 'url': p['url'], 'fecha': p.get('fecha', ''), 'dia': p['dia'], 'idioma': p['idioma'], 'ambitos': p.get('ambitos') or []} for p in l[:8]]}
+    R = {k: v for k, v in cat.items() if k != 'revistas'}
+    R.update(leida=max((x.get('ultima_lectura') or '' for n, x in lec.items() if n == 'Crossref, revistas de la lista'), default='')[:10], revistas=[una(r) for r in FUENTES['revistas']])
+    escribir('datos/revistas.json', R)
+    return R
+
+
+def pagina_revistas(R):
+    """La misma lista en una página propia, para que se pueda leer y encontrar sin abrir la aplicación."""
+    parte = lambda r: r['indice'][0] / r['indice'][1] * 100 if r.get('indice') else -1
+    filas = ''.join(f'<tr><th scope="row"><a style="color:inherit" href="{e(r["url"])}" rel="noopener">{e(r["n"])}</a></th><td>{e(r["issn"])}</td><td class="n">{f"{parte(r):.{int(parte(r) < 1)}f}%".replace(".", ",") if r.get("indice") else "sin medir"}</td><td>{e(fecha_larga(r["ultimo"]) or "sin dato")}</td></tr>' for r in sorted(R['revistas'], key=parte, reverse=True))
+    texto = f'{len(R["revistas"])} revistas y actas de congresos que ASE lee cada día, con la parte de sus artículos que trata de la inteligencia artificial desde {R["desde"]} y la fecha del último.'
+    c = f'''<h1 style="font:700 clamp(32px,4.8vw,56px)/1.04 var(--tit)">Revistas sobre inteligencia artificial y sociedad</h1><p class="res__t" style="font-size:19px">{e(texto)}</p>
+<div class="lim"><p><b>Cómo leerlo.</b> El porcentaje es una medida automática con datos de OpenAlex, del {e(fecha_larga(R["medido"]))}. No es una nota de calidad: en el conjunto de las ciencias sociales es el {R["conjunto"][0] / R["conjunto"][1] * 100:.0f}%.</p></div>
+<div class="scroll"><table><thead><tr><th scope="col">Revista</th><th scope="col">ISSN</th><th scope="col" class="n">Sobre la IA</th><th scope="col">Último artículo</th></tr></thead><tbody>{filas}</tbody></table></div>'''
+    escribir('revistas/index.html', pagina('revistas/', 'Revistas sobre inteligencia artificial y sociedad', texto, c, '#revistas', {'@type': 'WebPage'}))
+    return [('revistas/', R['leida'] or R['medido'])]
+
+
 # ---------- series y registros ----------
 def compilar_series():
     """Une la ficha de cada serie, que se escribe a mano, con lo que el programa lee cada día."""
@@ -422,8 +461,8 @@ def main():
     escribir('datos/hoja.json', {'lectura': leida, 'tabs': tabs})
     dias, por_id, ediciones = cargar()
     I, resenas = compilar(dias, por_id, ediciones)
-    S, C = compilar_series(), compilar_colecciones(tabs, leida)
-    rutas = paginas(dias, por_id, ediciones) + paginas_series(S) + paginas_colecciones(C)
+    S, C, R = compilar_series(), compilar_colecciones(tabs, leida), compilar_revistas(por_id)
+    rutas = paginas(dias, por_id, ediciones) + paginas_series(S) + paginas_colecciones(C) + pagina_revistas(R)
     canales(dias, por_id, ediciones, resenas, S, C)
     v = ahora.strftime('%Y%m%d%H%M')
     ind = (SALIDA / 'index.html').read_text(encoding='utf-8')
@@ -433,7 +472,7 @@ def main():
     escribir('index.html', ind)
     escribir('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + f'<url><loc>{DIR}</loc><lastmod>{ahora.date()}</lastmod></url>' + ''.join(f'<url><loc>{DIR}{r}</loc><lastmod>{d}</lastmod></url>' for r, d in rutas) + '</urlset>\n')
     n = sum(max(len(tabs.get(p) or []) - 1, 0) for p in ('Registro', 'Informes', 'Libros'))
-    print(f'_site: {len(I["dias"])} días, {sum(I["totales"].values())} piezas {I["totales"]}, {len(resenas)} reseñas, {len(S["series"])} series, {len(C["colecciones"])} colecciones, {n} fichas validadas de la hoja, {len(rutas)} páginas propias')
+    print(f'_site: {len(I["dias"])} días, {sum(I["totales"].values())} piezas {I["totales"]}, {len(resenas)} reseñas, {len(S["series"])} series, {len(C["colecciones"])} colecciones, {len(R["revistas"])} revistas, {n} fichas validadas de la hoja, {len(rutas)} páginas propias')
 
 
 if __name__ == '__main__':

@@ -11,14 +11,15 @@ Cada día reúne libros, artículos, preprints, informes, encuestas, datos y nor
 | 1. Recoger y cribar | `ingesta/recoger.py`, con reglas públicas y sin IA | Cada día, en la tarea diaria y en GitHub Actions como respaldo | `datos/archivo/AAAA/AAAA-MM-DD.json` |
 | 2. Series y registros | `ingesta/series.py`, dentro de la recogida, sin IA | Cada día; solo se anota lo que cambia | `datos/estado/series.json`, y una pieza en el archivo si la edición nueva trata de la IA |
 | 3. Colecciones y catálogos de libros | `ingesta/colecciones.py` y `ingesta/catalogos.py`, dentro de la recogida, sin IA | Cada día, con las consultas repartidas en varios días | `datos/estado/colecciones.json` y `datos/estado/catalogos.json`, y una pieza en el archivo por cada libro nuevo que cumple |
-| 4. Tablas oficiales | `ingesta/eurostat.py` y `ingesta/oficial.py` | Cada día; solo cambian cuando Eurostat publica | `datos/base/`, y el dato del día en el archivo |
-| 5. Titulares, reseñas e infografías | Un modelo de lenguaje (Claude) que sigue `EDICION.md` | Una vez al día | `datos/ediciones/AAAA-MM-DD.json` |
-| 6. Libros comprobados | Un modelo de lenguaje (Claude), con `ingesta/comprobados.py` | Una vez a la semana | `datos/base/colecciones.json` y la pestaña Libros de la hoja de trabajo |
-| 7. Construir, comprobar y publicar | `construir.py` y `pruebas/comprobar.py`, en GitHub Actions | Con cada subida | GitHub Pages |
-| 8. Validar | La dirección, en la hoja de trabajo o en la mesa de redacción de la copia privada | Cuando quiera | Hoja de trabajo privada |
-| 9. Traer lo validado | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json`, y la marca `revisada` de series y ediciones |
+| 4. Revistas | `ingesta/lectores.py` y `ingesta/revistas.py`, dentro de la recogida, sin IA | Cada día | Una pieza en el archivo por cada artículo que cumple, y `datos/estado/lista.json`, con el último de cada revista |
+| 5. Tablas oficiales | `ingesta/eurostat.py` y `ingesta/oficial.py` | Cada día; solo cambian cuando Eurostat publica | `datos/base/`, y el dato del día en el archivo |
+| 6. Titulares, reseñas e infografías | Un modelo de lenguaje (Claude) que sigue `EDICION.md` | Una vez al día | `datos/ediciones/AAAA-MM-DD.json` |
+| 7. Libros comprobados | Un modelo de lenguaje (Claude), con `ingesta/comprobados.py` | Una vez a la semana | `datos/base/colecciones.json` y la pestaña Libros de la hoja de trabajo |
+| 8. Construir, comprobar y publicar | `construir.py` y `pruebas/comprobar.py`, en GitHub Actions | Con cada subida | GitHub Pages |
+| 9. Validar | La dirección, en la hoja de trabajo o en la mesa de redacción de la copia privada | Cuando quiera | Hoja de trabajo privada |
+| 10. Traer lo validado | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json`, y la marca `revisada` de series, revistas y ediciones |
 
-Lo que hacen los pasos 5 y 6 sale con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
+Lo que hacen los pasos 6 y 7 sale con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
 
 GitHub retrasa a menudo sus tareas programadas, a veces varias horas. Por eso la publicación puntual depende de la subida de la tarea diaria, y las cuatro pasadas de GitHub son un respaldo. GitHub también suspende los flujos programados tras 60 días sin actividad en el repositorio; se reactivan en la pestaña Actions.
 
@@ -29,13 +30,13 @@ GitHub retrasa a menudo sus tareas programadas, a veces varias horas. Por eso la
 | `web/` | La aplicación: HTML, CSS y JavaScript sin dependencias. Los datos se añaden al construir |
 | `datos/archivo/` | Un fichero por día con todas las piezas: metadatos y clasificación propuesta, nunca resúmenes ajenos |
 | `datos/ediciones/` | Titulares, reseñas e infografías de cada día |
-| `datos/base/` | Biblioteca de la dirección, tablas de Eurostat, resultados del CIS y catálogos. `series.json` tiene la ficha de cada serie vigilada, y `colecciones.json`, la de cada colección de libros y los libros comprobados. Solo las dos tablas de Eurostat (`personas.json` y `empresas.json`) se rehacen solas; lo demás se cambia a mano |
-| `datos/estado/` | Última lectura de cada fuente y, en `series.json`, la última edición, el recuento y los cambios vistos en cada serie. `colecciones.json` y `catalogos.json` guardan los libros ya vistos; `dudas-libros.json`, los que un programa no puede decidir |
+| `datos/base/` | Biblioteca de la dirección, tablas de Eurostat, resultados del CIS y catálogos. `series.json` tiene la ficha de cada serie vigilada, y `colecciones.json`, la de cada colección de libros y los libros comprobados. `revistas.json`, la ficha y la medida de cada revista. Solo las dos tablas de Eurostat (`personas.json` y `empresas.json`) se rehacen solas; lo demás se cambia a mano |
+| `datos/estado/` | Última lectura de cada fuente y, en `series.json`, la última edición, el recuento y los cambios vistos en cada serie. `colecciones.json` y `catalogos.json` guardan los libros ya vistos; `dudas-libros.json`, los que un programa no puede decidir. `lista.json`, el último artículo visto de cada revista |
 | `datos/hoja/validado.json` | Lo que la dirección ha validado en la hoja de trabajo. Lo escribe `ingesta/hoja.py`; no se edita |
 | `datos/correcciones.json` | Errores corregidos, con su fecha |
 | `ingesta/` | Lectores de fuentes, cribado, edición y subida. La lista de fuentes está en `ingesta/fuentes.json` |
 | `construir.py` | Hace `_site/`: compila el archivo, crea una página por día y por reseña, los canales RSS y el mapa del sitio |
-| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `hoja.py`, que solo sale lo validado |
+| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado |
 | `apps-script/` | Servidor opcional que entrega solo las filas validadas de la hoja de trabajo |
 | `sitio/` | Ficheros fijos: `CNAME`, `robots.txt`, icono e imagen para compartir |
 
@@ -48,6 +49,8 @@ python3 ingesta/edicion.py comprobar           # revisa la edición escrita
 python3 ingesta/series.py                      # lee las series vigiladas y enseña lo que ve, sin guardar nada
 python3 ingesta/colecciones.py                 # lee las colecciones vigiladas y enseña lo que ve, sin guardar nada
 python3 ingesta/catalogos.py                   # lo mismo con los catálogos de libros
+python3 ingesta/revistas.py                    # último artículo de cada revista y cuáles callan
+python3 ingesta/revistas.py comunicar          # pregunta ahora por las que contengan ese texto, sin guardar nada
 python3 ingesta/comprobados.py pendientes      # libros que han entrado solos y nadie ha comprobado, y dudas
 python3 ingesta/comprobados.py cobertura       # libros por ámbito y lengua, para saber dónde faltan
 python3 ingesta/hoja.py --ensayo lecturas/     # qué saldría de la hoja de trabajo, sin escribir nada
@@ -61,12 +64,13 @@ Solo hace falta Python 3.10 o posterior; no hay que instalar nada.
 
 - **Un texto o una cifra de una reseña**: se edita `datos/ediciones/AAAA-MM-DD.json` y se anota en `datos/correcciones.json`.
 - **Una pieza mal clasificada**: en su reseña, los campos `ambitos`, `escala`, `detalle`, `emisor`, `estatuto` y `corrige` mandan sobre la clasificación automática.
-- **Dar por revisada una edición, una serie o una encuesta**: una fila en la pestaña `Validación_web` de la hoja de trabajo, con «Validado» y la fecha. Al día siguiente su etiqueta pasa a «Validada».
+- **Dar por revisada una edición, una serie, una revista o una encuesta**: una fila en la pestaña `Validación_web` de la hoja de trabajo, con «Validado» y la fecha. El ID de una revista es su ISSN. Al día siguiente su etiqueta pasa a «Validada».
 - **Añadir o quitar una fuente**: `ingesta/fuentes.json`.
 - **Actualizar la ficha de una serie**: `datos/base/series.json`. Cuando sale una edición nueva, la web avisa de que la ficha describe la anterior; el aviso desaparece al cambiar `ultima`. Al corregirla se pone la fecha en `comprobada`, y la ficha vuelve a salir sin revisar.
 - **Vigilar una colección nueva**: su ficha en `datos/base/colecciones.json`, con un lector de los que explica `ingesta/colecciones.py`. Si la colección registra sus DOI, basta `{"tipo": "crossref", "issn": "…"}`. Después, `python3 ingesta/colecciones.py --base` fija el punto de partida de las que no lo tienen y `python3 pruebas/libros.py` dice si falta algo.
 - **Dar por revisada una colección o un libro comprobado, o quitarlo**: en la hoja de trabajo, «Activa» o «Rechazada» en la columna Estado de `Fuentes_libros`, y «Validado» o «Rechazado» en la columna Validación de `Libros`.
 - **Sumar un libro comprobado**: `ingesta/comprobados.py`. El formato está en `EDICION.md`.
+- **Leer una revista nueva**: su línea en la lista `revistas` de `ingesta/fuentes.json` y su ficha en `datos/base/revistas.json`, las dos con el mismo ISSN. `python3 pruebas/revistas.py` dice si falta algo. Si Crossref no la tiene o la tiene sin resúmenes, y su web da OAI-PMH, se añade `oai` con esa dirección.
 - **Vigilar una serie nueva**: basta con su ficha en `datos/base/series.json`. `python3 pruebas/series.py` dice si falta algo y `python3 ingesta/series.py ID` enseña lo que lee.
 
 ## Qué hace la vigilancia de series
@@ -92,6 +96,29 @@ Cada serie tiene un lector que mira si ha cambiado la edición, la versión o el
 - No se descargan ficheros con datos personales. Del registro valenciano solo se usan el recuento y la fecha; del inventario federal de Estados Unidos, la portada.
 
 `https://www.ase.es/datos/series.json` publica el resultado, con la lista `cambios`. La tarea semanal de informes la lee para saber qué instituciones revisar primero.
+
+## Qué hace la vigilancia de revistas
+
+`ingesta/fuentes.json` tiene la lista de revistas que se leen enteras. La decide la dirección. Un artículo de otra revista también puede entrar, pero solo si está en el núcleo de OpenAlex o en DOAJ.
+
+| Vía | Qué cubre | Por qué hace falta |
+|---|---|---|
+| Crossref, por ISSN | Las de la lista, todas | Es lo más rápido para casi todas |
+| La web de la revista, por OAI-PMH | Las que llevan `oai` en la lista | Crossref no las tiene, las tiene tarde o las tiene sin resúmenes |
+| La página del artículo en SpringerLink | Los artículos de Springer sin resumen | Springer no da los resúmenes a Crossref, y OpenAlex tarda en tenerlos |
+
+Reglas:
+
+- Un artículo entra si la IA está en su título y en su resumen. Si el título no la nombra, el resumen tiene que hacerlo tres veces.
+- De cada revista entran como mucho ocho artículos al día. Las de la lista se leen con diez días de margen, así que lo que no cabe hoy vuelve a competir en los días siguientes.
+- No entran editoriales, reseñas de libros, correcciones ni lo que la revista marca como no revisado por pares.
+- Algunas revistas anuncian un DOI y tardan en registrarlo. Antes de guardarlo se pregunta a doi.org; si todavía no existe, la pieza enlaza la página del artículo.
+- Un artículo cuya ficha cambia más de 45 días después de publicarse es una corrección de algo antiguo y no cuenta como nuevo.
+- `ingesta/revistas.py` anota el último artículo de cada revista, trate o no de la IA. Si pasan más días que los de su `plazo`, se le pregunta directamente antes de decir que calla, y se repite una vez por semana.
+- `plazo` sale de la pausa más larga que ha hecho cada revista desde 2025.
+- El porcentaje de artículos sobre la IA se midió con OpenAlex el día que dice `medido` en `datos/base/revistas.json`. No se rehace solo. No es una nota de calidad ni un motivo para quitar una revista.
+
+`https://www.ase.es/datos/revistas.json` publica el resultado. La tarea semanal de artículos lo lee para saber qué ha entrado de las revistas que no están en Crossref ni en OpenAlex y cuáles callan de verdad.
 
 ## Qué hace la vigilancia de libros
 
@@ -125,8 +152,8 @@ La hoja de trabajo es privada. Cada mañana, la tarea diaria lee sus pestañas y
 - `Fuentes_libros`: solo las que dicen «Activa», sin más notas que la fecha. Si dice «Rechazada» o «Baja», la colección deja de vigilarse y sale de la web.
 - `Matriz`: Estado «Validado», y nunca la columna «Cambio propuesto». `Calendario`: Estado «Validado» o «Confirmado».
 - `Fuentes` y `Fuentes_informes`: todas menos las propuestas, y sin las notas de la columna Estado.
-- `Validación_web`: lo que se aprueba y no es una fila de las otras, por tipos: Serie, Edición, Encuesta, Archivo y Obra. En los tres últimos, la columna Datos trae la ficha que se publica.
-- Una serie validada vuelve a salir «Sin revisar» si su ficha se corrige después.
+- `Validación_web`: lo que se aprueba y no es una fila de las otras, por tipos: Serie, Revista, Edición, Encuesta, Archivo y Obra. En los tres últimos, la columna Datos trae la ficha que se publica.
+- Una serie o una revista validada vuelve a salir «Sin revisar» si su ficha se corrige después.
 - `Cola_libros` y `Propuesta_normalización` no se leen: son de trabajo interno.
 - Las dos pestañas de libros pueden faltar en una lectura: se avisa y se queda lo que había de ellas.
 - Si falta otra pestaña, si llegan bastantes menos filas que la vez anterior o si aparece un correo electrónico, no se escribe nada y la web se queda como estaba.
@@ -146,6 +173,6 @@ La web está en https://www.ase.es/. El dominio se escribe en Settings, Pages, C
 
 ## Créditos
 
-Metadatos: Crossref, OpenAlex, DOAJ, DOAB, OAPEN, arXiv, OSF, SciELO Preprints, SciELO Livros, NBER, CEPR, Banco Mundial, Open Library, Biblioteca Nacional de Alemania, swisscovery, Servicio Bibliotecario Nacional de Italia, Unión de Editoriales Universitarias Españolas, DataCite, Zenodo, CIS, Eurostat, Oficina de Publicaciones de la UE, BOE y las instituciones que figuran en Método y en Series. Tipografías Archivo e Ibarra Real Nova, con licencia SIL Open Font License 1.1 (`web/fuentes/OFL-*.txt`). Sin cookies, sin analítica y sin recursos de terceros.
+Metadatos: Crossref, OpenAlex, DOAJ, DOAB, OAPEN, arXiv, OSF, SciELO Preprints, SciELO Livros, NBER, CEPR, Banco Mundial, Open Library, Biblioteca Nacional de Alemania, swisscovery, Servicio Bibliotecario Nacional de Italia, Unión de Editoriales Universitarias Españolas, DataCite, Zenodo, CIS, Eurostat, Oficina de Publicaciones de la UE, BOE, las revistas que figuran en Revistas y las instituciones que figuran en Método y en Series. Tipografías Archivo e Ibarra Real Nova, con licencia SIL Open Font License 1.1 (`web/fuentes/OFL-*.txt`). Sin cookies, sin analítica y sin recursos de terceros.
 
 Cita propuesta: Fernández-Prados, J. S. (dir.). (2026). *ASE. Algoritmos, Sociedad y Evidencia: observatorio de inteligencia artificial y sociedad*. Universidad de Almería. https://www.ase.es/
