@@ -7,7 +7,7 @@
 
 Una vez al día se mira la página de cada colección, o su ISSN en Crossref, y se compara con los volúmenes ya vistos. Un
 volumen nuevo entra en el apartado Libros del archivo diario si trata de la inteligencia artificial en su título o en su
-presentación. Si no se puede saber, queda como duda para la tarea semanal de libros. Un volumen anunciado espera a su
+presentación. Si no se puede saber, queda como duda para la comprobación de libros. Un volumen anunciado espera a su
 fecha. Lo leído queda en datos/estado/colecciones.json.
 
 Para sumar una colección basta su ficha en el catálogo, con uno de estos lectores:

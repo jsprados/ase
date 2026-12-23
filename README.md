@@ -14,7 +14,7 @@ Cada día reúne libros, artículos, preprints, informes, encuestas, datos y nor
 | 4. Revistas | `ingesta/lectores.py` y `ingesta/revistas.py`, dentro de la recogida, sin IA | Cada día | Una pieza en el archivo por cada artículo que cumple, y `datos/estado/lista.json`, con el último de cada revista |
 | 5. Tablas oficiales | `ingesta/eurostat.py` y `ingesta/oficial.py` | Cada día; solo cambian cuando Eurostat publica | `datos/base/`, y el dato del día en el archivo |
 | 6. Titulares, reseñas e infografías | Un modelo de lenguaje (Claude) que sigue `EDICION.md` | Una vez al día | `datos/ediciones/AAAA-MM-DD.json` |
-| 7. Libros comprobados | Un modelo de lenguaje (Claude), con `ingesta/comprobados.py` | Una vez a la semana | `datos/base/colecciones.json` y la pestaña Libros de la hoja de trabajo |
+| 7. Libros comprobados | Un modelo de lenguaje (Claude), con `ingesta/comprobados.py` | Por tandas | `datos/base/colecciones.json` y la pestaña Libros de la hoja de trabajo |
 | 8. Construir, comprobar y publicar | `construir.py` y `pruebas/comprobar.py`, en GitHub Actions | Con cada subida | GitHub Pages |
 | 9. Validar | La dirección, en la hoja de trabajo o en la mesa de redacción de la copia privada | Cuando quiera | Hoja de trabajo privada |
 | 10. Traer lo validado | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json`, y la marca `revisada` de series, revistas y ediciones |
@@ -53,6 +53,7 @@ python3 ingesta/revistas.py                    # último artículo de cada revis
 python3 ingesta/revistas.py comunicar          # pregunta ahora por las que contengan ese texto, sin guardar nada
 python3 ingesta/comprobados.py pendientes      # libros que han entrado solos y nadie ha comprobado, y dudas
 python3 ingesta/comprobados.py cobertura       # libros por ámbito y lengua, para saber dónde faltan
+python3 ingesta/comprobados.py registros 978…  # qué dicen de un ISBN Crossref y tres catálogos nacionales o universitarios
 python3 ingesta/hoja.py --ensayo lecturas/     # qué saldría de la hoja de trabajo, sin escribir nada
 python3 ingesta/subir.py "Edición del día"     # comprueba, construye, prueba y sube datos/
 python3 construir.py && python3 pruebas/comprobar.py && python3 -m http.server -d _site 8000
@@ -137,7 +138,7 @@ Reglas:
 - Un volumen de una colección vigilada entra si la IA está en su título o aparece al menos dos veces en su presentación. Si la presentación no la nombra, solo se anota. Si no hay presentación, queda como duda.
 - Un volumen anunciado espera a su fecha.
 - De las bibliotecas nacionales solo entran libros de las editoriales de la lista de `ingesta/fuentes.json`, sin manuales de uso ni autoedición.
-- El programa no sabe si un libro ha pasado una revisión. Eso lo mira la tarea semanal, que abre las páginas, y lo decide la dirección.
+- El programa no sabe si un libro ha pasado una revisión. Eso se mira al comprobar cada libro, abriendo sus páginas, y lo decide la dirección.
 - No se usa ningún buscador que el sitio cierre a los programas en su `robots.txt`, y se respetan las pausas que piden. Por eso UNEbook se lee por su mapa del sitio.
 - No responden a los programas, o no lo permiten: Google Books, la Biblioteca Nacional de España, CLACSO, Dialnet, la Biblioteca Nacional de Francia, SUDOC y K10plus. Los libros en francés y en español llegan por las demás vías, con huecos.
 

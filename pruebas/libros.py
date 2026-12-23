@@ -3,7 +3,9 @@
 
   python3 pruebas/libros.py
 """
+import contextlib
 import datetime as dt
+import io
 import re
 import sys
 from pathlib import Path
@@ -101,6 +103,9 @@ es('serie metida en el subtítulo', T.titulo_limpio('KI und Demokratie', '(Was b
 es('editorial con nombre de pila', L('KI und Demokratie', 'Reclam, Philipp')['editorial'], 'Reclam')
 es('nombre de una institución', [T.institucion(x) for x in ('UNIVERSIDAD DE LAS PALMAS', 'EDITORIAL UOC', 'UNIVERSITAT JAUME I', 'UNIVERSIDAD DE CASTILLA-LA MANCHA', 'Mimesis')], ['Universidad de Las Palmas', 'Editorial UOC', 'Universitat Jaume I', 'Universidad de Castilla-La Mancha', 'Mimesis'])
 es('artículo italiano', T.titulo_limpio("L' era del prompt", 'società ed educazione'), "L'era del prompt: società ed educazione")
+m = T.leer_marc('<r xmlns="http://www.loc.gov/MARC21/slim"><numberOfRecords>1</numberOfRecords><record><controlfield tag="001">99</controlfield><controlfield tag="008">250101s2025    sz</controlfield><datafield tag="245"><subfield code="a">&lt;&lt;La&gt;&gt; IA en España</subfield><subfield code="b">una propuesta</subfield></datafield></record></r>')[1][0]
+es('artículo entre marcas, como lo dan las bibliotecas suizas', T.datos_marc(m)['titulo'], 'La IA en España: una propuesta')
+es('sin editorial no entra en el archivo', T.ficha_marc('swisscovery', m, 'https://ejemplo.org'), None)
 
 # 5. Criba de los libros que llegan de un catálogo
 def criba(t, ed, lengua='it', **k):
@@ -144,7 +149,7 @@ for x in C.CATALOGO['colecciones'] + C.CATALOGO['obras']:
         fallos.append(f'{q}: hay una raya larga o un correo electrónico')
 for o in C.CATALOGO['obras']:
     fallos += [f'{o["id"]}: {x}' for x in FB.validar(o) + ([] if o['id'] == o['isbn'][0] and o['anio'] == int(o['fecha'][:4]) else ['identificador o año que no salen de la ficha'])]
-# 7. Las fichas nuevas de la tarea semanal: qué se rechaza, qué fila sale para la hoja y cómo se cita
+# 7. Las fichas nuevas de libros comprobados: qué se rechaza, qué fila sale para la hoja y cómo se cita
 O = {'titulo': 'Der KI-Staat: Demokratie und Macht', 'clase': 'volumen colectivo', 'editores': [['Muster', 'Eva Maria'], ['Prado', 'Jean-Luc de']], 'fecha': '2026-10', 'editorial': 'Suhrkamp', 'isbn': ['9783518128718'], 'url': 'https://ejemplo.org/ki', 'trata': 'Examina cómo la administración usa sistemas automáticos para decidir y qué les queda a los tribunales. Trata la rendición de cuentas y el papel de los partidos.',
      'rigor': 'R2', 'garantia': 'editorial académica', 'registros': [['Biblioteca Nacional de Alemania', 'https://d-nb.info/77']], 'ambitos': [3, 10], 'escala': 'ue', 'emisor': 'B', 'estatuto': ['d'], 'idioma': 'de', 'abierto': False, 'comprobada': '2026-12-30', 'anio': 2026}
 es('ficha correcta', FB.validar(O), [])
@@ -159,6 +164,25 @@ es('siempre pendiente de la dirección', dict(zip(FB.COLUMNAS, f))['Estado web']
 es('referencia', FB.apa(O), 'Muster, E. M., & Prado, J.-L. de (Eds.). (2026). Der KI-Staat: Demokratie und Macht. Suhrkamp.')
 es('referencia de una sola autora', FB.apa({**O, 'editores': None, 'autores': [['Muster', 'Eva']], 'titulo': '¿Quién decide?', 'doi': '10.1/x'}), 'Muster, E. (2026). ¿Quién decide? Suhrkamp. https://doi.org/10.1/x')
 es('subtítulo tras punto y libro en abierto sin DOI', FB.apa({**O, 'titulo': 'Algoritmi e potere. Una ricerca', 'abierto': True, 'editores': [['Rossi', 'Ada']]}), 'Rossi, A. (Ed.). (2026). Algoritmi e potere: Una ricerca. Suhrkamp. https://ejemplo.org/ki')
+# 8. Los registros de un ISBN: qué dice cada catálogo, que un fallo no tape a los demás y que un ISBN de otro libro se detecte
+def sin_linea(i):
+    raise RuntimeError('503 de ejemplo.org')
+
+
+FB.SITIOS = {'Crossref': lambda i: iter([('Der KI-Staat: Demokratie und Macht', [['Muster', 'Eva']], 'Suhrkamp', '2026', 'https://ejemplo.org/1')]), 'SBN': lambda i: iter([]), 'DNB': sin_linea}
+hay, mal = FB.registros('9783518128718')
+es('cada catálogo por separado', ({k: len(v) for k, v in hay.items()}, mal), ({'Crossref': 1, 'SBN': 0}, {'DNB': '503 de ejemplo.org'}))
+with contextlib.redirect_stdout(io.StringIO()) as s:
+    es('el ISBN es de este libro', FB.preguntar([O]), 0)
+    es('el ISBN es de otro libro', FB.preguntar([{**O, 'titulo': 'Algoritmi e potere. Una ricerca'}]), 1)
+    FB.SITIOS = {'SBN': lambda i: iter([])}
+    es('no estar en estos catálogos es un aviso, no un fallo', FB.preguntar([O]), 0)
+es('lo que se cuenta de cada una', [x.split()[0] for x in s.getvalue().split('\n')[1::3] if x][:1] + ['FALLO' in s.getvalue(), 'AVISO' in s.getvalue()], ['Lo', True, True])
+es('mismo libro con el título abreviado', FB.parecido('Künstliche Intelligenz', 'Künstliche Intelligenz, Demokratie und Privatheit'), True)
+es('libros distintos que solo comparten el tema', FB.parecido('Inteligencia artificial y derecho', 'Inteligencia artificial y educación'), False)
+es('libros distintos cuando uno no tiene palabras propias', FB.parecido('Intelligence artificielle et société', 'Intelligence artificielle, culture et médias'), False)
+es('tildes mal codificadas en un catálogo', T.texto_marc('Desafios E\u00cc\u0081ticos da Intelige\u00cc\u0082ncia'), 'Desafios Éticos da Inteligência')
+es('tildes bien codificadas', T.texto_marc('Desafíos éticos de la <<La>> señal'), 'Desafíos éticos de la La señal')
 if len({i for o in C.CATALOGO['obras'] for i in o['isbn']}) != sum(len(o['isbn']) for o in C.CATALOGO['obras']):
     fallos.append('hay un ISBN en dos libros comprobados')
 

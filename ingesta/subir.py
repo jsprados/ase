@@ -3,7 +3,7 @@
 
   python3 ingesta/subir.py "Edición del 2026-12-22"              # comprueba la edición, construye, prueba y sube
   python3 ingesta/subir.py "Recogida del 2026-12-22" --rapido    # solo guarda y sube (lo usa GitHub, que construye después)
-  python3 ingesta/subir.py "Libros comprobados" --sin-edicion    # construye, prueba y sube, sin mirar la edición del día (tarea semanal)
+  python3 ingesta/subir.py "Libros comprobados" --sin-edicion    # construye, prueba y sube, sin mirar la edición del día
 
 Solo confirma ficheros de datos/. Si alguien ha subido algo mientras tanto, une los dos archivos del día sin perder piezas.
 """

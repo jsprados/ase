@@ -7,13 +7,14 @@
 
 Cada catálogo se consulta a su ritmo (CATALOGOS) y las listas largas de consultas se reparten entre varios días. La
 primera vez que se hace una consulta solo se anota lo que hay; desde entonces, lo que no estaba es nuevo. Lo visto queda
-en datos/estado/catalogos.json. Lo que no se puede decidir solo (libros sin fecha) se deja en «dudas» para la tarea
-semanal de libros. Aquí no se usa ningún buscador que el propio sitio cierre a los programas en su robots.txt.
+en datos/estado/catalogos.json. Lo que no se puede decidir solo (libros sin fecha) se deja en «dudas» para la
+comprobación de libros. Aquí no se usa ningún buscador que el propio sitio cierre a los programas en su robots.txt.
 """
 import datetime as dt
 import html
 import re
 import sys
+import unicodedata
 import urllib.parse
 import xml.etree.ElementTree as ET
 
@@ -47,7 +48,7 @@ def turno(m, consultas, n):
 
 def titulo_limpio(*partes):
     """Une título y subtítulo como los da un catálogo: sin marcas de alfabetización, sin la mención de autoría y con dos puntos."""
-    l = [re.sub(r'\s+', ' ', re.sub(r'<<|>>|[\u0098\u009c]', '', limpiar(html.unescape(str(x or ''))))).strip(' /:;,=') for x in partes]
+    l = [re.sub(r'\s+', ' ', limpiar(re.sub(r'<<|>>|[\u0098\u009c]', '', html.unescape(str(x or ''))))).strip(' /:;,=') for x in partes]  # las marcas, antes que las etiquetas: «<<La>>» parece una
     t = re.sub(r"^((?:L|Un|Gl|D|Dell|All|Nell|Sull|Quell)['’]) (?=\w)", r'\1', l[0])
     for s in l[1:]:
         if s:
@@ -95,7 +96,7 @@ def nuevos(m, consulta_, vistos):
 
 
 def duda(p, motivo):
-    """Deja para la tarea semanal un libro al que solo le falta una comprobación: el resto de los requisitos ya los cumple."""
+    """Deja para la comprobación de libros uno al que solo le falta una comprobación: el resto de los requisitos ya los cumple."""
     todo = ' '.join([p['titulo'], p['resumen'], p['claves']])
     if (p['catalogo'] in ('UNEbook', 'SciELO Livros') or EDIT.search(p['editorial'])) and (K.SOCIAL.search(todo) or K.ambitos(p['titulo'], p['resumen'], p['claves'], libro=True)):
         DUDAS.append({'titulo': p['titulo'], 'editorial': p['editorial'], 'isbn': p['isbn'], 'url': p['url'], 'motivo': motivo})
@@ -119,11 +120,21 @@ def cerrar(nombre_, m):
 MARC = '{http://www.loc.gov/MARC21/slim}'
 
 
+def texto_marc(x):
+    """El texto de un campo, sin las marcas del artículo («<<La>>») y con las tildes que algunas fichas traen mal codificadas («EÌ\x81ticos»)."""
+    x = re.sub(r'<<|>>', '', x or '')
+    try:
+        x = unicodedata.normalize('NFC', x.encode('latin-1').decode('utf-8'))
+    except UnicodeError:
+        pass
+    return limpiar(x)
+
+
 def sub(r, campo, codigos):
     out = []
     for f in r.iter(MARC + 'datafield'):
         if f.get('tag') == campo:
-            v = [limpiar(s.text) for s in f if s.get('code') in codigos and s.text]
+            v = [texto_marc(s.text) for s in f if s.get('code') in codigos and s.text]
             if v:
                 out.append(' '.join(v))
     return out
@@ -137,7 +148,7 @@ def personas_marc(r):
             continue
         c = {}
         for s in f:
-            c.setdefault(s.get('code'), []).append(limpiar(s.text))
+            c.setdefault(s.get('code'), []).append(texto_marc(s.text))
         papel, quien = ' '.join(c.get('4', []) + c.get('e', [])).lower(), nombre((c.get('a') or [''])[0])
         if quien and (f.get('tag') == '100' or re.search(r'\baut\b|verfasser|auteur|autore', papel)):
             au.append(quien)
@@ -157,12 +168,17 @@ def leer_marc(texto):
     return int(n[1]), list(raiz.iter(MARC + 'record'))
 
 
-def ficha_marc(catalogo, r, url):
+def datos_marc(r):
+    """Lo que dice la ficha de un libro, sea del tema que sea."""
     c = {f.get('tag'): f.text or '' for f in r.iter(MARC + 'controlfield')}
     au, ed = personas_marc(r)
     ocho = c.get('008', '').ljust(38)
-    return libro(catalogo, titulo_limpio((sub(r, '245', 'a') or [''])[0], (sub(r, '245', 'b') or [''])[0]), (sub(r, '264', 'b') or sub(r, '260', 'b') or [''])[0].strip(' ,;:'), url, fecha=ocho[7:11] if ocho[7:11].isdigit() else '',
-                 isbn=(sub(r, '020', 'a') or [''])[0], doi=next((x for x in sub(r, '024', 'a') if x.startswith('10.')), ''), autores=au, editores=[] if au else ed, claves=' '.join(x for x in sub(r, '650', 'a') + sub(r, '653', 'a') + sub(r, '689', 'a') if not x.startswith('('))[:600], resumen=' '.join(sub(r, '520', 'a'))[:3000])
+    return {'titulo': titulo_limpio((sub(r, '245', 'a') or [''])[0], (sub(r, '245', 'b') or [''])[0]), 'editorial': (sub(r, '264', 'b') or sub(r, '260', 'b') or [''])[0].strip(' ,;:'), 'fecha': ocho[7:11] if ocho[7:11].isdigit() else '',
+            'isbn': (sub(r, '020', 'a') or [''])[0], 'doi': next((x for x in sub(r, '024', 'a') if x.startswith('10.')), ''), 'autores': au, 'editores': [] if au else ed, 'claves': ' '.join(x for x in sub(r, '650', 'a') + sub(r, '653', 'a') + sub(r, '689', 'a') if not x.startswith('('))[:600], 'resumen': ' '.join(sub(r, '520', 'a'))[:3000]}
+
+
+def ficha_marc(catalogo, r, url):
+    return libro(catalogo, url=url, **datos_marc(r))
 
 
 # ---------- Alemania ----------
@@ -334,7 +350,7 @@ def guardar_estado():
 
 
 def anotar_dudas(l):
-    """Lo que un programa no puede decidir queda en una lista corta y pública para la tarea semanal."""
+    """Lo que un programa no puede decidir queda en una lista corta y pública para la comprobación de libros."""
     ruta = RAIZ / 'datos' / 'estado' / 'dudas-libros.json'
     ya = leer(ruta, [])
     nuevas = [x for x in l if x['url'] not in {y['url'] for y in ya}]

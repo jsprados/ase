@@ -3,14 +3,15 @@
 
   python3 ingesta/comprobados.py pendientes [--dias 8] [--n 30]   # libros que han entrado solos y nadie ha comprobado, y dudas
   python3 ingesta/comprobados.py cobertura                        # libros por ámbito y lengua, para saber dónde faltan
-  python3 ingesta/comprobados.py comprobar nuevas.json            # revisa las fichas sin guardar nada
+  python3 ingesta/comprobados.py registros 978… 978…              # qué dicen de un ISBN Crossref, SBN, la DNB y swisscovery, con su enlace
+  python3 ingesta/comprobados.py comprobar nuevas.json            # revisa las fichas y pregunta por sus ISBN; no guarda nada
   python3 ingesta/comprobados.py filas nuevas.json                # las filas para la pestaña Libros de la hoja de trabajo
   python3 ingesta/comprobados.py anadir nuevas.json               # las suma al catálogo público, datos/base/colecciones.json
 
 Un programa no puede decidir si un libro trata de verdad de la IA y la sociedad ni si alguien lo ha revisado: eso lo hace
-la tarea semanal, que abre las páginas y rellena la ficha. Aquí se comprueba todo lo que sí se puede comprobar solo. Nada
-de lo que sale de aquí está validado: eso es cosa de la dirección, en la hoja de trabajo, y lo trae ingesta/hoja.py. El
-formato de una ficha está en EDICION.md.
+un modelo de lenguaje, por tandas, que abre las páginas y rellena la ficha. Aquí se comprueba todo lo que sí se puede
+comprobar solo. Nada de lo que sale de aquí está validado: eso es cosa de la dirección, en la hoja de trabajo, y lo trae
+ingesta/hoja.py. El formato de una ficha está en EDICION.md.
 """
 import argparse
 import collections
@@ -20,7 +21,8 @@ import re
 import sys
 import urllib.parse
 
-from comun import ARCHIVO, RAIZ, clave_de, doi_limpio, guardar, hoy, isbn13, leer, titulo_clave
+import catalogos as G
+from comun import ARCHIVO, RAIZ, consulta, doi_limpio, guardar, hoy, isbn13, leer, norm, pedir, pedir_json, titulo_clave
 from lectores import AUTOED, FUENTES
 
 RUTA = RAIZ / 'datos' / 'base' / 'colecciones.json'
@@ -117,6 +119,67 @@ def leer_nuevas(ruta):
     return l
 
 
+# ---------- registros: lo que dicen los catálogos de un ISBN ----------
+def crossref(i):
+    tipos = ','.join('type:' + x for x in ('book', 'monograph', 'edited-book', 'reference-book'))
+    for m in pedir_json(consulta('https://api.crossref.org/works', filter=f'isbn:{i},{tipos}', rows=3))['message']['items']:
+        gente = [[a.get('family') or a.get('name') or '', a.get('given') or ''] for a in m.get('author') or m.get('editor') or []]
+        yield G.titulo_limpio((m.get('title') or [''])[0], (m.get('subtitle') or [''])[0]), gente, m.get('publisher') or '', str(((m.get('published') or {}).get('date-parts') or [['']])[0][0]), f'https://search.crossref.org/search/works?q={m["DOI"].lower()}&from_ui=yes'
+
+
+def sbn(i):  # el parámetro es «isbn»: con «any», que busca palabras, un ISBN no da nada
+    for r in pedir_json(consulta('https://opac.sbn.it/opacmobilegw/search.json', isbn=i, type=0, start=0, rows=3)).get('briefRecords') or []:
+        pie = r.get('pubblicazione') or ''
+        yield G.titulo_limpio((r.get('titolo') or '').split(' / ')[0]), [[r.get('autorePrincipale') or '']], re.sub(r'^.*? : |,[^,]*$', '', pie), (re.findall(r'(?:19|20)\d\d', pie) or [''])[-1], 'https://opac.sbn.it/bid/' + re.sub(r'^IT\\ICCU\\|\\', '', r['codiceIdentificativo'])
+
+
+def marc(url, enlace):
+    for r in G.leer_marc(pedir(url, espera=60).decode('utf-8', 'replace'))[1][:3]:
+        p, k = G.datos_marc(r), next((f.text for f in r.iter(G.MARC + 'controlfield') if f.get('tag') == '001'), '')
+        yield p['titulo'], p['autores'] or p['editores'], p['editorial'], p['fecha'], enlace + k
+
+
+SITIOS = {'Crossref': crossref, 'SBN': sbn,
+          'Biblioteca Nacional de Alemania': lambda i: marc(consulta('https://services.dnb.de/sru/dnb', version='1.1', operation='searchRetrieve', query='isbn=' + i, recordSchema='MARC21-xml', maximumRecords=3), 'https://d-nb.info/'),
+          'swisscovery': lambda i: marc(consulta('https://swisscovery.slsp.ch/view/sru/41SLSP_NETWORK', version='1.2', operation='searchRetrieve', maximumRecords=3, query='alma.isbn=' + i), 'https://swisscovery.slsp.ch/discovery/fulldisplay?vid=41SLSP_NETWORK:VU1_UNION&docid=alma')}
+
+
+def registros(isbn):
+    """({sitio: [(título, gente, editorial, año, enlace)]}, {sitio: por qué no ha respondido}). Si no lo tiene, la lista va vacía."""
+    hay, mal = {}, {}
+    for s, f in SITIOS.items():
+        try:
+            hay[s] = list(f(isbn))
+        except (RuntimeError, ValueError, KeyError) as e:
+            mal[s] = str(e)[:80]
+    return hay, mal
+
+
+COMUNES = re.compile(r'^(?:int?el+ig\w+|intel|ligencia|artifi[cz]\w+|kunstlich\w+|algorit\w+|algorythm\w*|soci[ae]\w+|gesellschaft\w*)$')  # las de casi todos estos títulos
+
+
+def parecido(a, b):
+    """Si dos títulos son del mismo libro: comparten la mitad de las palabras propias del más corto o, si no las tiene, casi todas."""
+    todas = [set(re.findall(r'\w{4,}', norm(x))) for x in (a, b)]
+    propias = [{w for w in x if not COMUNES.match(w)} for x in todas]
+    (a, b), parte = (propias, .5) if all(propias) else (todas, .8)
+    return len(a & b) >= parte * min(len(a), len(b)) if a and b else False
+
+
+def preguntar(l):
+    """Busca cada ficha por su ISBN. Es un fallo que el ISBN sea de otro libro; que no salga en ninguno de estos sitios, un aviso."""
+    fallos = 0
+    for o in l:
+        si, no, mal = [], [], {}
+        for i in o['isbn']:
+            hay, mal = registros(i)
+            si += [f'{s} ({x[3] or "sin año"})' for s, v in hay.items() for x in v if parecido(x[0], o['titulo'])]
+            no += [f'{s} dice que {i} es «{x[0]}»' for s, v in hay.items() if v and not any(parecido(x[0], o['titulo']) for x in v) for x in v[:1]]
+        fallos += bool(no)
+        print(f'{o["titulo"][:80]}\n  ' + ('FALLO ' + '; '.join(no) if no else 'Lo confirman: ' + ', '.join(dict.fromkeys(si)) if si else 'AVISO ninguno de estos catálogos tiene su ISBN: vale si «registros» enlaza otro catálogo que sí') + ''.join(f'\n  sin respuesta de {s}: {e}' for s, e in mal.items()))
+    return fallos
+
+
 # ---------- la fila de la hoja ----------
 NEXO = {'da', 'de', 'del', 'di', 'do', 'dos', 'la', 'van', 'von', 'der', 'den', 'e', 'y'}
 
@@ -177,8 +240,8 @@ def anadir(l):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('orden', choices=['pendientes', 'cobertura', 'comprobar', 'filas', 'anadir'])
-    ap.add_argument('fichero', nargs='?')
+    ap.add_argument('orden', choices=['pendientes', 'cobertura', 'registros', 'comprobar', 'filas', 'anadir'])
+    ap.add_argument('fichero', nargs='*', help='el fichero con las fichas o, en «registros», los ISBN')
     ap.add_argument('--dias', type=int, default=8)
     ap.add_argument('--n', type=int, default=30)
     a = ap.parse_args()
@@ -187,12 +250,20 @@ if __name__ == '__main__':
     elif a.orden == 'cobertura':
         cobertura()
     elif not a.fichero:
-        ap.error('falta el fichero con las fichas')
+        ap.error('faltan los ISBN' if a.orden == 'registros' else 'falta el fichero con las fichas')
+    elif a.orden == 'registros':
+        for i in a.fichero:
+            hay, mal = registros(isbn13(i) or sys.exit(f'{i} no es un ISBN válido'))
+            print(f'\nISBN {isbn13(i)}')
+            for s, v in hay.items():
+                print('\n'.join(f'  {s}: {t} | {"; ".join(", ".join(x for x in g if x) for g in q[:4]) or "sin autoría"} | {e or "sin editorial"} | {y or "sin año"}\n    {u}' for t, q, e, y, u in v) or f'  {s}: no lo tiene')
+            print(''.join(f'  {s}: sin respuesta, {e}\n' for s, e in mal.items()), end='')
     else:
-        l = leer_nuevas(a.fichero)
+        l = leer_nuevas(a.fichero[0])
         if a.orden == 'filas':
             print(json.dumps([fila(o) for o in l], ensure_ascii=False, indent=1))
         elif a.orden == 'anadir':
             anadir(l)
         else:
-            print(f'{len(l)} fichas correctas.')
+            print(f'{len(l)} fichas correctas. Se pregunta por sus ISBN a los catálogos.')
+            sys.exit(1 if preguntar(l) else 0)

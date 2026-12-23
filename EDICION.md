@@ -94,12 +94,14 @@ Solo se dibujan cifras que están en la fuente. No se estiman valores a ojo desd
 
 ## Libros comprobados
 
-Los añade la tarea semanal de libros con `ingesta/comprobados.py`. Un libro publicado desde 2019 entra si se ha leído, en la página de la editorial, en un catálogo o en el propio libro, que cumple las cuatro condiciones:
+Se añaden por tandas con `ingesta/comprobados.py`; la tarea diaria no los toca. Un libro publicado desde 2019 entra si se ha leído, en la página de la editorial, en un catálogo o en el propio libro, que cumple las cuatro condiciones:
 
 1. **Objeto**: la IA, los sistemas algorítmicos o la decisión automatizada son centrales en la presentación, el resumen o el índice. El título no basta.
 2. **Mirada social**: el problema que analiza pertenece a uno de los doce ámbitos. Un campo de aplicación no es, por sí solo, un problema social. Los manuales técnicos, las guías de uso y los libros de negocio no entran.
 3. **Rigor**: `R1`, la editorial o la colección declara revisión por pares o selección por un comité, y se enlaza dónde lo dice; `R2`, editorial universitaria o académica sin esa declaración; `R3`, ensayo o divulgación de una editorial general que una publicación académica reseña o usa como referencia, con el enlace.
 4. **Existencia**: ISBN con el dígito de control correcto y dos registros independientes que coinciden en título, autoría, editorial y año. Valen el DOI en Crossref o DataCite, un catálogo nacional o universitario y la página de la editorial. Una librería no vale.
+
+`python3 ingesta/comprobados.py registros 978…` pregunta por un ISBN a Crossref, al SBN italiano, a la Biblioteca Nacional de Alemania y a swisscovery, y da el enlace de cada registro. Que no salga en ninguno no prueba que el libro no exista: la Biblioteca Nacional de España, por ejemplo, no responde a los programas.
 
 ```json
 [{
@@ -115,7 +117,7 @@ Los añade la tarea semanal de libros con `ingesta/comprobados.py`. Un libro pub
 }]
 ```
 
-`clase` es `monografía`, `volumen colectivo`, `manual de referencia` o `ensayo`. Un volumen colectivo lleva `editores` en lugar de `autores`. `python3 ingesta/comprobados.py comprobar nuevas.json` dice qué falta. Lo que no se ha podido comprobar no se inventa: el libro se queda en la cola.
+`clase` es `monografía`, `volumen colectivo`, `manual de referencia` o `ensayo`. Un volumen colectivo lleva `editores` en lugar de `autores`. `python3 ingesta/comprobados.py comprobar nuevas.json` dice qué falta y pregunta por los ISBN a esos catálogos: si alguno es de otro libro, no pasa. Lo que no se ha podido comprobar no se inventa: el libro se queda en la cola.
 
 ## Taxonomía
 
