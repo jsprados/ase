@@ -309,6 +309,7 @@ def pagina_revistas(R):
 # ---------- series y registros ----------
 def compilar_series():
     """Une la ficha de cada serie, que se escribe a mano, con lo que el programa lee cada día."""
+    from series import antigua  # la carpeta ingesta/ ya está en la ruta: la pone cargar()
     cat, est, lec = leer(RAIZ / 'datos' / 'base' / 'series.json'), leer(RAIZ / 'datos' / 'estado' / 'series.json', {}), leer(RAIZ / 'datos' / 'estado' / 'fuentes.json', {})
     hoy = dt.datetime.now(ZoneInfo('Europe/Madrid')).date()
 
@@ -318,7 +319,7 @@ def compilar_series():
         if x.get('edicion') == s['ultima']['edicion']:
             x = {**x, 'fecha': x.get('fecha') or s['ultima']['fecha']}  # hay fuentes que dicen la edición y no el día
         caida = f.get('error') and (not ult or (hoy - dt.date.fromisoformat(ult)).days > 2)  # un fallo suelto no es una caída
-        return {**{k: v for k, v in s.items() if k not in ('apartado', 'vigila') and not (k == 'revisada' and v < s['comprobada'])}, 'ahora': {k: x[k] for k in ('edicion', 'fecha', 'url', 'n', 'nota') if x.get(k)}, 'lectura': ult, **({'error': f['error']} if caida else {}), **({'parcial': f['parcial']} if f.get('parcial') else {}),
+        return {**{k: v for k, v in s.items() if k not in ('apartado', 'vigila') and not (k == 'revisada' and v < s['comprobada'])}, 'ahora': {k: x[k] for k in ('edicion', 'fecha', 'url', 'n', 'nota') if x.get(k)}, 'lectura': ult, **({'antigua': True} if antigua(s, x.get('edicion')) else {}), **({'error': f['error']} if caida else {}), **({'parcial': f['parcial']} if f.get('parcial') else {}),
                 'cambios': [{**{k: c[k] for k in ('d', 'edicion', 'fecha', 'n', 'ia', 'texto') if k in c}, 'url': c.get('url') or x.get('url') or s['url']} for c in reversed(x.get('cambios') or []) if c.get('texto')]}
     S = {'comprobado': cat['comprobado'], 'sin_respuesta': cat['sin_respuesta'], 'series': [une(s) for s in cat['series']], 'contexto': [une(s) for s in cat['contexto']]}
     S['cambios'] = sorted(({'id': s['id'], 'nombre': s['nombre'], **c} for s in S['series'] + S['contexto'] for c in s['cambios']), key=lambda c: (c['d'], str(c.get('fecha'))), reverse=True)[:60]
@@ -337,10 +338,9 @@ def paginas_series(S):
         a, ruta = s['ahora'], f'serie/{s["id"]}/'
         ed, f = a.get('edicion') or s['ultima']['edicion'], fecha_larga(a.get('fecha') if a.get('edicion') else s['ultima']['fecha'])
         ed = ed if not f or norm(f) in norm(ed) else f'{ed}, publicada {"en" if len(f.split()) < 5 else "el"} {f}'
-        nueva = s['tipo'] == 'encuesta' and a.get('edicion') and a['edicion'] != s['ultima']['edicion']
-        aviso = f'<p class="critica">Hay una edición nueva, {e(a["edicion"])}. Esta ficha describe la de {e(s["ultima"]["edicion"])} y está por actualizar. <a href="{e(a.get("url") or s["url"])}" rel="noopener" style="color:inherit">Abrir la edición nueva</a></p>' if nueva else ''
-        rec = '; '.join(f'{miles(v)} {q}' for v, q in a.get('n') or [])
-        filas = [('Última edición', ed)] + ([('Recuento', f'{rec}. Leído el {fecha_larga(s["lectura"])}')] if rec and s['lectura'] else []) + [(r, s[c]) for c, r in CAMPOS_SERIE if s.get(c) and not (c == 'muestra' and rec and s['tipo'] != 'encuesta')]
+        aviso = f'<p class="critica">Hay una edición nueva, {e(a["edicion"])}. Esta ficha describe la de {e(s["ultima"]["edicion"])} y está por actualizar. <a href="{e(a.get("url") or s["url"])}" rel="noopener" style="color:inherit">Abrir la edición nueva</a></p>' if s.get('antigua') else ''
+        rec, encuesta = '; '.join(f'{miles(v)} {q}' for v, q in a.get('n') or []), s['naturaleza'].startswith('Muestra')
+        filas = [('Última edición', ed)] + ([('Último dato' if encuesta else 'Recuento', f'{rec}. Leído el {fecha_larga(s["lectura"])}')] if rec and s['lectura'] else []) + [(r, s[c]) for c, r in CAMPOS_SERIE if s.get(c) and not (c == 'muestra' and rec and not encuesta)]  # en un registro, el recuento de hoy sustituye al de la ficha
         enlaces = [(s['url'], 'Abrir la fuente')] + [(s[c], r) for c, r in (('metodo', 'Método'), ('datos', 'Datos')) if s.get(c) and s[c] != s['url']]
         c = f'''<div class="resena"><div><p class="que"><span>Serie vigilada</span><span>{e(s["lugar"])}</span></p><h1 style="font:700 clamp(32px,4.8vw,56px)/1.04 var(--tit)">{e(s["nombre"])}</h1><p class="ficha-quien">{e(s["productor"])}</p>
 <p class="res__t" style="font-size:19px"><b>Qué mide.</b> {e(s["mide"])}</p><p class="res__t" style="font-size:19px"><b>Qué límites tiene.</b> {e(s["limites"])}</p>{aviso}

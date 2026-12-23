@@ -467,6 +467,12 @@ def nombre_lector(sid):
     return FICHAS[sid]['nombre'] + ' (serie)'
 
 
+def antigua(s, edicion):
+    """La fuente va por otra edición y la ficha describe la de antes. En un registro continuo no cuenta: cambia a diario, y lo
+    que cambia es el recuento, que se lee solo."""
+    return bool(edicion) and edicion != s['ultima']['edicion'] and not s['periodicidad'].startswith('Se actualiza de forma continua')
+
+
 def anotar(sid, x, dia):
     """Compara lo leído con lo último que se contó, prepara el estado nuevo y devuelve la pieza, si la hay."""
     e, F = ESTADO.get(sid) or {}, FICHAS[sid]
@@ -518,7 +524,7 @@ def para_redactar(p):
     t = [f'SERIE DEL CATÁLOGO: {s["nombre"]}. Qué mide: {s["mide"]} Qué límites tiene: {s["limites"]}', f'Muestra: {s.get("muestra")}. Selección: {s.get("seleccion")}. Denominador: {s.get("denominador")}. Rupturas: {s.get("rupturas")}. Paga: {s.get("financiacion")}.']
     if c:
         t.append(f'Recuento leído hoy: {rec(c[-1])}.' + (f' El anterior, del {c[-2]["d"]}: {rec(c[-2])}.' if len(c) > 1 else ' No hay lectura anterior.'))
-    if c and s['tipo'] != 'registro' and c[-1].get('edicion') != s['ultima']['edicion']:
+    if c and antigua(s, c[-1].get('edicion')):
         t.append(f'ATENCIÓN: esta ficha describe la edición {s["ultima"]["edicion"]}. Abre la nueva antes de dar una muestra, una fecha o un porcentaje.')
     return ' '.join(t)
 

@@ -15,12 +15,13 @@ Cada día reúne libros, artículos, preprints, informes, encuestas, datos y nor
 | 5. Tablas oficiales | `ingesta/eurostat.py` y `ingesta/oficial.py` | Cada día; solo cambian cuando Eurostat publica | `datos/base/`, y el dato del día en el archivo |
 | 6. Titulares, reseñas e infografías | Un modelo de lenguaje (Claude) que sigue `EDICION.md` | Una vez al día | `datos/ediciones/AAAA-MM-DD.json` |
 | 7. Libros comprobados | Un modelo de lenguaje (Claude), con `ingesta/comprobados.py` | Por tandas | `datos/base/colecciones.json` y la pestaña Libros de la hoja de trabajo |
-| 8. Construir, comprobar y publicar | `construir.py` y `pruebas/comprobar.py`, en GitHub Actions | Con cada subida | GitHub Pages |
-| 9. Cotejar las fichas propuestas | `ingesta/cotejo.py`, dentro de la tarea diaria, sin IA | Cada mañana, las nuevas y las que han cambiado | Pestaña `Comprobación` de la hoja de trabajo |
-| 10. Validar | La dirección, en la mesa de redacción de la copia privada o en la hoja de trabajo | Cuando quiera | Hoja de trabajo privada |
-| 11. Traer lo validado | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json`, y la marca `revisada` de series, revistas y ediciones |
+| 8. Poner al día las fichas de series y sumar las nuevas | Un modelo de lenguaje (Claude), con el documento del productor | Una vez a la semana | `datos/base/series.json`; las fichas semilla y la cola de candidatas, en la hoja de trabajo |
+| 9. Construir, comprobar y publicar | `construir.py` y `pruebas/comprobar.py`, en GitHub Actions | Con cada subida | GitHub Pages |
+| 10. Cotejar las fichas propuestas | `ingesta/cotejo.py`, dentro de la tarea diaria, sin IA | Cada mañana, las nuevas y las que han cambiado | Pestaña `Comprobación` de la hoja de trabajo |
+| 11. Validar | La dirección, en la mesa de redacción de la copia privada o en la hoja de trabajo | Cuando quiera | Hoja de trabajo privada |
+| 12. Traer lo validado | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json`, y la marca `revisada` de series, revistas y ediciones |
 
-Lo que hacen los pasos 6 y 7 sale con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
+Lo que hacen los pasos 6, 7 y 8 sale con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
 
 La recogida se corta sola para no perder lo leído por culpa de una fuente lenta: a los 8 minutos y 40 segundos en la tarea diaria, que le da diez, y a los 25 en GitHub. Lo que no da tiempo a leer sale como fuente sin respuesta y se intenta en la pasada siguiente.
 
@@ -71,7 +72,7 @@ Solo hace falta Python 3.10 o posterior; no hay que instalar nada.
 - **Una pieza mal clasificada**: en su reseña, los campos `ambitos`, `escala`, `detalle`, `emisor`, `estatuto` y `corrige` mandan sobre la clasificación automática.
 - **Dar por revisada una edición, una serie, una revista o una encuesta**: una fila en la pestaña `Validación_web` de la hoja de trabajo, con «Validado» y la fecha. El ID de una revista es su ISSN. Al día siguiente su etiqueta pasa a «Validada».
 - **Añadir o quitar una fuente**: `ingesta/fuentes.json`.
-- **Actualizar la ficha de una serie**: `datos/base/series.json`. Cuando sale una edición nueva, la web avisa de que la ficha describe la anterior; el aviso desaparece al cambiar `ultima`. Al corregirla se pone la fecha en `comprobada`, y la ficha vuelve a salir sin revisar.
+- **Actualizar la ficha de una serie**: `datos/base/series.json`. Cuando sale una edición nueva, la web avisa de que la ficha describe la anterior (`"antigua": true` en `https://www.ase.es/datos/series.json`); el aviso desaparece al cambiar `ultima`. No avisa en los registros cuya `periodicidad` dice «Se actualiza de forma continua», porque ahí lo que cambia es el recuento: su `campo` empieza por «Registro continuo» y no lleva la fecha de una lectura. Al corregir una ficha se pone la fecha en `comprobada`, y la ficha vuelve a salir sin revisar.
 - **Vigilar una colección nueva**: su ficha en `datos/base/colecciones.json`, con un lector de los que explica `ingesta/colecciones.py`. Si la colección registra sus DOI, basta `{"tipo": "crossref", "issn": "…"}`. Después, `python3 ingesta/colecciones.py --base` fija el punto de partida de las que no lo tienen y `python3 pruebas/libros.py` dice si falta algo.
 - **Dar por revisada una colección o un libro comprobado, o quitarlo**: en la hoja de trabajo, «Activa» o «Rechazada» en la columna Estado de `Fuentes_libros`, y «Validado» o «Rechazado» en la columna Validación de `Libros`.
 - **Sumar un libro comprobado**: `ingesta/comprobados.py`. El formato está en `EDICION.md`.

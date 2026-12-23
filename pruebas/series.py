@@ -125,7 +125,12 @@ es('página: recuentos de dos direcciones', (x['n'], x['marca'], x['titulo']), (
 es('página: si no está el recuento es un error, no un cero', lee('pagina', {**v, 'url': 'p'}, web=web), MAL)
 es('una pausa propia manda sobre la general', (pasa('aiid', lectura('1', n=[[1, 'x']], pausa=30), D), bool(pasa('aiid', lectura('2', n=[[2, 'x']], pausa=30), D + dt.timedelta(20))), bool(pasa('aiid', lectura('3', n=[[3, 'x']], pausa=30), D + dt.timedelta(31))))[1:], (False, True))
 
-# 6. El catálogo está completo y cada serie tiene su lector
+# 6. Con una edición nueva se avisa de que la ficha describe la de antes, sea del tipo que sea. En un registro continuo, no
+for q, avisa in (('dnr-espana', True), ('tic-domicilios', True), ('statcan-empresas', True), ('cultura-dinamarca', True), ('eurostat-centros', True), ('omb-federal', True), ('cnj-judicial', True), ('ocde-incidentes', True), ('data-center-bombs', True),
+                 ('registro-cataluna', False), ('registro-valencia', False), ('algoritmos-paises-bajos', False), ('atrs-reino-unido', False), ('aiid', False)):
+    es(f'{q}: aviso de ficha antigua', (S.antigua(S.FICHAS[q], 'Edición de prueba'), S.antigua(S.FICHAS[q], S.FICHAS[q]['ultima']['edicion']), S.antigua(S.FICHAS[q], None)), (avisa, False, False))
+
+# 7. El catálogo está completo y cada serie tiene su lector
 FIJOS = ('id', 'nombre', 'productor', 'firma', 'tipo', 'mide', 'limites', 'naturaleza', 'lugar', 'cifra', 'ultima', 'periodicidad', 'acceso', 'url', 'ambitos', 'escala', 'emisor', 'estatuto', 'se_mira', 'comprobada')
 DE_SERIE = ('apartado', 'poblacion', 'muestra', 'seleccion', 'modo', 'campo', 'pregunta', 'definicion', 'denominador', 'primera', 'proxima', 'rupturas', 'financiacion', 'microdatos')
 for q, s in S.FICHAS.items():
@@ -151,6 +156,8 @@ for s in S.CATALOGO['series'] + S.CATALOGO['contexto']:
         fallos.append(f'{q}: clasificación fuera de la taxonomía')
     if any(not str(s[c]).startswith('https://') for c in ('url', 'metodo', 'datos') if s.get(c)):
         fallos.append(f'{q}: hay un enlace que no es https')
+    if s['periodicidad'].startswith('Se actualiza de forma continua') != s.get('campo', '').startswith('Registro continuo'):
+        fallos.append(f'{q}: si «periodicidad» dice «Se actualiza de forma continua», «campo» empieza por «Registro continuo» y no lleva la fecha de una lectura, porque caduca')
     t = ' '.join(str(v) for v in s.values())
     if re.search(r'[—–]|[\w.+-]+@[\w-]+\.\w+', t):
         fallos.append(f'{q}: hay una raya larga o un correo electrónico')
