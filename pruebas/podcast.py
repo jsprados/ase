@@ -114,6 +114,9 @@ es('lo bien dicho pasa', P.cotejar(T, 'Solo el 27,1% había pedido permiso. Lo f
 es('una cifra distinta se ve', P.cotejar(T, 'Solo el 26,1% había pedido permiso. Lo firma Xiao Zhan.', 'es')[0][1] > 0)
 es('un apellido mal escrito no es una cifra mal dicha', P.cotejar(T, 'Solo el 27,1% había pedido permiso. Lo firma Chao San.', 'es')[1][1], 0)
 
+J = 'ruido {x}\n[Parsed_loudnorm_0 @ 0x1] \n{\n\t"input_i" : "-20.1",\n\t"target_offset" : "0.1"\n}\n'
+es('la medida del volumen se lee aunque ffmpeg escriba más detrás', [P.medida(J + z)['input_i'] for z in ('', '[out#0/null @ 0x2] video:0kB audio:10kB\nsize=N/A time=00:00:04.00\n')], ['-20.1'] * 2)
+
 # 6. La web: canal, página del día, lista para la aplicación, transcripción y lo que no cabe o llega mal
 with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
     P.SITIO, P.TOPE_MB = Path(tmp), .0025  # caben dos audios de mil octetos

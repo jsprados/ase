@@ -27,6 +27,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import traceback
 import unicodedata
 import urllib.request
 import uuid
@@ -243,13 +244,21 @@ def ffmpeg(*a, entrada=None):
     return r.stderr.decode(errors='replace')
 
 
+def medida(t):
+    """Lo que mide loudnorm. Según la versión de ffmpeg, detrás vienen más líneas o no."""
+    m = re.findall(r'\{[^{}]*"input_i"[^{}]*\}', t)
+    if not m:
+        raise RuntimeError('ffmpeg no ha dado la medida del volumen: ' + t[-600:])
+    return json.loads(m[-1])
+
+
 def masterizar(x, destino, datos, caps, cubierta):
     """Volumen de podcast (-16 LUFS), MP3 en mono, portada, capítulos y la marca de que es audio sintético."""
     import numpy as np
     crudo = (np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()
     ent = ('-f', 's16le', '-ar', SR, '-ac', 1, '-i', '-')
     norma = 'loudnorm=I=-16:TP=-1.5:LRA=11:dual_mono=true'
-    m = json.loads(re.search(r'\{[^{}]+\}\s*$', ffmpeg(*ent, '-af', norma + ':print_format=json', '-f', 'null', '-', entrada=crudo))[0])
+    m = medida(ffmpeg(*ent, '-af', norma + ':print_format=json', '-f', 'null', '-', entrada=crudo))
     with tempfile.TemporaryDirectory() as tmp:
         f = Path(tmp) / 'm.txt'
         limpia = lambda s: re.sub(r'([=;#\\\n])', r'\\\1', str(s))
@@ -317,11 +326,23 @@ def gh(*a, fallar=True):
     return r
 
 
+def ensayo():
+    """Antes de grabar nada, lo que va después de la voz: si ffmpeg no sirve, se sabe en segundos y no al final de cada episodio."""
+    import numpy as np
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / 'ensayo.mp3'
+        masterizar(np.sin(np.arange(SR * 4) * .06) * .1, f, {'title': 'Ensayo'}, [(0, 'Uno'), (2, 'Dos')], CUBIERTA['es'])
+        if f.stat().st_size < 20000:
+            raise RuntimeError('el ensayo de audio ha salido vacío')
+
+
 def guardar(segundos):
     """Hace los que faltan y guarda cada uno en cuanto está, para que un corte no se lleve los demás."""
     fin, mayor, hechos, fallos, quedan, hay = time.monotonic() + segundos, 420, 0, 0, 0, set()
     with almacen(False) as c:
         cola = pendientes(leer(c / 'indice.json', {}))
+    if cola:
+        ensayo()
     for n, (d, l, ep) in enumerate(cola):
         if time.monotonic() + mayor * 1.2 > fin:
             quedan = len(cola) - n
@@ -343,6 +364,10 @@ def guardar(segundos):
         except Exception as x:  # noqa: BLE001
             fallos += 1
             print(f'AVISO {nombre(d, l)}: {type(x).__name__}: {x}', flush=True)
+            traceback.print_exc()
+            if fallos == 2 and not hechos:  # no es cosa de un episodio
+                print('AVISO se para aquí: han fallado los dos primeros', flush=True)
+                break
         mayor = max(mayor, time.monotonic() - t0)
     print(f'Podcast: {hechos} episodios hechos' + (f', {fallos} con fallo' if fallos else ''))
     return hechos, fallos, quedan
