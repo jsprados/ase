@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Pruebas del paso de la hoja a la web, sin conexión: solo sale lo validado y, si algo no cuadra, no se escribe nada.
+
+  python3 pruebas/hoja.py
+"""
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / 'ingesta'))
+import hoja as H  # noqa: E402
+
+fallos = []
+DIA = '2027-03-01'
+
+
+def es(que, visto, esperado):
+    if visto != esperado:
+        fallos.append(f'{que}: se esperaba {esperado!r} y sale {visto!r}')
+
+
+def ficha(titulo, estado, validacion, n=19):
+    f = [''] * n
+    f[2], f[8], f[15], f[16] = titulo, titulo.lower(), estado, validacion
+    return f
+
+
+REG = ['Entrega (lunes)', 'Fecha de publicación', 'Tipo', 'Fuente', 'Referencia APA 7', 'DOI', 'URL', 'Ideas principales', 'Clave de duplicado', 'Estatus', 'Órdenes sociales', 'Escala', 'Tipo de emisor', 'Estatuto epistémico', 'Idioma y acceso', 'Estado web', 'Validación']
+INF = ['Fecha de detección', 'Fecha de publicación', 'Título exacto', 'Institución', 'Referencia APA 7', 'DOI o identificador', 'URL', 'Hallazgos clave', 'Clave de duplicado', 'Metodología y limitaciones', 'Órdenes sociales', 'Escala', 'Tipo de emisor', 'Estatuto epistémico', 'Idioma y acceso', 'Estado web', 'Validación', 'Relación con fichas previas', 'Tipo de registro']
+MAT = ['Orden social', 'Mundial: nivel', 'Cambio propuesto', 'Estado']
+
+
+def hoja_de_prueba(**cambios):
+    t = {'Registro': [REG, ficha('A1', 'Pendiente de validar', '', 17), ficha('A2', 'Pendiente de validar', 'Validado', 17), ficha('A3', 'Descartado: fuera de alcance', 'Validado', 17)],
+         'Informes': [INF, ficha('I1', 'Semilla, por reverificar', 'Rechazado'), ficha('I2', 'Pendiente de validar', 'Destacado')],
+         'Contradicciones': [['Fecha de detección', 'Indicador', 'Estado web', 'Validación'], ['', 'x', '', ''], ['', 'y', '', 'validado']],
+         'Matriz': [MAT, ['1', 'Alta', 'nota interna', 'Pendiente'], ['2', 'Baja', 'otra nota', 'Validado']],
+         'Calendario': [['Serie', 'Estado'], ['s', 'Propuesta 2026-12-23'], ['r', 'Confirmado']],
+         'Fuentes': [['Nombre', 'Tipo'], ['f', 'x'], ['g', 'Propuesta']],
+         'Fuentes_informes': [['Institución', 'Escala', 'Estado', 'Clase'], ['i', 'UE', 'nota interna', ''], ['j', 'UE', 'Propuesta 2026-12-23', '']]}
+    return {**t, **cambios}
+
+
+def lee(tabs, trocear=False):
+    """Escribe las respuestas como las guarda el conector y las vuelve a leer."""
+    with tempfile.TemporaryDirectory() as d:
+        for i, (n, v) in enumerate(tabs.items()):
+            trozos = [(1, v[:2]), (3, v[2:])] if trocear and len(v) > 2 else [(1, v)]
+            for a, w in trozos:
+                r = {'range': f"'{n}'!A{a}:Z{a + 50}" if '_' in n else f'{n}!A{a}:Z{a + 50}', 'majorDimension': 'ROWS', 'values': w}
+                Path(d, f'{i}-{a}.json').write_text(json.dumps(r if i % 2 else {'content': [{'type': 'text', 'text': json.dumps(r, ensure_ascii=False)}]}, ensure_ascii=False), encoding='utf-8')
+        return H.leer_pestanas([d])
+
+
+def para(que, f):
+    try:
+        f()
+        fallos.append(f'{que}: tenía que pararse')
+    except H.Alto:
+        pass
+
+
+# 1. Solo sale lo validado, y sin las notas de trabajo
+T = lee(hoja_de_prueba(), trocear=True)
+es('las lecturas a trozos se unen', len(T['Registro']), 4)
+P = H.contenido(T)
+es('artículos', [f[2] for f in P['Registro'][1:]], ['A2'])
+es('informes', [f[2] for f in P['Informes'][1:]], ['I2'])
+es('contradicciones', len(P['Contradicciones']) - 1, 1)
+es('la matriz sale sin los cambios propuestos', P['Matriz'], [['Orden social', 'Mundial: nivel', 'Estado'], ['2', 'Baja', 'Validado']])
+es('calendario', [f[0] for f in P['Calendario'][1:]], ['r'])
+es('fuentes sin propuestas', [f[0] for f in P['Fuentes'][1:]], ['f'])
+es('instituciones sin notas internas', P['Fuentes_informes'], [['Institución', 'Escala', 'Clase'], ['i', 'UE', '']])
+
+# 2. Ante la duda, no se publica nada
+para('falta una pestaña', lambda: lee({k: v for k, v in hoja_de_prueba().items() if k != 'Matriz'}))
+para('cabecera cambiada', lambda: lee(hoja_de_prueba(Registro=[REG[:-1], ficha('A', '', '', 17)])))
+para('correo electrónico en una fila validada', lambda: H.contenido(lee(hoja_de_prueba(Informes=[INF, ficha('escribe a alguien@ejemplo.org', '', 'Validado')]))))
+es('un correo en una fila sin validar no estorba', len(H.contenido(lee(hoja_de_prueba(Informes=[INF, ficha('alguien@ejemplo.org', '', '')])))['Informes']), 1)
+
+# 3. La pestaña Validación_web
+CAB = ['Tipo', 'ID', 'Nombre', 'Enlace', 'Validación', 'Fecha', 'Datos']
+enc = {'id': 'e1', 'n': 'Encuesta', 'pub': False, 'nueva': True}
+W = [CAB, ['Serie', 'pstw', '', '', 'Validado', '2027-01-10', ''], ['Serie', 'aiid', '', '', '', '', ''], ['Encuesta', 'e1', '', '', 'Validado', '', json.dumps(enc)], ['Encuesta', 'e2', '', '', 'Rechazado', '', '{}'], ['Edición', '2026-12-22', '', '', 'Validado', '', '']]
+A = H.aprobados(lee(hoja_de_prueba(**{H.WEB: W})))
+es('aprobaciones por tipo', {t: {i: x[0] for i, x in v.items()} for t, v in A.items() if v}, {'serie': {'pstw': True, 'aiid': False}, 'encuesta': {'e1': True, 'e2': False}, 'edicion': {'2026-12-22': True}})
+es('una encuesta aprobada entra sin los campos de trabajo', H.fichas(A, 'encuesta', 'id', [{'id': 'fija'}, {'id': 'vieja', 'via': 'hoja'}]), [{'id': 'fija'}, {'id': 'e1', 'n': 'Encuesta', 'via': 'hoja'}])
+para('tipo desconocido', lambda: H.aprobados(lee(hoja_de_prueba(**{H.WEB: [CAB, ['Libro', 'x', '', '', 'Validado', '', '']]}))))
+para('datos de otra ficha', lambda: H.fichas({'encuesta': {'e9': (True, '', json.dumps(enc))}}, 'encuesta', 'id', []))
+d = {}
+es('se marca con la fecha de la hoja', (H.marcar(d, True, '2027-01-10', DIA), d), (True, {'revisada': '2027-01-10'}))
+es('sin cambios no se vuelve a escribir', H.marcar(d, True, '2027-01-10', DIA), False)
+es('sin fecha en la hoja vale la que ya había', (H.marcar(d, True, '', DIA), d['revisada']), (False, '2027-01-10'))
+es('si se quita la aprobación, se quita la marca', (H.marcar(d, False, '', DIA), d), (True, {}))
+cambios, resumen, avisos = H.aplicar(lee(hoja_de_prueba(**{H.WEB: W})) | {}, DIA) if not H.leer(H.SALIDA) else ([(H.SALIDA, {})], '', [])
+es('lo primero que cambia es lo validado', cambios[0][0].name, 'validado.json')
+
+if fallos:
+    print('\n'.join('FALLO ' + x for x in fallos))
+    sys.exit(1)
+print('Hoja: solo sale lo validado y, ante la duda, no se escribe nada.')

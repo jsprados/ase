@@ -80,10 +80,64 @@ try:
 except RuntimeError:
     pass
 
-# 5. El catálogo está completo y cada serie tiene su lector
-FIJOS = ('id', 'nombre', 'productor', 'firma', 'tipo', 'mide', 'limites', 'naturaleza', 'lugar', 'cifra', 'ultima', 'periodicidad', 'acceso', 'url', 'ambitos', 'escala', 'emisor', 'estatuto', 'se_mira')
+# 5. Los lectores que describe la propia ficha
+F = {'url': 'https://ejemplo.org/', 'ultima': {'edicion': '2025', 'fecha': '2026-01-10'}}
+MAL = object()
+
+
+def lee(tipo, v, e=None, json_=None, web=None):
+    """Pasa a un lector respuestas inventadas. Si falla con un aviso, devuelve MAL."""
+    S.pedir_json = lambda u, **k: json_[u]
+    S.texto = lambda u, **k: (web[u], web[u])
+    try:
+        return S.TIPOS[tipo](F, v, e or {})
+    except RuntimeError:
+        return MAL
+
+
+estad = {'t': {'label': 'Use of artificial intelligence (AI)', 'updated': '2027-02-20T08:00:00Z', 'role': {'time': ['Tid']}, 'dimension': {'Tid': {'category': {'index': {'2026': 0, '2027': 1}}}}}, 'c/2027': {'value': [38.3]}, 'v/2027': {'value': [1, 2]}}
+v = {'url': 't', 'casilla': 'c/{periodo}', 'que': 'por ciento de las empresas', 'frase': 'El {0}% usa IA en {edicion}'}
+x = lee('tabla', v, json_=estad)
+es('tabla: periodo, valor y titular', (x['marca'], x['fecha'], x['n'], x['ia'], x['titulo']), ('2027', '2027-02-20', [[38.3, 'por ciento de las empresas']], True, 'El 38,3% usa IA en 2027'))
+es('tabla: sin periodo nuevo no hay novedad', lee('tabla', v, {'marca': '2027'}, estad), None)
+es('tabla: una casilla con dos valores es un error', lee('tabla', {**v, 'casilla': 'v/{periodo}'}, json_=estad), MAL)
+danesa = {'t': {'text': 'Use of artificial intelligence', 'updated': '2027-03-04T08:00:00', 'variables': [{'id': 'X', 'time': False, 'values': [{'id': '9999'}]}, {'id': 'Tid', 'time': True, 'values': [{'id': '2025'}, {'id': '2026'}]}]}}
+es('tabla danesa', lee('tabla', {'url': 't', 'frase': 'Tabla de {edicion}'}, json_=danesa)['titulo'], 'Tabla de 2026')
+
+blog = [{'date': '2027-01-05T10:00:00', 'link': 'https://e.org/guia', 'title': {'rendered': 'Guía'}, 'content': {'rendered': '<a href="https://e.org/2027/GUIA-algoritmica.pdf">'}},
+        {'date': '2026-06-11T10:00:00', 'link': 'https://e.org/nota', 'title': {'rendered': 'Evaluación de transparencia algorítmica'}, 'content': {'rendered': '<a href="https://e.org/2026/Evaluacion-algoritmica.pdf">'}}]
+v = {'url': 'b', 'titulo': 'title.rendered', 'cuerpo': 'content.rendered', 'fecha': 'date', 'enlace': 'link', 'si': r'href="([^"]*evaluaci[^"]*\.pdf)"', 'edicion': r'/(20\d\d)/', 'frase': 'Evaluación de {edicion}'}
+x = lee('lista', v, json_={'b': blog})
+es('listado: vale el documento que cumple el filtro, no lo último', (x['url'], x['edicion'], x['fecha'], x['ia']), ('https://e.org/2026/Evaluacion-algoritmica.pdf', '2026', '2026-06-11', True))
+es('listado: si nada encaja es un error', lee('lista', {**v, 'si': 'no existe'}, json_={'b': blog}), MAL)
+v = {'url': 'g', 'en': 'results', 'titulo': 'title', 'fecha': 'ts', 'enlace': 'link', 'total': 'total', 'que': 'fichas', 'ia': '.', 'pausa': 30, 'frase': 'Hay {0} fichas', 'cambia': 'Pasa de {antes} a {0} fichas'}
+buscador = {'g': {'total': 1170, 'results': [{'title': 'Una', 'ts': '2026-12-18T23:30:00Z', 'link': '/una'}]}}
+x = lee('lista', v, {'cambios': [{'n': [[1162, 'fichas']]}]}, buscador)
+es('buscador con total: titular con lo anterior', (x['titulo'], x['marca'], x['fecha']), ('Pasa de 1.162 a 1.170 fichas', '1170', '2026-12-19'))
+es('buscador sin lectura anterior', lee('lista', v, json_=buscador)['titulo'], 'Hay 1.170 fichas')
+
+web = {'p': 'Release date: 17 July 2026 Edition in this dataset 3 to 28 June 2026 edition of this dataset. AI', 'q': '43 resultaten gevonden', 'r': '1.718 resultaten gevonden'}
+x = lee('pagina', {'url': 'p', 'edicion': r'dataset\s+(.{6,45}?) edition', 'fecha': r'date: (\d+ \w+ \d{4})', 'frase': 'Oleada del {edicion}'}, web=web)
+es('página: edición, fecha y titular', (x['marca'], x['fecha'], x['titulo'], x['ia']), ('3 al 28 de junio de 2026', '2026-07-17', 'Oleada del 3 al 28 de junio de 2026', True))
+v = {'url': 'r', 'cuenta': [[r'([\d.]+) result', 'de IA', 'q'], [r'([\d.]+) result', 'en total']], 'ia': '.', 'frase': '{0} de {1}'}
+x = lee('pagina', v, web=web)
+es('página: recuentos de dos direcciones', (x['n'], x['marca'], x['titulo']), ([[43, 'de IA'], [1718, 'en total']], '43, 1718', '43 de 1.718'))
+es('página: si no está el recuento es un error, no un cero', lee('pagina', {**v, 'url': 'p'}, web=web), MAL)
+es('una pausa propia manda sobre la general', (pasa('aiid', lectura('1', n=[[1, 'x']], pausa=30), D), bool(pasa('aiid', lectura('2', n=[[2, 'x']], pausa=30), D + dt.timedelta(20))), bool(pasa('aiid', lectura('3', n=[[3, 'x']], pausa=30), D + dt.timedelta(31))))[1:], (False, True))
+
+# 6. El catálogo está completo y cada serie tiene su lector
+FIJOS = ('id', 'nombre', 'productor', 'firma', 'tipo', 'mide', 'limites', 'naturaleza', 'lugar', 'cifra', 'ultima', 'periodicidad', 'acceso', 'url', 'ambitos', 'escala', 'emisor', 'estatuto', 'se_mira', 'comprobada')
 DE_SERIE = ('apartado', 'poblacion', 'muestra', 'seleccion', 'modo', 'campo', 'pregunta', 'definicion', 'denominador', 'primera', 'proxima', 'rupturas', 'financiacion', 'microdatos')
-es('lectores y fichas', set(S.LECTURAS), set(S.FICHAS))
+for q, s in S.FICHAS.items():
+    v = s.get('vigila')
+    if (q in S.PROPIAS) == bool(v) or v and v.get('tipo') not in S.TIPOS:
+        fallos.append(f'{q}: tiene que decir en «vigila» qué se mira, con un tipo de {sorted(S.TIPOS)}, o tener función propia, pero no las dos cosas')
+    for k in ('si', 'ia', 'edicion', 'fecha') if v and v['tipo'] in ('pagina', 'lista', 'cis') else ():
+        try:
+            re.compile(v.get(k) or '') if not (v['tipo'] == 'lista' and k == 'fecha') else None
+        except re.error as x:
+            fallos.append(f'{q}: el patrón «{k}» no es válido, {x}')
+es('funciones propias sin ficha', set(S.PROPIAS) - set(S.FICHAS), set())
 for s in S.CATALOGO['series'] + S.CATALOGO['contexto']:
     q = s['id']
     falta = [c for c in FIJOS + (DE_SERIE if s in S.CATALOGO['series'] else ()) if not s.get(c)]
@@ -91,7 +145,7 @@ for s in S.CATALOGO['series'] + S.CATALOGO['contexto']:
         fallos.append(f'{q}: faltan {falta}')
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', q) or s['tipo'] not in ('encuesta', 'estadistica', 'registro', 'estimacion'):
         fallos.append(f'{q}: identificador o tipo no válidos')
-    if s['naturaleza'] not in ('Muestra probabilística', 'Muestra no probabilística', 'Registro por avisos', 'Declaración obligatoria', 'Estimación con un modelo', 'Estadística oficial'):
+    if s['naturaleza'] not in ('Muestra probabilística', 'Muestra no probabilística', 'Registro por avisos', 'Declaración obligatoria', 'Recuento automático de noticias', 'Estimación con un modelo', 'Estadística oficial'):
         fallos.append(f'{q}: naturaleza fuera de la lista')
     if not set(s['ambitos']) <= set(range(1, 13)) or s['escala'] not in ('mundial', 'ue', 'espana', 'autonomica', 'latam', 'eeuu', 'otro', 'noterritorial') or s['emisor'] not in 'ABC' or not set(s['estatuto']) <= set('abcde'):
         fallos.append(f'{q}: clasificación fuera de la taxonomía')

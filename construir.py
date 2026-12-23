@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Construye la web pública de ASE en _site/ a partir de la aplicación (web/) y de los datos (datos/).
 
-  python3 construir.py                 # sin hoja de trabajo: 0 fichas validadas
-  ASE_HOJA_URL=https://script.google.com/macros/s/…/exec python3 construir.py --exigir-hoja
+  python3 construir.py                 # con lo validado que copió la tarea diaria, datos/hoja/validado.json
+  ASE_HOJA_URL=https://script.google.com/macros/s/…/exec python3 construir.py --exigir-hoja     # leyendo la hoja en directo
 
 Hace cuatro cosas: copia la aplicación en modo público, compila el archivo diario en ficheros ligeros, escribe una
 página propia para cada día y cada reseña, y publica los canales de novedades. Solo usa la biblioteca estándar.
@@ -113,20 +113,26 @@ def leer_hoja(url):
 
 
 def hoja(exigir):
+    """Lo validado y el día en que se leyó. Con ASE_HOJA_URL se lee en directo; sin ella, vale lo que copió la tarea diaria."""
     url = os.environ.get('ASE_HOJA_URL', '').strip()
     if not url:
-        if exigir:
-            sys.exit('Falta ASE_HOJA_URL')
-        return {}, False
+        copia = leer(RAIZ / 'datos' / 'hoja' / 'validado.json')
+        if not copia:
+            if exigir:
+                sys.exit('Falta ASE_HOJA_URL')
+            return {}, ''
+        tabs, avisos = segunda_barrera(copia['tabs'])
+        print(*('AVISO ' + a for a in avisos), sep='\n', end='\n' if avisos else '')
+        return tabs, copia['leida']
     try:
         tabs, avisos = segunda_barrera(leer_hoja(url))
         print(*('AVISO ' + a for a in avisos), sep='\n')
-        return tabs, True
+        return tabs, dt.datetime.now(ZoneInfo('Europe/Madrid')).date().isoformat()
     except Exception as x:  # noqa: BLE001
         if exigir:
             sys.exit(f'No se pudo leer la hoja: {x}')
         print('AVISO sin hoja:', x)
-        return {}, False
+        return {}, ''
 
 
 # ---------- archivo diario ----------
@@ -232,8 +238,10 @@ def compilar_series():
     def une(s):
         x, f = est.get(s['id']) or {}, lec.get(s['nombre'] + ' (serie)') or {}
         ult = (f.get('ultima_lectura') or '')[:10]
+        if x.get('edicion') == s['ultima']['edicion']:
+            x = {**x, 'fecha': x.get('fecha') or s['ultima']['fecha']}  # hay fuentes que dicen la edición y no el día
         caida = f.get('error') and (not ult or (hoy - dt.date.fromisoformat(ult)).days > 2)  # un fallo suelto no es una caída
-        return {**{k: v for k, v in s.items() if k != 'apartado'}, 'ahora': {k: x[k] for k in ('edicion', 'fecha', 'url', 'n', 'nota') if x.get(k)}, 'lectura': ult, **({'error': f['error']} if caida else {}), **({'parcial': f['parcial']} if f.get('parcial') else {}),
+        return {**{k: v for k, v in s.items() if k not in ('apartado', 'vigila') and not (k == 'revisada' and v < s['comprobada'])}, 'ahora': {k: x[k] for k in ('edicion', 'fecha', 'url', 'n', 'nota') if x.get(k)}, 'lectura': ult, **({'error': f['error']} if caida else {}), **({'parcial': f['parcial']} if f.get('parcial') else {}),
                 'cambios': [{**{k: c[k] for k in ('d', 'edicion', 'fecha', 'n', 'ia', 'texto') if k in c}, 'url': c.get('url') or x.get('url') or s['url']} for c in reversed(x.get('cambios') or []) if c.get('texto')]}
     S = {'comprobado': cat['comprobado'], 'sin_respuesta': cat['sin_respuesta'], 'series': [une(s) for s in cat['series']], 'contexto': [une(s) for s in cat['contexto']]}
     S['cambios'] = sorted(({'id': s['id'], 'nombre': s['nombre'], **c} for s in S['series'] + S['contexto'] for c in s['cambios']), key=lambda c: (c['d'], str(c.get('fecha'))), reverse=True)[:60]
@@ -260,11 +268,11 @@ def paginas_series(S):
         c = f'''<div class="resena"><div><p class="que"><span>Serie vigilada</span><span>{e(s["lugar"])}</span></p><h1 style="font:700 clamp(32px,4.8vw,56px)/1.04 var(--tit)">{e(s["nombre"])}</h1><p class="ficha-quien">{e(s["productor"])}</p>
 <p class="res__t" style="font-size:19px"><b>Qué mide.</b> {e(s["mide"])}</p><p class="res__t" style="font-size:19px"><b>Qué límites tiene.</b> {e(s["limites"])}</p>{aviso}
 <p class="chips">{"".join(f'<a class="boton{"" if i else " boton--lleno"}" href="{e(u)}" rel="noopener">{e(r)}</a>' for i, (u, r) in enumerate(enlaces))}</p>
-<div class="lim"><p><b>De dónde sale esta página.</b> Ficha redactada con IA a partir del documento del productor y comprobada el {e(fecha_larga(S["comprobado"]))}. La edición y los recuentos los lee un programa cada día. {"Validada por la dirección el " + e(fecha_larga(s["revisada"])) if s.get("revisada") else "La dirección no la ha revisado"}.</p></div></div>
+<div class="lim"><p><b>De dónde sale esta página.</b> Ficha redactada con IA a partir del documento del productor y comprobada el {e(fecha_larga(s["comprobada"]))}. La edición y los recuentos los lee un programa cada día. {"Validada por la dirección el " + e(fecha_larga(s["revisada"])) if s.get("revisada") else "La dirección no la ha revisado"}.</p></div></div>
 <div><dl class="ficha2">{"".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in filas)}</dl>{"<h2 style='font-size:26px'>Cambios vistos</h2><ul class='met__r'>" + "".join(f"<li><b>{e(fecha_larga(c['d']))}.</b> {e(c['texto'])}.</li>" for c in s["cambios"]) + "</ul>" if s["cambios"] else ""}</div></div>'''
         conjunto = {'@type': 'Dataset', 'name': s.get('original') or s['nombre'], 'description': s['mide'] + ' ' + s['limites'], 'creator': {'@type': 'Organization', 'name': s['productor']}, 'spatialCoverage': s['lugar'], 'url': s['url']}
         escribir(ruta + 'index.html', pagina(ruta, s['nombre'], f'{s["mide"]} {s["limites"]}', c, f'#series-{s["id"]}', {'@type': 'WebPage', 'about': conjunto}))
-        rutas.append((ruta, max([c['d'] for c in s['cambios']] + [S['comprobado']])))
+        rutas.append((ruta, max([c['d'] for c in s['cambios']] + [s['comprobada']])))
     return rutas
 
 
@@ -357,7 +365,7 @@ def main():
     shutil.copytree(RAIZ / 'sitio', SALIDA, dirs_exist_ok=True)
     for f in (RAIZ / 'datos' / 'base').glob('*.json'):
         escribir('datos/' + f.name, leer(f))
-    escribir('datos/hoja.json', {'lectura': ahora.date().isoformat() if leida else '', 'tabs': tabs})
+    escribir('datos/hoja.json', {'lectura': leida, 'tabs': tabs})
     dias, por_id, ediciones = cargar()
     I, resenas = compilar(dias, por_id, ediciones)
     S = compilar_series()

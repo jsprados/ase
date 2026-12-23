@@ -9,6 +9,10 @@ salen de plantillas y de las cifras leídas: aquí no escribe ningún modelo de 
   python3 ingesta/series.py                # lee todas y enseña lo que ve, sin guardar nada
   python3 ingesta/series.py pstw cnj       # solo las que contengan ese texto
 
+Una serie nueva no necesita código: basta con su ficha, que dice en «vigila» qué página se mira y qué se busca en ella.
+Los tipos que hay (documento, cetic, tabla, lista, pagina y cis) están más abajo. Solo tienen función propia las fuentes
+que obligan a abrir una base y contar.
+
 Un lector recibe lo que se sabía de su serie y devuelve None si nada ha cambiado, o un diccionario con:
   marca     lo que identifica la versión; si no cambia, no hay novedad
   edicion   nombre de la edición tal como se enseña         fecha   cuándo se publicó; vacía si la fuente no lo dice
@@ -23,9 +27,10 @@ import io
 import json
 import re
 import sys
+import urllib.parse
 import zipfile
 
-from comun import RAIZ, consulta, guardar, hoy, leer, limpiar, norm, pedir, pedir_json
+from comun import MADRID, RAIZ, consulta, fecha_libre, guardar, hoy, leer, limpiar, norm, pedir, pedir_json
 from lectores import _canal
 
 CATALOGO = leer(RAIZ / 'datos' / 'base' / 'series.json')
@@ -34,9 +39,13 @@ RUTA = RAIZ / 'datos' / 'estado' / 'series.json'
 ESTADO = leer(RUTA, {})
 LEIDO = {}      # lo que se ha visto en esta recogida; se guarda al final, cuando las piezas ya están archivadas
 PARCIAL = {}    # nombre del lector: qué parte no se ha podido mirar esta vez
-PAUSA = 7       # días que se esperan entre dos avisos de un registro que cambia a menudo
+PAUSA = 7       # días que se esperan entre dos avisos de un registro que cambia a menudo; una ficha puede pedir más
 RECIENTE = 30   # en la primera lectura de una serie, solo se anuncia lo publicado en estos días
 IA = re.compile(r'inteligencia artificial|\bIA\b|chat-?gpt|chatbot', re.I)
+TRATA = r'(?i:intelig[eê]ncia artificial|artificial intelligence|intelligence artificielle|algor[ií]tmic|algorithm|decis\w+ automatizad)|\b(?:IA|AI)\b'  # de qué trata una edición, si la ficha no dice otra cosa
+
+MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
+MES_EN = dict(zip('January February March April May June July August September October November December'.split(), MESES))
 
 
 # ---------- utilidades ----------
@@ -49,10 +58,13 @@ def miles(n):
     return f'{n:,}'.replace(',', '.')
 
 
+def cifra(v):
+    return miles(v) if isinstance(v, int) else str(v).replace('.', ',')
+
+
 def fecha_texto(iso):
-    m = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
     p = iso.split('-')
-    return ' de '.join(([str(int(p[2]))] if len(p) > 2 else []) + ([m[int(p[1]) - 1]] if len(p) > 1 else []) + p[:1])
+    return ' de '.join(([str(int(p[2]))] if len(p) > 2 else []) + ([MESES[int(p[1]) - 1]] if len(p) > 1 else []) + p[:1])
 
 
 def busca(patron, t, que):
@@ -60,6 +72,26 @@ def busca(patron, t, que):
     if not m:
         raise RuntimeError(f'la página ha cambiado: no se encuentra {que}')
     return m
+
+
+def dia_madrid(x):
+    """El día de una fecha con hora. Las que van en hora universal se pasan a la de Madrid: las 23:00 Z ya son del día siguiente."""
+    x = str(x or '')
+    return dt.datetime.fromisoformat(x.replace('Z', '+00:00')).astimezone(MADRID).date().isoformat() if x.endswith('Z') else x[:10]
+
+
+def castellano(t):
+    """«3 to 28 June 2026» pasa a «3 al 28 de junio de 2026»."""
+    t = re.sub(r'(\d{1,2} )?\b(' + '|'.join(MES_EN) + r')\b( 20\d\d)?', lambda m: (m[1] + 'de ' if m[1] else '') + MES_EN[m[2]] + (' de' + m[3] if m[3] else ''), t)
+    t = re.sub(r'(?<=20\d\d) ?to ?(?=20\d\d)', ' a ', re.sub(r'(?<=[\da-z]) to (?=\d{1,2} )', ' al ', t))
+    return t[:1].upper() + t[1:]
+
+
+def en(d, ruta):
+    """Lo que hay en una respuesta JSON, con la ruta escrita con puntos: «title.rendered», «0.fecha»."""
+    for k in str(ruta).split('.') if ruta else []:
+        d = d[int(k)] if isinstance(d, list) else (d or {}).get(k)
+    return d
 
 
 def antes(e, i=0):
@@ -94,7 +126,7 @@ def zenodo(q):
     return pedir_json(consulta('https://zenodo.org/api/records', q=q, sort='mostrecent', size=12), espera=60)['hits']['hits']
 
 
-# ---------- encuestas ----------
+# ---------- encuestas con lector propio ----------
 def dnr(e):
     """La edición más reciente de Zenodo. La IA se da por comprobada cuando la web del informe ya es la de ese año y la nombra."""
     l = [(m[1], 'ejecutivo' not in norm(r['metadata']['title']), r) for r in zenodo('title:"Digital News Report España"') if (m := re.search(r'España (20\d\d)', r['metadata']['title']))]
@@ -155,38 +187,7 @@ def centra(e):
     return {**{k: e.get(k) for k in ('edicion', 'fecha', 'url', 'n', 'ia')}, 'marca': marca, 'calla': True, 'nota': nota[:1].upper() + nota[1:], 'titulo': (nota[:1].upper() + nota[1:]).rstrip('.').replace(',', '')}
 
 
-def documento(sid, enlace=None):
-    """Ediciones únicas: comprueba que el documento sigue en su sitio, sin descargarlo entero."""
-    def f(e):
-        F = FICHAS[sid]
-        if enlace:
-            if enlace not in texto(F['url'])[1]:
-                raise RuntimeError('la página ya no enlaza el documento')
-        elif not pedir(F['url'], cabeceras={'Range': 'bytes=0-1023', 'Accept-Encoding': 'identity'}, espera=60).startswith(b'%PDF'):
-            raise RuntimeError('el documento ya no está en su dirección')
-        return {'marca': 'en línea', 'edicion': F['ultima']['edicion'], 'fecha': F['ultima']['fecha'], 'url': F['url'], 'ia': True, 'titulo': ''}
-    return f
-
-
-# ---------- estadística oficial ----------
-def cetic(sid, encuesta, nombre, indicador, donde):
-    """La página de microdatos dice qué edición hay. La IA se comprueba en la tabla del indicador de esa edición."""
-    def f(e):
-        t, _ = texto(f'https://cetic.br/pt/pesquisa/{encuesta}/microdados/')
-        m = busca(re.escape(nombre) + r' - (20\d\d)\b.*?data de publica[cç][aã]o:? *(\d{4}-\d\d-\d\d)', t, 'la edición de los microdatos')
-        marca = f'{m[1]}, {m[2]}'
-        if e.get('marca') == marca and e.get('ia') is not None:
-            return None
-        url, ia = f'https://cetic.br/pt/tics/{encuesta}/{m[1]}/{indicador}/', None
-        try:
-            ia = True if re.search(r'intelig[eê]ncia artificial', texto(url, intentos=2)[0], re.I) else None
-        except RuntimeError:
-            pass  # el indicador puede haber cambiado de código: la edición se anota y queda sin comprobar
-        return {'marca': marca, 'edicion': m[1], 'fecha': m[2], 'url': url if ia else FICHAS[sid]['url'], 'ia': ia, 'calla': bool(e) and e.get('edicion') == m[1] and e.get('ia') is not None,
-                'titulo': f'Cetic.br publica los microdatos de {nombre} {m[1]}, con el uso de IA en {donde} de Brasil'}
-    return f
-
-
+# ---------- estadística oficial, solo como contexto ----------
 def eurostat_centros(e):
     """Solo contexto: no nombra la IA, así que nunca genera una pieza."""
     d = pedir_json(consulta('https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_env_ict_nrg', format='JSON', lang='EN', geo='ES'))
@@ -244,23 +245,50 @@ def valencia(e):
     return {'marca': f'{ia} con IA, {len(F) - ia} sin IA', 'edicion': fecha_texto(f), 'fecha': f, 'url': FICHAS['registro-valencia']['datos'], 'n': [[ia, 'sistemas con IA'], [len(F) - ia, 'sistemas sin IA']], 'ia': True, 'pausa': True, 'titulo': 'El registro valenciano de algoritmos ' + tit}
 
 
-def uniandes(e):
-    u = FICHAS['uniandes-latam']['url']
+def _uniandes(sid, e):
+    """Las bases de la Universidad de los Andes: la página dice la versión y enlaza el libro. Solo se descarga si cambian."""
+    u = FICHAS[sid]['url']
     t, x = texto(u, espera=60)
-    v = busca(r'Versi[oó]n\s*V?\s*(\d+(?:\.\d+)+)', t, 'el número de versión')[1]
-    fich = busca(r'href="([^"]+\.xlsx)"', x, 'el enlace a la base')[1]
+    v = busca(r'Versi[oó]n\s*V?\.?\s*(\d+(?:\.\d+)+)', t, 'el número de versión')[1]
+    fich = html.unescape(busca(r'href="([^"]+\.xlsx)"', x, 'el enlace a la base')[1])
     marca = f'V{v}, {fich.split("/")[-1]}'
     if e.get('marca') == marca:
         return None
-    H = hojas(pedir(html.unescape(fich), espera=120))
+    H = hojas(pedir(urllib.parse.quote(fich, safe=':/%'), espera=120))
+    limpia = lambda z: re.sub(r'[^\d.]|^\.+|\.+$', '', re.sub(r'^\s*V\.?\s*', '', z or '', flags=re.I))
+    # la fecha de la versión está en la hoja de control, en la columna B o en la D según la base, como número de serie de Excel
+    fecha = next((str(dt.date(1899, 12, 30) + dt.timedelta(int(float(f[c])))) for n, l in H.items() if 'versiones' in norm(n) for f in l for c in 'BD' if limpia(f.get('A')) == v and re.fullmatch(r'\d{5}(?:\.\d+)?', f.get(c) or '')), '')
+    return H, {'marca': marca, 'edicion': 'V' + v, 'fecha': fecha, 'url': u, 'ia': True}
+
+
+def uniandes(e):
+    r = _uniandes('uniandes-latam', e)
+    if not r:
+        return None
+    H, x = r
     F = [f for f in next(iter(H.values()))[1:] if re.fullmatch(r'\d+(?:\.0)?', (f.get('A') or '').strip()) and (f.get('B') or '').strip()]
-    cab = next(iter(H.values()))[0]
-    if len(F) < 500 or not norm(cab.get('F')).startswith('ubicacion'):
+    if len(F) < 500 or not norm(next(iter(H.values()))[0].get('F')).startswith('ubicacion'):
         raise RuntimeError(f'la base ha cambiado de forma: se reconocen {len(F)} sistemas')
     paises, jud = {norm(f['B']) for f in F if not norm(f['B']).startswith('paises')}, sum(norm(f.get('F')) == 'judicial' for f in F)
-    fecha = next((str(dt.date(1899, 12, 30) + dt.timedelta(int(float(f['B'])))) for n, l in H.items() if 'versiones' in norm(n) for f in l if re.sub(r'[^\d.]|^\.+|\.+$', '', re.sub(r'^\s*V\.?\s*', '', f.get('A') or '')) == v and re.fullmatch(r'\d{5}(?:\.\d+)?', f.get('B') or '')), '')
-    return {'marca': marca, 'edicion': 'V' + v, 'fecha': fecha, 'url': u, 'n': [[len(F), 'sistemas de IA'], [len(paises), 'países y territorios'], [jud, 'sistemas del poder judicial']], 'ia': True,
-            'titulo': f'La base de sistemas de IA públicos de América Latina llega a la versión {v}, con {miles(len(F))} sistemas'}
+    return {**x, 'n': [[len(F), 'sistemas de IA'], [len(paises), 'países y territorios'], [jud, 'sistemas del poder judicial']],
+            'titulo': f'La base de sistemas de IA públicos de América Latina llega a la versión {x["edicion"][1:]}, con {miles(len(F))} sistemas'}
+
+
+def uniandes_normas(e):
+    """Normas y proyectos de norma sobre IA. Lo que importa es cuántas están aprobadas, no cuántas se han presentado."""
+    r = _uniandes('uniandes-regulacion', e)
+    if not r:
+        return None
+    H, x = r
+    F = next((l for n, l in H.items() if norm(n).startswith('inst')), [{}])
+    col = lambda t: next((c for c, z in F[0].items() if norm(z).startswith(t)), '')
+    p, s = col('pais'), col('estado')
+    F = [f for f in F[1:] if re.fullmatch(r'\d+(?:\.0)?', (f.get('A') or '').strip()) and (f.get(p) or '').strip()]
+    apr = sum(norm(f.get(s)) == 'aprobado' for f in F)
+    if len(F) < 300 or not apr:
+        raise RuntimeError(f'la base ha cambiado de forma: se reconocen {len(F)} instrumentos y {apr} aprobados')
+    return {**x, 'n': [[len(F), 'normas y proyectos sobre IA'], [apr, 'aprobados'], [len({norm(f[p]) for f in F}), 'países y territorios']],
+            'titulo': f'La base de regulación de la IA en América Latina llega a la versión {x["edicion"][1:]}: {miles(len(F))} normas y proyectos, {miles(apr)} aprobados'}
 
 
 def cnj(e):
@@ -317,10 +345,122 @@ def centros_datos(e):
             'titulo': f'El mapa Data Center Bombs {"se actualiza y" if e else ""} cuenta {act} centros de datos en funcionamiento en España y {pro} proyectados'.replace('  ', ' ')}
 
 
+# ---------- lectores que describe la propia ficha ----------
+# La ficha dice en «vigila» el tipo de lector y sus datos. En «frase», que es el titular, {edicion} es la edición leída, {0} y {1} son los
+# recuentos y {antes} es el que se anunció la última vez; «cambia» es la frase que se usa cuando el primer recuento se mueve.
+def frase(v, e, x):
+    a, n = antes(e), [k for k, _ in x.get('n') or []]
+    return (v['cambia'] if v.get('cambia') and a is not None and n and a != n[0] else v.get('frase') or '').format(*map(cifra, n), edicion=x['edicion'], antes=cifra(a) if a is not None else '')
+
+
+def documento(F, v, e):
+    """Edición única: comprueba que el documento sigue en su sitio, sin descargarlo entero. Con «enlace», que la página lo enlaza."""
+    if v.get('enlace'):
+        if v['enlace'] not in texto(F['url'])[1]:
+            raise RuntimeError('la página ya no enlaza el documento')
+    elif not pedir(v.get('url') or F['url'], cabeceras={'Range': 'bytes=0-1023', 'Accept-Encoding': 'identity'}, espera=60).startswith(b'%PDF'):
+        raise RuntimeError('el documento ya no está en su dirección')
+    return {'marca': 'en línea', 'edicion': F['ultima']['edicion'], 'fecha': F['ultima']['fecha'], 'url': F['url'], 'ia': True, 'titulo': ''}
+
+
+def cetic(F, v, e):
+    """La página de microdatos dice qué edición hay. La IA se comprueba en la tabla del indicador de esa edición."""
+    t, _ = texto(f'https://cetic.br/pt/pesquisa/{v["encuesta"]}/microdados/')
+    m = busca(re.escape(v['nombre']) + r' - (20\d\d)\b.*?data de publica[cç][aã]o:? *(\d{4}-\d\d-\d\d)', t, 'la edición de los microdatos')
+    marca = f'{m[1]}, {m[2]}'
+    if e.get('marca') == marca and e.get('ia') is not None:
+        return None
+    url, ia = f'https://cetic.br/pt/tics/{v.get("ruta") or v["encuesta"]}/{m[1]}/{v["indicador"]}/', None
+    try:
+        ia = True if re.search(r'intelig[eê]ncia artificial', texto(url, intentos=2)[0], re.I) else None
+    except RuntimeError:
+        pass  # el indicador puede haber cambiado de código: la edición se anota y queda sin comprobar
+    return {'marca': marca, 'edicion': m[1], 'fecha': m[2], 'url': url if ia else F['url'], 'ia': ia, 'calla': bool(e) and e.get('edicion') == m[1] and e.get('ia') is not None,
+            'titulo': f'Cetic.br publica los microdatos de {v["nombre"]} {m[1]}, con el uso de IA en {v["donde"]} de Brasil'}
+
+
+def tabla(F, v, e):
+    """Una tabla de un instituto de estadística: qué periodos trae y cuándo se actualizó. Lee JSON-stat 2.0 y la API danesa.
+    «casilla» es la dirección que devuelve un solo valor, con {periodo} en el sitio del año, y «que» dice qué cuenta."""
+    d = pedir_json(v['url'], espera=60)
+    if 'variables' in d:
+        nombre, l = d['text'], [x['id'] for x in next(x for x in d['variables'] if x.get('time'))['values']]
+    else:
+        nombre, l = d['label'], list(d['dimension'][d['role']['time'][0]]['category']['index'])
+    u = max(l)
+    if e.get('marca') == u:
+        return None
+    x = {'marca': u, 'edicion': u, 'fecha': d['updated'][:10], 'url': F['url'], 'ia': True if re.search(v.get('ia') or TRATA, nombre) else None}
+    if v.get('casilla'):
+        c = pedir_json(v['casilla'].replace('{periodo}', u), espera=60)
+        c = (c.get('result') or c.get('dataset') or c)['value']
+        c = [k for k in (c.values() if isinstance(c, dict) else c) if k is not None]
+        if len(c) != 1:
+            raise RuntimeError(f'la casilla de {u} devuelve {len(c)} valores')
+        x['n'] = [[c[0], v['que']]]
+    return {**x, 'titulo': frase(v, e, x)}
+
+
+def lista(F, v, e):
+    """Un listado en JSON (WordPress, buscadores oficiales, catálogos de tablas): vale lo más reciente que cumpla «si».
+    Si «si» captura un grupo, el grupo es el documento. «en», «titulo», «fecha», «enlace» y «total» son rutas dentro de la respuesta."""
+    d, l = pedir_json(v['url'], espera=90), []
+    for x in en(d, v.get('en')) or []:
+        t = limpiar(en(x, v['titulo']))
+        todo = t + ' ' + (str(en(x, v['cuerpo']) or '') if v.get('cuerpo') else '')
+        if m := re.search(v.get('si') or '.', todo, re.I | re.S):
+            b, k = v.get('base') or '{}', str(en(x, v['enlace']))
+            l.append((dia_madrid(en(x, v['fecha'])), t, m[1] if m.groups() else b.format(k) if '{}' in b else b + k, todo))
+    if not l:
+        raise RuntimeError('el listado no trae nada que encaje con esta serie')
+    f, t, u, todo = max(l, key=lambda x: x[0])
+    x = {'marca': u.rstrip('/').split('/')[-1] + ', ' + f, 'edicion': castellano((re.search(v['edicion'], t + ' ' + u, re.I) or [None, f[:4]])[1]) if v.get('edicion') else fecha_texto(f), 'fecha': f, 'url': html.unescape(u), 'ia': True if re.search(v.get('ia') or TRATA, todo) else None}
+    if v.get('total'):
+        x.update(n=[[int(en(d, v['total'])), v['que']]], marca=str(en(d, v['total'])), url=F['url'])
+    return {**x, 'pausa': v.get('pausa') or 0, 'titulo': frase(v, e, x)}
+
+
+def pagina(F, v, e):
+    """Una página cualquiera. De «edicion» y «fecha» vale el primer hallazgo; de cada recuento [patrón, qué cuenta, dirección], el mayor."""
+    hechas = {}
+
+    def lee(u):
+        if u not in hechas:
+            hechas[u] = texto(u, espera=90)
+        return hechas[u][1 if v.get('codigo') else 0]
+    t = lee(v['url'])
+    x = {'edicion': castellano(busca(v['edicion'], t, 'la edición')[1].strip()) if v.get('edicion') else fecha_texto(str(hoy())), 'fecha': '', 'url': F['url'], 'ia': True if re.search(v.get('ia') or TRATA, t) else None}
+    if v.get('fecha'):
+        x['fecha'] = fecha_libre(busca(v['fecha'], t, 'la fecha')[1]) or ''
+    x['n'] = [[max(int(re.sub(r'\D', '', k)) for k in re.findall(c[0], lee(c[2] if len(c) > 2 else v['url']), re.I | re.S) or busca(c[0], '', c[1])), c[1]] for c in v.get('cuenta') or []]
+    x['marca'] = ', '.join(str(k) for k, _ in x['n']) if x['n'] and not v.get('edicion') else x['edicion']
+    return {**x, 'pausa': v.get('pausa') or 0, 'titulo': frase(v, e, x)}
+
+
+def cis(F, v, e):
+    """El último estudio de una serie del CIS, por su título, y si alguna de sus preguntas nombra la IA. No genera pieza: ese
+    estudio ya entra en el archivo por el lector general del CIS."""
+    api, cab = 'https://www.cis.es/o/opendata/v1.0', {'Content-Type': 'application/json', 'Accept': 'application/json', 'Accept-Language': 'es-ES'}
+    pide = lambda r, b: json.loads(pedir(f'{api}/{r}/search', cabeceras=cab, datos=json.dumps({**b, 'page': 1, 'pageSize': 30}).encode(), espera=60).decode())
+    l = [x for x in pide('surveys', {'search': v['busca'], 'sort': 'datePublished:desc'}).get('surveys', []) if re.search(v['si'], x.get('title') or '', re.I)]
+    if not l:
+        raise RuntimeError('el catálogo del CIS no devuelve ningún estudio de esta serie')
+    x = max(l, key=lambda x: x.get('datePublished') or '')
+    cod = str(x['code'])
+    if e.get('marca') == cod and e.get('ia') is not None:
+        return None
+    n = len(pide('questions', {'search': '"inteligencia artificial"', 'filter': f"startswith(code,'{cod}/')"}).get('questions', []))
+    y = {'marca': cod, 'edicion': f'Estudio {cod}', 'fecha': (x.get('datePublished') or '')[:10], 'url': x.get('surveyURL') or F['url'], 'ia': bool(n)}
+    return {**y, 'calla': True, 'titulo': frase(v, e, y) if n else f'El CIS publica otra encuesta de esta serie, el {cod}, que no pregunta por la IA'}
+
+
+TIPOS = {'documento': documento, 'cetic': cetic, 'tabla': tabla, 'lista': lista, 'pagina': pagina, 'cis': cis}
+
+
 # ---------- registro de lectores ----------
-LECTURAS = {'dnr-espana': dnr, 'apm-profesion': apm, 'barometro-andaluz': centra, 'ace-autores': documento('ace-autores'), 'esade-publico': documento('esade-publico', FICHAS['esade-publico']['metodo']), 'unesco-icom': documento('unesco-icom'),
-            'tic-governo': cetic('tic-governo', 'governo', 'TIC Governo', 'prefeituras/H3', 'la Administración'), 'tic-cultura': cetic('tic-cultura', 'cultura', 'TIC Cultura', 'geral/E1A', 'los centros culturales'),
-            'pstw': pstw, 'registro-cataluna': cataluna, 'registro-valencia': valencia, 'uniandes-latam': uniandes, 'cnj-judicial': cnj, 'omb-federal': omb, 'data-center-bombs': centros_datos, 'eurostat-centros': eurostat_centros}
+PROPIAS = {'dnr-espana': dnr, 'apm-profesion': apm, 'barometro-andaluz': centra, 'pstw': pstw, 'registro-cataluna': cataluna, 'registro-valencia': valencia, 'uniandes-latam': uniandes, 'uniandes-regulacion': uniandes_normas,
+           'cnj-judicial': cnj, 'omb-federal': omb, 'data-center-bombs': centros_datos, 'eurostat-centros': eurostat_centros}
+LECTURAS = {s: PROPIAS.get(s) or (lambda e, F=F: TIPOS[F['vigila']['tipo']](F, F['vigila'], e)) for s, F in FICHAS.items()}
 
 
 def nombre_lector(sid):
@@ -338,7 +478,7 @@ def anotar(sid, x, dia):
     LEIDO[sid] = {**nuevo, 'cambios': cambios}
     if ult and x['marca'] == ult['marca'] and x.get('ia') == ult.get('ia'):
         return None
-    if ult and x.get('pausa') and (dia - dt.date.fromisoformat(ult['d'])).days < PAUSA:
+    if ult and x.get('pausa') and (dia - dt.date.fromisoformat(ult['d'])).days < (PAUSA if x['pausa'] is True else x['pausa']):
         return None  # el recuento ya queda guardado; se cuenta cuando pase la pausa, con todo lo acumulado
     f = str(x.get('fecha') or '')
     reciente = bool(ult) or (len(f) == 10 and (dia - dt.date.fromisoformat(f)).days <= RECIENTE)

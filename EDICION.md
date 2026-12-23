@@ -97,4 +97,4 @@ Tipo de prueba (`estatuto`): a, datos primarios y registros; b, encuesta de perc
 
 ## Si la dirección revisa una edición
 
-Se añade `"revisada": "AAAA-MM-DD"` al principio del fichero y la etiqueta de la web pasa a «Validada». Las correcciones se anotan en `datos/correcciones.json` con su fecha.
+La dirección lo anota en la pestaña `Validación_web` de la hoja de trabajo (Tipo «Edición», ID con la fecha, Validación «Validado») y `ingesta/hoja.py` pone la marca `revisada` en el fichero: la etiqueta de la web pasa a «Validada». No se escribe a mano. Las correcciones se anotan en `datos/correcciones.json` con su fecha.

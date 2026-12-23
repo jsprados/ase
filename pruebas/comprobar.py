@@ -81,9 +81,10 @@ for s in S['series'] + S['contexto']:
         mal(f'Falta la página de la serie {s["id"]}')
     if not str(s['ahora'].get('url') or s['url']).startswith('https://'):
         mal(f'{s["id"]}: enlace no seguro')
-prueba = subprocess.run([sys.executable, str(RAIZ / 'pruebas' / 'series.py')], capture_output=True, text=True)
-if prueba.returncode:
-    mal('Pruebas de las series: ' + (prueba.stdout.strip() or prueba.stderr.strip())[-600:])
+for n in ('series', 'hoja'):
+    prueba = subprocess.run([sys.executable, str(RAIZ / 'pruebas' / f'{n}.py')], capture_output=True, text=True)
+    if prueba.returncode:
+        mal(f'Pruebas de {n}: ' + (prueba.stdout.strip() or prueba.stderr.strip())[-600:])
 
 # 5. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
 for f in SITE.rglob('*.html'):
