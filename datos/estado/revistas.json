@@ -559,6 +559,13 @@
   "GB",
   0.0
  ],
+ "0020-9996": [
+  "Investigative Radiology",
+  1,
+  0,
+  "US",
+  0.0
+ ],
  "0021-1265": [
   "Irish Journal of Medical Science (1971 -)",
   1,
@@ -3588,6 +3595,13 @@
   1,
   0,
   "DE",
+  0.0
+ ],
+ "0350-0519": [
+  "Vodoprivreda",
+  0,
+  0,
+  "",
   0.0
  ],
  "0350-2120": [
@@ -7139,6 +7153,13 @@
   "US",
   1.0
  ],
+ "1087-2418": [
+  "Current Opinion in Organ Transplantation",
+  1,
+  0,
+  "US",
+  0.0
+ ],
  "1087-2981": [
   "Medical Education Online",
   1,
@@ -7778,6 +7799,13 @@
  ],
  "1135-9730": [
   "Quaderns d’Italià",
+  0,
+  1,
+  "ES",
+  1.0
+ ],
+ "1136-677X": [
+  "mAGAzin Revista intercultural e interdisciplinar",
   0,
   1,
   "ES",
@@ -12277,6 +12305,13 @@
   "US",
   0.0
  ],
+ "1531-7013": [
+  "Current Opinion in Organ Transplantation",
+  1,
+  0,
+  "US",
+  0.0
+ ],
  "1531-8249": [
   "Annals of Neurology",
   1,
@@ -12514,6 +12549,13 @@
   0,
   "",
   1.0
+ ],
+ "1536-0210": [
+  "Investigative Radiology",
+  1,
+  0,
+  "US",
+  0.0
  ],
  "1536-0725": [
   "Assessment Update",
@@ -19991,6 +20033,13 @@
   "CA",
   0.3
  ],
+ "1929-0748": [
+  "JMIR Research Protocols",
+  1,
+  1,
+  "CA",
+  0.1
+ ],
  "1929-1418": [
   "Pathways.",
   0,
@@ -22054,6 +22103,13 @@
   0,
   0,
   "DK",
+  1.0
+ ],
+ "2000-3560": [
+  "Moderna Språk",
+  1,
+  1,
+  "SE",
   1.0
  ],
  "2000-9607": [
@@ -33452,6 +33508,13 @@
   "",
   0.0
  ],
+ "2415-7783": [
+  "ACCOUNTING AND CONTROL",
+  0,
+  0,
+  "RU",
+  1.0
+ ],
  "2415-8453": [
   "Ukrainian Journal of Applied Economics and Technology",
   0,
@@ -39689,6 +39752,13 @@
   "UA",
   0.9
  ],
+ "2616-8375": [
+  "ITU Journal on Future and Evolving Technologies",
+  1,
+  1,
+  "CH",
+  0.0
+ ],
  "2617-0299": [
   "International Journal of Linguistics Literature & Translation",
   0,
@@ -44141,6 +44211,13 @@
   "KE",
   0.6
  ],
+ "2707-5710": [
+  "Management and Entrepreneurship in Ukraine: the stages of formation and problems of development",
+  0,
+  1,
+  "UA",
+  1.0
+ ],
  "2707-5729": [
   "Journal of Physical Education",
   0,
@@ -47815,6 +47892,13 @@
   0,
   "UA",
   1.0
+ ],
+ "2786-7412": [
+  "Public management and digital practices",
+  0,
+  0,
+  "",
+  0.9
  ],
  "2786-7978": [
   "SCIENTIA FRUCTUOSA",
@@ -56586,6 +56670,20 @@
   0,
   "",
   1.0
+ ],
+ "3080-0358": [
+  "",
+  0,
+  0,
+  "",
+  0
+ ],
+ "3080-0366": [
+  "",
+  0,
+  0,
+  "",
+  0
  ],
  "3080-1230": [
   "Revista Identidades Aportes para la educación en el Siglo XXI",
