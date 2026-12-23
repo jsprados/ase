@@ -1,0 +1,354 @@
+{
+ "dia": "2026-12-23",
+ "hecha": "2026-12-23T06:10:30+01:00",
+ "piezas": [
+  {
+   "id": "055d6f9fef",
+   "lugar": "apertura",
+   "base": "pagina",
+   "ambitos": [
+    11,
+    8,
+    7
+   ],
+   "escala": "eeuu",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Tres de cada cuatro jóvenes de EE. UU. creen que la IA dañará el medio ambiente; en 2024 era uno de cada cuatro",
+   "resena": "El Pew Research Center cierra el año con un repaso de sus encuestas sobre IA. El mayor cambio está en el medio ambiente. El 52% de los adultos de Estados Unidos espera que la IA tenga un efecto negativo sobre él en los próximos veinte años; en 2024 lo decía el 25%. Entre quienes tienen de 18 a 29 años se pasa del 27% al 74%. También empeora la opinión sobre la escuela, las artes y la economía. En cambio, el pequeño aumento sobre las elecciones no es estadísticamente significativo. Los datos proceden de una encuesta a 5.273 adultos hecha del 12 al 18 de octubre, que Pew ya publicó el día 9. Miden lo que la gente espera, no el daño real, y no explican por qué ha cambiado de opinión.",
+   "cifra": {
+    "forma": "pares",
+    "unidad": "%",
+    "titulo": "La preocupación ambiental por la IA sube en todas las edades, y más entre los jóvenes",
+    "sub": "Adultos de Estados Unidos que esperan un efecto negativo de la IA en el medio ambiente en los próximos 20 años, por edad",
+    "series": [
+     "2024",
+     "2026"
+    ],
+    "datos": [
+     {
+      "n": "De 18 a 29 años",
+      "a": 27,
+      "b": 74
+     },
+     {
+      "n": "De 30 a 49",
+      "a": 25,
+      "b": 55
+     },
+     {
+      "n": "De 50 a 64",
+      "a": 25,
+      "b": 47
+     },
+     {
+      "n": "65 o más",
+      "a": 24,
+      "b": 35
+     }
+    ],
+    "leer": "Porcentaje de cada grupo de edad que responde «muy negativo» o «algo negativo». El resto ve efectos positivos, iguales en los dos sentidos, no está seguro o no contesta. Son expectativas, no una medida del impacto ambiental.",
+    "fuente": "Pew Research Center",
+    "url": "https://www.pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026/",
+    "donde": "apartado sobre los adultos jóvenes; encuesta del 12 al 18 de octubre de 2026"
+   },
+   "cifras": [
+    {
+     "forma": "pares",
+     "unidad": "%",
+     "titulo": "El pesimismo crece en casi todos los terrenos, no solo en el ambiental",
+     "sub": "Adultos de Estados Unidos que esperan un efecto negativo de la IA en cada terreno en los próximos 20 años",
+     "series": [
+      "2024",
+      "2026"
+     ],
+     "datos": [
+      {
+       "n": "Medio ambiente",
+       "a": 25,
+       "b": 52
+      },
+      {
+       "n": "Educación primaria y secundaria",
+       "a": 34,
+       "b": 51
+      },
+      {
+       "n": "Artes y entretenimiento",
+       "a": 39,
+       "b": 52
+      },
+      {
+       "n": "Economía",
+       "a": 31,
+       "b": 44
+      },
+      {
+       "n": "Relaciones personales",
+       "a": 47,
+       "b": 56
+      },
+      {
+       "n": "Forma de trabajar",
+       "a": 36,
+       "b": 44
+      },
+      {
+       "n": "Justicia penal",
+       "a": 32,
+       "b": 38
+      },
+      {
+       "n": "Atención médica",
+       "a": 19,
+       "b": 25
+      },
+      {
+       "n": "Noticias",
+       "a": 51,
+       "b": 54
+      },
+      {
+       "n": "Elecciones",
+       "a": 51,
+       "b": 53
+      }
+     ],
+     "leer": "Porcentaje del total de adultos que responde «muy negativo» o «algo negativo». Según Pew, todos los cambios son estadísticamente significativos menos el de las elecciones.",
+     "fuente": "Pew Research Center",
+     "url": "https://www.pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026/",
+     "donde": "primera tabla; encuesta del 12 al 18 de octubre de 2026"
+    }
+   ]
+  },
+  {
+   "id": "eba8766474",
+   "lugar": "principal",
+   "base": "texto",
+   "ambitos": [
+    4,
+    11
+   ],
+   "escala": "otro",
+   "detalle": "Estados Unidos y Reino Unido",
+   "emisor": "B",
+   "estatuto": [
+    "b",
+    "d"
+   ],
+   "titular": "Casi tres de cada cuatro encuestados que contaron a una IA algo de otra persona no le pidieron permiso",
+   "resena": "Un preprint pregunta a 527 personas de Estados Unidos y el Reino Unido por la última vez que dieron a un chatbot información de alguien. Lo más frecuente fue hablar de familiares, parejas y amigos, a menudo de su salud o de conflictos. Solo el 27,1% pidió permiso. El 54,4% cree que proteger esa información toca sobre todo al usuario, pero el 75% se ve poco o nada capaz de retirarla después. Solo participaron personas que ya habían compartido datos ajenos, reclutadas en un panel de internet. No representa a toda la población y falta la revisión por pares.",
+   "cifra": {
+    "forma": "cien",
+    "unidad": "%",
+    "titulo": "De cada cien personas que compartieron datos ajenos, 27 pidieron permiso",
+    "sub": "527 usuarios de chatbots de Estados Unidos y el Reino Unido, de abril a junio de 2026",
+    "datos": [
+     {
+      "n": "pidieron permiso",
+      "v": 27
+     }
+    ],
+    "resto": "no lo pidieron",
+    "leer": "El total son 527 personas que ya habían dado a una IA información de otra. El dato exacto es 27,1%. Cuentan de memoria su caso más reciente. No dice qué parte de la población comparte datos ajenos.",
+    "fuente": "Zhan y otros, preprint en arXiv",
+    "url": "https://arxiv.org/abs/2612.35786",
+    "donde": "apartado 4.2.3"
+   }
+  },
+  {
+   "id": "02c38fd544",
+   "lugar": "principal",
+   "base": "pagina",
+   "ambitos": [
+    12,
+    2
+   ],
+   "escala": "mundial",
+   "emisor": "B",
+   "estatuto": [
+    "c"
+   ],
+   "titular": "Los chips de IA de Nvidia ocupan del 6 al 9% de las máquinas que imprimen los chips más avanzados, estima Epoch AI",
+   "resena": "Las máquinas de luz ultravioleta extrema imprimen los detalles más finos de los chips avanzados, y solo las fabrica la empresa neerlandesa ASML. El instituto Epoch AI calcula qué parte de su capacidad se va en los chips de IA de Nvidia: cerca del 1% en 2023 y entre el 6 y el 9% en 2026. Su cálculo central atribuye más de la mitad del uso de 2026 a la memoria, no al procesador. Es una estimación hecha con ventas, tamaños de chip y supuestos sobre fallos de fabricación que ninguna empresa publica. Desde el segundo trimestre de 2026 incluye previsiones de ventas.",
+   "cifra": {
+    "forma": "rango",
+    "unidad": "%",
+    "dec": 1,
+    "titulo": "La parte de Nvidia crece cada año, con un margen de duda amplio",
+    "sub": "Parte estimada de la capacidad mundial de las máquinas EUV usada en chips de IA de Nvidia. Primer trimestre de cada año",
+    "datos": [
+     {
+      "n": "2023",
+      "v": 0.54,
+      "lo": 0.38,
+      "hi": 0.76
+     },
+     {
+      "n": "2024",
+      "v": 1.56,
+      "lo": 1.16,
+      "hi": 2.08
+     },
+     {
+      "n": "2025",
+      "v": 4.15,
+      "lo": 3.27,
+      "hi": 5.28
+     },
+     {
+      "n": "2026",
+      "v": 6.78,
+      "lo": 5.36,
+      "hi": 8.57
+     }
+    ],
+    "leer": "El punto es la estimación media y la línea va del percentil 5 al 95. El total es la capacidad mundial de estas máquinas, no la de toda la industria de chips. No es una cuota de ventas.",
+    "fuente": "Epoch AI (CC BY)",
+    "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+    "donde": "tabla del gráfico principal"
+   }
+  },
+  {
+   "id": "239f8ab8a5",
+   "lugar": "principal",
+   "base": "texto",
+   "ambitos": [
+    10,
+    12
+   ],
+   "escala": "latam",
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "d"
+   ],
+   "titular": "Al evaluar informes públicos de Brasil, la IA suele dar puntos donde el experto de referencia pone un cero",
+   "resena": "Brasil obliga a analizar el impacto de sus normas antes de aprobarlas. Un preprint compara cómo juzgan 21 de esos informes cinco modelos de IA y un experto, con 50 criterios. Cuando el experto pone un cero, los modelos dan algún punto en el 68,9% de los casos. Entre ellos se parecen más que al experto. Pero las personas tampoco coinciden: con otro evaluador cambia qué modelo parece mejor. El experto y los otros tres evaluadores firman el estudio, y falta la revisión por pares. Uno de los modelos es Claude, de la misma familia que el que redacta esta edición.",
+   "cifra": {
+    "forma": "rango",
+    "unidad": "%",
+    "dec": 1,
+    "titulo": "El desacuerdo va casi siempre en la misma dirección: la IA es más generosa",
+    "sub": "Desacuerdos sobre el cero entre cinco modelos de IA y un experto. 21 informes de impacto normativo de Brasil",
+    "datos": [
+     {
+      "n": "El experto pone cero y la IA da puntos",
+      "v": 68.9,
+      "lo": 63.6,
+      "hi": 73.5
+     },
+     {
+      "n": "El experto da puntos y la IA pone cero",
+      "v": 2.7,
+      "lo": 1.7,
+      "hi": 4.0
+     }
+    ],
+    "leer": "La primera fila se calcula sobre los ceros del experto y la segunda sobre sus notas positivas, así que no suman cien. La línea es el intervalo del 95%. El experto es una referencia, no la verdad: otras personas puntúan distinto.",
+    "fuente": "Carvalho y otros, preprint en arXiv",
+    "url": "https://arxiv.org/abs/2612.37043",
+    "donde": "apartado 4.2"
+   }
+  },
+  {
+   "id": "453730a944",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    1,
+    7,
+    4
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "El control laboral de los algoritmos deja huecos cuando se cruzan varias desigualdades, según una jurista",
+   "resena": "Carla Romero Álvarez compara el derecho del trabajo de España y Portugal. Defiende que revisar un algoritmo exige mirar a la vez el género y otras desventajas. También ve necesario reforzar esos controles para que informar y consultar a la plantilla sirva de algo. Es un análisis jurídico."
+  },
+  {
+   "id": "f854578a0c",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    4
+   ],
+   "escala": "ue",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Un texto de ChatGPT sobre el islam entró en un juicio danés sin que nadie discutiera su fiabilidad",
+   "resena": "Lo cuenta un investigador que observó el primer proceso por la ley danesa del Corán, de 2023. La defensa aportó el texto y el juez solo aclaró quién lo había pedido. Es un único caso, y no permite saber si ocurre a menudo."
+  },
+  {
+   "id": "189462177f",
+   "lugar": "breve",
+   "base": "texto",
+   "ambitos": [
+    11,
+    12,
+    4
+   ],
+   "escala": "mundial",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Solo 3 de 42 aplicaciones de pareja con IA admiten que esas conversaciones son especialmente sensibles",
+   "resena": "Un preprint revisa sus condiciones y sus pantallas entre junio y agosto de 2026. En 41 se permite reutilizar los datos para mejorar el servicio. La muestra no es exhaustiva, el estudio no ve qué pasa en los servidores y falta la revisión por pares."
+  },
+  {
+   "id": "4a41fd47f5",
+   "lugar": "breve",
+   "base": "texto",
+   "ambitos": [
+    7,
+    11
+   ],
+   "escala": "eeuu",
+   "emisor": "B",
+   "estatuto": [
+    "b",
+    "d"
+   ],
+   "titular": "Padres y niños coinciden en bloquear lo dañino en la IA, pero chocan cuando se trata de leer los chats",
+   "resena": "Un preprint encuesta a 281 padres y madres de EE. UU. que usan IA y trabaja con 21 niños de 6 a 11 años. El 92,9% de los adultos elige el bloqueo y el 44,8%, revisar conversaciones. Falta la revisión por pares."
+  },
+  {
+   "id": "88d72517e7",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    3,
+    12
+   ],
+   "escala": "ue",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "La ley europea de IA se queda corta ante la propaganda que conversa, sostiene un artículo",
+   "resena": "Elena Della Valentina cree que la norma subestima la capacidad de persuadir de estos sistemas y apenas atiende a la relación que crean con cada usuario. Combina estudios previos y análisis jurídico. No mide efectos sobre el voto, y ella misma pide más investigación empírica."
+  },
+  {
+   "id": "1e114ac15e",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    5
+   ],
+   "escala": "latam",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Un libro mexicano encuesta a 363 universitarios: usan mucho la IA y se fían de ella a medias",
+   "resena": "Se centra en el sureste de México. El alumnado la ve útil, aunque su confianza en que acierte es moderada. El libro señala que faltan normas claras en los centros. Es una encuesta en un solo momento, y no permite saber si la IA mejora las notas."
+  }
+ ]
+}

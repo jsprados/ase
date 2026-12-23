@@ -1,0 +1,86 @@
+{
+ "dia": "2026-12-23",
+ "retro": false,
+ "pases": [
+  {
+   "hora": "2026-12-23T06:00:14+01:00",
+   "nuevas": 25,
+   "cribado": {
+    "ya archivada": 158,
+    "sin resumen": 189,
+    "la IA no es central": 83,
+    "paratexto": 8,
+    "sin dimensión social": 137,
+    "publicada hace meses": 105,
+    "revista": 409,
+    "puntuación baja": 244,
+    "lengua": 22,
+    "editorial fuera de la lista": 17,
+    "por encima del tope diario": 71
+   },
+   "sin_respuesta": [
+    "DOAB",
+    "Open Library"
+   ]
+  }
+ ],
+ "dato": {
+  "clave": "opinion:derechos",
+  "ambitos": [
+   4
+  ],
+  "g": {
+   "forma": "apilada",
+   "titulo": "El 51% ve en la IA más perjuicios que beneficios para la protección de los derechos",
+   "sub": "España. Para la protección de los derechos de las personas, ¿qué traerá más?",
+   "leer": "Pregunta hecha a 3.880 personas de 18 años o más que conocían alguna herramienta de IA, entre el 6 a 15 de febrero de 2025. Lo que falta hasta cien no sabe o no contesta. Es una opinión de aquel momento, no una previsión.",
+   "unidad": "%",
+   "fuente": "CIS, estudio 3495, «Inteligencia artificial»",
+   "url": "https://www.cis.es/es/estudios/inteligencia-artificial",
+   "donde": "cálculo propio con los microdatos",
+   "opciones": [
+    "Más beneficios",
+    "Tantos beneficios como perjuicios",
+    "Más perjuicios"
+   ],
+   "filas": [
+    {
+     "v": [
+      16.6,
+      29.5,
+      51.3
+     ]
+    }
+   ],
+   "destaca": 2
+  }
+ },
+ "piezas": [
+  {"id":"7ed2fa59f8","clave":"10.1080/2331186x.2026.2780389","apartado":"articulos","titulo":"Integrating Generative AI in higher education: a case study of institutional transformation at Southern Cross University","autores":[["Quince","Zachery"],["Greenaway","Ruth"]],"fuente":"Cogent Education","fecha":"2026-12-22","url":"https://doi.org/10.1080/2331186x.2026.2780389","doi":"10.1080/2331186x.2026.2780389","vol":"13","num":"1","pag":"2780389","idioma":"en","ambitos":[5],"escala":"mundial","emisor":"B","estatuto":["d"],"abierto":true,"ia":[2,5],"puntos":11.2},
+  {"id":"114b760a58","clave":"10.3390/educsci0004774084","apartado":"articulos","titulo":"University Teachers’ Self-Efficacy in Using Generative AI: A Scoping Review of Constructs and Measures","autores":[["Cantoia","Manuela"],["Rinaldi","Teresa"],["Della Zoppa","Letizia"],["Pasca","Paola"]],"fuente":"Education Sciences","fecha":"2026-12-22","url":"https://doi.org/10.3390/educsci0004774084","doi":"10.3390/educsci0004774084","vol":"17","num":"1","pag":"1","idioma":"en","ambitos":[5],"escala":"otro","detalle":"China","emisor":"B","ia":[2,7],"puntos":10.7},
+  {"id":"aa906593dd","clave":"10.69828/4d4mh4","apartado":"articulos","titulo":"Human-AI Partnership in Education: Reclaiming Democratic Agency in International AI Policy","autores":[["Pane","Sara"]],"fuente":"Journal of Artificial Intelligence for Sustainable Development","fecha":"2026-12-21","url":"https://doi.org/10.69828/4d4mh4","doi":"10.69828/4d4mh4","vol":"3","num":"1","idioma":"en","ambitos":[3,5],"escala":"mundial","emisor":"B","ia":[2,7],"puntos":10.6},
+  {"id":"88d72517e7","clave":"10.69828/4d4m4w","apartado":"articulos","titulo":"Regulating Interactive AI Propaganda: The EU Legal Framework and the Democratic Risks of AI Persuasion","autores":[["Della Valentina","Elena"]],"fuente":"Journal of Artificial Intelligence for Sustainable Development","fecha":"2026-12-21","url":"https://doi.org/10.69828/4d4m4w","doi":"10.69828/4d4m4w","vol":"3","num":"1","idioma":"en","ambitos":[3,12,4],"escala":"ue","emisor":"B","estatuto":["d"],"ia":[2,15],"puntos":10.6},
+  {"id":"9c472d1286","clave":"10.1080/13562517.2026.2773072","apartado":"articulos","titulo":"How generative AI degenerates social science higher education and its societal value: a strategic feminist inquiry","autores":[["Burch","Karly"],["Wegner","Nicole"],["Bickerton","Sarah Hendrica"],["Singh","Sneha"]],"fuente":"Teaching in Higher Education","fecha":"2026-12-20","url":"https://doi.org/10.1080/13562517.2026.2773072","doi":"10.1080/13562517.2026.2773072","pag":"1-21","idioma":"en","ambitos":[5,7],"emisor":"B","estatuto":["e"],"abierto":true,"ia":[2,6],"puntos":10.5},
+  {"id":"19abad3cc3","clave":"10.1108/jarhe-07-2026-1654","apartado":"articulos","titulo":"Generative AI as an assistive tool in Indonesian academic writing: the role of cognitive load and metacognitive regulation","autores":[["Astuty","Astuty"],["Herpindo","Herpindo"],["Wulandari","Sri"]],"fuente":"Journal of Applied Research in Higher Education","fecha":"2026-12-23","url":"https://doi.org/10.1108/jarhe-07-2026-1654","doi":"10.1108/jarhe-07-2026-1654","pag":"1-13","idioma":"en","ambitos":[5,12],"escala":"otro","detalle":"Indonesia","emisor":"B","estatuto":["b"],"ia":[2,15],"puntos":10.5},
+  {"id":"1db8acbb49","clave":"10.46661/ijeri.14013","apartado":"articulos","titulo":"University Students’ Perceptions of ChatGPT, Ethical Concerns, Skills Mismatch, and Labor Market Challenges","autores":[["Giray","Louie"],["Karadag","Engin"],["Caner","Mustafa"],["Nuran Caner","Halime"],["Ciftci","S. Koza"],["Glo","John Arvin"]],"fuente":"IJERI: International Journal of Educational Research and Innovation","fecha":"2026-12-22","url":"https://doi.org/10.46661/ijeri.14013","doi":"10.46661/ijeri.14013","num":"26","pag":"1-21","idioma":"en","ambitos":[5,1],"escala":"mundial","emisor":"B","estatuto":["b"],"ia":[1,6],"puntos":10.5},
+  {"id":"89da2be29f","clave":"10.1515/jccall-2026-0021","apartado":"articulos","titulo":"AI chatbots in Chinese university EFL teaching: affordances, risks, and the unsettling of shidao","autores":[["Du","Jinming"],["Alm","Antonie"],["Daniel","Ben Kei"]],"fuente":"Journal of China Computer-Assisted Language Learning","fecha":"2026-12-23","url":"https://doi.org/10.1515/jccall-2026-0021","doi":"10.1515/jccall-2026-0021","idioma":"en","ambitos":[5],"escala":"otro","detalle":"China","emisor":"B","estatuto":["d"],"ia":[2,9],"puntos":10.3},
+  {"id":"27708357e8","clave":"10.55073/2026.2.263-280","apartado":"articulos","titulo":"Principles of Liability in Non-European Legal Systems for Damages Caused to Children Due to the Use of Medical Devices Containing Artificial Intelligence Algorithms","autores":[["Więckowski","Zbigniew"]],"fuente":"Law, Identity and Values","fecha":"2026-12-19","url":"https://doi.org/10.55073/2026.2.263-280","doi":"10.55073/2026.2.263-280","vol":"6","num":"2","pag":"263-280","idioma":"en","ambitos":[4,6,7],"escala":"ue","emisor":"B","ia":[2,6],"puntos":10.0},
+  {"id":"b189efeca2","clave":"10.1108/dprg-08-2026-0581","apartado":"articulos","titulo":"AI capability and data governance in SMEs: from data quality to AI-enabled decisions and organizational agility","autores":[["Pham","Ngoc Duy"]],"fuente":"Digital Policy, Regulation and Governance","fecha":"2026-12-24","url":"https://doi.org/10.1108/dprg-08-2026-0581","doi":"10.1108/dprg-08-2026-0581","pag":"1-17","idioma":"en","ambitos":[12],"escala":"otro","detalle":"Vietnam","emisor":"B","estatuto":["b"],"ia":[2,4],"puntos":9.8},
+  {"id":"f854578a0c","clave":"10.1163/22117954-bja10167","apartado":"articulos","titulo":"Non-Human Islam in Court: Artificial Intelligence and the Danish Qur’an Law","autores":[["McDonald","Kareem P. A."]],"fuente":"Journal of Muslims in Europe","fecha":"2026-12-22","url":"https://doi.org/10.1163/22117954-bja10167","doi":"10.1163/22117954-bja10167","pag":"1-18","idioma":"en","ambitos":[4],"escala":"ue","emisor":"B","estatuto":["d"],"ia":[1,3],"puntos":9.7},
+  {"id":"453730a944","clave":"10.54103/milanlawreview/33271","apartado":"articulos","titulo":"Artificial Intelligence and Intersectionality in the Spanish and the Portuguese Labour Law Systems: Towards a Methodology of Algorithmic Control?","autores":[["Romero Álvarez","Carla"]],"fuente":"Milan Law Review","fecha":"2026-12-22","url":"https://doi.org/10.54103/milanlawreview/33271","doi":"10.54103/milanlawreview/33271","vol":"7","num":"2","idioma":"en","ambitos":[7,4,1],"escala":"espana","emisor":"B","ia":[2,4],"puntos":9.7},
+  {"id":"1816959eb2","clave":"10.2308/jmar-2025-089","apartado":"articulos","titulo":"When Do Managers Utilize AI-Generated Performance Evaluations, and Why? The Effects of Descriptive Norms of Peer AI Usage and AI Advice Consistency","autores":[["Cha","Yunshil"]],"fuente":"Journal of Management Accounting Research","fecha":"2026-12-01","url":"https://doi.org/10.2308/jmar-2025-089","doi":"10.2308/jmar-2025-089","pag":"1-23","idioma":"en","ambitos":[1],"emisor":"B","estatuto":["a"],"ia":[3,16],"puntos":9.7},
+  {"id":"1341db015a","clave":"10.36965/ojakm.2026.14(2)40-52","apartado":"articulos","titulo":"Identifying authentic quotations in the age of generative AI: Evidence for processing fluency bias and limited effects of AI warnings","autores":[["Silber-Varod","Vered"],["Aharonson","Eran"]],"fuente":"Online Journal of Applied Knowledge Management","fecha":"2026-12-21","url":"https://doi.org/10.36965/ojakm.2026.14(2)40-52","doi":"10.36965/ojakm.2026.14(2)40-52","vol":"14","num":"2","pag":"40","idioma":"en","ambitos":[4],"emisor":"B","estatuto":["b","a"],"ia":[3,8],"puntos":9.6},
+  {"id":"6d8359ff24","clave":"10.26571/reamec.v14.22330","apartado":"articulos","titulo":"Inteligência artificial no ensino de ciências: uma revisão sistemática das aplicações pedagógicas, desafios e tendências emergentes (2016–2025)","autores":[["Borges Rocha","Marcelo"],["Marques da Costa","`Pedro Miguel"]],"fuente":"REAMEC - Rede Amazônica de Educação em Ciências e Matemática","fecha":"2026-12-22","url":"https://doi.org/10.26571/reamec.v14.22330","doi":"10.26571/reamec.v14.22330","vol":"14","pag":"e26112","idioma":"pt","ambitos":[5],"emisor":"B","ia":[1,7],"puntos":9.5},
+  {"id":"176fbb959f","clave":"10.4314/njrcs.v141i3.5","apartado":"articulos","titulo":"Reimagining Learning Through Artificial Intelligence and the Decolonial Imperative","autores":[["Ezenwa","Ikechukwu V."]],"fuente":"Nsukka Journal of Religion and Cultural Studies","fecha":"2026","url":"https://doi.org/10.4314/njrcs.v141i3.5","doi":"10.4314/njrcs.v141i3.5","vol":"14","num":"3","idioma":"en","ambitos":[2,5,12],"escala":"otro","detalle":"África","emisor":"B","abierto":true,"ia":[1,11],"puntos":9.5},
+  {"id":"f050c34961","clave":"10.3991/ijac.v19i4.63382","apartado":"articulos","titulo":"Intelligent Compliance and Adaptive Governance: Regulatory Entropy, Agentic AI, and Extended Reality Rehearsal in Fragmented Legal Systems","autores":[["Salvetti","Fernando"],["Bertagni","Barbara"],["Vanags","Danils"]],"fuente":"International Journal of Advanced Corporate Learning (iJAC)","fecha":"2026-12-22","url":"https://doi.org/10.3991/ijac.v19i4.63382","doi":"10.3991/ijac.v19i4.63382","vol":"19","num":"4","idioma":"en","ambitos":[12,4],"emisor":"B","estatuto":["c"],"ia":[1,2],"puntos":9.4},
+  {"id":"ac8bbcb1c9","clave":"10.1162/leon.a.2810","apartado":"articulos","titulo":"A Critical Revision of Artificial Intelligence’s Artistic Creativity, Foundations, and Methods","autores":[["Roncoroni","Umberto"]],"fuente":"Leonardo","fecha":"2026-12-23","url":"https://doi.org/10.1162/leon.a.2810","doi":"10.1162/leon.a.2810","pag":"90-97","idioma":"en","ambitos":[9],"emisor":"B","ia":[1,7],"puntos":9.3},
+  {"id":"1ebb0b68a5","clave":"10.46488/nept.2026.v25is1.bs116","apartado":"articulos","titulo":"Artificial Intelligence in Environmental Monitoring and Pollution Control: A Socio-Legal Analysis of Criminal Liability and Enforcement Evidence","autores":[["Kumar","Sahibpreet Singh, Manjit Singh, Harkirandeep Kaur and Vinod"]],"fuente":"Nature Environment and Pollution Technology","fecha":"2026-09","url":"https://doi.org/10.46488/nept.2026.v25is1.bs116","doi":"10.46488/nept.2026.v25is1.bs116","vol":"25","num":"S1","pag":"BS116","idioma":"en","ambitos":[4],"escala":"ue","emisor":"B","estatuto":["d","c"],"abierto":true,"ia":[1,9],"puntos":9.2},
+  {"id":"189462177f","clave":"10.48550/arxiv.2612.36989","apartado":"preprints","titulo":"The Intimacy Recognition Gap: Tracing Policy, User Control, and Accountability in Romantic AI Companion Apps","autores":[["Zhan","Xiao"],["Xu","Yifan"],["He","Shijing"],["Ma","Rongjun"],["Martin-Navarro","Jose Luis"],["Such","Jose"]],"fuente":"arXiv","fecha":"2026-12-22","url":"https://arxiv.org/abs/2612.36989","doi":"10.48550/arxiv.2612.36989","idioma":"en","ambitos":[12,11],"emisor":"B","abierto":true,"ia":[2,4],"puntos":8.3},
+  {"id":"4a41fd47f5","clave":"10.48550/arxiv.2612.36039","apartado":"preprints","titulo":"Safe, Age-Appropriate GenAI from the Perspectives of Platforms, Parents, and Children","autores":[["B.","Abhinaya S."],["Gupta","Meghna"],["Das","Anupam"],["Yip","Jason"],["Roesner","Franziska"]],"fuente":"arXiv","fecha":"2026-12-22","url":"https://arxiv.org/abs/2612.36039","doi":"10.48550/arxiv.2612.36039","idioma":"en","ambitos":[7],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,10],"puntos":7.5},
+  {"id":"239f8ab8a5","clave":"10.48550/arxiv.2612.37043","apartado":"preprints","titulo":"Weighing the scales: Language models as judges of regulatory impact assessments","autores":[["Carvalho","Maxwell Wegelin Sarmento de"],["Saab","Flavio"],["Seixas","Luiz Felipe Monteiro"],["Silva","Henrique Cavalieri da"],["Melo","Marne Santos de"]],"fuente":"arXiv","fecha":"2026-12-22","url":"https://arxiv.org/abs/2612.37043","doi":"10.48550/arxiv.2612.37043","idioma":"en","ambitos":[4,12],"escala":"latam","emisor":"B","abierto":true,"ia":[1,1],"puntos":6.6},
+  {"id":"eb39f15886","clave":"10.48550/arxiv.2612.36546","apartado":"preprints","titulo":"Avoidance of appearance-related responses and reduced response diversity in silicon sampling: A comparison of three large language models with Japanese university students","autores":[["Arisawa","Shogo"],["Tanaka","Satoshi"]],"fuente":"arXiv","fecha":"2026-12-22","url":"https://arxiv.org/abs/2612.36546","doi":"10.48550/arxiv.2612.36546","idioma":"en","ambitos":[5,7,11],"escala":"otro","detalle":"Japón","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,5],"puntos":6.5},
+  {"id":"eba8766474","clave":"10.48550/arxiv.2612.35786","apartado":"preprints","titulo":"Understanding Interdependent Privacy in LLM Use","autores":[["Zhan","Xiao"],["Kopecka","Hana"],["Sun","Guangzhi"],["Such","Jose"]],"fuente":"arXiv","fecha":"2026-12-21","url":"https://arxiv.org/abs/2612.35786","doi":"10.48550/arxiv.2612.35786","idioma":"en","ambitos":[4],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,5],"puntos":6.5},
+  {"apartado":"encuestas","titulo":"What We Learned About AI in 2026","fuente":"Pew Research Center","fecha":"2026-12-18","url":"https://www.pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026/","idioma":"en","ambitos":[11,8,7],"escala":"eeuu","emisor":"B","estatuto":["b"],"abierto":true,"autores":[["Anderson","Monica"],["Gottfried","Jeffrey"],["McClain","Colleen"]],"clave":"pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026","id":"055d6f9fef","puntos":9,"ia":[1,0],"via":"edición"},
+  {"id":"02c38fd544","clave":"epoch.ai/data-insights/nvidia-euv-capacity-share","apartado":"datos","titulo":"Nvidia’s AI chips are taking up a growing share of the world’s EUV chip-printing capacity","fuente":"Epoch AI","fecha":"2026-12-22","url":"https://epoch.ai/data-insights/nvidia-euv-capacity-share","idioma":"en","ambitos":[11],"escala":"mundial","emisor":"B","estatuto":["c"],"abierto":true,"ia":[1,11],"puntos":4.0}
+ ]
+}
