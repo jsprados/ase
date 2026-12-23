@@ -3,12 +3,6 @@
  "retro": false,
  "pases": [
   {
-   "hora": "2026-12-23T10:11:56+01:00",
-   "nuevas": 3,
-   "cribado": {},
-   "sin_respuesta": []
-  },
-  {
    "hora": "2026-12-23T10:31:01+01:00",
    "nuevas": 1,
    "cribado": {
@@ -118,6 +112,27 @@
     "Encuesta de hábitos culturales de Dinamarca (serie)",
     "Real Instituto Elcano"
    ]
+  },
+  {
+   "hora": "2026-12-23T23:01:29+01:00",
+   "nuevas": 2,
+   "cribado": {
+    "ya archivada": 215,
+    "la IA no es central": 237,
+    "paratexto": 18,
+    "sin resumen": 150,
+    "publicada hace meses": 101,
+    "sin dimensión social": 161,
+    "revista": 462,
+    "puntuación baja": 307,
+    "lengua": 22,
+    "editorial fuera de la lista": 30,
+    "por encima del tope diario": 167
+   },
+   "sin_respuesta": [
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Real Instituto Elcano"
+   ]
   }
  ],
  "dato": {
@@ -201,6 +216,7 @@
   {"id":"bc8436b603","clave":"10.12795/magazin.2026.i35.02","apartado":"articulos","titulo":"ChatGPT als Konversationspartner: Chancen und Herausforderungen im kommunikativen DaF-Unterricht","autores":[["Besse","Nathalie"]],"fuente":"mAGAzin. Revista intercultural e interdisciplinar","fecha":"2026","url":"https://doi.org/10.12795/magazin.2026.i35.02","doi":"10.12795/magazin.2026.i35.02","num":"35","pag":"18-32","idioma":"de","ambitos":[5],"escala":"ue","emisor":"B","ia":[1,9],"puntos":7.0},
   {"id":"5e982e3464","clave":"10.2139/ssrn.7812838","apartado":"preprints","titulo":"Transforming Journalism and Mass Communication Education through Generative AI: Opportunities, Challenges, and Ethical Concerns","autores":[["Singh","Jyoti"],["Pandey","Pramod Kumar"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7812838","doi":"10.2139/ssrn.7812838","idioma":"en","ambitos":[3,5,9],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[2,11],"puntos":8.8},
   {"id":"189462177f","clave":"10.48550/arxiv.2612.36989","apartado":"preprints","titulo":"The Intimacy Recognition Gap: Tracing Policy, User Control, and Accountability in Romantic AI Companion Apps","autores":[["Zhan","Xiao"],["Xu","Yifan"],["He","Shijing"],["Ma","Rongjun"],["Martin-Navarro","Jose Luis"],["Such","Jose"]],"fuente":"arXiv","fecha":"2026-12-22","url":"https://arxiv.org/abs/2612.36989","doi":"10.48550/arxiv.2612.36989","idioma":"en","ambitos":[12,11],"emisor":"B","abierto":true,"ia":[2,4],"puntos":8.3},
+  {"id":"6704ba6b54","clave":"10.2139/ssrn.7774858","apartado":"preprints","titulo":"Does EU Law Need a Fundamental Right to Algorithmic Fairness? Equality, Non-Discrimination and the AI Act","autores":[["Kontogianni","Athina"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7774858","doi":"10.2139/ssrn.7774858","idioma":"en","ambitos":[4,12],"escala":"ue","emisor":"B","estatuto":["d"],"abierto":true,"ia":[3,7],"puntos":8.3},
   {"id":"4a41fd47f5","clave":"10.48550/arxiv.2612.36039","apartado":"preprints","titulo":"Safe, Age-Appropriate GenAI from the Perspectives of Platforms, Parents, and Children","autores":[["B.","Abhinaya S."],["Gupta","Meghna"],["Das","Anupam"],["Yip","Jason"],["Roesner","Franziska"]],"fuente":"arXiv","fecha":"2026-12-22","url":"https://arxiv.org/abs/2612.36039","doi":"10.48550/arxiv.2612.36039","idioma":"en","ambitos":[7],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,10],"puntos":7.5},
   {"id":"cb646ede71","clave":"10.2139/ssrn.7812099","apartado":"preprints","titulo":"From Passive Overwrite to Active Surrender: A Theoretical Model of Cognitive Sovereignty, DualProximity Fracture, and Subjective Vitality in the AI Era","autores":[["Xiang","KangRong"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7812099","doi":"10.2139/ssrn.7812099","idioma":"en","ambitos":[12,7,4],"emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,5],"puntos":7.3},
   {"id":"3308d22252","clave":"10.2139/ssrn.7814899","apartado":"preprints","titulo":"AI Government: Do you Think We Need an AI Birth Certificate?","autores":[["Pasamon","Mark"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7814899","doi":"10.2139/ssrn.7814899","idioma":"en","ambitos":[10,4],"escala":"otro","detalle":"Filipinas","emisor":"B","abierto":true,"ia":[2,5],"puntos":7.3},
@@ -209,6 +225,7 @@
   {"id":"cff7700cc4","clave":"10.2139/ssrn.7816258","apartado":"preprints","titulo":"Other Minds, Other Laws: Conversational AI, Recursive Training, and the Legal Architecture of First Contact","autores":[["Zielinski","Kevin"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7816258","doi":"10.2139/ssrn.7816258","idioma":"en","ambitos":[4],"emisor":"B","abierto":true,"ia":[1,2],"puntos":6.6},
   {"id":"eb39f15886","clave":"10.48550/arxiv.2612.36546","apartado":"preprints","titulo":"Avoidance of appearance-related responses and reduced response diversity in silicon sampling: A comparison of three large language models with Japanese university students","autores":[["Arisawa","Shogo"],["Tanaka","Satoshi"]],"fuente":"arXiv","fecha":"2026-12-22","url":"https://arxiv.org/abs/2612.36546","doi":"10.48550/arxiv.2612.36546","idioma":"en","ambitos":[5,7,11],"escala":"otro","detalle":"Japón","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,5],"puntos":6.5},
   {"id":"eba8766474","clave":"10.48550/arxiv.2612.35786","apartado":"preprints","titulo":"Understanding Interdependent Privacy in LLM Use","autores":[["Zhan","Xiao"],["Kopecka","Hana"],["Sun","Guangzhi"],["Such","Jose"]],"fuente":"arXiv","fecha":"2026-12-21","url":"https://arxiv.org/abs/2612.35786","doi":"10.48550/arxiv.2612.35786","idioma":"en","ambitos":[4],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,5],"puntos":6.5},
+  {"id":"4f04537ec9","clave":"epoch.ai/publications/how-us-adults-used-ai-2026-midterms","apartado":"informes","titulo":"How US adults used AI for the 2026 midterms","fuente":"Epoch AI","fecha":"2026-12-23","url":"https://epoch.ai/publications/how-us-adults-used-ai-2026-midterms","idioma":"en","ambitos":[11,3],"escala":"mundial","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,35],"puntos":7.8},
   {"id":"3d851f2831","clave":"10.65864/jopngauv2y","apartado":"informes","titulo":"Raising the Bar: The Impact of Generative AI on Experience Requirements in Job Postings","autores":[["Kang","Hyunjae Jay"],["Kang","TaeYong"],["Kim","Sunham"]],"fuente":"CESifo","fecha":"2026-12-21","url":"https://doi.org/10.65864/jopngauv2y","doi":"10.65864/jopngauv2y","pag":"13266","idioma":"en","ambitos":[1],"escala":"otro","detalle":"Corea del Sur","emisor":"B","ia":[2,5],"puntos":6.5},
   {"id":"61a7a8ce1c","clave":"10.65864/xn4cpu8an7","apartado":"informes","titulo":"AI and Learning: Teacher AI Adoption and Student Achievement","autores":[["Cruz","Gabriel"],["Sensarma","Satyaki"]],"fuente":"CESifo","fecha":"2026-12-19","url":"https://doi.org/10.65864/xn4cpu8an7","doi":"10.65864/xn4cpu8an7","pag":"13255","idioma":"en","ambitos":[5],"escala":"latam","emisor":"B","estatuto":["a"],"ia":[2,12],"puntos":6.5},
   {"id":"f501998ecd","clave":"10.65864/uuqyj1oec7","apartado":"informes","titulo":"Productivity Dead-End When Not Everything We Value Can Be Produced: Long-Term Welfare with Scarce Assets and AI Acceleration","autores":[["Hallegatte","Stephane"]],"fuente":"CESifo","fecha":"2026-12-20","url":"https://doi.org/10.65864/uuqyj1oec7","doi":"10.65864/uuqyj1oec7","pag":"13258","idioma":"en","ambitos":[1,2,8],"emisor":"B","estatuto":["a"],"ia":[1,3],"puntos":4.5},
