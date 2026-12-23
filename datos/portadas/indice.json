@@ -8,6 +8,16 @@
 "h": 617,
 "d": "2026-12-23"
 },
+"0313bcb1e1": {
+"f": "0313bcb1e1.jpg",
+"k": "cubierta",
+"l": "CC BY 3.0 IGO",
+"lu": "https://creativecommons.org/licenses/by/3.0/igo/",
+"u": "https://www.adb.org/sites/default/files/publication/1194626/os2026-01-ai-exposure-inclusive-productivity-growth-prc.pdf",
+"w": 420,
+"h": 544,
+"d": "2026-12-23"
+},
 "058015623e": {
 "f": "058015623e.jpg",
 "k": "cubierta",
@@ -591,6 +601,16 @@
 "h": 558,
 "d": "2026-12-23"
 },
+"obra-39e082821c78": {
+"f": "obra-39e082821c78.jpg",
+"k": "cubierta",
+"l": "CC BY 4.0",
+"lu": "https://creativecommons.org/licenses/by/4.0/",
+"u": "http://images.tandf.co.uk/common/jackets/crclarge/978100332/9781003326861.jpg",
+"w": 180,
+"h": 270,
+"d": "2026-12-23"
+},
 "obra-3bd4dff8e7c4": {
 "f": "obra-3bd4dff8e7c4.jpg",
 "k": "pagina",
@@ -669,6 +689,15 @@
 "h": 594,
 "d": "2026-12-23"
 },
+"obra-53fa8146a7d2": {
+"f": "obra-53fa8146a7d2.jpg",
+"k": "cubierta",
+"l": "CC BY-NC-ND",
+"u": "http://images.tandf.co.uk/common/jackets/crclarge/978103269/9781032695266.jpg",
+"w": 180,
+"h": 270,
+"d": "2026-12-23"
+},
 "obra-5e5310f60f8d": {
 "f": "obra-5e5310f60f8d.jpg",
 "k": "pagina",
@@ -726,12 +755,32 @@
 "h": 600,
 "d": "2026-12-23"
 },
+"obra-822f237f2d32": {
+"f": "obra-822f237f2d32.jpg",
+"k": "pagina",
+"l": "CC BY-NC-ND 4.0",
+"lu": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"u": "https://link.springer.com/content/pdf/10.1007/s44163-025-00516-1.pdf",
+"w": 420,
+"h": 560,
+"d": "2026-12-23"
+},
 "obra-90e64ee777d9": {
 "f": "obra-90e64ee777d9.jpg",
 "k": "pagina",
 "l": "CC BY-NC-ND 4.0",
 "lu": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
 "u": "https://link.springer.com/content/pdf/10.1007/s44282-025-00190-9.pdf",
+"w": 420,
+"h": 558,
+"d": "2026-12-23"
+},
+"obra-9f1ae4ad80fb": {
+"f": "obra-9f1ae4ad80fb.jpg",
+"k": "pagina",
+"l": "CC BY 4.0",
+"lu": "https://creativecommons.org/licenses/by/4.0/",
+"u": "https://link.springer.com/content/pdf/10.1007/s00146-026-03017-6.pdf",
 "w": 420,
 "h": 558,
 "d": "2026-12-23"
@@ -775,6 +824,26 @@
 "h": 594,
 "d": "2026-12-23"
 },
+"obra-b9a8880a72d5": {
+"f": "obra-b9a8880a72d5.jpg",
+"k": "pagina",
+"l": "CC BY 4.0",
+"lu": "https://creativecommons.org/licenses/by/4.0/",
+"u": "https://link.springer.com/content/pdf/10.1007/s11186-025-09606-6.pdf",
+"w": 420,
+"h": 637,
+"d": "2026-12-23"
+},
+"obra-c33a47786434": {
+"f": "obra-c33a47786434.jpg",
+"k": "cubierta",
+"l": "CC BY 4.0",
+"lu": "https://creativecommons.org/licenses/by/4.0/",
+"u": "https://zenodo.org/records/18929888/files/Lupton%202026%20AI%20Collage.pdf",
+"w": 420,
+"h": 595,
+"d": "2026-12-23"
+},
 "obra-c42bddf3b0c2": {
 "f": "obra-c42bddf3b0c2.jpg",
 "k": "pagina",
@@ -803,6 +872,26 @@
 "u": "https://public-pages-files-2025.frontiersin.org/journals/education/articles/10.3389/feduc.2025.1700876/pdf",
 "w": 420,
 "h": 595,
+"d": "2026-12-23"
+},
+"obra-ca7bb151847b": {
+"f": "obra-ca7bb151847b.jpg",
+"k": "pagina",
+"l": "CC0 1.0",
+"lu": "https://creativecommons.org/publicdomain/zero/1.0/",
+"u": "https://arxiv.org/pdf/2512.19466",
+"w": 420,
+"h": 544,
+"d": "2026-12-23"
+},
+"obra-ce9e5e1b0e06": {
+"f": "obra-ce9e5e1b0e06.jpg",
+"k": "cubierta",
+"l": "CC BY-NC-ND 4.0",
+"lu": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"u": "https://usiena-air.unisi.it/bitstream/11365/1255277/3/algorithms%20of%20resistance_compressed.pdf",
+"w": 420,
+"h": 630,
 "d": "2026-12-23"
 },
 "obra-d0cccf393250": {
@@ -855,6 +944,15 @@
 "h": 593,
 "d": "2026-12-23"
 },
+"obra-dfd5146c6fbb": {
+"f": "obra-dfd5146c6fbb.jpg",
+"k": "pagina",
+"l": "CC BY",
+"u": "https://arxiv.org/pdf/2606.04490",
+"w": 420,
+"h": 595,
+"d": "2026-12-23"
+},
 "obra-e329fb74cbb9": {
 "f": "obra-e329fb74cbb9.jpg",
 "k": "pagina",
@@ -863,6 +961,15 @@
 "u": "https://link.springer.com/content/pdf/10.1007/s43621-026-03097-w.pdf",
 "w": 420,
 "h": 560,
+"d": "2026-12-23"
+},
+"obra-e576a1a36603": {
+"f": "obra-e576a1a36603.jpg",
+"k": "pagina",
+"l": "CC BY",
+"u": "https://arxiv.org/pdf/2511.16884",
+"w": 420,
+"h": 544,
 "d": "2026-12-23"
 },
 "obra-eb965fbe0c69": {
@@ -883,6 +990,25 @@
 "u": "https://recyt.fecyt.es/index.php/Redu/article/download/119824/89472",
 "w": 420,
 "h": 593,
+"d": "2026-12-23"
+},
+"obra-f03f54c43d22": {
+"f": "obra-f03f54c43d22.jpg",
+"k": "cubierta",
+"l": "CC BY-NC-ND 4.0",
+"lu": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+"u": "https://media.springernature.com/w153/springer-static/cover/book/978-981-95-6465-1.jpg",
+"w": 153,
+"h": 216,
+"d": "2026-12-23"
+},
+"obra-ff38cd63c2cb": {
+"f": "obra-ff38cd63c2cb.jpg",
+"k": "pagina",
+"l": "CC BY",
+"u": "https://arxiv.org/pdf/2507.05030",
+"w": 420,
+"h": 544,
 "d": "2026-12-23"
 }
 }

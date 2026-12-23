@@ -63,6 +63,7 @@ def componer(dia, l):
     if l == 'es':
         return f'ASE, {" de ".join(C.fecha_larga(dia).split(" de ")[:2])}: {ap}', nota, h
     m = idioma.motor()
+    m.nombres([por_id[r['id']] for r in R])
     return f'ASE, {idioma.fechas(C.fecha_larga(dia)).rsplit(" ", 1)[0]}: {m(ap)}', m(nota), idioma.pagina(h, m)
 
 

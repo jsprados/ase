@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """El boletín de cada día en PDF. Lee los mismos ficheros que la web y no llama a ningún modelo de lenguaje.
 
-  python3 prensa/boletin.py 2026-12-23               # un día, en la carpeta _boletin/
+  python3 prensa/boletin.py 2026-12-23               # un día, en las dos lenguas, en la carpeta _boletin/
   python3 prensa/boletin.py 2026-12-14 2026-12-23    # un intervalo
   python3 prensa/boletin.py --web                    # solo lo que falta o ha cambiado, y lo pone en _site/boletin/
   python3 prensa/boletin.py --web --guardar          # además lo guarda en la rama «boletines» (así lo usa GitHub)
@@ -31,12 +31,13 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 sys.path[:0] = [str(RAIZ), str(RAIZ / 'ingesta')]
 import construir as C  # noqa: E402
+import idioma  # noqa: E402
 
 CHROME = os.environ.get('CHROME', 'google-chrome')
 SITIO, PORTADAS = RAIZ / '_site', RAIZ / 'datos' / 'portadas'
 PRIMERO = '2026-12-14'  # el número 1
 VERSION = 1  # al subirla se rehacen todos los números
-LENGUAS = ('es',)
+LENGUAS = ('es', 'en')  # en inglés, solo los días que ya tienen traducción en datos/en/ediciones/
 e = C.e
 LUGAR = {'mundial': 'Mundial', 'ue': 'Europa', 'espana': 'España', 'latam': 'América Latina', 'eeuu': 'Estados Unidos', 'autonomica': 'Autonómica'}
 LENG = {'es': 'español', 'en': 'inglés', 'pt': 'portugués', 'fr': 'francés', 'de': 'alemán', 'it': 'italiano', 'ca': 'catalán', 'gl': 'gallego', 'eu': 'euskera'}
@@ -79,6 +80,7 @@ class Numero:
     ambitos = {o['n']: o['corto'] for o in leer('datos/base/portada.json')['ordenes']}
     reglamento = leer('datos/base/reglamento.json')['hitos']
     portadas = leer('datos/portadas/indice.json', {})
+    motor = None  # el diccionario inglés, si hace falta
 
     def __init__(self, dia, dias, por_id, ediciones, cambios):
         self.dia, self.X, self.ed, self.por_id, self.cambios = dia, dias[dia], ediciones[dia], por_id, cambios
@@ -151,7 +153,7 @@ class Numero:
         for a, (t, _) in C.APARTADOS.items():
             l = [p for p in X['piezas'] if p['apartado'] == a]
             if l:
-                todo += f'<h3>{t} <span>{len(l)}</span></h3><ul>' + ''.join(f'<li><a href="{e(p["url"])}" lang="{p["idioma"]}">{e(p["titulo"])}</a>. <span>{e(C.de_quien({**p, "fecha": ""}))}.</span></li>' for p in l) + '</ul>'
+                todo += f'<h3>{t} <span>{len(l)}</span></h3><ul>' + ''.join(f'<li><a href="{e(p["url"])}"{C.en_su_lengua(p)}>{e(p["titulo"])}</a>. <span>{e(C.de_quien({**p, "fecha": ""}))}.</span></li>' for p in l) + '</ul>'
         colofon = f'''<section class="colofon junto"><div><h2 class="rotulo">Cómo se hace este boletín</h2><p>Un programa lee cada día las fuentes que declara la web, descarta lo que no trata de la IA y de la sociedad, y clasifica el resto. Un modelo de lenguaje, Claude, elige unas pocas piezas, abre su fuente y escribe titulares, reseñas e infografías. {"" if rev else "Nadie las ha revisado antes de publicarlas. "}La cobertura es parcial: pesan más el inglés y lo publicado en abierto.</p><p>Si ves un error, avísanos en <a href="https://github.com/jsprados/ase/issues/new">github.com/jsprados/ase</a>. Lo corregido queda anotado en la página de Método.</p><p class="cita">Fernández-Prados, J. S. (Dir.). ({dia[:4]}). <i>ASE. Algoritmos, Sociedad y Evidencia</i> <span>[edición del {e(C.fecha_larga(dia))}, núm. {num}]</span>. {C.DIR}dia/{dia}/</p></div><a class="qr" href="{C.DIR}dia/{dia}/">{(AQUI / "qr.svg").read_text()}<span>La edición en la web</span></a></section>'''
 
         return f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>ASE, número {num}, {e(C.fecha_larga(dia))}</title><meta name="author" content="Observatorio ASE. Dirección: Juan Sebastián Fernández-Prados"><meta name="description" content="{e(ap["titular"])}">
@@ -175,6 +177,21 @@ def huella(h):
 
 
 def imprimir(h, destino):
+    """Lo imprime tal cual y con la lista final un poco más apretada, y se queda con el que ahorre una página casi vacía."""
+    a = _imprimir(h, destino)
+    corto = destino.with_suffix('.corto')
+    try:
+        b = _imprimir(h.replace('<html ', '<html style="--todo:.95" ', 1), corto)
+        if b[0] < a[0]:
+            corto.replace(destino)
+            a = b
+    except RuntimeError as x:
+        print('AVISO', x)
+    corto.unlink(missing_ok=True)
+    return a
+
+
+def _imprimir(h, destino):
     with tempfile.TemporaryDirectory() as tmp:
         f = Path(tmp) / 'n.html'
         f.write_text(h, encoding='utf-8')
@@ -198,9 +215,18 @@ def numeros(dias, por_id, ediciones):
 
 
 def composicion(num, lengua):
+    h = num.pagina()
     if lengua == 'es':
-        return num.pagina()
-    raise ValueError(lengua)
+        return h
+    if not (idioma.EN / 'ediciones' / f'{num.dia}.json').exists() or not (idioma.EN / 'interfaz.json').exists():
+        return None
+    if not Numero.motor:
+        Numero.motor = idioma.motor()
+    m = Numero.motor
+    m.nombres(num.X['piezas'] + [num.por_id[r['id']] for r in num.ed['piezas']])
+    fecha = C.dia_largo(num.dia).capitalize()
+    h = idioma.pagina(h, m).replace(f'{fecha}. Número {num.num}', m(f'{fecha}. Número {num.num}')).replace('ASE. Algoritmos, Sociedad y Evidencia', 'ASE. Algorithms, Society and Evidence')
+    return re.sub(re.escape(C.DIR) + r'(?=(?:resena|dia|serie)/|">)', C.DIR + 'en/', h).replace('>www.ase.es</a>', '>www.ase.es/en</a>')
 
 
 # ---------- almacén: la rama «boletines» ----------

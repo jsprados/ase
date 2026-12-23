@@ -10,7 +10,11 @@ Normas para quien redacta, sea una persona o un modelo de lenguaje. La edición 
 4. Si hay algo importante de hoy que la recogida no ha visto (un libro en español, un informe, una encuesta), se suma con `python3 ingesta/edicion.py anadir pieza.json`, después de abrir su página.
 5. Se escribe `datos/ediciones/AAAA-MM-DD.json`.
 6. `python3 ingesta/edicion.py comprobar` tiene que terminar en «Edición correcta».
-7. `python3 ingesta/subir.py "Edición del AAAA-MM-DD"` vuelve a comprobar, construye la web, la prueba y sube `datos/`. Con eso se publica sola en pocos minutos.
+7. **Portadas.** `python3 ingesta/portadas.py --dia AAAA-MM-DD --segundos 240` busca la portada de los libros e informes de la edición, y la primera página de los artículos, cuando su licencia permite enseñarla. Si falla o no encuentra nada, se sigue: GitHub lo vuelve a intentar.
+8. **Inglés.** `python3 ingesta/idioma.py faltan > /tmp/faltan.json` saca lo que no tiene traducción, como `{"texto en español": ""}`. Se escribe el inglés en cada valor, se guarda con `python3 ingesta/idioma.py guardar /tmp/faltan.json` y `python3 ingesta/idioma.py comprobar` tiene que terminar en «Inglés correcto» y «No falta nada». Después, `python3 construir.py && python3 pruebas/ingles.py /tmp/menus.json` recorre la web inglesa como una persona y apunta los menús y avisos nuevos que siguen en español; se rellenan y se guardan igual. Si no ha cambiado nada, termina al momento. Las normas están más abajo.
+9. `python3 ingesta/subir.py "Edición del AAAA-MM-DD"` vuelve a comprobar, construye la web en las dos lenguas, la prueba y sube `datos/`. Con eso se publica sola en pocos minutos, y GitHub hace el boletín en PDF.
+
+Si algo de los pasos 7 u 8 se atasca, la edición se sube igual: lo que falte en inglés sale en español y se completa al día siguiente.
 
 ## Qué se elige
 
@@ -91,6 +95,23 @@ Todas llevan `forma`, `titulo` (afirma el hallazgo), `sub` (población, lugar y 
 | `numero` | uno o dos números sueltos | `"datos": [{"v": 1500, "n": "encuestas"}]` |
 
 Solo se dibujan cifras que están en la fuente. No se estiman valores a ojo desde un gráfico, no se inventan los que faltan y no se juntan en un dibujo medidas de estudios distintos.
+
+## Inglés
+
+La web y el boletín existen también en inglés, en `www.ase.es/en/`. Se escribe siempre en español y después se traduce. La traducción es la misma pieza, no una versión nueva.
+
+- **Fiel**: no añade ni quita datos, límites ni avisos. Si el español dice «estima» o «es un preprint», el inglés también.
+- **Cifras**: las mismas, con el formato inglés: 1,234.5 y 12.7%. `comprobar` compara las dos lenguas y se queja si no cuadran. «100.000 millones» es `100,000 million`.
+- Ortografía británica, frases cortas, comillas “ ” y sin rayas largas.
+- Los títulos de las obras, los nombres de revistas y los de instituciones españolas no se traducen. Los organismos con nombre oficial en inglés lo llevan: `European Commission`, `OECD`, `World Bank`.
+- Palabras fijas: edición, *edition*; boletín, *bulletin*; reseña, *review*; pieza, *item*; ámbito, *area*; la dirección, *the director*; ficha, *entry*; emisor de tipo C, *type C source*; perjuicios, *harms*; Reglamento de IA, *AI Act*; empresas, *businesses*; norma, *regulation* o *rule*.
+- Los menús y frases fijas están en `datos/en/interfaz.json`. Si `construir.py` avisa de «frases todavía en español» o `pruebas/ingles.py` encuentra alguna, se añaden ahí con `guardar`, igual que las demás. Un nombre propio que salga en esa lista se guarda repetido, igual en las dos lenguas, y no vuelve a salir. En ese fichero `#` es una cifra y `@`, una fecha: `"# piezas nuevas": "# new items"` vale para cualquier cantidad.
+
+## Portadas
+
+Se enseña la portada original solo si la obra tiene una licencia abierta que lo permita o si el editor ha dado permiso. En los demás casos la web compone la suya. No se buscan atajos: ni copiar la cubierta de una librería ni enlazar la imagen de otra web. Cuando la dirección aporta una imagen con permiso, se guarda así:
+
+`python3 ingesta/portadas.py anadir ID imagen.jpg --licencia "Con permiso de la editorial" --fuente https://…`
 
 ## Libros comprobados
 

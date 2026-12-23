@@ -64,7 +64,7 @@ def fichas():
            'operacion': 'Una de cada tres personas no estaría nada a gusto si la operase un robot', 'desigualdad': 'El 72% cree que la IA puede hacer el mundo más desigual', 'derechos': 'El 51% ve en la IA más perjuicios que beneficios para la protección de los derechos',
            'inteligencia': 'El 50% cree que la IA nunca será tan inteligente como una persona; el 47% discrepa', 'avisar': 'El 93% quiere que las empresas avisen cuando una IA sustituye a una persona'}
     fo = {'unidad': '%', 'fuente': 'CIS, estudio 3495, «Inteligencia artificial»', 'url': O['url'], 'donde': 'cálculo propio con los microdatos'}
-    lo = f'Pregunta hecha a {n1(O["base"]).replace("3880", "3.880")} personas de 18 años o más que conocían alguna herramienta de IA, entre el {O["campo"]}. Lo que falta hasta cien no sabe o no contesta. Es una opinión de aquel momento, no una previsión.'
+    lo = f'Pregunta hecha a {n1(O["base"]).replace("3880", "3.880")} personas de 18 años o más que conocían alguna herramienta de IA, del {O["campo"].replace(" a ", " al ", 1)}. Lo que falta hasta cien no sabe o no contesta. Es una opinión de aquel momento, no una previsión.'
     grupos = {'sexo': ('m', 'h'), 'edad': ('e1', 'e2', 'e3', 'e4'), 'estudios': ('s1', 's2', 's3'), 'uso': ('u1', 'u0')}
     rot = dict(O['grupos'])
     clave_op = {'sentimiento': 0, 'trabajo': 2, 'salud': 0, 'desigualdad': 0, 'derechos': 2, 'inteligencia': 0, 'avisar': 0, 'operacion': 0}

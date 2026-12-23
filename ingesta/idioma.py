@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.append(str(RAIZ))  # construir.py está en la raíz
 EN = RAIZ / 'datos' / 'en'
 MES = dict(zip('enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(), 'January February March April May June July August September October November December'.split()))
 DIA = dict(zip('lunes martes miércoles jueves viernes sábado domingo'.split(), 'Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split()))
@@ -28,7 +29,8 @@ FECHA = re.compile(rf'(?:({"|".join(DIA)})(,?) )?(?:(\d{{1,2}}) de ({_m})(?: de 
 FICHAS = re.compile(rf'((?:(?:{_di}),? )?\d{{1,2}} (?:{_mi})(?: \d{{4}})?|(?:{_mi}) \d{{4}})|(\d+(?:[.,]\d+)*)')
 LETRAS = re.compile(r'[a-záéíóúüñç]', re.I)
 MAYUS = re.compile(r'^(?:English|Spanish|French|German|Italian|Portuguese|Catalan|Galician|Basque|Spain|Europe|Latin|United|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Eurostat|Regulation)')
-CORTES = [(re.compile(r'(?<=[.?!:;])\s+'), ' '), (re.compile(r';\s+'), '; '), (re.compile(r',\s+'), ', '), (re.compile(r'\s+(?:y|e)\s+'), ' and '), (re.compile(r'\s+o\s+'), ' or ')]
+FRASE = re.compile(r'(?<=[.?!:;])\s+')
+CORTES = [(FRASE, ' ', ' '), (re.compile(r',\s+'), ', ', ', '), (re.compile(r'\s+(?:y|e)\s+'), ' y ', ' and '), (re.compile(r'\s+(?:o|ni por)\s+'), ' o ', ' or ')]
 
 
 def _fecha(m):
@@ -48,7 +50,7 @@ def cifra(n):
 
 class Motor:
     def __init__(self, textos, patrones=()):
-        self.D, self.P, self.memoria, self.faltan = textos, [(re.compile(a), b) for a, b in patrones], {}, set()
+        self.D, self.P, self.memoria, self.faltan, self.propios = textos, [(re.compile(a), b) for a, b in patrones], {}, set(), set()
 
     def directo(self, t):
         if t in self.D:
@@ -84,34 +86,95 @@ class Motor:
             return q if re.match(r"I |I'|[A-Z]{2}", q) or MAYUS.match(q) else q[:1].lower() + q[1:]
         return q[:1].upper() + q[1:]
 
-    def busca(self, t, hondo=0):
-        if not LETRAS.search(t):
-            return re.sub(r'\d+(?:[.,]\d+)*', lambda m: cifra(m[0]), t)
+    def exacto(self, t):
+        """La frase tal cual o, si no, sin la puntuación de los bordes, que no forma parte de la clave."""
         r = self.con_inicial(t)
+        if r is None and t[-1:] in '.;' and len(t) > 1:
+            r = self.con_inicial(t[:-1])
+            r = None if r is None else r + t[-1]
         if r is not None:
             return r
+        if (n := re.match(r'([\d.,]+) (?=[^\W\d])', t)) and (r := self.exacto(t[n.end():])) is not None:
+            return cifra(n[1]) + ' ' + r  # «33 sistemas de IA»: la cifra no hace falta en la clave
         a, b, c = re.match(r'^([\s.,;:()«»“”¿¡·…-]*)([\s\S]*?)([\s.,;:()«»“”…-]*)$', t).groups()
         if a or c:
             if (r := self.con_inicial(b + ('.' if c[:1] == '.' else ''))) is not None:
                 return a + r + (c[1:] if c[:1] == '.' else c)
             if (r := self.con_inicial(b)) is not None:
                 return a + r + c
+        return None
+
+    def propio(self, t):
+        return t not in self.D and (t in self.propios or t.rstrip('.') in self.propios)
+
+    def busca(self, t, hondo=0):
+        if not LETRAS.search(t):
+            return re.sub(r'\d+(?:[.,]\d+)*', lambda m: cifra(m[0]), t)
+        if t != t.strip():
+            q = self.busca(t.strip(), hondo)
+            return None if q is None else t[:len(t) - len(t.lstrip())] + q + t[len(t.rstrip()):]
+        r = self.exacto(t)
+        if r is not None:
+            return r
         for rx, en in self.P:
             if x := rx.search(t):
                 return re.sub(r'\$(\d)', lambda m: self.suelto(x[int(m[1])]) if x[int(m[1])] is not None else '', en)
         if hondo > 3:
             return None
-        for corte, une in CORTES:
-            l = corte.split(t)
-            if len(l) > 1:
-                q = [self.busca(y, hondo + 1) for y in l]
-                if all(y is not None for y in q):
-                    return une.join(q)
+        for corte, une, sale in CORTES:  # por frases y, si no, como enumeración
+            if (r := self.frases(t, hondo, False, corte, une, sale)) is not None:
+                return r
         return None
 
+    def frases(self, t, hondo, parcial=False, corte=FRASE, une=' ', sale=' '):
+        """Frase a frase, probando antes con las más largas: un titular o un título pueden llevar dentro dos puntos. Con «parcial»,
+        lo que no tiene traducción, casi siempre un nombre propio, se deja como está."""
+        l, r, i = corte.split(t), [], 0
+        if len(l) < 2 and not parcial:
+            return None
+        while i < len(l):
+            for j in range(len(l), i, -1):
+                x = une.join(l[i:j])
+                q = x if self.propio(x) else self.exacto(x)
+                if q is not None:
+                    break
+            else:
+                q = self.busca(l[i], hondo + 1) if len(l) > 1 else None
+                if q is None:
+                    if not parcial:
+                        return None
+                    self.faltan.add(l[i])
+                    q = fechas(l[i])
+            r.append(q)
+            i = j
+        return sale.join(r)
+
+    def dudosos(self):
+        """De lo que no tiene traducción, lo que parece una frase en español y no un nombre propio."""
+        return sorted(t for t in self.faltan if re.search(r'\b(?:el|en|los|las|con|por|que|una?|para|se|su|es|no|al)\b', t) and not t.startswith(('Revista', 'Centro', 'Universidad')))
+
+    def nombres(self, piezas):
+        """Las firmas no se buscan palabra por palabra: se unen en inglés desde los datos. Los títulos se quedan en su lengua, y las
+        fuentes con nombre oficial en inglés lo llevan."""
+        import construir as C
+        for p in piezas:
+            q = {**p, 'fuente': self.D.get(p['fuente'], p['fuente'])}
+            for a, b in ((p, q), ({**p, 'fecha': ''}, {**q, 'fecha': ''})):
+                self.D.setdefault(C.de_quien(a), fechas(C.de_quien(b, y=' and ', mas='more')))
+            if C.firma(p):
+                self.D.setdefault(C.firma(p), C.firma(p, y=' and ', mas='more'))
+            if not p.get('serie'):
+                self.propios.add(p['titulo'])
+
+    def volumenes(self, colecciones):
+        for x in (v for c in colecciones for v in c['vols'] + c['espera']):
+            self.propios.add(x['t'])
+            if x.get('a'):
+                self.D.setdefault(x['a'], re.sub(r' y (?!.* y )', ' and ', x['a']).replace(' más', ' more'))
+
     def suelto(self, t):
-        r = self.busca(t, 1)
-        return fechas(t) if r is None else r
+        r = t if self.propio(t) else self.busca(t, 1)
+        return r if r is not None else ', '.join(fechas(x) if (y := self.busca(x, 2)) is None else y for x in t.split(', '))
 
     def __call__(self, t):
         if not isinstance(t, str) or not t.strip():
@@ -119,9 +182,11 @@ class Motor:
         if t not in self.memoria:
             if '\n' in t:
                 r = '\n'.join(self(x) for x in t.split('\n'))
-            elif (r := self.busca(t)) is None:
-                self.faltan.add(t)
-                r = re.sub(r' y (\d+) más\b', r' and \1 more', fechas(t))
+            elif t in self.propios and t not in self.D:
+                r = t
+            else:
+                r = self.busca(t)
+                r = (self.frases(t, 0, True) if r is None else r).replace('«', '“').replace('»', '”')
             self.memoria[t] = r
         return self.memoria[t]
 
@@ -170,10 +235,24 @@ TEXTOS = {
     'empresas': lambda d: [x for k in ('paises', 'tamanos', 'TEC', 'FIN', 'BAR', 'CCAA', 'SEC') for y in d[k] for x in y[1:] if isinstance(x, str)],
     'revistas': lambda d: [x for r in d['revistas'] for x in [r.get(k) for k in ('nota', 'pais', 'alcance', 'revision', 'acreditacion')] if x],
     'colecciones': lambda d: de(d['colecciones'], 'publica', 'garantias', 'cuota_como', 'cadencia', 'direccion') + de(d['obras'], 'clase', 'trata', 'garantia', 'detalle'),
-    'encuestas': lambda d: seg(d.get('asuntos') or []),
+    'encuestas': lambda d: seg(d.get('asuntos') or []) + de(d.get('encuestas') or [], 'campo', 'muestra', 'escDet', 'acceso', 'desc') + [x for s in d.get('encuestas') or [] for x in de(s.get('preg') or [], 't', 'c')] + [x for a in d.get('archivos') or [] for k, x in a.items() if isinstance(x, str) and k not in ('n', 'url') and ' ' in x],
     'series': lambda d: [x for s in d['series'] + d['contexto'] for x in [s.get(k) for k in SERIE] + [(s.get('cifra') or [0, ''])[1], (s.get('ultima') or {}).get('edicion')] if x],
 }
+HOJA = {'Registro': ('Ideas principales', 'Idioma y acceso'), 'Informes': ('Hallazgos clave', 'Metodología y limitaciones', 'Idioma y acceso', 'Relación con fichas previas'), 'Libros': ('De qué trata', 'Evidencia', 'Idioma y acceso'),
+        'Contradicciones': ('Indicador', 'Cifra 1', 'Cifra 2', 'Explicación probable [INFERENCIA]'), 'Matriz': ('Mundial: fuentes y lagunas', 'UE y Europa: fuentes y lagunas', 'España: fuentes y lagunas'),
+        'Calendario': ('Mes o trimestre esperado', 'Última edición registrada', 'Próxima edición esperada', 'Fuente de la previsión')}
 con_letras = lambda l: list(dict.fromkeys(x for x in l if isinstance(x, str) and LETRAS.search(x)))
+
+
+def de_las_fichas():
+    """Todo lo escrito que no es una edición: datos/base, lo que la dirección ha validado en la hoja y las correcciones."""
+    import construir as C
+    l = [t for n, saca in TEXTOS.items() for t in saca(leer(RAIZ / 'datos' / 'base' / f'{n}.json', None))]
+    tabs = C.segunda_barrera(leer(RAIZ / 'datos' / 'hoja' / 'validado.json', {}).get('tabs') or {})[0]
+    for n, cols in HOJA.items():
+        for f in (tabs.get(n) or [[]])[1:]:
+            l += [f[i] for i, c in enumerate(tabs[n][0]) if c in cols and i < len(f)]
+    return con_letras(l + [x['texto'] for x in leer(RAIZ / 'datos' / 'correcciones.json', [])])
 
 
 def de_un_grafico(g):
@@ -218,7 +297,7 @@ def resena(r, m):
 
 def pieza(p, m):
     """De una pieza del archivo solo se traduce lo que escribe el observatorio: los títulos de las obras se quedan como son."""
-    q = {**p, **({'detalle': m(p['detalle'])} if p.get('detalle') else {}), **({'resena': resena(p['resena'], m)} if p.get('resena') else {})}
+    q = {**p, 'fuente': m.D.get(p['fuente'], p['fuente']), **({'detalle': m(p['detalle'])} if p.get('detalle') else {}), **({'resena': resena(p['resena'], m)} if p.get('resena') else {})}
     if p.get('serie'):  # estos titulares salen de una plantilla en español
         q['titulo'] = m(p['titulo'])
     return q
@@ -237,8 +316,8 @@ class Pagina(html.parser.HTMLParser):
         a, propia = dict(at), False
         if tag == 'html':
             a['lang'] = 'en'
-        elif a.get('lang') and a['lang'] != 'es':
-            propia = True
+        elif a.get('lang'):
+            propia = True  # el título de una obra se queda en su lengua, también si es la española
         ajena = propia or any(x[1] for x in self.pila)
         k = []
         for n, v in a.items():
@@ -270,6 +349,8 @@ class Pagina(html.parser.HTMLParser):
         dentro = self.pila[-1][0] if self.pila else ''
         if dentro in ('script', 'style'):
             self.s.append(d)
+        elif dentro == 'title' and d.endswith('. ASE'):
+            self.s.append(html.escape(self.m(d[:-5]) + '. ASE', quote=False))
         elif not d.strip() or any(x[1] for x in self.pila):
             self.s.append(html.escape(d, quote=False))
         else:
@@ -313,6 +394,9 @@ def _json(ruta, d, m):
         d['cambios'] = [{**c, 'texto': m(c['texto'])} for c in d['cambios']]
         for x in d['series'] + d['contexto'] if n == 'series' else d['colecciones']:
             x['cambios'] = [{**c, 'texto': m(c['texto'])} for c in x['cambios']]
+            for k in ('vols', 'espera'):
+                if x.get(k):
+                    x[k] = [{**v, 'a': m.D.get(v['a'], v['a'])} if v.get('a') else v for v in x[k]]
             if a := x.get('ahora'):
                 x['ahora'] = {**a, **{k: m(a[k]) for k in ('edicion', 'nota') if a.get(k)}, **({'n': [[v, m(q)] for v, q in a['n']]} if a.get('n') else {})}
     if n == 'revistas':
@@ -329,6 +413,15 @@ def _enlaces(h):
 def web(sitio, dir_):
     """Escribe en sitio/en/ la versión inglesa de todo lo construido: aplicación, páginas propias, datos y canales."""
     m, en, n = motor(), sitio / 'en', 0
+    for f in (sitio / 'datos' / 'diario' / 'dias').glob('*.json'):
+        m.nombres(json.loads(f.read_text(encoding='utf-8'))['piezas'])
+    m.nombres(leer(sitio / 'datos' / 'diario' / 'resenas.json', []))
+    m.volumenes(leer(sitio / 'datos' / 'colecciones.json', {}).get('colecciones') or [])
+    m.D.update({k[:300]: v[:300] for k, v in m.D.items() if len(k) > 300})  # las descripciones de las páginas van cortadas a 300
+    for n, l, a, b in (('series', 'series', 'mide', 'limites'), ('colecciones', 'colecciones', 'publica', 'garantias')):
+        for x in leer(sitio / 'datos' / f'{n}.json', {}).get(l) or []:
+            m.D[f'{x[a]} {x[b]}'[:300]] = f'{m(x[a])} {m(x[b])}'[:300]
+    n = 0
     for f in sorted((sitio / 'datos').rglob('*.json')):
         r = f.relative_to(sitio / 'datos').as_posix()
         g = en / 'datos' / r
@@ -381,16 +474,15 @@ def pendientes(dia=None):
             if m.busca(t) is None:
                 r[t] = ''
     if not dia:
-        for n, saca in TEXTOS.items():
-            for t in con_letras(saca(leer(RAIZ / 'datos' / 'base' / f'{n}.json', None))):
-                if m.busca(t) is None:
-                    r[t] = ''
+        for t in de_las_fichas():
+            if m.busca(t) is None:
+                r[t] = ''
     return r
 
 
 def guardar(nuevos):
     por = {f.stem: set(de_una_edicion(leer(f, {}))) for f in ediciones(n=400)}
-    base = {t for n, saca in TEXTOS.items() for t in con_letras(saca(leer(RAIZ / 'datos' / 'base' / f'{n}.json', None)))}
+    base = set(de_las_fichas())
     destino = {}
     for k, v in nuevos.items():
         if not isinstance(v, str) or not v.strip():
@@ -417,7 +509,8 @@ def comprobar():
         for a, b in (x.get('textos', x) if f.name == 'interfaz.json' else x).items():
             if f.name != 'interfaz.json' and cifras_de(a) != cifras_de(b, True):
                 malas.append(f'{f.name}: no cuadran las cifras de «{a[:70]}»: {cifras_de(a)} y {cifras_de(b, True)}')
-            if re.search(r'[«»—]|\b(?:que|para|los|las|una|del|con)\b', b) and not re.search(r'[«»]', a) or re.search(r'[—]', b):
+            suelto = [x for x in re.findall(r'(?=(\S+ (?:que|para|los|las|una|del|con) \S+))', b) if x not in a]  # lo que está igual en las dos lenguas es un nombre
+            if suelto or re.search(r'[—]', b) or (len(a) > 90 and a == b):
                 malas.append(f'{f.name}: parece quedar español o una raya en «{b[:80]}»')
     for a, b in interfaz()['patrones']:
         re.compile(a)

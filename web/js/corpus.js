@@ -67,31 +67,32 @@ function fichasDeLaHoja(tabs) {
 }
 
 /* ---------- biblioteca ---------- */
-const nombres = o => o.autores && o.autores.length ? o.autores : o.editores || [];
+const nombres = o => o.autores && o.autores.length ? o.autores : o.editores || [], INGLES = IDIOMA === 'en', UNE = INGLES ? ' and ' : ' y ';
 function firmar(o, max = 3) {
   const a = nombres(o), n = o.n_autores || a.length, ed = !(o.autores && o.autores.length) && a.length; if (!a.length) return '';
-  return (a.length <= max ? (a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0]) : a[0] + ' y ' + (n - 1) + ' más') + (ed ? (a.length > 1 ? ' (eds.)' : ' (ed.)') : '');
+  return (a.length <= max ? (a.length > 1 ? a.slice(0, -1).join(', ') + UNE + a[a.length - 1] : a[0]) : a[0] + UNE + (n - 1) + (INGLES ? ' more' : ' más')) + (ed ? (a.length > 1 ? ' (eds.)' : ' (ed.)') : '');
 }
 const tituloObra = o => o.titulo + (o.subtitulo ? (/[?!.:]$/.test(o.titulo) ? ' ' : ': ') + o.subtitulo : '');
 const enlaceObra = o => o.doi ? 'https://doi.org/' + o.doi : enlaceSeguro(o.enlace || o.url_abierta) || (o.ol ? 'https://openlibrary.org' + o.ol : '');
 function procedencia(o) {
   if (o.tipo === 'artículo' || o.tipo === 'preprint') return (o.fuente || o.editorial || '') + (o.volumen ? ', ' + o.volumen + (o.numero ? '(' + o.numero + ')' : '') : '');
-  return o.tipo === 'capítulo' ? 'En ' + (o.fuente || 'obra colectiva') + (o.editorial ? '. ' + o.editorial : '') : o.editorial || o.fuente || '';
+  return o.tipo === 'capítulo' ? (INGLES ? 'In ' : 'En ') + (o.fuente || (INGLES ? 'edited volume' : 'obra colectiva')) + (o.editorial ? '. ' + o.editorial : '') : o.editorial || o.fuente || '';
 }
 /* Cita en APA 7 a partir de los metadatos, en texto plano y sin cursivas. */
 const iniciales = n => String(n || '').split(/\s+/).filter(Boolean).map(p => p.split('-').map(x => x[0].toUpperCase() + '.').join('-')).join(' ');
 function apaNombres(pares, sueltos) {
   let l = pares && pares.length ? pares.map(p => p[1] ? p[0] + ', ' + iniciales(p[1]) : p[0]) : (sueltos || []).map(n => { const t = n.trim().split(/\s+/); return t.length > 1 ? t[t.length - 1] + ', ' + iniciales(t.slice(0, -1).join(' ')) : n; });
   if (l.length > 20) l = l.slice(0, 19).concat(['…', l[l.length - 1]]);
-  return l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l[0] || '';
+  return l.length > 1 ? l.slice(0, -1).join(', ') + (INGLES ? ', & ' : ' y ') + l[l.length - 1] : l[0] || '';
 }
-function apaObra(o) {
+const apaObra = o => { const t = apa7(o); traducir.propio(t); return t; };
+function apa7(o) {
   const aut = apaNombres(o.ap, o.autores), eds = apaNombres(o.ap_ed, o.editores), nEd = (o.ap_ed || o.editores || []).length, punto = x => x ? (/[.?!…]$/.test(x) ? x : x + '.') : '';
   const cab = aut || (eds ? eds + (nEd > 1 ? ' (Eds.)' : ' (Ed.)') : ''), t = tituloObra(o), fin = o.doi ? ' https://doi.org/' + o.doi : enlaceSeguro(o.enlace) ? ' ' + o.enlace : '';
-  const ini = (cab ? punto(cab) + ' ' : '') + '(' + (o.anio || 's. f.') + '). ';
+  const ini = (cab ? punto(cab) + ' ' : '') + '(' + (o.anio || (INGLES ? 'n.d.' : 's. f.')) + '). ';
   if (o.tipo === 'artículo') return ini + punto(t) + ' ' + (o.fuente || '') + (o.volumen ? ', ' + o.volumen + (o.numero ? '(' + o.numero + ')' : '') : '') + (o.paginas ? ', ' + o.paginas : '') + '.' + fin;
   if (o.tipo === 'preprint') return ini + punto(t) + ' ' + punto(o.fuente || o.editorial || 'Preprint') + fin;
-  if (o.tipo === 'capítulo') return ini + punto(t) + ' En ' + (aut && eds ? eds + (nEd > 1 ? ' (Eds.), ' : ' (Ed.), ') : '') + (o.fuente || '') + (o.paginas ? ' (pp. ' + o.paginas + ')' : '') + '. ' + punto(o.editorial) + fin;
+  if (o.tipo === 'capítulo') return ini + punto(t) + (INGLES ? ' In ' : ' En ') + (aut && eds ? eds + (nEd > 1 ? ' (Eds.), ' : ' (Ed.), ') : '') + (o.fuente || '') + (o.paginas ? ' (pp. ' + o.paginas + ')' : '') + '. ' + punto(o.editorial) + fin;
   return ini + punto(t) + ' ' + (o.editorial && !cab.startsWith(o.editorial) ? punto(o.editorial) : '') + fin;
 }
 const claveBib = o => { const p = (o.ap && o.ap[0] && o.ap[0][0]) || (o.ap_ed && o.ap_ed[0] && o.ap_ed[0][0]) || (nombres(o)[0] || 'anon').split(/\s+/).pop(); return norm(p).replace(/[^a-z0-9]/g, '') + (o.anio || '') + (norm(o.titulo).split(/\s+/).find(w => w.length > 3) || '').replace(/[^a-z0-9]/g, ''); };
@@ -128,6 +129,8 @@ function construirCorpus() {
   ASE.corpus.forEach(p => { p.t = anioDecimal(p.fecha) || (p.anio ? p.anio + .5 : null); if (p.t > ASE.ahora) p.t = ASE.ahora; p.busca = norm([p.titulo, p.firmaTxt, p.sub, p.hallazgos, p.doi, p.anio].join(' ')); });
   ASE.libros = (D.colecciones ? D.colecciones.obras : []).map(libroComprobado); // aparte del fondo de la dirección: están sin validar
   ASE.porId = Object.fromEntries(ASE.corpus.concat(ASE.libros).map(p => [p.id, p]));
+  ((D.colecciones || {}).colecciones || []).forEach(c => c.vols.concat(c.espera || []).forEach(v => traducir.propio(v.t, v.a))); ((D.revistas || {}).revistas || []).forEach(r => traducir.propio(r.n));
+  ASE.corpus.concat(ASE.libros).forEach(p => traducir.propio(p.titulo, p.firmaTxt, p.apa, p.origen === 'encuestas' ? '' : p.sub));
 }
 /* Un libro de la primera tanda comprobada, con el formato común. */
 function libroComprobado(o) {

@@ -21,6 +21,10 @@ Cada día reúne libros, artículos, preprints, informes, encuestas, datos y nor
 | 11. Validar | La dirección, en la mesa de redacción de la copia privada o en la hoja de trabajo | Cuando quiera | Hoja de trabajo privada |
 | 12. Traer lo validado | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json`, y la marca `revisada` de series, revistas y ediciones |
 | 13. Renovar la copia privada | `ingesta/copia.py` prepara lo que ha cambiado y la tarea diaria lo sube | Cada mañana | La copia privada, fuera de este repositorio |
+| 14. Portadas | `ingesta/portadas.py`, sin IA | Con la edición y en cada pasada de GitHub, las de obras nuevas | `datos/portadas/`, con la licencia de cada una |
+| 15. Inglés | Un modelo de lenguaje (Claude) que sigue `EDICION.md`, con `ingesta/idioma.py` | Con la edición | `datos/en/` |
+| 16. Boletín en PDF | `prensa/boletin.py`, en GitHub Actions, sin IA | Con cada subida, los que faltan o han cambiado | Rama `boletines` y `https://www.ase.es/boletin/` |
+| 17. Boletín por correo | `ingesta/correo.py`, en GitHub Actions | Apagado hasta que se active en `datos/base/correo.json` | Campañas del servicio de envío |
 
 Lo que hacen los pasos 6, 7 y 8 sale con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
 
@@ -40,8 +44,11 @@ GitHub retrasa a menudo sus tareas programadas, a veces varias horas. Por eso la
 | `datos/hoja/validado.json` | Lo que la dirección ha validado en la hoja de trabajo. Lo escribe `ingesta/hoja.py`; no se edita |
 | `datos/correcciones.json` | Errores corregidos, con su fecha |
 | `ingesta/` | Lectores de fuentes, cribado, edición y subida. La lista de fuentes está en `ingesta/fuentes.json` |
+| `datos/portadas/` | Portadas y primeras páginas originales con licencia para enseñarlas, y `indice.json` con su procedencia |
+| `datos/en/` | Traducciones al inglés: `interfaz.json`, `fichas.json` y una por edición |
+| `prensa/` | El boletín en PDF: composición, estilos para papel y tipografías |
 | `construir.py` | Hace `_site/`: compila el archivo, crea una página por día y por reseña, los canales RSS y el mapa del sitio |
-| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado. `cotejo.py`, qué se da por encontrado al cotejar una ficha. `copia.py`, que la copia privada recibe lo nuevo y conserva lo suyo |
+| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado. `cotejo.py`, qué se da por encontrado al cotejar una ficha. `copia.py`, que la copia privada recibe lo nuevo y conserva lo suyo. `correo.py`, los envíos, con un servicio simulado. `ingles.py` busca los menús sin traducir |
 | `apps-script/` | Servidor opcional que entrega solo las filas validadas de la hoja de trabajo |
 | `sitio/` | Ficheros fijos: `CNAME`, `robots.txt`, icono e imagen para compartir |
 
@@ -61,11 +68,16 @@ python3 ingesta/comprobados.py cobertura       # libros por ámbito y lengua, pa
 python3 ingesta/comprobados.py registros 978…  # qué dicen de un ISBN Crossref y tres catálogos nacionales o universitarios
 python3 ingesta/hoja.py --ensayo lecturas/     # qué saldría de la hoja de trabajo, sin escribir nada
 python3 ingesta/cotejo.py lecturas/            # coteja las fichas nuevas con su documento y prepara lo que hay que escribir en la hoja
+python3 ingesta/portadas.py --dia 2026-12-24   # busca las portadas con licencia de las obras reseñadas ese día
+python3 ingesta/idioma.py faltan               # lo que no tiene traducción al inglés; «guardar» y «comprobar» completan el paso
+python3 pruebas/ingles.py /tmp/menus.json      # recorre la web inglesa ya construida y apunta los menús que siguen en español; necesita Chrome
+python3 prensa/boletin.py 2026-12-24           # el boletín de un día en PDF, en las dos lenguas, en _boletin/
+python3 ingesta/correo.py ver 2026-12-24 es b.html   # el mensaje de ese día, sin enviar nada
 python3 ingesta/subir.py "Edición del día"     # comprueba, construye, prueba y sube datos/
 python3 construir.py && python3 pruebas/comprobar.py && python3 -m http.server -d _site 8000
 ```
 
-Solo hace falta Python 3.10 o posterior; no hay que instalar nada.
+Solo hace falta Python 3.10 o posterior; no hay que instalar nada. Las portadas piden además `pillow` y `pdftoppm`, y el boletín, Google Chrome.
 
 ## Para corregir
 
@@ -79,6 +91,25 @@ Solo hace falta Python 3.10 o posterior; no hay que instalar nada.
 - **Sumar un libro comprobado**: `ingesta/comprobados.py`. El formato está en `EDICION.md`.
 - **Leer una revista nueva**: basta con su fila en la pestaña `Fuentes` de la hoja de trabajo, con el nombre y el ISSN. En cuanto la tarea diaria copia la hoja, se lee en Crossref y sale en Revistas sin medida. Para que tenga medida, plazo y ficha: su línea en la lista `revistas` de `ingesta/fuentes.json` y su ficha en `datos/base/revistas.json`, las dos con el mismo ISSN. `python3 pruebas/revistas.py` dice si falta algo. Si Crossref no la tiene o la tiene sin resúmenes, y su web da OAI-PMH, se añade `oai` con esa dirección.
 - **Vigilar una serie nueva**: basta con su ficha en `datos/base/series.json`. `python3 pruebas/series.py` dice si falta algo y `python3 ingesta/series.py ID` enseña lo que lee.
+
+## El boletín, las portadas y el inglés
+
+**El boletín en PDF** se compone con los mismos ficheros que la web y sin llamar a ningún modelo de lenguaje. GitHub hace los que faltan y rehace los que han cambiado, por su huella. Viven en la rama `boletines`, aparte del código, y cada publicación los copia a `boletin/ASE_AAAA-MM-DD.pdf` (en inglés, `_en.pdf`). Si el PDF falla, la web se publica igual. Se descarga en la portada, junto a la fecha, en Hemeroteca, en la página de cada día y en el RSS.
+
+**Las portadas** se enseñan solo con licencia abierta o con permiso. `ingesta/portadas.py` busca la licencia en la ficha, en arXiv, en OpenAlex, en Crossref, en la página de la obra y en el propio PDF. Lo que no la tiene se queda con la portada que compone la web, y se vuelve a mirar a los 45 días. Ninguna imagen se carga desde otra web.
+
+**El inglés** está en `www.ase.es/en/` y se construye a la vez que el español. La web se programa y se escribe solo en español: cada texto pasa por un diccionario. El motor está dos veces, en `web/js/idioma.js` y en `ingesta/idioma.py`; si cambia uno, cambia el otro. Lo que no tiene traducción sale en español. Nadie ha revisado la traducción, y la web lo dice.
+
+### Activar el envío por correo
+
+El programa está hecho y probado con un servicio simulado, pero apagado. Hace falta lo que solo puede hacer la dirección:
+
+1. Una cuenta en Brevo, con el remitente verificado y los registros DKIM y DMARC que pida en el dominio.
+2. Dos listas, español e inglés, y un formulario con doble confirmación para cada una.
+3. La clave de la API, como secreto `BREVO_API_KEY` del repositorio. Nunca en un fichero.
+4. En `datos/base/correo.json`: las direcciones de los dos formularios en `alta`, los números de las dos listas en `listas`, el correo del `remitente`, quién responde de los datos en `responsable`, un correo de `contacto` y, al final, `"activo": true`.
+
+Con eso, la ventana de Suscripción se abre sola y cada mañana sale el boletín del día. `ingesta/correo.py` no repite un envío, espera a que el PDF esté publicado y no envía después de las 14 h. `pruebas/comprobar.py` no deja publicar si está activado y falta algo, o si hay una clave a la vista. La dirección de cada suscriptor la guarda el servicio de envío, no este repositorio.
 
 ## Qué hace la vigilancia de series
 

@@ -19,7 +19,7 @@ const ACENTOS = ['albero', 'almagra', 'anil', 'noche'];
 
 (() => {
   const D = ASE.diario = {indice: null, dias: {}, partes: {}};
-  D.traer = async ruta => { const r = await fetch(DATOS + 'diario/' + ruta + (D.version ? '?v=' + D.version : '')); if (!r.ok) throw new Error(ruta + ' ' + r.status); return r.json(); };
+  D.traer = async ruta => { const r = await fetch(DATOS + 'diario/' + ruta + (D.version ? '?v=' + D.version : '')); if (!r.ok) throw new Error(ruta + ' ' + r.status); return traducir.hecho(await r.json()); };
   D.iniciar = async () => { D.version = String(Date.now()).slice(0, 8); D.indice = await D.traer('indice.json'); D.version = encodeURIComponent(D.indice.version || ''); D.recordar(); D.boletines = await fetch(DATOS + 'boletines.json?v=' + D.version).then(r => r.ok ? r.json() : {}, () => ({})); return D.indice; };
   /* El boletín en PDF de un día, si ya está hecho. La copia privada enlaza el de la web pública. */
   D.boletin = d => { const x = (D.boletines[d] || {})[IDIOMA]; return x && {url: (ASE.sitioPublico ? RAIZ : 'https://www.ase.es/') + 'boletin/ASE_' + d + (IDIOMA === 'es' ? '' : '_' + IDIOMA) + '.pdf', ...x}; };
@@ -49,6 +49,7 @@ const ACENTOS = ['albero', 'almagra', 'anil', 'noche'];
     const A = APART[p.apartado], o = obraDe(p), q = {id, origen: 'diario', clase: A.clase, apartado: p.apartado, titulo: p.titulo, firmaTxt: firmar(o), sub: /art|pre|lib/.test(p.apartado) || (p.autores || []).length ? p.fuente : '', fecha: p.fecha || '', anio: Number((p.fecha || '').slice(0, 4)) || null, ords: p.ambitos || [], esc: p.escala || '', escDet: p.detalle || '', em: p.emisor || '', est: p.estatuto || [],
       idioma: p.idioma, abierta: !!p.abierto, publica: true, activa: true, url: p.url, obra: o, dia: p.dia, crudo: p, motivo: porQue(p), resena: p.resena || null};
     q.t = anioDecimal(q.fecha) || (q.anio ? q.anio + .5 : null); if (q.t > ASE.ahora) q.t = ASE.ahora;
+    traducir.propio(p.serie ? '' : q.titulo, q.firmaTxt, q.sub);
     q.busca = norm([q.titulo, q.firmaTxt, q.sub, p.resena && p.resena.titular].join(' ')); return ASE.porId[id] = q;
   }
   D.alCorpus = alCorpus;

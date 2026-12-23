@@ -102,8 +102,8 @@ function caratula(c) {
     graficoDato(c.dato.g, E, k);
   } else {
     const t = c.titulo || '', n = t.length, tam = n <= 22 ? 31 : n <= 45 ? 26 : n <= 80 ? 21 : 18; y = 64 + tam;
-    partir(t, Math.floor(196 / (tam * .5)), tam >= 26 ? 4 : 5).forEach(l => { k.push(txt(22, y, E.tinta, FT, tam, 700, l)); y += tam * 1.13; }); y += 3;
-    partir(c.firma || '', 31, 2).forEach(l => { k.push(txt(22, y, E.sub, FU, 12.5, 500, l)); y += 16; });
+    partir(t, Math.floor(196 / (tam * .5)), tam >= 26 ? 4 : 5).forEach(l => { traducir.propio(l); k.push(txt(22, y, E.tinta, FT, tam, 700, l)); y += tam * 1.13; }); y += 3;
+    partir(c.firma || '', 31, 2).forEach(l => { traducir.propio(l); k.push(txt(22, y, E.sub, FU, 12.5, 500, l)); y += 16; });
     const on = indices(c.ordenes), off = DOCE.filter(i => !on.includes(i));
     k.push(s('path', {fill: E.off, d: hemiD(off, 120, 340, 104, 60)})); if (on.length) k.push(s('path', {fill: E.on, d: hemiD(on, 120, 340, 104, 60)}));
     if (c.pie) k.push(txt(120, 328, E.sub, FU, 10.5, 600, cortar(c.pie, 19), 'middle'));

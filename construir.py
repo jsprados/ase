@@ -405,14 +405,19 @@ def paginas_colecciones(S):
 
 
 # ---------- páginas propias ----------
-def firma(p):
+def firma(p, y=' y ', mas='más'):
     l = [' '.join(x for x in (a[1:2] + a[:1]) if x) for a in p.get('autores') or p.get('editores') or []]
     n = p.get('n_autores') or len(l)
-    return '' if not l else l[0] + f' y {n - 1} más' if len(l) > 3 else ' y '.join([', '.join(l[:-1])] * (len(l) > 1) + l[-1:])
+    return '' if not l else l[0] + f'{y}{n - 1} {mas}' if len(l) > 3 else y.join([', '.join(l[:-1])] * (len(l) > 1) + l[-1:])
 
 
-def de_quien(p):
-    q = firma(p)
+def en_su_lengua(p):
+    """El título de una obra lleva marcada su lengua, y así no se traduce. El de una serie sale de una plantilla y sí se traduce."""
+    return '' if p.get('serie') else f' lang="{p["idioma"]}"'
+
+
+def de_quien(p, **k):
+    q = firma(p, **k)
     return '. '.join(x for x in ([q] if q else []) + [p['fuente'], fecha_larga(p.get('fecha'))] if x)
 
 
@@ -470,16 +475,16 @@ def paginas(dias, por_id, ediciones, portadas):
         for a, (n, _) in APARTADOS.items():
             l = [p for p in X['piezas'] if p['apartado'] == a]
             if l:
-                partes.append(f'<section><h2 style="font-size:28px">{n}</h2><ul class="met__r">' + ''.join(f'<li><a href="{e(p["url"])}" rel="noopener" lang="{p["idioma"]}">{e(p["titulo"])}</a>. {e(de_quien(p))}.</li>' for p in l) + '</ul></section>')
+                partes.append(f'<section><h2 style="font-size:28px">{n}</h2><ul class="met__r">' + ''.join(f'<li><a href="{e(p["url"])}" rel="noopener"{en_su_lengua(p)}>{e(p["titulo"])}</a>. {e(de_quien(p))}.</li>' for p in l) + '</ul></section>')
         ruta = f'dia/{d}/'
         escribir(ruta + 'index.html', pagina(ruta, ap['titular'] if ap else 'Novedades del ' + dia_largo(d), ap['resena'] if ap else f'{len(X["piezas"])} piezas nuevas sobre inteligencia artificial y sociedad.', '\n'.join(partes), f'#dia-{d}', {'datePublished': d}))
         rutas.append((ruta, d))
         for r in ed['piezas'] if ed else []:
             p = por_id[r['id']]
             ruta = f'resena/{r["id"]}/'
-            base = {'resumen': 'el resumen de la obra', 'texto': 'el texto completo', 'pagina': 'la página oficial de presentación', 'datos': 'los datos oficiales'}.get(r.get('base'), 'la fuente enlazada')
-            c = f'''<div class="resena"><div><p class="que"><span>{APARTADOS[p["apartado"]][1]}</span><span>{e(p["fuente"])}</span></p><h1 style="font:700 clamp(32px,4.8vw,56px)/1.04 var(--tit)">{e(r["titular"])}</h1><p class="res__t" style="font-size:19px">{e(r["resena"])}</p><p class="deq"><b>{e(p["titulo"])}</b>. {e(de_quien(p))}.</p><p><a class="boton" href="{e(p["url"])}" rel="noopener">Leer la fuente</a></p>
-<div class="lim"><p><b>De dónde sale esta página.</b> Reseña redactada con IA el {e(fecha_larga(str(ed.get('hecha') or d)[:10]))} a partir de {base}. {"Validada por la dirección el " + e(fecha_larga(ed["revisada"])) if ed.get("revisada") else "La dirección no la ha revisado"}.</p></div></div><div>{figura(portadas, p, "../../")}{hueco_grafico(r.get("cifra"))}{"".join(hueco_grafico(g, "claro") for g in r.get("cifras") or [])}</div></div>'''
+            base = {'resumen': 'del resumen de la obra', 'texto': 'del texto completo', 'pagina': 'de la página oficial de presentación', 'datos': 'de los datos oficiales'}.get(r.get('base'), 'de la fuente enlazada')
+            c = f'''<div class="resena"><div><p class="que"><span>{APARTADOS[p["apartado"]][1]}</span><span>{e(p["fuente"])}</span></p><h1 style="font:700 clamp(32px,4.8vw,56px)/1.04 var(--tit)">{e(r["titular"])}</h1><p class="res__t" style="font-size:19px">{e(r["resena"])}</p><p class="deq"><b{en_su_lengua(p)}>{e(p["titulo"])}</b>. {e(de_quien(p))}.</p><p><a class="boton" href="{e(p["url"])}" rel="noopener">Leer la fuente</a></p>
+<div class="lim"><p><b>De dónde sale esta página.</b> Reseña redactada con IA el {e(fecha_larga(str(ed.get('hecha') or d)[:10]))} a partir {base}. {"Validada por la dirección el " + e(fecha_larga(ed["revisada"])) if ed.get("revisada") else "La dirección no la ha revisado"}.</p></div></div><div>{figura(portadas, p, "../../")}{hueco_grafico(r.get("cifra"))}{"".join(hueco_grafico(g, "claro") for g in r.get("cifras") or [])}</div></div>'''
             escribir(ruta + 'index.html', pagina(ruta, r['titular'], r['resena'], c, f'#resena-{r["id"]}', {'datePublished': d, 'isBasedOn': p['url']}))
             rutas.append((ruta, d))
     return rutas
@@ -531,14 +536,14 @@ def main():
     nen, faltan = 0, 0
     if (idioma.EN / 'interfaz.json').exists():
         nen, m = idioma.web(SALIDA, DIR)
-        faltan = len(m.faltan)
+        faltan = len(m.dudosos())
         rutas += [('en/', str(ahora.date()))] + [('en/' + r, d) for r, d in rutas]
     else:  # sin diccionario no hay versión inglesa, y ninguna página la anuncia
         for f in SALIDA.rglob('index.html'):
             f.write_text(re.sub(r'\s*<a [^>]*hreflang="en"[^>]*>.*?</a>|\n?<link rel="alternate" hreflang[^>]*>', '', f.read_text(encoding='utf-8'), flags=re.S), encoding='utf-8')
     escribir('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + f'<url><loc>{DIR}</loc><lastmod>{ahora.date()}</lastmod></url>' + ''.join(f'<url><loc>{DIR}{r}</loc><lastmod>{d}</lastmod></url>' for r, d in rutas) + '</urlset>\n')
     n = sum(max(len(tabs.get(p) or []) - 1, 0) for p in ('Registro', 'Informes', 'Libros'))
-    print(f'_site: {len(I["dias"])} días, {sum(I["totales"].values())} piezas {I["totales"]}, {len(resenas)} reseñas, {len(S["series"])} series, {len(C["colecciones"])} colecciones, {len(R["revistas"])} revistas, {n} fichas validadas de la hoja, {len(P)} portadas, {len(rutas) - nen} páginas propias' + (f' y {nen} en inglés, con {faltan} textos sin traducir' if nen else ''))
+    print(f'_site: {len(I["dias"])} días, {sum(I["totales"].values())} piezas {I["totales"]}, {len(resenas)} reseñas, {len(S["series"])} series, {len(C["colecciones"])} colecciones, {len(R["revistas"])} revistas, {n} fichas validadas de la hoja, {len(P)} portadas, {len(rutas) - nen} páginas propias' + (f' y {nen} en inglés' + (f', con {faltan} frases todavía en español: {m.dudosos()[:2]}' if faltan else '') if nen else ''))
 
 
 if __name__ == '__main__':

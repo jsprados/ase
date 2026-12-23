@@ -46,7 +46,7 @@ const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, MILLAR
 const num = (v, d = 1) => { if (v == null || isNaN(v)) return 'sin dato'; const [e, f] = Number(v).toFixed(d).split('.'); return f ? e.replace(/\B(?=(\d{3})+(?!\d))/g, MILLAR) + DECIMAL + f : e; };
 const pct = (v, d = 1) => v == null || isNaN(v) ? 'sin dato' : num(v, d) + '%';
 const plural = (n, uno, varios) => miles(n) + ' ' + (n === 1 ? uno : varios);
-const cortar = (t, n) => { t = String(t || ''); return t.length > n ? t.slice(0, n - 1).replace(/[\s,;:.]+$/, '') + '…' : t; };
+const cortar = (t, n) => { t = String(t || ''); if (t.length <= n) return t; const c = t.slice(0, n - 1).replace(/[\s,;:.]+$/, '') + '…'; traducir.propio(c); return c; }; // lo recortado son nombres y títulos
 /* Búsqueda: una palabra vale si alguna del texto empieza así; con cinco letras o más, también si aparece dentro. */
 const casa = (texto, w) => { const i = texto.indexOf(w); if (i < 0) return false; if (w.length > 4) return true; for (let k = i; k >= 0; k = texto.indexOf(w, k + 1)) if (k === 0 || !/[a-z0-9]/.test(texto[k - 1])) return true; return false; };
 const palabras = q => norm(q).split(/\s+/).filter(Boolean);
