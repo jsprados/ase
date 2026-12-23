@@ -11,6 +11,11 @@ on:
     - cron: '41 10 * * *'
     - cron: '17 17 * * *'
   workflow_dispatch:
+    inputs:
+      solo_publicar:
+        description: Publicar sin recoger nada nuevo. Lo usa podcast.yml al terminar un episodio.
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,7 +41,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Recoger lo nuevo
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && !inputs.solo_publicar
         continue-on-error: true
         run: |
           python ingesta/recoger.py
@@ -56,7 +61,7 @@ jobs:
         run: |
           git config user.name "ASE, recogida diaria"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python ingesta/subir.py "${{ github.event_name == 'push' && 'Portadas' || 'Recogida' }} del $(TZ=Europe/Madrid date +'%Y-%m-%d, %H:%M')" --rapido
+          python ingesta/subir.py "${{ (github.event_name == 'push' || inputs.solo_publicar) && 'Portadas' || 'Recogida' }} del $(TZ=Europe/Madrid date +'%Y-%m-%d, %H:%M')" --rapido
       - name: Construir la web pública
         env:
           ASE_HOJA_URL: ${{ secrets.ASE_HOJA_URL }}
@@ -74,6 +79,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 12
         run: python prensa/boletin.py --web --guardar
+      - name: Episodios del podcast
+        # Los graba podcast.yml. Aquí solo se traen los que ya están; si algo falla, la web se publica sin ellos.
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python prensa/podcast.py --web
       - id: correo
         run: python -c "import json; print('activo=' + str(json.load(open('datos/base/correo.json'))['activo']).lower())" >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v5

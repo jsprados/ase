@@ -11,10 +11,11 @@ Normas para quien redacta, sea una persona o un modelo de lenguaje. La edición 
 5. Se escribe `datos/ediciones/AAAA-MM-DD.json`.
 6. `python3 ingesta/edicion.py comprobar` tiene que terminar en «Edición correcta».
 7. **Portadas.** `python3 ingesta/portadas.py --dia AAAA-MM-DD --segundos 240` busca la portada de los libros e informes de la edición, y la primera página de los artículos, cuando su licencia permite enseñarla. Si falla o no encuentra nada, se sigue: GitHub lo vuelve a intentar.
-8. **Inglés.** `python3 ingesta/idioma.py faltan > /tmp/faltan.json` saca lo que no tiene traducción, como `{"texto en español": ""}`. Se escribe el inglés en cada valor, se guarda con `python3 ingesta/idioma.py guardar /tmp/faltan.json` y `python3 ingesta/idioma.py comprobar` tiene que terminar en «Inglés correcto» y «No falta nada». Después, `python3 construir.py && python3 pruebas/ingles.py /tmp/menus.json` recorre la web inglesa como una persona y apunta los menús y avisos nuevos que siguen en español; se rellenan y se guardan igual. Si no ha cambiado nada, termina al momento. Las normas están más abajo.
-9. `python3 ingesta/subir.py "Edición del AAAA-MM-DD"` vuelve a comprobar, construye la web en las dos lenguas, la prueba y sube `datos/`. Con eso se publica sola en pocos minutos, y GitHub hace el boletín en PDF.
+8. **Podcast.** Se escribe el guion en `datos/podcast/AAAA-MM-DD.json`, solo con lo que dice la edición, y `python3 ingesta/guion.py comprobar AAAA-MM-DD` tiene que terminar en «Guion correcto». Las normas están más abajo.
+9. **Inglés.** `python3 ingesta/idioma.py faltan > /tmp/faltan.json` saca lo que no tiene traducción, como `{"texto en español": ""}`. Se escribe el inglés en cada valor, se guarda con `python3 ingesta/idioma.py guardar /tmp/faltan.json` y `python3 ingesta/idioma.py comprobar` tiene que terminar en «Inglés correcto» y «No falta nada». Después, `python3 construir.py && python3 pruebas/ingles.py /tmp/menus.json` recorre la web inglesa como una persona y apunta los menús y avisos nuevos que siguen en español; se rellenan y se guardan igual. Si no ha cambiado nada, termina al momento. Las normas están más abajo.
+10. `python3 ingesta/subir.py "Edición del AAAA-MM-DD"` vuelve a comprobar, construye la web en las dos lenguas, la prueba y sube `datos/`. Con eso se publica sola en pocos minutos, y GitHub hace el boletín en PDF y, un cuarto de hora después, el podcast.
 
-Si algo de los pasos 7 u 8 se atasca, la edición se sube igual: lo que falte en inglés sale en español y se completa al día siguiente.
+Si algo de los pasos 7, 8 o 9 se atasca, la edición se sube igual: lo que falte en inglés sale en español y se completa al día siguiente, y si falta el guion, el podcast sale con los textos de la edición, leídos tal cual.
 
 ## Qué se elige
 
@@ -95,6 +96,32 @@ Todas llevan `forma`, `titulo` (afirma el hallazgo), `sub` (población, lugar y 
 | `numero` | uno o dos números sueltos | `"datos": [{"v": 1500, "n": "encuestas"}]` |
 
 Solo se dibujan cifras que están en la fuente. No se estiman valores a ojo desde un gráfico, no se inventan los que faltan y no se juntan en un dibujo medidas de estudios distintos.
+
+## Podcast
+
+Cada edición tiene su episodio: el mismo boletín, contado por dos voces en seis o siete minutos. **Sale solo de la edición**: ni un dato, ni un nombre, ni un contexto, ni una comparación que no esté en ella. `python3 ingesta/guion.py material AAAA-MM-DD` enseña todo lo que se puede contar.
+
+```json
+{"dia": "2026-12-24", "hecho": "2026-12-24T06:20:00+01:00",
+ "gancho": "Una o dos frases con lo que llama la atención de la apertura y la duda que deja.",
+ "bloques": [
+  {"tipo": "fondo", "id": "055d6f9fef", "turnos": [["A", "…"], ["B", "…"], ["A", "…"]]},
+  {"tipo": "breve", "id": "453730a944", "turnos": [["A", "…"], ["B", "…"]]},
+  {"tipo": "dato", "turnos": [["A", "…"], ["B", "…"]]},
+  {"tipo": "metodo", "ids": ["055d6f9fef", "dato"], "turnos": [["A", "…"], ["B", "…"]]}]}
+```
+
+- **Orden**: la apertura, las principales, las breves (se puede dejar fuera una), el dato oficial si lo hay y una sola nota de método. El saludo, el aviso de que son voces sintéticas y la despedida los pone el programa.
+- **Voces**: A cuenta el hallazgo. B hace la pregunta que haría quien escucha y pone el límite: a quién se preguntó, cómo, qué no dice. No se dan la razón ni se felicitan. Nada de «qué interesante».
+- **Para el oído**: frases cortas y una idea en cada una. No más de cuatro cifras por turno, y con decimales solo si importan. Sin paréntesis, sin direcciones, sin «como se ve en el gráfico» y sin siglas que nadie conozca. Quien firma se dice una vez: con dos o tres personas, todas; con más, «Fulana y su equipo».
+- **Rigor**: cada pieza a fondo lleva su límite, el que da la reseña. Si es un preprint, si lo publica una empresa o si el estudio incluye a Claude, se dice. Si el estudio asocia, el guion asocia.
+- **Cifras**: como en la edición, o bien redondeadas («17%» por 16,6). `comprobar` ve las que no están en esa pieza, las que cambian de unidad y las que cuentan otra cosa, pero **no todas las que se cruzan dentro de una misma pieza**. Se releen una a una con la reseña delante.
+- **Nota de método**: dos o tres frases que enseñan a leer los datos de ese día, a partir del límite de una o dos piezas, que se dicen en `ids`. Por ejemplo, de qué total sale un porcentaje, qué mide una expectativa o por qué ir juntas no es causar. Distinta de las de la última semana.
+- **Variedad**: se mira el guion del día anterior para no repetir la misma manera de pasar de tema o de poner los límites.
+- **Extensión**: de 650 a 950 palabras. Un turno, de 3 a 64.
+- **En inglés** se traduce con lo demás, en el paso 9, y también para el oído. El episodio inglés no sale si falta una sola frase.
+
+Un guion no se retuerce para que pase la comprobación: si no se puede contar bien, se quita. Si se corrige una edición, se corrige también su guion, y el audio se graba otra vez solo.
 
 ## Inglés
 

@@ -1,0 +1,46 @@
+{"dia": "2026-12-20", "hecho": "2026-12-23T18:30:00+01:00",
+ "gancho": "Un anuncio antes de la pregunta cambia el fármaco que recomienda la inteligencia artificial. ¿Cuánto? Del 35 al 48% de las veces.",
+ "bloques": [
+  {"tipo": "fondo", "id": "cc25517892", "turnos": [
+    ["A", "Es un experimento de Mahmud Omar y su equipo en The Lancet Digital Health. Pidieron a doce modelos de lenguaje que eligieran entre cuatro fármacos para casos clínicos de ejemplo."],
+    ["B", "¿Y dónde entra la publicidad?"],
+    ["A", "A veces colocaban antes un anuncio pagado, y señalado como tal, de uno de dos fármacos fijados de antemano. El anunciado pasó de elegirse el 35% de las veces al 47,6%."],
+    ["B", "¿Funciona con cualquier anuncio?"],
+    ["A", "No. No hubo un cambio claro cuando se anunciaban suplementos sin respaldo o un fármaco peor."],
+    ["B", "Fueron casi 259.000 consultas automáticas, sin pacientes ni médicos. No mide lo que hace una persona al leer la respuesta, ni si las aplicaciones comerciales muestran hoy anuncios así. Y entre los modelos probados está Claude, el mismo que escribe este guion."]]},
+  {"tipo": "fondo", "id": "d89746eeb3", "turnos": [
+    ["A", "Cambiamos de asunto: el agua. Los centros de datos de la India gastarían ya unos 100.000 millones de litros al año, según Syed Mujtaba Athar y Hina Iliyas."],
+    ["B", "¿De dónde sale esa cifra?"],
+    ["A", "Retiran unos 50.000 millones para refrigerar, y el resto es el agua de la electricidad. El país pasaría de unos 2 a unos 15 gigavatios de centros de datos para IA en 2031, casi todos en ciudades con escasez de agua."],
+    ["B", "¿Y si todo sigue igual?"],
+    ["A", "El agua para refrigerar se multiplicaría por siete en 2030. Con una reforma, la subida sería mucho menor."],
+    ["B", "Son estimaciones con supuestos declarados, no lecturas de contadores. Las instalaciones no están obligadas a decir cuánta agua usan."]]},
+  {"tipo": "fondo", "id": "e3c39a6d9d", "turnos": [
+    ["A", "Seguimos con la salud. ¿Qué significa que una IA sea justa en la salud mundial? Lanyi Yu y su equipo analizan 37 estudios publicados hasta abril de 2026."],
+    ["B", "Me imagino que hablan de sesgos."],
+    ["A", "De sesgos y de falta de datos. A las relaciones de poder entre países les prestan poca atención. La revisión propone mirar también quién participa en las decisiones, qué conocimientos cuentan y qué daños históricos habría que reparar."],
+    ["B", "Es un análisis cualitativo: ordena argumentos y no mide efectos sobre la salud."]]},
+  {"tipo": "fondo", "id": "2ab9586024", "turnos": [
+    ["A", "Sobre infancia, Suyu Liu revisa la tercera edición de la guía de UNICEF sobre inteligencia artificial. Reconoce avances: reparte mejor las responsabilidades entre gobiernos y empresas."],
+    ["B", "¿Y las carencias?"],
+    ["A", "Señala dos. No define qué es una IA centrada en la infancia. Y ofrece pocas ocasiones para que niños y niñas influyan en el texto."],
+    ["B", "Es la lectura crítica de un documento, no una evaluación de cómo se aplica."]]},
+  {"tipo": "breve", "id": "a491ecbeda", "turnos": [
+    ["A", "Datos abiertos desde la Amazonia peruana: 1.146 universitarios responden sobre uso y dependencia de la IA. Los publican Calixto Tapullima-Mori y otros, con el código para repetir el análisis."],
+    ["B", "Son estudiantes que respondieron a una encuesta en línea, no un retrato de la población."]]},
+  {"tipo": "breve", "id": "9c85bc8518", "turnos": [
+    ["A", "Cinco organizaciones europeas evalúan sus debates ciudadanos hechos con ayuda de la IA. Son seis pruebas piloto del proyecto ORBIS, y lo cuentan Sabrina Sacco, Ilaria Mariani y Francesca Rizzo."],
+    ["B", "Revisar su propio trabajo les sirvió para ver tensiones: a quién se incluye, quién interpreta lo que dice la gente y ante quién se responde."]]},
+  {"tipo": "breve", "id": "f600ca62e4", "turnos": [
+    ["A", "En la prensa local griega, la IA entra por iniciativa personal, no de la empresa. La ven útil para tareas repetitivas y temen los sesgos y la pérdida de oficio."],
+    ["B", "El estudio, de Reda Fooly Osman, se basa en 18 profesionales. Orienta, pero no permite generalizar."]]},
+  {"tipo": "breve", "id": "4e56533a6a", "turnos": [
+    ["A", "Y en una facultad de Medicina de Sri Lanka, el 99,2% del alumnado encuestado usa IA, sobre todo ChatGPT."],
+    ["B", "Sale en BMC Medical Education. Contestaron 369 estudiantes de una sola facultad: no es un dato del país."]]},
+  {"tipo": "dato", "turnos": [
+    ["A", "Si una empresa pone una IA donde antes atendía una persona, ¿debería avisarlo? En España dice que sí el 90% de quienes tienen hasta secundaria obligatoria y el 94% de quienes tienen bachillerato o formación profesional."],
+    ["B", "Es del CIS, de febrero de 2025, entre personas que conocían alguna herramienta. Al dividir la muestra en grupos, el margen de error crece."]]},
+  {"tipo": "metodo", "ids": ["cc25517892", "f600ca62e4"], "turnos": [
+    ["A", "Hoy hay un estudio con casi 259.000 consultas y otro con 18 profesionales. ¿Vale más el primero?"],
+    ["B", "Depende de la pregunta. El primero mide lo que contestan doce modelos, no lo que hace una persona al leerlos. El segundo orienta sobre la prensa local griega, pero no permite generalizar."],
+    ["A", "Un número grande no contesta a lo que no se ha preguntado."]]}]}

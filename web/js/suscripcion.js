@@ -1,8 +1,8 @@
 'use strict';
-/* Suscripción: el boletín de cada día por correo o por RSS. El correo se activa en datos/base/correo.json; mientras no lo
+/* Suscripción: el boletín de cada día por correo, como podcast o por RSS. El correo se activa en datos/base/correo.json; mientras no lo
    esté, la web pública lo dice y ofrece el RSS, y la copia privada enseña la ventana y lo que falta. */
-ASE.registrar('suscripcion', {async montar(v) {
-  const c = await fetch(DATOS + 'correo.json').then(r => r.ok ? r.json() : {}, () => ({})), abierto = !!(c.activo && c.alta && enlaceSeguro(c.alta[IDIOMA])), ver = abierto || !ASE.sitioPublico;
+ASE.registrar('suscripcion', {async montar(v, p) {
+  const [c, pod] = await Promise.all(['correo', 'podcast'].map(f => fetch(DATOS + f + '.json').then(r => r.ok ? r.json() : {}).catch(() => ({})))), abierto = !!(c.activo && c.alta && enlaceSeguro(c.alta[IDIOMA])), ver = abierto || !ASE.sitioPublico;
   const L = [['es', 'Español'], ['en', 'Inglés']]; let lengua = IDIOMA;
   const estado = h('p', {class: 'alta__e', role: 'status', hidden: true}), di = (t, mal) => { estado.hidden = false; estado.classList.toggle('alta__e--mal', !!mal); vaciar(estado).append(t); };
   const correo = h('input', {type: 'email', id: 'alta-correo', name: c.campo || 'EMAIL', autocomplete: 'email', required: true, placeholder: 'nombre@correo.es', maxlength: 254});
@@ -32,7 +32,8 @@ ASE.registrar('suscripcion', {async montar(v) {
     h('li', null, h('b', {text: 'Dónde se guarda. '}), 'En el servicio de envío, Brevo, que lo trata por cuenta del observatorio. La web no lo guarda.'), h('li', null, h('b', {text: 'Con qué permiso. '}), 'Con el tuyo, que das al confirmar y puedes retirar cuando quieras.'),
     h('li', null, h('b', {text: 'Hasta cuándo. '}), 'Hasta que te des de baja, con el enlace que lleva cada mensaje.'), h('li', null, h('b', {text: 'Tus derechos. '}), 'Puedes pedir ver, corregir o borrar tus datos, y reclamar ante la ', h('a', {href: 'https://www.aepd.es/', rel: 'noopener', text: 'Agencia Española de Protección de Datos'}), '.')));
   const falta = !ASE.sitioPublico && !abierto ? h('div', {class: 'lim'}, h('p', null, h('b', {text: 'Solo lo ves tú, en la copia privada. '}), 'Así será la ventana. En la web pública sale el RSS y un aviso de que el alta por correo no está abierta, hasta que exista la cuenta del servicio de envío.')) : null;
-  const cerrado = h('section', {class: 'alta alta--no'}, h('h2', {text: 'Por correo, todavía no'}), h('p', {class: 'prosa', text: 'El alta por correo no está abierta. Mientras tanto, puedes seguir el boletín por RSS o descargarlo en PDF.'}), h('p', {class: 'chips'}, b ? h('a', {class: 'boton boton--lleno', href: b.url, text: 'Descargar el último en PDF'}) : null, h('a', {class: 'boton', href: '#hemeroteca', text: 'Ver los anteriores'})));
-  poner(v, [testa({id: 'suscripcion', titulo: 'El boletín, cada mañana', texto: 'La edición del día en unas páginas: titulares, reseñas breves, infografías y la lista completa de lo que ha entrado. En español y en inglés, gratis.', color: 'albero'}),
-    h('div', {class: 'cont cuerpo'}, falta, h('div', {class: 'altas'}, ver ? form : cerrado, rss), ver ? datos : null, h('p', {class: 'nota'}, 'La selección es automática y las reseñas se redactan con IA, sin revisar por la dirección. ', h('a', {href: '#metodo', text: 'Cómo se hace'}), '.'))]);
-}});
+  const cerrado = h('section', {class: 'alta alta--no'}, h('h2', {text: 'Por correo, todavía no'}), h('p', {class: 'prosa', text: 'El alta por correo no está abierta. Mientras tanto, puedes escucharlo como podcast, seguirlo por RSS o descargarlo en PDF.'}), h('p', {class: 'chips'}, b ? h('a', {class: 'boton boton--lleno', href: b.url, text: 'Descargar el último en PDF'}) : null, h('a', {class: 'boton', href: '#hemeroteca', text: 'Ver los anteriores'})));
+  poner(v, [testa({id: 'suscripcion', titulo: 'El boletín, cada mañana', texto: 'La edición del día en unas páginas: titulares, reseñas breves, infografías y la lista completa de lo que ha entrado. También en audio, como podcast. En español y en inglés, gratis.', color: 'albero'}),
+    h('div', {class: 'cont cuerpo'}, falta, h('div', {class: 'altas'}, ver ? form : cerrado, ASE.podcast.seguir(pod), rss), ver ? datos : null, h('p', {class: 'nota'}, 'La selección es automática y las reseñas se redactan con IA, sin revisar por la dirección. ', h('a', {href: '#metodo', text: 'Cómo se hace'}), '.'))]);
+  this.entrar(p);
+}, entrar(p) { if (p && p[0]) setTimeout(() => { const x = $('#' + p[0]); if (x) x.scrollIntoView(); }, 60); }});

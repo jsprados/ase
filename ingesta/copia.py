@@ -31,7 +31,8 @@ SITIO, SALIDA = RAIZ / '_site', RAIZ / '.cache' / 'copia'
 CARPETAS = ('css', 'js', 'fuentes', 'datos', 'en/datos', 'portadas')
 PROPIOS = {'js/redaccion.js', 'datos/hoja.json', 'datos/biblioteca.json', 'datos/encuestas-por-abrir.json', 'datos/portada.json'}
 LISTA, TANDA = 'datos/copia.json', 200
-OPCIONALES = {'datos/hoja.json', 'datos/boletines.json'}  # si hoy no se tienen, la copia privada conserva los suyos
+LISTAS = ('datos/boletines.json', 'datos/episodios.json')  # qué días tienen PDF y audio: los hace GitHub, y solo están en la web
+OPCIONALES = {'datos/hoja.json', *LISTAS}  # si hoy no se tienen, la copia privada conserva los suyos
 TITULO = '<title>Observatorio ASE, versión 3</title>'
 BUSCA = ('<meta name="claude:search" content="Web del observatorio ASE, Algoritmos, Sociedad y Evidencia: qué se sabe de la inteligencia artificial y la sociedad. Reúne siete instrumentos interactivos '
          '(cien personas, meta 2030, encuesta del CIS, cifras en conflicto, mapas de Europa y España, calendario del Reglamento de IA), una biblioteca con estantería propia, un directorio de encuestas, '
@@ -67,14 +68,15 @@ def ficheros(lecturas=(), hoja_id='', dia='', web=''):
             r = f.relative_to(SITIO).as_posix()
             if f.is_file() and r not in PROPIOS and r != LISTA:
                 l[r] = (f.read_bytes(), f)
-    l.pop('datos/boletines.json', None)  # aquí está vacía: los PDF los hace GitHub al publicar, y la lista solo está en la web
-    if web:
-        try:
-            b = pedir_json(web + 'datos/boletines.json', espera=20, intentos=2)
-            if isinstance(b, dict) and b:
-                l['datos/boletines.json'] = (json.dumps(b, separators=(',', ':')).encode(), None)
-        except Exception as x:
-            print(f'La lista de boletines no se renueva: {x}', file=sys.stderr)
+    for r in LISTAS:  # aquí están vacías
+        l.pop(r, None)
+        if web:
+            try:
+                b = pedir_json(web + r, espera=20, intentos=2)
+                if isinstance(b, dict) and b:
+                    l[r] = (json.dumps(b, separators=(',', ':')).encode(), None)
+            except Exception as x:
+                print(f'{r} no se renueva: {x}', file=sys.stderr)
     if lecturas and hoja_id:
         from hoja import SIN_REVISAR, Alto, leer_pestanas
         try:

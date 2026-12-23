@@ -1,0 +1,53 @@
+{"dia": "2026-12-14", "hecho": "2026-12-23T18:30:00+01:00",
+ "gancho": "El mismo turno, el mismo centro y la misma hora. Y pagas distintas según quién mire la aplicación. Hoy empezamos por la enfermería por encargo en Estados Unidos.",
+ "bloques": [
+  {"tipo": "fondo", "id": "33c5861ac6", "turnos": [
+    ["A", "El AI Now Institute reunió a 103 personas para consultar a la vez turnos en Clipboard Health, una plataforma de trabajo por encargo. En 88 de 100 turnos de enfermería vieron salarios distintos para el mismo puesto y el mismo momento."],
+    ["B", "¿Eran muy distintos?"],
+    ["A", "Depende. Algunas diferencias son pequeñas, de un 3,93%. En una subasta, la oferta más baja quedaba un 27,59% por debajo de la más alta. Y en un turno aparecieron 48 cifras."],
+    ["B", "¿Pasa también en otros oficios?"],
+    ["A", "En los turnos de otros oficios no lo observaron."],
+    ["B", "Casi nadie en la prueba era enfermero, y los turnos no son una muestra al azar de la plataforma. El instituto describe lo que muestra la aplicación, no cómo funciona por dentro."]]},
+  {"tipo": "fondo", "id": "ff0d8e4b95", "turnos": [
+    ["A", "¿En qué esperan trabajar los adolescentes desde que existe ChatGPT? Jason Hung usa las respuestas de 1.094.208 estudiantes de 15 años en las pruebas PISA de 2018, 2022 y 2025."],
+    ["B", "¿Han cambiado de idea?"],
+    ["A", "Un poco. Se imaginan en trabajos algo menos expuestos: la parte del tiempo que podría hacer un modelo de lenguaje baja 1,02 puntos de 2022 a 2025. Y pasa casi igual en familias con más y con menos recursos."],
+    ["B", "Es un cambio pequeño. Que coincida en el tiempo no prueba que ChatGPT lo causara. Y es un preprint."]]},
+  {"tipo": "fondo", "id": "e4fbd2e399", "turnos": [
+    ["A", "Si se le pide un docente, la IA dibuja a una mujer blanca en un aula anglosajona. Juan Francisco Álvarez Herrero, Mayra Urrea Solano y Jorge Fernández-Herrero pidieron la misma foto a diez aplicaciones gratuitas y clasificaron 200 imágenes."],
+    ["B", "¿Salen más mujeres que en la realidad?"],
+    ["A", "No muchas más. Están en el 73,5% de las imágenes, y en el profesorado español son el 67,2%."],
+    ["B", "¿Y el resto del retrato?"],
+    ["A", "El 70% tiene rasgos europeos, y las aulas recuerdan a las de países de habla inglesa."],
+    ["B", "Ojo con la media, que esconde diferencias grandes entre aplicaciones. Una dibuja sobre todo hombres jóvenes, y otra es la única que incluye con cierta frecuencia a personas mayores."]]},
+  {"tipo": "fondo", "id": "d5bd78c11b", "turnos": [
+    ["A", "Vamos con las obras. Un gran centro de datos para IA tarda unos dos años y medio en llegar a cien megavatios. Lo calcula Epoch AI con 65 emplazamientos."],
+    ["B", "¿Todos tardan lo mismo?"],
+    ["A", "Qué va. Cuatro de cada diez se apartan un año o más. El más rápido, en Tennessee, tardó unos cuatro meses porque aprovechó una fábrica. El de Sines, en Portugal, no lo ha logrado tras casi cinco años."],
+    ["B", "Son estimaciones hechas con imágenes de satélite, permisos y anuncios públicos. Y cuentan la potencia para los equipos informáticos, sin la refrigeración."]]},
+  {"tipo": "fondo", "id": "abf56cbdb1", "turnos": [
+    ["A", "Y en las empresas, Dmytro Zherlitsyn y Nataliia Rekova comparan 17 sectores en los 27 países de la Unión Europea. Los que se digitalizan más deprisa pierden peso en el empleo: el equivalente a 406.600 personas hasta 2023."],
+    ["B", "¿Eso es la IA?"],
+    ["A", "No, ahí se mide el comercio electrónico. En los sectores más expuestos a la IA generativa ocurre al revés: ganan peso. Pero esa ventaja viene de 2017 y sigue igual hasta mediados de 2026."],
+    ["B", "Son asociaciones entre sectores, no efectos sobre personas concretas. Tampoco ven cambios claros en salarios ni en productividad."]]},
+  {"tipo": "breve", "id": "a13bdd0391", "turnos": [
+    ["A", "¿Qué es saber usar la IA? Ruby MacDougall y Dylan Ruediger entrevistan a 123 docentes y 115 estudiantes de la universidad pública de California, que contrató ChatGPT para todo su alumnado."],
+    ["B", "Ayuda a entender por qué las normas de clase dejan dudas. No es una muestra representativa."]]},
+  {"tipo": "breve", "id": "3856790cd1", "turnos": [
+    ["A", "Las 36 cartas de IA de la Administración francesa insisten en la supervisión humana y en la transparencia. Faltan detalles sobre requisitos legales y control interno."],
+    ["B", "Las estudian Nina Lasbleiz y Alexandre Stepanov. Se analizan los textos, no su cumplimiento."]]},
+  {"tipo": "breve", "id": "f51e68d42a", "turnos": [
+    ["A", "La IA también es química: los chips dejan una huella tóxica que apenas se cuenta. Xiaowei Wang pide no mirar solo el carbono."],
+    ["B", "Es un comentario académico con casos de Silicon Valley, Taiwán y Corea. No aporta mediciones nuevas."]]},
+  {"tipo": "breve", "id": "3c94ec374c", "turnos": [
+    ["A", "Si todas las instituciones hablan con IA, el populismo gana un argumento: puede contarlo como una tecnocracia sin rostro. Lo plantean Ioan Hosu y Mihnea Stoica."],
+    ["B", "Es un artículo teórico. No lo comprueba con datos."]]},
+  {"tipo": "breve", "id": "754f67f3df", "turnos": [
+    ["A", "Y un libro sobre traducir en tiempos de IA, con Dulcenombre de María Zurita Campos al frente. Lo publica Tirant lo Blanch."],
+    ["B", "Reúne capítulos sobre terminología, interpretación y traducción especializada."]]},
+  {"tipo": "dato", "turnos": [
+    ["A", "En España ha usado IA generativa el 59% de quienes no tienen limitaciones en la vida diaria. Entre quienes tienen una limitación grave, el 28%."],
+    ["B", "Es de Eurostat, de 2026, y cuenta los tres meses anteriores a la encuesta. No mide cuánto ni para qué la usan."]]},
+  {"tipo": "metodo", "ids": ["abf56cbdb1", "ff0d8e4b95"], "turnos": [
+    ["A", "¿Cuándo empezó el cambio? En los sectores más expuestos a la IA generativa el empleo gana peso, pero ya lo ganaba desde 2017."],
+    ["B", "Y en los planes de los adolescentes, el giro coincide en el tiempo con ChatGPT, y coincidir no prueba nada. Mirar qué pasaba antes evita más de un titular equivocado."]]}]}

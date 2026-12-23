@@ -268,8 +268,14 @@ def de_una_resena(r):
     return [r.get(k) for k in ('titular', 'resena', 'critica', 'detalle')] + [x for g in [r.get('cifra')] + (r.get('cifras') or []) for x in de_un_grafico(g)]
 
 
+def del_guion(dia):
+    """Lo que se oye en el podcast de ese día, si ya tiene guion."""
+    g = leer(RAIZ / 'datos' / 'podcast' / f'{dia}.json', None)
+    return [g['gancho'], *(t for b in g['bloques'] for _, t in b['turnos'])] if g else []
+
+
 def de_una_edicion(x):
-    return con_letras([t for r in x['piezas'] for t in de_una_resena(r)])
+    return con_letras([t for r in x['piezas'] for t in de_una_resena(r)]) + (del_guion(x['dia']) if x.get('dia') else [])
 
 
 # ---------- traducción de datos y páginas ----------
@@ -476,14 +482,15 @@ def sin_traducir(m, t):
 
 def pendientes(dia=None):
     m, r = motor(), {}
-    for t in [t for f in ediciones(dia) for t in de_una_edicion(leer(f, {}))] + ([] if dia else de_las_fichas()):
+    for t in [t for f in ediciones(dia) for t in de_una_edicion(leer(f, {'piezas': []}))] + ([] if dia else de_las_fichas()):
         if sin_traducir(m, t):
             r[t] = ''
+    r.update({t: '' for f in ediciones(dia) for t in del_guion(f.stem) if t not in m.D})  # el podcast no admite nada a medias
     return r
 
 
 def guardar(nuevos):
-    por = {f.stem: set(de_una_edicion(leer(f, {}))) for f in ediciones(n=400)}
+    por = {f.stem: set(de_una_edicion(leer(f, {'piezas': []}))) for f in ediciones(n=4000)}
     base = set(de_las_fichas())
     destino = {}
     for k, v in nuevos.items():

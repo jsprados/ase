@@ -1,0 +1,52 @@
+{"dia": "2026-12-23", "hecho": "2026-12-23T18:30:00+01:00",
+ "gancho": "En dos años, los jóvenes de Estados Unidos que creen que la inteligencia artificial dañará el medio ambiente han pasado del 27 al 74%. ¿Qué mide ese salto, y qué no mide?",
+ "bloques": [
+  {"tipo": "fondo", "id": "055d6f9fef", "turnos": [
+    ["A", "Abre el boletín el Pew Research Center, que cierra el año repasando sus encuestas sobre IA. El mayor cambio está en el medio ambiente: el 52% de los adultos de Estados Unidos espera un efecto negativo en los próximos veinte años. En 2024 lo decía el 25%."],
+    ["B", "¿Y sube en todas las edades?"],
+    ["A", "En todas, pero mucho más entre los jóvenes, de 18 a 29 años. A partir de los 65 se pasa solo del 24 al 35%."],
+    ["B", "O sea, que en 2024 jóvenes y mayores respondían casi lo mismo, y ahora ya no."],
+    ["A", "Eso es. También empeora la opinión sobre la escuela, las artes y la economía. En las elecciones, en cambio, el aumento es tan pequeño que no es estadísticamente significativo."],
+    ["B", "Vamos a la letra pequeña. Es una encuesta a 5.273 adultos, hecha del 12 al 18 de octubre. Mide lo que la gente espera, no el daño real, y no explica por qué ha cambiado de opinión."]]},
+  {"tipo": "fondo", "id": "eba8766474", "turnos": [
+    ["A", "Siguiente tema: lo que contamos a un chatbot sobre otras personas. Xiao Zhan y su equipo han preguntado a 527 personas de Estados Unidos y el Reino Unido por la última vez que lo hicieron."],
+    ["B", "¿Y de quién hablaban?"],
+    ["A", "Sobre todo de familiares, parejas y amigos, a menudo de su salud o de conflictos. Solo el 27,1% había pedido permiso."],
+    ["B", "Hay algo que no encaja. El 54,4% cree que proteger esos datos le toca sobre todo al usuario, y a la vez el 75% se ve poco o nada capaz de retirarlos después."],
+    ["A", "Un límite importante: solo participaron personas que ya habían compartido datos ajenos, reclutadas en un panel de internet. Así que el estudio no dice cuánta gente lo hace. Es un preprint y falta la revisión por pares."]]},
+  {"tipo": "fondo", "id": "02c38fd544", "turnos": [
+    ["A", "Ahora, las máquinas. Las que imprimen los chips más avanzados usan luz ultravioleta extrema, y solo las fabrica una empresa neerlandesa, ASML."],
+    ["B", "¿Y cuánto de esa capacidad se va en los chips de IA de Nvidia?"],
+    ["A", "El instituto Epoch AI calcula que cerca del 1% en 2023 y entre el 6 y el 9% en 2026. Más de la mitad del uso de este año se iría en la memoria, no en el procesador."],
+    ["B", "Es una estimación con muchos supuestos dentro: ventas, tamaños de chip y fallos de fabricación que ninguna empresa publica. Además, desde el segundo trimestre de 2026 incluye previsiones de ventas."]]},
+  {"tipo": "fondo", "id": "239f8ab8a5", "turnos": [
+    ["A", "Y de ahí, a Brasil, que obliga a analizar el impacto de sus normas antes de aprobarlas. Maxwell Wegelin Sarmento de Carvalho y otros comparan cómo juzgan 21 de esos informes cinco modelos de IA y un experto, con 50 criterios."],
+    ["B", "¿Quién es más duro?"],
+    ["A", "El experto. Cuando él pone un cero, los modelos dan algún punto en el 68,9% de los casos. Al revés pasa muy poco: solo en el 2,7%."],
+    ["B", "Entonces, ¿se equivoca la máquina?"],
+    ["A", "No tan deprisa. Las personas tampoco coinciden entre sí: con otro evaluador cambia qué modelo parece mejor. El experto es una referencia, no la verdad."],
+    ["B", "Dos avisos. El experto y los otros evaluadores firman el estudio, que es un preprint. Y uno de los modelos es Claude, de la misma familia que el que escribe este guion."]]},
+  {"tipo": "breve", "id": "453730a944", "turnos": [
+    ["A", "En España y Portugal, el control laboral de los algoritmos deja huecos cuando se cruzan varias desigualdades. Lo sostiene la jurista Carla Romero Álvarez en la Milan Law Review."],
+    ["B", "Pide mirar a la vez el género y las demás desventajas al revisar un algoritmo. Es un análisis jurídico."]]},
+  {"tipo": "breve", "id": "f854578a0c", "turnos": [
+    ["A", "En un juicio danés entró un texto de ChatGPT sobre el islam, y nadie discutió su fiabilidad. El juez solo aclaró quién lo había pedido."],
+    ["B", "Lo cuenta Kareem McDonald, que observó el primer proceso por la ley danesa del Corán. Es un único caso, y no permite saber si ocurre a menudo."]]},
+  {"tipo": "breve", "id": "189462177f", "turnos": [
+    ["A", "Solo 3 de 42 aplicaciones de pareja con IA admiten que esas conversaciones son especialmente sensibles. Y 41 permiten reutilizar los datos para mejorar el servicio."],
+    ["B", "Es otro preprint con Xiao Zhan al frente. Revisa condiciones y pantallas, así que no ve qué pasa en los servidores."]]},
+  {"tipo": "breve", "id": "4a41fd47f5", "turnos": [
+    ["A", "Padres y niños coinciden en bloquear lo dañino, pero chocan cuando se trata de leer los chats. De 281 padres y madres de Estados Unidos, el 92,9% elige el bloqueo y el 44,8%, revisar conversaciones."],
+    ["B", "El preprint, de Abhinaya y otros, trabaja también con 21 niños de 6 a 11 años. Ojo: los adultos encuestados ya usan IA."]]},
+  {"tipo": "breve", "id": "88d72517e7", "turnos": [
+    ["A", "¿Basta la ley europea de IA frente a una propaganda que conversa contigo? Elena Della Valentina cree que no: subestima la capacidad de persuadir de estos sistemas."],
+    ["B", "Combina estudios previos y análisis jurídico. No mide efectos sobre el voto, y ella misma pide más investigación empírica."]]},
+  {"tipo": "breve", "id": "1e114ac15e", "turnos": [
+    ["A", "Y un libro mexicano encuesta a 363 universitarios del sureste del país. Usan mucho la IA, pero se fían de ella a medias."],
+    ["B", "Lo publica La Biblioteca. Es una encuesta en un solo momento, y no permite saber si la IA mejora las notas."]]},
+  {"tipo": "dato", "turnos": [
+    ["A", "¿Qué traerá más la IA a la protección de los derechos, beneficios o perjuicios? En España, el 51% ve más perjuicios y el 17%, más beneficios."],
+    ["B", "Lo preguntó el CIS en febrero de 2025 a 3.880 personas que conocían alguna herramienta de IA. Es una opinión de aquel momento, no una previsión."]]},
+  {"tipo": "metodo", "ids": ["055d6f9fef", "dato"], "turnos": [
+    ["A", "Hoy el boletín empieza y acaba con opiniones: lo que se espera del medio ambiente en Estados Unidos y de los derechos en España."],
+    ["B", "Una opinión se puede medir bien, con su muestra y su fecha. Lo que no hace es decir si el daño existe. Para eso hacen falta otros datos."]]}]}

@@ -1,0 +1,43 @@
+{"dia": "2026-12-18", "hecho": "2026-12-23T18:30:00+01:00",
+ "gancho": "En Suiza, el paro ha crecido un 44% más en las ocupaciones más expuestas a la inteligencia artificial generativa. ¿Caso cerrado? Todavía no.",
+ "bloques": [
+  {"tipo": "fondo", "id": "de92cc083b", "turnos": [
+    ["A", "El estudio es de un equipo del instituto KOF y de la Universidad de Zúrich. Compara ocupaciones de un mismo sector con los registros del seguro de desempleo, de noviembre de 2022 a octubre de 2026."],
+    ["B", "¿Y qué ve?"],
+    ["A", "Que en las ocupaciones muy expuestas el paro creció un 44% más que en las poco expuestas. El efecto es mayor entre titulados universitarios y en los sectores que más usan IA."],
+    ["B", "¿Es que cuesta más encontrar trabajo o que se pierde más?"],
+    ["A", "Dos tercios se deben a que más gente pierde su empleo."],
+    ["B", "Ahora, el supuesto. Si se da por hecho que no hubo efecto donde no se adoptó, la IA habría sumado 0,8 puntos a la tasa de paro. Todo depende de eso. Y es un documento de trabajo del CEPR, sin revisión por pares."]]},
+  {"tipo": "fondo", "id": "c9b1644ce8", "turnos": [
+    ["A", "Para leer al lado del caso suizo: Marek Kolodziej mira qué pasa en Estados Unidos después de un despido. Usa cinco encuestas oficiales, con 5.961 casos en 398 ocupaciones, y compara antes y después de ChatGPT."],
+    ["B", "¿Cuesta más volver a trabajar en las ocupaciones expuestas?"],
+    ["A", "La recolocación baja 1,5 puntos. Pero el margen va de 5 puntos menos a 1,9 más."],
+    ["B", "Es decir, que es compatible con que no pase nada y también con un daño importante. El propio trabajo, un preprint, se presenta como no concluyente."]]},
+  {"tipo": "fondo", "id": "40895f1e09", "turnos": [
+    ["A", "¿De qué responde quien programa la IA de la policía? Martijn Wessels, Marc Schuilenburg y René van Swaaningen acompañaron a un equipo que desarrolla visión artificial en tiempo real."],
+    ["B", "¿Y de qué se sienten responsables?"],
+    ["A", "De que el sistema funcione. Quedan en segundo plano qué datos se eligen, cómo se usará y quién lo supervisará."],
+    ["B", "Los autores recuerdan que estos equipos suelen quedar fuera de los controles policiales habituales. Es un solo caso: explica cómo ocurre, no con qué frecuencia."]]},
+  {"tipo": "fondo", "id": "063caa2ad1", "turnos": [
+    ["A", "Un libro. Los letrados del Tribunal Constitucional examinan qué hace la IA con los derechos fundamentales. Lo publica el Centro de Estudios Políticos y Constitucionales, y lo coordinan Magdalena Nogueira y Marian Ahumada."],
+    ["B", "¿Qué temas trata?"],
+    ["A", "La identidad personal, las garantías en el entorno digital, los algoritmos en el trabajo y el riesgo de automatizar la justicia. Son las jornadas que se celebraron en Tarragona en 2025."],
+    ["B", "Es doctrina jurídica, no investigación con datos."]]},
+  {"tipo": "breve", "id": "6bc5486665", "turnos": [
+    ["A", "ChatGPT, Claude y Gemini cuentan el feminismo como un asunto familiar, no colectivo. Tiffany Tsz-Yin Pang analiza relatos generados con una misma instrucción: pasa de madres a hijas y pierde la acción colectiva."],
+    ["B", "Una sola petición no los retrata por completo. Y un aviso: Claude escribe también este guion."]]},
+  {"tipo": "breve", "id": "8617144b1e", "turnos": [
+    ["A", "Datos abiertos de 480 docentes de primaria de España sobre IA e inclusión. Son 24 preguntas: qué herramientas conocen, para qué las usan y cómo las aplican con alumnado que necesita apoyo."],
+    ["B", "Los publican Oliver Gómez Raya y otros. Cualquiera puede descargarlos y repetir el análisis."]]},
+  {"tipo": "breve", "id": "66c841b8ec", "turnos": [
+    ["A", "¿Qué herramientas de IA pueden ayudar al periodismo ambiental? Beatriz Catalina-García, Carlos Lozano Ascencio y María del Carmen García Galera ordenan programas para verificar, resumir y dar contexto."],
+    ["B", "Es una revisión documental. No comprueba si con ellos mejoran las noticias."]]},
+  {"tipo": "breve", "id": "433e99d8cd", "turnos": [
+    ["A", "Y del rostro como identidad, al avatar. Wells Lucas Santo, Matthew Bui y Sarita Schoenebeck unen en un ensayo reconocimiento facial, ultrafalsos y avatares en directo."],
+    ["B", "Estas técnicas pueden soltar el lazo entre cara e identidad, o revivir la vieja idea de leer el carácter en los rasgos."]]},
+  {"tipo": "dato", "turnos": [
+    ["A", "En España, el uso de IA depende del sector: la usa el 79% de las empresas de informática y telecomunicaciones y el 22% de las de construcción."],
+    ["B", "Es de Eurostat, de 2026, en empresas de diez o más empleados. No mide cuánta IA usan ni si la usa toda la plantilla."]]},
+  {"tipo": "metodo", "ids": ["de92cc083b", "c9b1644ce8"], "turnos": [
+    ["A", "Dos estudios de hoy miran el mismo problema y no dicen lo mismo. El suizo mide el paro registrado. El estadounidense, cuánta gente vuelve a trabajar tras un despido."],
+    ["B", "Cambian el país y la pregunta, así que no se contradicen sin más. Y cuando un margen va de 5 puntos menos a 1,9 más, lo honrado es decir que no se sabe."]]}]}

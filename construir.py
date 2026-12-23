@@ -6,7 +6,8 @@
 
 Hace cinco cosas: copia la aplicación en modo público, compila el archivo diario en ficheros ligeros, escribe una
 página propia para cada día y cada reseña, publica los canales de novedades y saca de todo ello la versión en inglés, en
-_site/en/. Solo usa la biblioteca estándar. Los boletines en PDF los añade después prensa/boletin.py.
+_site/en/. Solo usa la biblioteca estándar. Los boletines en PDF los añade después prensa/boletin.py, y el
+podcast, prensa/podcast.py.
 """
 import argparse
 import collections
@@ -494,7 +495,7 @@ def paginas(dias, por_id, ediciones, portadas):
     for d, X in dias.items():
         ed = ediciones.get(d)
         ap = next((r for r in ed['piezas'] if r.get('lugar') == 'apertura'), ed['piezas'][0]) if ed else None
-        partes = [f'<h1 style="font:700 clamp(30px,4.4vw,48px)/1.06 var(--tit)">{e(dia_largo(d).capitalize())}</h1><p class="nota">{len(X["piezas"])} piezas nuevas' + (f' y {len(ed["piezas"])} reseñas' if ed else '') + '.</p>' + ('<!--boletin-->' if ed else '')]
+        partes = [f'<h1 style="font:700 clamp(30px,4.4vw,48px)/1.06 var(--tit)">{e(dia_largo(d).capitalize())}</h1><p class="nota">{len(X["piezas"])} piezas nuevas' + (f' y {len(ed["piezas"])} reseñas' if ed else '') + '.</p>' + ('<!--boletin--><!--podcast-->' if ed else '')]
         for r in ed['piezas'] if ed else []:
             p = por_id[r['id']]
             partes.append(f'<article class="nota1" style="grid-column:auto"><p class="que"><span>{APARTADOS[p["apartado"]][1]}</span></p><h2 style="font-size:clamp(24px,2.8vw,34px)"><a style="color:inherit" href="../../resena/{r["id"]}/">{e(r["titular"])}</a></h2><p class="res__t">{e(r["resena"])}</p><p class="deq">{e(de_quien(p))}. <a href="{e(p["url"])}" rel="noopener">Leer la fuente</a></p></article>')
@@ -548,6 +549,7 @@ def main():
         escribir('datos/' + f.name, leer(f))
     escribir('datos/hoja.json', {'lectura': leida, 'tabs': tabs})
     escribir('datos/boletines.json', {})  # lo rellena prensa/boletin.py cuando ha hecho los PDF
+    escribir('datos/episodios.json', {})  # y este, prensa/podcast.py, con los audios ya hechos
     dias, por_id, ediciones = cargar()
     I, resenas = compilar(dias, por_id, ediciones)
     S, C, R = compilar_series(), compilar_colecciones(tabs, leida), compilar_revistas(por_id)

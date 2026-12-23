@@ -229,7 +229,10 @@ def composicion(num, lengua):
     return re.sub(re.escape(C.DIR) + r'(?=(?:resena|dia|serie)/|">)', C.DIR + 'en/', h).replace('>www.ase.es</a>', '>www.ase.es/en</a>')
 
 
-# ---------- almacén: la rama «boletines» ----------
+# ---------- almacén: la rama «boletines»; prensa/podcast.py usa otra igual ----------
+LEEME = '# Boletines de ASE en PDF\n\nLos hace `prensa/boletin.py`, en la rama `main`, a partir de la edición de cada día. Se sirven en https://www.ase.es/boletin/ y no se editan a mano.\n'
+
+
 def git(*a, en=RAIZ, fallar=True):
     r = subprocess.run(['git', '-C', str(en), *a], capture_output=True, text=True)
     if fallar and r.returncode:
@@ -238,28 +241,31 @@ def git(*a, en=RAIZ, fallar=True):
 
 
 @contextlib.contextmanager
-def almacen(guardar):
-    """Los PDF ya hechos, en una carpeta aparte. Al salir, si hay algo nuevo y se pide, se guarda en su rama."""
+def almacen(guardar, rama='boletines', leeme=LEEME, mio=r'(?:ASE_[\w-]+\.pdf|indice\.json)'):
+    """Lo ya hecho, en una carpeta aparte. Al salir, si hay algo nuevo y se pide, se guarda en su rama, donde solo queda lo `mio`."""
     with tempfile.TemporaryDirectory() as tmp:
-        c = Path(tmp) / 'boletines'
-        if git('fetch', '--depth', '1', 'origin', 'boletines', fallar=False).returncode == 0:
+        c = Path(tmp) / rama
+        if git('fetch', '--depth', '1', 'origin', rama, fallar=False).returncode == 0:
             git('worktree', 'add', '--detach', str(c), 'FETCH_HEAD')
         else:  # la primera vez no existe: nace vacía y sin historia del código
             git('worktree', 'add', '--detach', '--no-checkout', str(c), 'HEAD')
-            git('checkout', '--orphan', 'boletines-nueva', en=c)
-            git('rm', '-rfq', '--cached', '.', en=c, fallar=False)
+            git('checkout', '--orphan', f'{rama}-nueva', en=c)
+            git('rm', '-rfq', '.', en=c, fallar=False)
         try:
             yield c
             if guardar:
-                (c / 'README.md').write_text('# Boletines de ASE en PDF\n\nLos hace `prensa/boletin.py`, en la rama `main`, a partir de la edición de cada día. Se sirven en https://www.ase.es/boletin/ y no se editan a mano.\n', encoding='utf-8')
+                for x in c.iterdir():
+                    if x.name != '.git' and not re.fullmatch(mio, x.name):
+                        shutil.rmtree(x) if x.is_dir() else x.unlink()
+                (c / 'README.md').write_text(leeme, encoding='utf-8')
                 git('add', '-A', en=c)
                 if git('diff', '--cached', '--quiet', en=c, fallar=False).returncode:
-                    git('-c', 'user.name=ASE, boletines', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-qm', f'Boletines, {dt.datetime.now(C.ZoneInfo("Europe/Madrid")):%Y-%m-%d %H:%M}', en=c)
-                    git('push', 'origin', 'HEAD:refs/heads/boletines', en=c)
-                    print('Guardados en la rama «boletines»')
+                    git('-c', f'user.name=ASE, {rama}', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-qm', f'{rama.capitalize()}, {dt.datetime.now(C.ZoneInfo("Europe/Madrid")):%Y-%m-%d %H:%M}', en=c)
+                    git('push', 'origin', f'HEAD:refs/heads/{rama}', en=c)
+                    print(f'Guardado en la rama «{rama}»')
         finally:
             git('worktree', 'remove', '--force', str(c), fallar=False)
-            git('branch', '-D', 'boletines-nueva', fallar=False)
+            git('branch', '-D', f'{rama}-nueva', fallar=False)
 
 
 def web(guardar, segundos):

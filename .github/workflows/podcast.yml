@@ -1,0 +1,59 @@
+name: Podcast del boletín
+
+# Pone voz al guion de cada día, guarda el audio y vuelve a publicar la web con él. No usa ninguna clave ni servicio de pago.
+on:
+  push:
+    branches: [main]
+    paths: ['datos/podcast/**', 'datos/ediciones/**', 'datos/en/ediciones/**', 'ingesta/guion.py', 'prensa/podcast.py', 'prensa/decir.py', 'prensa/sintonia.py', 'prensa/requisitos-podcast.txt', '.github/workflows/podcast.yml']
+  schedule:
+    # Por si la subida de la mañana no lo lanzó o se quedó a medias. Horas en UTC.
+    - cron: '47 5 * * *'
+    - cron: '53 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: podcast
+  cancel-in-progress: false
+
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: faltan
+        run: echo "n=$(python prensa/podcast.py --faltan)" >> "$GITHUB_OUTPUT"
+      - name: Voces y oído, de la última vez
+        if: steps.faltan.outputs.n != '0'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/supertonic3
+            ~/.cache/huggingface
+          key: voces-${{ hashFiles('prensa/requisitos-podcast.txt') }}
+      - name: Preparar
+        if: steps.faltan.outputs.n != '0'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r prensa/requisitos-podcast.txt
+      - name: Grabar los que faltan
+        id: grabar
+        if: steps.faltan.outputs.n != '0'
+        run: python -u prensa/podcast.py --guardar --segundos 5400
+      - name: Publicar la web con los episodios nuevos
+        if: always() && steps.grabar.outputs.hechos > 0
+        run: gh workflow run actualizar.yml --repo "$GITHUB_REPOSITORY" --ref main -f solo_publicar=true
+      - name: Seguir con los que quedan
+        if: always() && steps.grabar.outputs.hechos > 0 && steps.grabar.outputs.quedan > 0
+        run: gh workflow run podcast.yml --repo "$GITHUB_REPOSITORY" --ref main

@@ -1,0 +1,50 @@
+{"dia": "2026-12-15", "hecho": "2026-12-23T18:30:00+01:00",
+ "gancho": "Del 19,9 al 32,5% en un año. Es el mayor salto de la serie europea sobre empresas que usan inteligencia artificial. ¿Qué cuenta exactamente ese dato?",
+ "bloques": [
+  {"tipo": "fondo", "id": "ad8a16333c", "turnos": [
+    ["A", "Eurostat ha actualizado sus tablas sobre tecnología en las empresas de diez o más personas. Una de cada tres empresas europeas usa ya alguna tecnología de inteligencia artificial."],
+    ["B", "¿España va por detrás?"],
+    ["A", "Casi igual que la media: el 33%. Hace un año era el 20%. Dinamarca y los Países Bajos encabezan la Unión con un 58,8%, y Rumanía la cierra con un 12%."],
+    ["B", "¿Y las pequeñas?"],
+    ["A", "El tamaño manda. En la Unión Europea usa IA el 70,8% de las empresas grandes y el 28,8% de las pequeñas."],
+    ["B", "¿Qué frena a las demás?"],
+    ["A", "En España, entre las que lo pensaron y no la usan, casi el 80% señala la falta de conocimientos."],
+    ["B", "Y ahora, cómo leerlo. Cuenta empresas que usan la IA para algo, no cuánto ni con qué resultado. Una grande y una pequeña pesan lo mismo."]]},
+  {"tipo": "fondo", "id": "b3e296cf72", "turnos": [
+    ["A", "¿Se puede cambiar a las personas encuestadas por gemelos hechos con IA? Vamsi Krishna Muppa lo ha probado: 2.058 personas adultas de Estados Unidos frente a 13 configuraciones."],
+    ["B", "¿Y se parecen?"],
+    ["A", "Se desvían de 12 a 23 puntos, y además se parecen demasiado entre sí. Con 100 respuestas reales se puede corregir el sesgo, pero el ahorro es modesto: un 11% de las entrevistas."],
+    ["B", "¿Hay algo que funcione mejor?"],
+    ["A", "Sí. Saber qué contestó esa misma persona unas semanas antes ahorra el 50%."],
+    ["B", "Los gemelos sirven algo para opiniones y compras, y casi nada para preguntas de razonamiento. Es un preprint de un solo autor."]]},
+  {"tipo": "fondo", "id": "3f94053764", "turnos": [
+    ["A", "Dos meses después de que se aplicara la obligación europea de avisar, Alessandro Richard abrió las webs de los 119 ayuntamientos italianos que son capital de provincia. Quería saber si sus asistentes dicen que son una IA."],
+    ["B", "¿Y lo dicen?"],
+    ["A", "Once de veintidós, en la primera pantalla. Otros ocho solo dicen «asistente» o «chatbot», y tres no indican nada."],
+    ["B", "Cuidado con la conclusión. Un asistente que no usa IA no tendría que decirlo, así que el silencio no equivale a una infracción. Y los 22 son un mínimo, porque solo se miró la portada. Es un preprint."]]},
+  {"tipo": "fondo", "id": "334feff62d", "turnos": [
+    ["A", "Quien usa a menudo la IA valora algo mejor la democracia de la Unión Europea. Lo ven Osman Kiratli y Kohei Watanabe con datos del Eurobarómetro en 27 países."],
+    ["B", "¿Solo con encuestas?"],
+    ["A", "No. También comparan textos: ChatGPT, Gemini y Qwen describen la legitimidad de la Unión de forma más favorable que Wikipedia. Y en un experimento en Alemania, una charla breve con un chatbot reforzó la sensación de que la propia voz cuenta. Leer Wikipedia, no."],
+    ["B", "Es un preprint, y el resumen no da el tamaño del efecto."]]},
+  {"tipo": "breve", "id": "72f93bc508", "turnos": [
+    ["A", "España necesita su propia ley para la IA en la Administración. Lo defiende Mar Moreno Rebato en un libro de Dykinson."],
+    ["B", "Sostiene que el Reglamento europeo no basta para las decisiones públicas automatizadas, y esboza unas bases comunes de régimen jurídico y procedimiento."]]},
+  {"tipo": "breve", "id": "acadda06cc", "turnos": [
+    ["A", "Los países con más población migrante usan más la IA generativa. Lo calculan Tomoya Akiyama y Yoshikuni Yoshida en 147 economías, también al descontar renta y estudios."],
+    ["B", "Es un preprint con estimaciones de Microsoft. Y una asociación entre países no dice qué hacen las personas migrantes."]]},
+  {"tipo": "breve", "id": "245e63f4e3", "turnos": [
+    ["A", "El reparto a domicilio deja fuera a quien tiene una discapacidad. Lo cuenta un repartidor en un estudio que firma Pedro Mendonça: métricas opacas, prisa y una aplicación poco accesible."],
+    ["B", "Se apoya en un solo testimonio. Describe cómo ocurre, no a cuánta gente afecta."]]},
+  {"tipo": "breve", "id": "f638a2ec76", "turnos": [
+    ["A", "¿Qué hacer con los algoritmos que no contemplan la diversidad de género? Sergio Sulmicelli propone igualdad desde el diseño, participación y educación."],
+    ["B", "Es un libro de Routledge. Mira desde quienes no encajan en las categorías de sexo y género."]]},
+  {"tipo": "breve", "id": "06face3fe1", "turnos": [
+    ["A", "Y Access Now estrena una serie de informes sobre IA avanzada, privacidad y seguridad. El primero trata los riesgos para grupos vulnerables."],
+    ["B", "Es una organización de defensa de derechos: sirve para conocer amenazas y demandas, no para medir su frecuencia."]]},
+  {"tipo": "dato", "turnos": [
+    ["A", "En Navarra usa IA el 33,1% de las empresas. En España, el 33%."],
+    ["B", "Es de Eurostat, de 2026. La muestra regional es más pequeña que la nacional, así que una diferencia tan corta puede deberse al azar."]]},
+  {"tipo": "metodo", "ids": ["ad8a16333c"], "turnos": [
+    ["A", "Un detalle del primer tema. Ese 80% que señala la falta de conocimientos no es el 80% de las empresas españolas."],
+    ["B", "El total son las que se plantearon usar IA y no la usan, una parte pequeña del conjunto. Antes de repetir un porcentaje, conviene mirar de qué total sale."]]}]}

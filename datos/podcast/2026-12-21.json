@@ -1,0 +1,50 @@
+{"dia": "2026-12-21", "hecho": "2026-12-23T18:30:00+01:00",
+ "gancho": "Si alguien le insiste, la inteligencia artificial abandona respuestas que eran correctas. Lo ha visto la UNESCO con preguntas sobre el clima.",
+ "bloques": [
+  {"tipo": "fondo", "id": "0a52f4cae9", "turnos": [
+    ["A", "La UNESCO ha examinado 33 modelos de lenguaje con preguntas sobre el cambio climático. Con una sola medida, como un impuesto al carbono, el mejor resultado llega al 94,5% de acierto."],
+    ["B", "Suena bien. ¿Dónde se tuerce?"],
+    ["A", "Al combinar. Con dos políticas a la vez, el acierto cae al 33,8%, igual que contestar al azar."],
+    ["B", "¿Y en otros idiomas?"],
+    ["A", "En los cinco modelos probados en 13 lenguas, la media es del 88,6% en inglés y unos diez puntos menos en suajili. Y ceden a la presión: los quince sometidos a discusión abandonaron respuestas correctas, con pérdidas de 31 a 35 puntos."],
+    ["B", "Conviene leerlo despacio. El 94,5% es el máximo de un modelo, no la media. Y quien discutía era un usuario simulado: no mide cómo responden en una conversación corriente."],
+    ["A", "La conclusión del informe es que no pueden sustituir a los modelos climáticos ni al análisis experto."]]},
+  {"tipo": "fondo", "id": "27b0e77868", "turnos": [
+    ["A", "En España, UGT publica una guía para negociar la inteligencia artificial en los convenios. En 67 páginas explica qué usos afectan a las plantillas y qué puede pedirse."],
+    ["B", "¿Qué, por ejemplo?"],
+    ["A", "Información previa, auditoría de algoritmos, comisiones paritarias y formación dentro de la jornada. Un anexo recoge convenios que ya tienen cláusulas."],
+    ["B", "Es un documento de parte: mezcla diagnóstico y reivindicación. Casi todos sus datos vienen de otros, como el INE, la OCDE o la Comisión Europea, y conviene ir a esas fuentes antes de citarlos."],
+    ["A", "Uno de esos datos: en España, el 54% de las personas trabajadoras tiene control digital del tiempo de trabajo, frente al 37% en la Unión Europea. La ley española obliga a registrar la jornada, y eso puede explicar parte de la diferencia."]]},
+  {"tipo": "fondo", "id": "aa45580c7c", "turnos": [
+    ["A", "Seguimos con el trabajo, ahora en Buenos Aires. Macarena Santolaria, Juan Manuel Ottaviano y Iara Carbotti calculan qué empleos de la ciudad están más expuestos a la IA generativa."],
+    ["B", "¿Los peor pagados?"],
+    ["A", "Al contrario. La exposición se concentra en los servicios, en puestos que piden cualificación y contrato formal, en los sueldos altos y entre las mujeres jóvenes."],
+    ["B", "Cuidado con la palabra «expuesto». El índice mide lo que la tecnología podría hacer. No cuenta despidos, así que no permite decir que esos empleos vayan a desaparecer."]]},
+  {"tipo": "fondo", "id": "a734060773", "turnos": [
+    ["A", "Y en 33 países europeos, un preprint de Zhen Long compara a 105.740 personas asalariadas entre 2015 y 2024."],
+    ["B", "¿Y qué encuentra?"],
+    ["A", "Que desde 2022, en las ocupaciones más expuestas, se ensancha la diferencia en agotamiento emocional entre quienes tienen más y menos estudios, aunque hagan el mismo trabajo. En los salarios no aparece un cambio claro."],
+    ["B", "¿Y los convenios dicen algo?"],
+    ["A", "Muy poco. De 1.232 convenios revisados, solo el 1,5% menciona la IA o la gestión algorítmica. Aunque un convenio puede regular sus efectos sin nombrarla."],
+    ["B", "Son asociaciones, no causas, y falta la revisión por pares."]]},
+  {"tipo": "breve", "id": "0456e7e7f9", "turnos": [
+    ["A", "¿Quién responde cuando una IA hace daño? Isabela Erika Ungureanu Orosz sostiene que la culpa se queda corta cuando decide un sistema opaco."],
+    ["B", "Es una monografía de Dykinson. Repasa las propuestas de la Unión Europea y los límites de la norma sobre productos defectuosos."]]},
+  {"tipo": "breve", "id": "4bc74f18bd", "turnos": [
+    ["A", "Una encuesta húngara sobre actitudes ante la IA llega con los datos abiertos. Son 680 personas adultas, consultadas en abril y mayo de 2026."],
+    ["B", "La firman László Molnár y Kata Simon-Horváth. La ficha no dice cómo se eligió la muestra."]]},
+  {"tipo": "breve", "id": "21c68ae833", "turnos": [
+    ["A", "En Corea, saber evaluar lo que dice la IA se asocia a hábitos más sanos. Es una encuesta de Young-Jae Kim y E-Sack Kim a 532 personas adultas que la habían consultado sobre su salud."],
+    ["B", "El estudio es de un único momento: no indica qué causa qué."]]},
+  {"tipo": "breve", "id": "09aabc4eb7", "turnos": [
+    ["A", "Quien entiende y ve justo al algoritmo que le dirige confía más en su empresa. Son dos muestras: 211 trabajadores canadienses y 258 de varios países."],
+    ["B", "Lo firman Antoine Bujold y otros. Son respuestas a cuestionarios, no conductas observadas."]]},
+  {"tipo": "breve", "id": "28e283f935", "turnos": [
+    ["A", "Y Brasil regula el reconocimiento facial a trozos. Gustavo Henrique de Andrade Cordeiro describe normas dispersas y propone reglas comunes para el uso policial."],
+    ["B", "Plantea indicadores de transparencia y protocolos técnicos compartidos. El artículo está en portugués."]]},
+  {"tipo": "dato", "turnos": [
+    ["A", "En la Unión Europea, haber nacido en otro país apenas cambia el uso de IA generativa. La ha usado el 48% de las personas nacidas en el país y el 47% de las nacidas en otro."],
+    ["B", "Es de Eurostat, de 2026, y cuenta los tres meses anteriores a la encuesta. No mide cuánto ni para qué la usan."]]},
+  {"tipo": "metodo", "ids": ["aa45580c7c", "a734060773"], "turnos": [
+    ["A", "Dos estudios de hoy hablan de empleos expuestos a la IA. Suena a amenaza, pero la palabra dice menos de lo que parece."],
+    ["B", "En el de Buenos Aires, exposición es lo que la tecnología podría hacer, no lo que ya ha hecho. En el europeo, la distancia en desgaste emocional crece donde hay más exposición, y eso es una asociación, no una causa."]]}]}

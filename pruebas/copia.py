@@ -32,13 +32,13 @@ with tempfile.TemporaryDirectory() as t:
     t = Path(t)
     copia.SITIO, copia.SALIDA = t / '_site', t / 'salida'
     for r, x in {'index.html': publica, 'css/base.css': 'a', 'js/nucleo.js': 'b', 'js/redaccion.js': 'no debería', 'datos/series.json': '{}', 'datos/biblioteca.json': '{}', 'datos/encuestas.json': '{}', 'datos/encuestas-por-abrir.json': '{}', 'datos/portada.json': '{}',
-                 'datos/hoja.json': '{}', 'datos/boletines.json': '{}', 'datos/diario/dias/2026-12-24.json': '{}', 'portadas/x.jpg': 'z', 'canales/diario.xml': 'x', 'CNAME': 'www.ase.es'}.items():
+                 'datos/hoja.json': '{}', 'datos/boletines.json': '{}', 'datos/episodios.json': '{}', 'datos/diario/dias/2026-12-24.json': '{}', 'portadas/x.jpg': 'z', 'canales/diario.xml': 'x', 'CNAME': 'www.ase.es'}.items():
         f = copia.SITIO / r
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(x, encoding='utf-8')
     l = copia.ficheros()
     mira('no se tocan la mesa ni los ficheros con lo que está por aprobar', not copia.PROPIOS & set(l))
-    mira('no se pisa la lista de boletines con la vacía', 'datos/boletines.json' not in l)
+    mira('no se pisan las listas de boletines y de episodios con las vacías', not set(copia.LISTAS) & set(l))
     mira('solo va lo que usa la página', set(l) == {'index.html', 'css/base.css', 'js/nucleo.js', 'datos/series.json', 'datos/encuestas.json', 'datos/diario/dias/2026-12-24.json', 'portadas/x.jpg'})
     todo = copia.preparar(l, {}, '2026-12-24T06:15')
     mira('la primera vez se prepara todo, y la lista va al final', len(todo) == 1 and len(todo[0]['files']) == len(l) + 1 and todo[0]['files'][-1]['as'] == copia.LISTA)

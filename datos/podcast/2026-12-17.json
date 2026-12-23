@@ -1,0 +1,57 @@
+{"dia": "2026-12-17", "hecho": "2026-12-23T18:30:00+01:00",
+ "gancho": "Casi la mitad de los europeos usa ya inteligencia artificial generativa. En España, más de la mitad. Pero aquí la palabra «usar» quiere decir algo muy concreto.",
+ "bloques": [
+  {"tipo": "fondo", "id": "26bfdcaf67", "turnos": [
+    ["A", "Eurostat ha publicado los datos de 2026. En la Unión Europea, el 47,9% de las personas de 16 a 74 años había usado IA generativa en los tres meses anteriores a la encuesta. Un año antes era el 32,7%."],
+    ["B", "¿Y en España?"],
+    ["A", "Se pasa del 37,9 al 54,8%. Está por encima de la media europea, casi igual que Francia y Portugal."],
+    ["B", "¿Qué pesa más, la edad o los estudios?"],
+    ["A", "La edad. En la Unión la usa el 75% de la gente de 16 a 24 años y solo el 15% de la de 65 a 74. Con los estudios, la distancia es menor."],
+    ["B", "¿Y para trabajar?"],
+    ["A", "Menos: el uso privado es del 41% y el laboral, del 22,6%."],
+    ["B", "El dato no dice con qué frecuencia se usa. Y no se puede comparar con encuestas que preguntan por «alguna vez»."]]},
+  {"tipo": "fondo", "id": "f211fdbc6b", "turnos": [
+    ["A", "Vamos a los tribunales. Una de cada cincuenta sentencias federales de Estados Unidos llevaría texto escrito con IA, según un preprint de Patty Liu y su equipo."],
+    ["B", "¿Cómo lo saben?"],
+    ["A", "Con un detector, sobre las resoluciones de 2026 disponibles en CourtListener. Encuentra rastros en todos los niveles menos en el Tribunal Supremo. Un tercio de esos fragmentos aplica la ley a los hechos del caso."],
+    ["B", "Todo depende del detector, que puede equivocarse. Y que haya IA en el texto no significa que decidiera ella."]]},
+  {"tipo": "fondo", "id": "86eb129bb3", "turnos": [
+    ["A", "Centros de datos sí, pero no al lado de casa. Es lo que sale de una encuesta de Kuular y otros a 1.012 personas adultas de Estados Unidos, que pregunta también por pequeños reactores nucleares."],
+    ["B", "¿Cuánto es «al lado»?"],
+    ["A", "A menos de cinco millas, unos ocho kilómetros. Los dos gustan bastante más como idea para el país que a esa distancia."],
+    ["B", "¿Y qué mueve la opinión?"],
+    ["A", "A escala nacional, lo que se piensa de la IA pesa mucho en el apoyo a los centros de datos. Cerca de casa manda otra cosa: los riesgos que cada cual percibe."],
+    ["B", "Es un preprint, y el resumen no dice cómo se eligió la muestra."]]},
+  {"tipo": "fondo", "id": "8df46a1fad", "turnos": [
+    ["A", "Barbara Barbosa Neves y su equipo han analizado cómo hablan de las personas mayores 19 empresas que venden IA para cuidados de larga duración."],
+    ["B", "¿Y cómo hablan?"],
+    ["A", "Se repiten dos imágenes. Plantillas desbordadas, que justificarían vigilar. Y personas mayores torpes con la tecnología y demasiado frágiles para elegir."],
+    ["B", "¿El personal lo ve así?"],
+    ["A", "Parte del personal duda de ese relato. El artículo lo llama edadismo y advierte de que perjudica los derechos de quienes reciben los cuidados."],
+    ["B", "Es un trabajo cualitativo, con pocos casos: las webs de esas empresas y 18 entrevistas."]]},
+  {"tipo": "fondo", "id": "cdf8474344", "turnos": [
+    ["A", "En China, hacerse el pobre es una manera de plantar cara a los precios algorítmicos. Hongyu Zhang y Dylan Brady analizan mensajes de la red social Weibo."],
+    ["B", "¿Hacerse el pobre?"],
+    ["A", "Sí. Mucha gente denuncia que las aplicaciones cobran más a quien creen que puede pagar, y comparte trucos para parecer peor cliente. En esos mensajes el algoritmo es un explotador, pero también una máquina a la que se puede engañar."],
+    ["B", "El trabajo recoge lo que se cuenta en la red. No comprueba si los precios cambian de verdad."]]},
+  {"tipo": "breve", "id": "601a7eb006", "turnos": [
+    ["A", "Cuarenta mayores prueban la IA creativa en un aula universitaria española. Valoran la rapidez y la ayuda entre compañeros, y dudan de la fiabilidad y de la privacidad."],
+    ["B", "Es un estudio exploratorio de Steven Van Vaerenbergh, con un solo grupo."]]},
+  {"tipo": "breve", "id": "e492b30011", "turnos": [
+    ["A", "Austria abre los datos de una encuesta sobre IA generativa a 1.016 empresas. Se recogieron en diciembre de 2025."],
+    ["B", "Los firman Ruben Ruiz Torrubiano y otros. La ficha no da resultados ni explica el muestreo."]]},
+  {"tipo": "breve", "id": "aa0b5bea41", "turnos": [
+    ["A", "El peligro no es que la IA tome el poder, sino quien la use para tomarlo. Lo escribe Philip Torr en un ensayo que publica la Royal Society."],
+    ["B", "Teme una vigilancia sin contrapesos y pide capacidad pública propia. Es una opinión, no un estudio."]]},
+  {"tipo": "breve", "id": "7ec5c03851", "turnos": [
+    ["A", "Facilitar la IA a candidatos con menos recursos puede no reducir la desigualdad. Si todo el mundo presenta mejores textos, esos textos dejan de servir como señal."],
+    ["B", "Es un preprint con un modelo matemático, de Cheng Li, Huangxing Mao y Wenke Wu. No usa datos de empresas reales."]]},
+  {"tipo": "breve", "id": "01f512cec4", "turnos": [
+    ["A", "Y una lectura feminista de la IA en la empresa, de Olivia Kyriakidou, Joana Vassilopoulou y Dimitria Groutsis. Señala el trabajo feminizado que no se ve y el mando reforzado por los algoritmos."],
+    ["B", "Es un artículo teórico. Propone reconocer, redistribuir, representar y asumir responsabilidades."]]},
+  {"tipo": "dato", "turnos": [
+    ["A", "En Luxemburgo usa IA generativa el 58% de la población. En España, el 55%, y en la Unión Europea, el 48%."],
+    ["B", "Es el mismo indicador de Eurostat con el que abrimos: al menos una vez en tres meses."]]},
+  {"tipo": "metodo", "ids": ["26bfdcaf67", "f211fdbc6b"], "turnos": [
+    ["A", "Hoy casi todo depende de una definición. Para Eurostat, usar IA generativa es haberla usado en los tres meses anteriores a la encuesta."],
+    ["B", "Para el estudio de las sentencias, que haya IA en un texto es que un detector la encuentre. Si cambia la pregunta, o cambia el detector, cambia la cifra."]]}]}

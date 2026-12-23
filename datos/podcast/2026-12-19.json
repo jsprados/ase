@@ -1,0 +1,50 @@
+{"dia": "2026-12-19", "hecho": "2026-12-23T18:30:00+01:00",
+ "gancho": "Cada vez menos estadounidenses entran en webs poco fiables durante las elecciones. Pero quienes entran, vuelven más.",
+ "bloques": [
+  {"tipo": "fondo", "id": "552ebfe95b", "turnos": [
+    ["A", "Ross Dahlke, Ryan Moore y Jeffrey Hancock siguieron la navegación de 1.069 personas adultas durante las elecciones de 2024 en Estados Unidos. Lo publica Nature Communications."],
+    ["B", "¿Cuántas abrieron alguna web poco fiable?"],
+    ["A", "El 16,5%, sin contar las hechas con inteligencia artificial. En 2020 fue el 26,1% y en 2016, el 44,3%. Eso sí: esas personas hicieron 46 visitas de media, el doble que en 2020."],
+    ["B", "¿Y las hechas con IA?"],
+    ["A", "Llegaron al 6,5%, más que el 2,6% de 2020. Crecen, pero siguen siendo una parte pequeña."],
+    ["B", "Dos precisiones. Se miden webs abiertas, no lo que circula dentro de las redes sociales. Y una visita no indica que la persona creyera lo que leyó."]]},
+  {"tipo": "fondo", "id": "c7c3ab8525", "turnos": [
+    ["A", "También en Estados Unidos, la ventaja salarial de los universitarios vuelve al nivel de 2004. Lo calcula un documento de trabajo del CEPR."],
+    ["B", "¿A qué lo atribuye?"],
+    ["A", "A la demanda. Desde 1999, la de personal con carrera crecía 2,2 puntos al año más que la del resto. Ahora, solo 0,5."],
+    ["B", "¿Y es cosa de la IA?"],
+    ["A", "Esos empleos están más expuestos a la IA generativa, y un ejercicio contable asigna a esa diferencia cerca de la mitad de la caída. Pero eso no prueba que la IA la haya causado."],
+    ["B", "Además, el segundo periodo es muy corto, de 2022 a 2025. El retroceso también se ve en el Reino Unido y, menos, en cuatro países nórdicos. Y falta la revisión por pares."]]},
+  {"tipo": "fondo", "id": "a58d8fa470", "turnos": [
+    ["A", "¿Qué pasa cuando la gente se entera de que otros países preparan armas autónomas? Que las apoya más. Lo ven Matthew DiGiuseppe, Katrin Paula y Tobias Rommel en una encuesta con experimento a 2.500 personas en Estados Unidos."],
+    ["B", "¿Da igual que sean rivales o aliados?"],
+    ["A", "El apoyo sube tanto si leen que las preparan unos como si leen que las preparan otros. Y va unido a una buena opinión de la IA y a posturas militaristas."],
+    ["B", "En cambio, saber de la competencia no cambió el respaldo a los acuerdos para limitarlas. Es un preprint, y el resumen no indica el tamaño de los efectos."]]},
+  {"tipo": "fondo", "id": "dc59efdfed", "turnos": [
+    ["A", "Volvemos a España. El profesorado de secundaria usa la IA generativa sobre todo para crear materiales. Para lo que menos, para evaluar. Son las respuestas de 472 docentes, en un estudio de Héctor Pérez-Montesdeoca y otros."],
+    ["B", "¿Cambia mucho entre ciencias y humanidades?"],
+    ["A", "Apenas hay diferencias. Lo que más se asocia con usarla es haberse formado, por cuenta propia o con certificado."],
+    ["B", "La muestra no es probabilística, así que sus porcentajes no valen para todo el profesorado."]]},
+  {"tipo": "fondo", "id": "cf227f5582", "turnos": [
+    ["A", "Imagina que tu ayuntamiento publica que usa un algoritmo. ¿Te sirve para recurrir una decisión? Patryk Chmielarz y Sabina Sanetra-Półgrabi sostienen que no basta."],
+    ["B", "¿Y qué falta?"],
+    ["A", "Un registro informa sobre el sistema, pero no avisa a la persona afectada ni le da lo necesario para discutir su caso. Lo examinan con el modelo de riesgo que Róterdam aplicó a sus ayudas sociales."],
+    ["B", "Proponen dejar rastro de cada decisión y abrir el acceso a las pruebas técnicas. Es una propuesta: no afirma que ya funcione en ningún sitio."]]},
+  {"tipo": "breve", "id": "a3887f2f09", "turnos": [
+    ["A", "China, la Unión Europea y Estados Unidos dominan el relato de la IA en la web climática de la ONU. Mingxuan Li ha analizado 632 noticias, de 2021 a 2025."],
+    ["B", "Mide presencia en esos textos, no influencia en las negociaciones."]]},
+  {"tipo": "breve", "id": "cec288707e", "turnos": [
+    ["A", "Los funcionarios que usan IA generativa dicen atender mejor. Es una encuesta de Yang Zhou y Jiafeng Lu a 478 funcionarios de base."],
+    ["B", "Lo dicen ellos, no la ciudadanía a la que atienden. Y el resumen no indica de qué país son."]]},
+  {"tipo": "breve", "id": "29fe612d59", "turnos": [
+    ["A", "Llega una escala en español para medir la carga silenciosa de la IA en el ámbito sanitario. La contestaron 304 personas, entre profesionales y estudiantes."],
+    ["B", "Sale en la Revista Española de Educación Médica, con Víctor Hugo Olmedo-Canchola al frente. Es una validación preliminar."]]},
+  {"tipo": "breve", "id": "b948c7e1d6", "turnos": [
+    ["A", "Y una paradoja: la IA puede mejorar a cada creador y empobrecer al conjunto. Si todo el mundo se apoya en sistemas parecidos, las ideas se parecen más."],
+    ["B", "La plantean Luis Vives y Esteve Almirall. Es un artículo teórico, sin datos propios."]]},
+  {"tipo": "dato", "turnos": [
+    ["A", "En Luxemburgo usa IA el 50% de las empresas de diez o más empleados. Un año antes era el 34%. En España, el 33%."],
+    ["B", "Es de Eurostat, de 2026. Cuenta empresas, y una grande pesa lo mismo que una pequeña. No mide cuánta IA usan."]]},
+  {"tipo": "metodo", "ids": ["c7c3ab8525", "dc59efdfed", "cec288707e"], "turnos": [
+    ["A", "Hoy se han repetido las cosas que van juntas: formarse y usar la IA, usarla y decir que se atiende mejor, estar más expuesto y perder ventaja salarial."],
+    ["B", "Que vayan juntas no dice cuál empuja a cuál. El documento del CEPR lo avisa: su cuenta no prueba que la IA haya causado la caída."]]}]}

@@ -1,0 +1,51 @@
+{"dia": "2026-12-22", "hecho": "2026-12-23T18:30:00+01:00",
+ "gancho": "Por cada empresa de robots humanoides en la Unión Europea hay siete en China. Pero contar empresas no es lo mismo que contar robots.",
+ "bloques": [
+  {"tipo": "fondo", "id": "e4c52d1a71", "turnos": [
+    ["A", "El Centro Común de Investigación de la Comisión Europea ha contado qué empresas llevan la IA a robots y máquinas que actúan en el mundo físico. Localiza más de 36.000 en la industria avanzada."],
+    ["B", "¿Y quién va por delante?"],
+    ["A", "China, Estados Unidos y la Unión Europea reúnen el 73% de las que trabajan en ese cruce."],
+    ["B", "¿Y si miramos solo los robots humanoides?"],
+    ["A", "Ahí salen 207 empresas. El 56% está en China, el 13% en Estados Unidos y el 8% en la Unión Europea."],
+    ["B", "¿Es que a Europa le falta tecnología?"],
+    ["A", "Según el centro, no: las firmas europeas la tienen, y buena. Lo que pasa es que las estadounidenses gastan más y las chinas son más numerosas."],
+    ["B", "Unas cuantas cautelas. El recuento mide empresas, no ventas, empleo ni calidad. Lo publica un servicio de la propia Comisión, que lo enlaza con sus planes industriales. Y el boletín se basa en la presentación oficial, no en el documento completo."]]},
+  {"tipo": "fondo", "id": "78cf9cc81f", "turnos": [
+    ["A", "Otra pregunta: ¿por qué hay gente que no usa IA generativa? Jiasen Zhang y su equipo buscan la respuesta en la encuesta de Eurostat de 2025, con 36 países, seis de ellos de los Balcanes Occidentales."],
+    ["B", "¿Miran a todo el mundo?"],
+    ["A", "Solo a quienes no la usan, y al motivo que dan. Entre las personas con estudios altos, el 10,4% dice que no sabe usarla. Con estudios bajos, la cifra sube 6,8 puntos."],
+    ["B", "Y con menos estudios también es más frecuente no saber que estas herramientas existen. En cambio, es menos frecuente decir que no hacen falta."],
+    ["A", "La comparación se hace dentro del mismo país y tramo de edad. Aun así, es una asociación con lo que la gente declara, y no prueba que un curso cambiaría el uso."]]},
+  {"tipo": "fondo", "id": "e06af1b36b", "turnos": [
+    ["A", "Vamos con el derecho. ¿Puede una IA dictar sola una resolución administrativa? La jurista Claudia Wutscher sostiene que la primacía de la ley juega en contra."],
+    ["B", "¿Y eso por qué?"],
+    ["A", "Porque la Administración está sujeta a la ley, y su tesis es que estos sistemas, por su forma de funcionar, no aplican normas. Lo estudia en el derecho de la Unión Europea y en las constituciones de Alemania y Austria."],
+    ["B", "Además pide leyes lo bastante precisas para que el margen de decisión no pase a la máquina. Es un argumento jurídico, no un estudio de casos reales. Está en alemán."]]},
+  {"tipo": "fondo", "id": "3a25ed66d0", "turnos": [
+    ["A", "Y ahora, las aulas. Paul Christian Manrique ha reunido 24 estudios empíricos, publicados entre 2023 y 2025, sobre la detección de IA en la enseñanza."],
+    ["B", "¿Funcionan los detectores?"],
+    ["A", "Yerran, y su error depende del contexto. Además, verse acusado puede ir unido a respuestas psicológicas y cambios de conducta, y el poder del centro condiciona la posibilidad de defenderse."],
+    ["B", "¿Hay al menos acuerdo sobre qué uso es legítimo?"],
+    ["A", "Tampoco. El autor lo interpreta como un estigma y propone pasar de detectar el uso a declararlo."],
+    ["B", "Esa lectura es suya, y se apoya en pruebas que él mismo describe como dispersas."]]},
+  {"tipo": "breve", "id": "5be7c823fc", "turnos": [
+    ["A", "¿Puede hacer daño una IA de compañía que funciona bien? Seiichi Igaya plantea que sí: satisfacer un deseo antes de que se exprese debilita la capacidad de formarlo."],
+    ["B", "Es una tesis filosófica, sin datos propios."]]},
+  {"tipo": "breve", "id": "eecc17fef6", "turnos": [
+    ["A", "Con IA, cada diseño mejora, pero el conjunto se parece más. Es lo que sale de una revisión de 72 trabajos de Mei-Hsin Chen, en la revista Arte, Individuo y Sociedad."],
+    ["B", "Avisa de que los resultados se contradicen. Y de que sentirse explorador no equivale a ser original."]]},
+  {"tipo": "breve", "id": "b9514403fe", "turnos": [
+    ["A", "En Estados Unidos, filtrar inquilinos con algoritmos puede chocar con los derechos por discapacidad. Lo sostiene Terence Nashawn Glenn en un preprint que repasa leyes y sentencias."],
+    ["B", "Pide evaluar cada caso. No mide cuántas personas pierden su casa."]]},
+  {"tipo": "breve", "id": "155e4e653c", "turnos": [
+    ["A", "¿Qué país juzga el uso de obras para entrenar una IA? El jurista Alexander Peukert examina cuatro vías y solo ve base suficiente en una, la que parte de la norma europea."],
+    ["B", "Es también un preprint, sin revisión por pares."]]},
+  {"tipo": "breve", "id": "84d5a2f656", "turnos": [
+    ["A", "Y los pilotos de IA en escuelas de Texas dan resultados desiguales. Según Digital Promise, midió mejor quien partía de un problema concreto."],
+    ["B", "Con una pega: la entidad acompañó los pilotos junto a la fundación que los respaldaba, así que no es una evaluación independiente."]]},
+  {"tipo": "dato", "turnos": [
+    ["A", "En Canarias usa IA el 29,9% de las empresas de diez o más empleados. En el conjunto de España, el 33%."],
+    ["B", "Es de Eurostat, de 2026. La muestra regional es más pequeña que la nacional, así que las diferencias cortas entre comunidades pueden deberse al azar."]]},
+  {"tipo": "metodo", "ids": ["e4c52d1a71", "dato"], "turnos": [
+    ["A", "Hoy hemos contado empresas dos veces: las que hacen robots humanoides en el mundo y las que usan IA en Canarias. En los dos recuentos, una empresa pequeña pesa lo mismo que una grande."],
+    ["B", "Por eso ninguno de los dos mide el tamaño. Ni cuántos robots se fabrican, ni cuánta IA se usa."]]}]}

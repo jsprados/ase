@@ -24,9 +24,11 @@ Cada día reúne libros, artículos, preprints, informes, encuestas, datos y nor
 | 14. Portadas | `ingesta/portadas.py`, sin IA | Con la edición y en cada pasada de GitHub, las de obras nuevas | `datos/portadas/`, con la licencia de cada una |
 | 15. Inglés | Un modelo de lenguaje (Claude) que sigue `EDICION.md`, con `ingesta/idioma.py` | Con la edición | `datos/en/` |
 | 16. Boletín en PDF | `prensa/boletin.py`, en GitHub Actions, sin IA | Con cada subida, los que faltan o han cambiado | Rama `boletines` y `https://www.ase.es/boletin/` |
-| 17. Boletín por correo | `ingesta/correo.py`, en GitHub Actions | Apagado hasta que se active en `datos/base/correo.json` | Campañas del servicio de envío |
+| 17. Guion del podcast | Un modelo de lenguaje (Claude) que sigue `EDICION.md`; `ingesta/guion.py` comprueba cada cifra y cada nombre | Con la edición | `datos/podcast/AAAA-MM-DD.json` |
+| 18. Voz y canal del podcast | `prensa/podcast.py`, en GitHub Actions, con voces sintéticas abiertas | Al subir el guion, los que faltan o han cambiado | Entregas `podcast-AAAA-MM`, rama `podcast`, `https://www.ase.es/podcast/` y `canales/podcast.xml` |
+| 19. Boletín por correo | `ingesta/correo.py`, en GitHub Actions | Apagado hasta que se active en `datos/base/correo.json` | Campañas del servicio de envío |
 
-Lo que hacen los pasos 6, 7 y 8, el directorio de encuestas y las fichas del paso 12 que la dirección todavía no ha decidido salen con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
+Lo que hacen los pasos 6, 7, 8 y 17, el directorio de encuestas y las fichas del paso 12 que la dirección todavía no ha decidido salen con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
 
 La recogida se corta sola para no perder lo leído por culpa de una fuente lenta: a los 8 minutos y 40 segundos en la tarea diaria, que le da diez, y a los 25 en GitHub. Lo que no da tiempo a leer sale como fuente sin respuesta y se intenta en la pasada siguiente.
 
@@ -39,6 +41,7 @@ GitHub retrasa a menudo sus tareas programadas, a veces varias horas. Por eso la
 | `web/` | La aplicación: HTML, CSS y JavaScript sin dependencias. Los datos se añaden al construir |
 | `datos/archivo/` | Un fichero por día con todas las piezas: metadatos y clasificación propuesta, nunca resúmenes ajenos |
 | `datos/ediciones/` | Titulares, reseñas e infografías de cada día |
+| `datos/podcast/` | El guion del podcast de cada día, sacado solo de su edición |
 | `datos/base/` | Biblioteca de la dirección, tablas de Eurostat, resultados del CIS y catálogos. `series.json` tiene la ficha de cada serie vigilada, y `colecciones.json`, la de cada colección de libros y los libros comprobados. `revistas.json`, la ficha y la medida de cada revista. `encuestas.json`, el directorio de encuestas y los archivos donde se han buscado. Solo las dos tablas de Eurostat (`personas.json` y `empresas.json`) se rehacen solas; lo demás se cambia a mano |
 | `datos/estado/` | Última lectura de cada fuente y, en `series.json`, la última edición, el recuento y los cambios vistos en cada serie. `colecciones.json` y `catalogos.json` guardan los libros ya vistos; `dudas-libros.json`, los que un programa no puede decidir. `lista.json`, el último artículo visto de cada revista |
 | `datos/hoja/` | Lo que sale de la hoja de trabajo. `validado.json`, lo que ha validado la dirección. `sin_revisar.json`, las fichas de artículos e informes que pasan el cotejo y la esperan. Los escribe `ingesta/hoja.py`; no se editan. `semillas_releidas.json`, la huella de las fichas de la primera cartografía que se han vuelto a leer con su documento |
@@ -46,9 +49,9 @@ GitHub retrasa a menudo sus tareas programadas, a veces varias horas. Por eso la
 | `ingesta/` | Lectores de fuentes, cribado, edición y subida. La lista de fuentes está en `ingesta/fuentes.json` |
 | `datos/portadas/` | Portadas y primeras páginas originales con licencia para enseñarlas, y `indice.json` con su procedencia |
 | `datos/en/` | Traducciones al inglés: `interfaz.json`, `fichas.json` y una por edición |
-| `prensa/` | El boletín en PDF: composición, estilos para papel y tipografías |
+| `prensa/` | El boletín en PDF: composición, estilos para papel y tipografías. Y el podcast: `podcast.py` graba, escucha y monta; `decir.py` pasa cifras y siglas a palabras, y `sintonia.py` hace la música |
 | `construir.py` | Hace `_site/`: compila el archivo, crea una página por día y por reseña, los canales RSS y el mapa del sitio |
-| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado y lo que pasa el cotejo, cada cosa con su etiqueta. `cotejo.py`, qué se da por encontrado al cotejar una ficha. `copia.py`, que la copia privada recibe lo nuevo y conserva lo suyo. `correo.py`, los envíos, con un servicio simulado. `ingles.py` busca los menús sin traducir |
+| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado y lo que pasa el cotejo, cada cosa con su etiqueta. `cotejo.py`, qué se da por encontrado al cotejar una ficha. `copia.py`, que la copia privada recibe lo nuevo y conserva lo suyo. `correo.py`, los envíos, con un servicio simulado. `podcast.py`, que la comprobación de los guiones ve lo que tiene que ver, y el canal. `ingles.py` busca los menús sin traducir |
 | `apps-script/` | Servidor opcional que entrega solo las filas validadas de la hoja de trabajo |
 | `sitio/` | Ficheros fijos: `CNAME`, `robots.txt`, icono e imagen para compartir |
 
@@ -72,16 +75,19 @@ python3 ingesta/portadas.py --dia 2026-12-24   # busca las portadas con licencia
 python3 ingesta/idioma.py faltan               # lo que no tiene traducción al inglés; «guardar» y «comprobar» completan el paso
 python3 pruebas/ingles.py /tmp/menus.json      # recorre la web inglesa ya construida y apunta los menús que siguen en español; necesita Chrome
 python3 prensa/boletin.py 2026-12-24           # el boletín de un día en PDF, en las dos lenguas, en _boletin/
+python3 ingesta/guion.py material 2026-12-24   # lo que se puede contar ese día; «comprobar» revisa el guion y «ver» enseña el episodio entero
+python3 prensa/podcast.py --hacer 2026-12-24 es   # graba un episodio en _podcast/, para oírlo antes de subir nada
 python3 ingesta/correo.py ver 2026-12-24 es b.html   # el mensaje de ese día, sin enviar nada
 python3 ingesta/subir.py "Edición del día"     # comprueba, construye, prueba y sube datos/
 python3 construir.py && python3 pruebas/comprobar.py && python3 -m http.server -d _site 8000
 ```
 
-Solo hace falta Python 3.10 o posterior; no hay que instalar nada. Las portadas piden además `pillow` y `pdftoppm`, y el boletín, Google Chrome.
+Solo hace falta Python 3.10 o posterior; no hay que instalar nada. Las portadas piden además `pillow` y `pdftoppm`; el boletín, Google Chrome, y grabar el podcast, `ffmpeg` y lo que dice `prensa/requisitos-podcast.txt`.
 
 ## Para corregir
 
 - **Un texto o una cifra de una reseña**: se edita `datos/ediciones/AAAA-MM-DD.json` y se anota en `datos/correcciones.json`.
+- **Algo que se dice en el podcast**: se edita `datos/podcast/AAAA-MM-DD.json` y su traducción en `datos/en/ediciones/`. Al subirlo, ese episodio se graba otra vez y el anterior deja de salir.
 - **Una pieza mal clasificada**: en su reseña, los campos `ambitos`, `escala`, `detalle`, `emisor`, `estatuto` y `corrige` mandan sobre la clasificación automática.
 - **Dar por revisada una edición, una serie, una revista o una encuesta**: una fila en la pestaña `Validación_web` de la hoja de trabajo, con «Validado» y la fecha. El ID de una revista es su ISSN. Al día siguiente su etiqueta pasa a «Validada». Con «Rechazado», una encuesta o un archivo salen del directorio.
 - **Sumar una encuesta al directorio**: su ficha en `datos/base/encuestas.json`, solo si se ha visto el cuestionario, la ficha técnica, el informe o el registro del archivo. En `fv` se dice cuál, y sale «Sin revisar». Si la fuente está por abrir, espera en la copia privada.
@@ -93,13 +99,31 @@ Solo hace falta Python 3.10 o posterior; no hay que instalar nada. Las portadas 
 - **Leer una revista nueva**: basta con su fila en la pestaña `Fuentes` de la hoja de trabajo, con el nombre y el ISSN. En cuanto la tarea diaria copia la hoja, se lee en Crossref y sale en Revistas sin medida. Para que tenga medida, plazo y ficha: su línea en la lista `revistas` de `ingesta/fuentes.json` y su ficha en `datos/base/revistas.json`, las dos con el mismo ISSN. `python3 pruebas/revistas.py` dice si falta algo. Si Crossref no la tiene o la tiene sin resúmenes, y su web da OAI-PMH, se añade `oai` con esa dirección.
 - **Vigilar una serie nueva**: basta con su ficha en `datos/base/series.json`. `python3 pruebas/series.py` dice si falta algo y `python3 ingesta/series.py ID` enseña lo que lee.
 
-## El boletín, las portadas y el inglés
+## El boletín, el podcast, las portadas y el inglés
 
 **El boletín en PDF** se compone con los mismos ficheros que la web y sin llamar a ningún modelo de lenguaje. GitHub hace los que faltan y rehace los que han cambiado, por su huella. Viven en la rama `boletines`, aparte del código, y cada publicación los copia a `boletin/ASE_AAAA-MM-DD.pdf` (en inglés, `_en.pdf`). Si el PDF falla, la web se publica igual. Se descarga en la portada, junto a la fecha, en Hemeroteca, en la página de cada día y en el RSS.
+
+**El podcast** cuenta el boletín de cada día con dos voces sintéticas, en español y en inglés. El guion sale solo de la edición, y un programa comprueba que cada cifra y cada nombre están en ella. La voz la pone GitHub, sin claves ni servicios de pago:
+
+- **Voces**: Supertonic 3, un modelo abierto. Su licencia, OpenRAIL-M, obliga a decir que la voz es sintética: lo dicen el episodio, sus notas, la web y los datos del propio MP3. Las dos voces elegidas distinguen «casa» de «caza».
+- **Oído**: otro modelo, Whisper, transcribe lo grabado. Donde no coincide con el guion, y sobre todo en las cifras, se repite la toma, y si hace falta se dice más despacio. Si una cifra sigue en duda, la página del día y las notas del episodio avisan de que vale la del texto.
+- **Dónde vive**: los audios, en una entrega del repositorio por mes; los tiempos, los capítulos y la transcripción, en la rama `podcast`. Cada publicación copia a la web los audios más recientes, hasta 350 MB, porque GitHub Pages admite un gigabyte en total. Los anteriores se siguen oyendo y descargando desde su entrega, pero salen del canal.
+- **Si falla**: la web se publica igual, y ese día se intenta dos veces más. Si falta el guion, el episodio lee los textos de la edición.
+- **La sintonía** está hecha con cuentas, en `prensa/sintonia.py`. No hay música ajena.
+
+Se oye en la portada, en la página de cada día y en Hemeroteca, y se sigue en `https://www.ase.es/canales/podcast.xml` y `https://www.ase.es/en/canales/podcast.xml`.
 
 **Las portadas** se enseñan solo con licencia abierta o con permiso. `ingesta/portadas.py` busca la licencia en la ficha, en arXiv, en OpenAlex, en Crossref, en la página de la obra y en el propio PDF. Lo que no la tiene se queda con la portada que compone la web, y se vuelve a mirar a los 45 días. Ninguna imagen se carga desde otra web.
 
 **El inglés** está en `www.ase.es/en/` y se construye a la vez que el español. La web se programa y se escribe solo en español: cada texto pasa por un diccionario. El motor está dos veces, en `web/js/idioma.js` y en `ingesta/idioma.py`; si cambia uno, cambia el otro. Lo que no tiene traducción sale en español. Nadie ha revisado la traducción, y la web lo dice.
+
+### Dar de alta el podcast en los directorios
+
+Quien conoce la dirección del canal ya puede seguirlo en casi cualquier aplicación. Para que aparezca al buscarlo en Apple Podcasts o en Spotify hacen falta las cuentas de la dirección:
+
+1. En `datos/base/podcast.json`, un correo en `contacto`. Spotify manda ahí el código con el que comprueba de quién es el canal. Queda a la vista de cualquiera.
+2. En Apple Podcasts Connect y en Spotify for Creators, sumar un programa que ya existe con la dirección del canal en español y otro con la del inglés.
+3. Las direcciones que den, en `directorios` del mismo fichero: `{"es": [["Spotify", "https://open.spotify.com/show/…"]], "en": []}`. Salen como botones en Suscripción.
 
 ### Activar el envío por correo
 
@@ -239,6 +263,6 @@ La web está en https://www.ase.es/. El dominio se escribe en Settings, Pages, C
 
 ## Créditos
 
-Metadatos: Crossref, OpenAlex, DOAJ, DOAB, OAPEN, arXiv, OSF, SciELO Preprints, SciELO Livros, NBER, CEPR, Banco Mundial, Open Library, Biblioteca Nacional de Alemania, swisscovery, Servicio Bibliotecario Nacional de Italia, Unión de Editoriales Universitarias Españolas, DataCite, Zenodo, CIS, Eurostat, Oficina de Publicaciones de la UE, BOE, las revistas que figuran en Revistas y las instituciones que figuran en Método y en Series. Tipografías Archivo e Ibarra Real Nova, con licencia SIL Open Font License 1.1 (`web/fuentes/OFL-*.txt`). Sin cookies, sin analítica y sin recursos de terceros.
+Metadatos: Crossref, OpenAlex, DOAJ, DOAB, OAPEN, arXiv, OSF, SciELO Preprints, SciELO Livros, NBER, CEPR, Banco Mundial, Open Library, Biblioteca Nacional de Alemania, swisscovery, Servicio Bibliotecario Nacional de Italia, Unión de Editoriales Universitarias Españolas, DataCite, Zenodo, CIS, Eurostat, Oficina de Publicaciones de la UE, BOE, las revistas que figuran en Revistas y las instituciones que figuran en Método y en Series. Voces del podcast: Supertonic 3, de Supertone (código MIT, modelo OpenRAIL-M); comprobación de oído: Whisper, de OpenAI, con faster-whisper (MIT). Tipografías Archivo e Ibarra Real Nova, con licencia SIL Open Font License 1.1 (`web/fuentes/OFL-*.txt`). Sin cookies, sin analítica y sin recursos de terceros.
 
 Cita propuesta: Fernández-Prados, J. S. (dir.). (2026). *ASE. Algoritmos, Sociedad y Evidencia: observatorio de inteligencia artificial y sociedad*. Universidad de Almería. https://www.ase.es/
