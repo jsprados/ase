@@ -3,27 +3,6 @@
  "retro": false,
  "pases": [
   {
-   "hora": "2026-12-23T06:00:14+01:00",
-   "nuevas": 25,
-   "cribado": {
-    "ya archivada": 158,
-    "sin resumen": 189,
-    "la IA no es central": 83,
-    "paratexto": 8,
-    "sin dimensión social": 137,
-    "publicada hace meses": 105,
-    "revista": 409,
-    "puntuación baja": 244,
-    "lengua": 22,
-    "editorial fuera de la lista": 17,
-    "por encima del tope diario": 71
-   },
-   "sin_respuesta": [
-    "DOAB",
-    "Open Library"
-   ]
-  },
-  {
    "hora": "2026-12-23T10:01:25+01:00",
    "nuevas": 14,
    "cribado": {
@@ -116,6 +95,29 @@
     "Real Instituto Elcano",
     "Tendencias sociales del CIS (serie)"
    ]
+  },
+  {
+   "hora": "2026-12-23T13:33:04+01:00",
+   "nuevas": 13,
+   "cribado": {
+    "ya archivada": 203,
+    "la IA no es central": 235,
+    "paratexto": 17,
+    "sin resumen": 125,
+    "publicada hace meses": 98,
+    "sin dimensión social": 173,
+    "revista": 422,
+    "puntuación baja": 285,
+    "lengua": 23,
+    "editorial fuera de la lista": 28,
+    "por encima del tope diario": 149
+   },
+   "sin_respuesta": [
+    "BOE",
+    "Empiria (revista)",
+    "Encuesta mundial UNESCO-ICOM sobre la IA en los museos (serie)",
+    "Fedea"
+   ]
   }
  ],
  "dato": {
@@ -153,7 +155,20 @@
   {"id":"78eb86b616","clave":"10.30682/sg362","apartado":"libros","titulo":"Principi costituzionali e Intelligenza artificiale","autores":[["Romano","Stella"]],"fuente":"Bologna University Press","fecha":"2026","url":"https://doi.org/10.30682/sg362","doi":"10.30682/sg362","isbn":"9791254779538","idioma":"it","ambitos":[4],"escala":"ue","estatuto":["e"],"ia":[1,5],"puntos":8.5},
   {"id":"adcd6a5be0","clave":"10.31244/9783818852337","apartado":"libros","titulo":"Künstliche Intelligenz in der Hochschullehre: Best Practice und Konzepte","editores":[["Botzum","Edeltraud"],["Dörr","Madeleine"],["Zimmermann","Germo"],["Karcher","Florian"]],"fuente":"Waxmann Verlag GmbH","fecha":"2026-12","url":"https://doi.org/10.31244/9783818852337","doi":"10.31244/9783818852337","isbn":"9783818802332","idioma":"de","ambitos":[5],"ia":[1,6],"puntos":8.1},
   {"id":"62e12b53f5","clave":"10.66170/gjpf7y97","apartado":"libros","titulo":"Estrategias de aprendizaje con inteligencia artificial: responsabilidad, verificación y sistemas inteligentes en educación","editores":[["Aguirre Mejía","Elena Tzetzángary"],["Parada Morado","Lilia"],["Ramírez Aguirre","Dafne Pamela"]],"fuente":"Editorial Ramírez","fecha":"2026-12-22","url":"https://doi.org/10.66170/gjpf7y97","doi":"10.66170/gjpf7y97","isbn":"9789709685961","idioma":"es","ambitos":[5],"ia":[1,2],"puntos":5.5},
+  {"id":"c50e584f7b","clave":"10.62688/rpn202610604","apartado":"articulos","titulo":"Réflexions sur l’appréhension (lacunaire) du risque de discrimination par l’AI Act","autores":[["Sereno","Sophie"]],"fuente":"Revue des Plateformes Numériques","fecha":"2026-12-16","url":"https://revue-rpn.fr/article/view/10604","vol":"2","num":"1.2","idioma":"fr","ambitos":[4,12],"escala":"ue","emisor":"B","abierto":true,"ia":[2,8],"lista":true,"revista":"3076-3010","puntos":16.9},
+  {"id":"350cd1aede","clave":"10.60923/issn.2421-2695/27521","apartado":"articulos","titulo":"Addestrare l'IA con i dati dei lavoratori: dalla protezione alla distribuzione del valore","autores":[["Peruzzi","Marco"]],"fuente":"Labour & Law Issues","fecha":"2026-12-15","url":"https://doi.org/10.60923/issn.2421-2695/27521","doi":"10.60923/issn.2421-2695/27521","vol":"12","num":"2","pag":"96-124","idioma":"it","ambitos":[1,4],"escala":"ue","emisor":"B","abierto":true,"ia":[1,3],"lista":true,"revista":"2421-2695","puntos":16.0},
+  {"id":"7d9a22dabc","clave":"10.60923/issn.2421-2695/27566","apartado":"articulos","titulo":"Tra decostruzione e ricostruzione: informazione, accesso e decisioni automatizzate nell’Omnibus digitale","autores":[["Zappalà","Loredana"]],"fuente":"Labour & Law Issues","fecha":"2026-12-15","url":"https://doi.org/10.60923/issn.2421-2695/27566","doi":"10.60923/issn.2421-2695/27566","vol":"12","num":"2","pag":"41-60","idioma":"it","ambitos":[1,4,12],"escala":"ue","emisor":"B","abierto":true,"ia":[1,2],"lista":true,"revista":"2421-2695","puntos":15.6},
+  {"id":"ae37e46b0f","clave":"10.62688/rpn202610624","apartado":"articulos","titulo":"L’aide algorithmique à la motivation des décisions de justice, un « haut risque » pour l’état de droit ?","autores":[["Moine","André"]],"fuente":"Revue des Plateformes Numériques","fecha":"2026-12-17","url":"https://revue-rpn.fr/article/view/10624","vol":"2","num":"1.2","idioma":"fr","ambitos":[4],"escala":"ue","emisor":"B","abierto":true,"ia":[1,5],"lista":true,"revista":"3076-3010","puntos":15.6},
+  {"id":"0c5ce77c4e","clave":"10.1007/s13347-026-01252-9","apartado":"articulos","titulo":"Public Sphere and Solidarity in the Age of AI: Recommender Systems, Deepfakes, Socialbots and the Crisis of Democratic Recognition","autores":[["Russo","Giovanni"]],"fuente":"Philosophy & Technology","fecha":"2026-12-15","url":"https://doi.org/10.1007/s13347-026-01252-9","doi":"10.1007/s13347-026-01252-9","vol":"39","num":"4","pag":"240","idioma":"en","ambitos":[3,11],"emisor":"B","estatuto":["e"],"ia":[3,7],"lista":true,"revista":"2210-5433","puntos":15.6},
   {"id":"78df285641","clave":"10.1017/dap.2026.10119","apartado":"articulos","titulo":"Algorithmic peace or patriarchal persistence? Gendered power in digital diplomacy and conflict mediation","autores":[["Odusanya","Temitope Omotola"]],"fuente":"Data & Policy","fecha":"2026-12-23","url":"https://doi.org/10.1017/dap.2026.10119","doi":"10.1017/dap.2026.10119","vol":"9","pag":"e2","idioma":"en","ambitos":[7,12,2],"emisor":"B","ia":[1,9],"lista":true,"puntos":15.4},
+  {"id":"53df533776","clave":"10.60923/issn.2421-2695/27560","apartado":"articulos","titulo":"Omnibus digitale e diritto del lavoro","autores":[["Tebano","Laura"],["Zappalà","Loredana"]],"fuente":"Labour & Law Issues","fecha":"2026-12-15","url":"https://doi.org/10.60923/issn.2421-2695/27560","doi":"10.60923/issn.2421-2695/27560","vol":"12","num":"2","pag":"I-XIV","idioma":"it","ambitos":[1,4,12],"escala":"ue","emisor":"B","abierto":true,"ia":[0,4],"lista":true,"revista":"2421-2695","puntos":15.3},
+  {"id":"987fee9657","clave":"10.62688/rpn202610605","apartado":"articulos","titulo":"Le règlement sur l’IA en droit de la santé : des prescriptions nouvelles pour des apports mesurés","autores":[["James","Timothy"]],"fuente":"Revue des Plateformes Numériques","fecha":"2026-12-16","url":"https://revue-rpn.fr/article/view/10605","vol":"2","num":"1.2","idioma":"fr","ambitos":[6,4],"escala":"ue","emisor":"B","estatuto":["a"],"abierto":true,"ia":[1,1],"lista":true,"revista":"3076-3010","puntos":14.9},
+  {"id":"069f2f515e","clave":"10.62688/rpn202610622","apartado":"articulos","titulo":"Les implications du RIA en droit administratif et ses conséquences sur la prise de décision algorithmique","autores":[["Moussier","Paul"]],"fuente":"Revue des Plateformes Numériques","fecha":"2026-12-17","url":"https://revue-rpn.fr/article/view/10622","vol":"2","num":"1.2","idioma":"fr","ambitos":[4],"emisor":"B","abierto":true,"ia":[1,5],"lista":true,"revista":"3076-3010","puntos":14.6},
+  {"id":"8bb7694d91","clave":"10.60923/issn.2421-2695/27408","apartado":"articulos","titulo":"L’alfabetizzazione del personale in materia di IA: evoluzione normativa e prassi applicative","autores":[["Gramano","Elena"]],"fuente":"Labour & Law Issues","fecha":"2026-12-15","url":"https://doi.org/10.60923/issn.2421-2695/27408","doi":"10.60923/issn.2421-2695/27408","vol":"12","num":"2","pag":"125-149","idioma":"it","ambitos":[12,1],"escala":"ue","emisor":"B","abierto":true,"ia":[1,4],"lista":true,"revista":"2421-2695","puntos":14.0},
+  {"id":"2a4b42d66e","clave":"10.62688/rpn202610607","apartado":"articulos","titulo":"Le règlement intelligence artificielle : premières pistes pour le droit pénal","autores":[["Walther","Julien"]],"fuente":"Revue des Plateformes Numériques","fecha":"2026-12-16","url":"https://revue-rpn.fr/article/view/10607","vol":"2","num":"1.2","idioma":"fr","ambitos":[4],"emisor":"B","abierto":true,"ia":[1,2],"lista":true,"revista":"3076-3010","puntos":13.9},
+  {"id":"6686635a4d","clave":"10.60923/issn.2421-2695/27455","apartado":"articulos","titulo":"Gestione preventiva dei rischi nel contesto lavorativo tra Digital Omnibus e questioni ancora aperte","autores":[["Gaudio","Giovanni"]],"fuente":"Labour & Law Issues","fecha":"2026-12-15","url":"https://doi.org/10.60923/issn.2421-2695/27455","doi":"10.60923/issn.2421-2695/27455","vol":"12","num":"2","pag":"61-95","idioma":"it","ambitos":[1],"escala":"ue","emisor":"B","abierto":true,"ia":[0,3],"lista":true,"revista":"2421-2695","puntos":13.6},
+  {"id":"1bf77e17f8","clave":"10.62688/rpn202610603","apartado":"articulos","titulo":"L’impact du règlement sur l’intelligence artificielle sur le secteur du jeu vidéo","autores":[["Brunaux","Geoffray"]],"fuente":"Revue des Plateformes Numériques","fecha":"2026-12-16","url":"https://revue-rpn.fr/article/view/10603","vol":"2","num":"1.2","idioma":"fr","ambitos":[4],"escala":"ue","emisor":"B","abierto":true,"ia":[1,2],"lista":true,"revista":"3076-3010","puntos":13.6},
+  {"id":"e9ec18f616","clave":"10.62688/rpn202610608","apartado":"articulos","titulo":"Les conséquences du Règlement européen sur l’IA (RIA) pour les administrations : étude empirique à partir du registre des traitements algorithmiques du département d’Ille-et-Vilaine","autores":[["Le Goff","Thomas"],["Lasbleiz","Nina"]],"fuente":"Revue des Plateformes Numériques","fecha":"2026-12-16","url":"https://revue-rpn.fr/article/view/10608","vol":"2","num":"1.2","idioma":"fr","ambitos":[4],"escala":"ue","emisor":"B","abierto":true,"ia":[2,9],"lista":true,"revista":"3076-3010","puntos":13.6},
   {"id":"7ed2fa59f8","clave":"10.1080/2331186x.2026.2780389","apartado":"articulos","titulo":"Integrating Generative AI in higher education: a case study of institutional transformation at Southern Cross University","autores":[["Quince","Zachery"],["Greenaway","Ruth"]],"fuente":"Cogent Education","fecha":"2026-12-22","url":"https://doi.org/10.1080/2331186x.2026.2780389","doi":"10.1080/2331186x.2026.2780389","vol":"13","num":"1","pag":"2780389","idioma":"en","ambitos":[5],"escala":"mundial","emisor":"B","estatuto":["d"],"abierto":true,"ia":[2,5],"puntos":11.2},
   {"id":"a6bb816d36","clave":"10.1016/j.ssaho.2026.103109","apartado":"articulos","titulo":"Governing the black box in adjudication: Policy frameworks for algorithmic transparency in international arbitration","autores":[["Alhasan","Tariq K."]],"fuente":"Social Sciences and Humanities Open","fecha":"2026-12","url":"https://doi.org/10.1016/j.ssaho.2026.103109","doi":"10.1016/j.ssaho.2026.103109","vol":"14","pag":"103109","idioma":"en","ambitos":[12,4],"escala":"ue","emisor":"B","estatuto":["d"],"abierto":true,"ia":[1,12],"puntos":11.1},
   {"id":"24a381176c","clave":"10.31497/zrzyxb.20270112","apartado":"articulos","titulo":"Digital-intelligent assessment of carbon effects in territorial spatial planning and low-carbon governance paths based on multi-modal AI agents","autores":[["PAN","Peng"],["QI","Xin-xian"],["ZHOU","Hong-hao"],["HUANG","Xian-jin"]],"fuente":"JOURNAL OF NATURAL RESOURCES","fecha":"2027","url":"https://doi.org/10.31497/zrzyxb.20270112","doi":"10.31497/zrzyxb.20270112","vol":"42","num":"1","pag":"167","idioma":"en","ambitos":[8,12],"emisor":"B","estatuto":["d","c"],"abierto":true,"ia":[2,2],"puntos":11.1},

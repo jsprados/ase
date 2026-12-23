@@ -33,6 +33,24 @@
    }
   ]
  },
+ "cis-tendencias": {
+  "marca": "3586",
+  "edicion": "Estudio 3586",
+  "fecha": "2026-12-16",
+  "url": "https://www.cis.es/estudios/encuesta-sobre-tendencias-sociales-vi-",
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "3586",
+    "edicion": "Estudio 3586",
+    "fecha": "2026-12-16",
+    "url": "https://www.cis.es/estudios/encuesta-sobre-tendencias-sociales-vi-",
+    "ia": true,
+    "texto": "El CIS publica otra encuesta de tendencias sociales, con preguntas sobre robots e IA"
+   }
+  ]
+ },
  "barometro-andaluz": {
   "marca": "24553237",
   "edicion": "Junio de 2026",

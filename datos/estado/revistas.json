@@ -300,6 +300,13 @@
   "GB",
   0.0
  ],
+ "0010-0870": [
+  "College & Research Libraries",
+  1,
+  1,
+  "US",
+  0.9
+ ],
  "0010-4825": [
   "Computers in Biology and Medicine",
   1,
@@ -2693,6 +2700,13 @@
   1,
   "PL",
   0.3
+ ],
+ "0210-5233": [
+  "Revista Española de Investigaciones Sociológicas",
+  1,
+  0,
+  "ES",
+  1.0
  ],
  "0211-5743": [
   "Revista Española de Derecho Constitucional",
@@ -5093,6 +5107,13 @@
   1,
   0,
   "NL",
+  0.0
+ ],
+ "0934-5043": [
+  "Formal Aspects of Computing",
+  1,
+  0,
+  "GB",
   0.0
  ],
  "0934-8387": [
@@ -9787,6 +9808,13 @@
  ],
  "1433-2965": [
   "Osteoporosis International",
+  1,
+  0,
+  "GB",
+  0.0
+ ],
+ "1433-299X": [
+  "Formal Aspects of Computing",
   1,
   0,
   "GB",
@@ -16127,6 +16155,13 @@
   "IQ",
   0.1
  ],
+ "1726-670X": [
+  "tripleC: Communication, Capitalism & Critique. Open Access Journal for a Global Sustainable Information Society",
+  1,
+  1,
+  "DE",
+  1.0
+ ],
  "1726-961X": [
   "Bangladesh Journal of Radiology and Imaging",
   0,
@@ -21671,6 +21706,13 @@
   "ES",
   0.9
  ],
+ "1989-5240": [
+  "Didácticas específicas",
+  0,
+  0,
+  "ES",
+  1.0
+ ],
  "1989-631X": [
   "Zer - Revista de Estudios de Comunicación",
   0,
@@ -23477,6 +23519,13 @@
   "",
   1.0
  ],
+ "2070-4038": [
+  "Democratic governance",
+  0,
+  0,
+  "UA",
+  1.0
+ ],
  "2071-1050": [
   "Sustainability",
   1,
@@ -25254,6 +25303,13 @@
   1,
   "TR",
   0.1
+ ],
+ "2150-6701": [
+  "College & Research Libraries",
+  1,
+  1,
+  "US",
+  0.9
  ],
  "2150-7988": [
   "International Journal of Computer Information Systems and Industrial Management Applications",
@@ -27515,6 +27571,13 @@
   0,
   "AE",
   1.0
+ ],
+ "2218-838X": [
+  "Sudovo-medična ekspertiza",
+  0,
+  0,
+  "UA",
+  0.2
  ],
  "2219-0678": [
   "Medical Technologies Assessment and Choice",
@@ -37057,6 +37120,13 @@
   "ID",
   1.0
  ],
+ "2548-480X": [
+  "Journal of Games, Game Art, and Gamification",
+  0,
+  1,
+  "ID",
+  0.4
+ ],
  "2548-5342": [
   "Journal of Visual Communication Design",
   0,
@@ -38113,6 +38183,13 @@
   0,
   "IN",
   0.4
+ ],
+ "2582-1202": [
+  "Bengal Physician Journal",
+  0,
+  1,
+  "IN",
+  0.0
  ],
  "2582-2160": [
   "International Journal For Multidisciplinary Research",
@@ -41341,6 +41418,13 @@
   "ES",
   0.4
  ],
+ "2660-9126": [
+  "C3-BIOECONOMY: Circular and Sustainable Bioeconomy",
+  0,
+  0,
+  "ES",
+  0.2
+ ],
  "2661-4308": [
   "Human Resources Management and Services",
   1,
@@ -41585,6 +41669,13 @@
   1,
   "ZA",
   1.0
+ ],
+ "2663-4910": [
+  "Apuntes de bioética",
+  0,
+  1,
+  "PE",
+  0.4
  ],
  "2663-5658": [
   "International Humanitarian University Herald Philology",
@@ -43931,6 +44022,13 @@
   "IT",
   0.1
  ],
+ "2704-7318": [
+  "Rivista Italiana di Informatica e Diritto",
+  0,
+  1,
+  "IT",
+  0.9
+ ],
  "2705-1099": [
   "The Journal of FinTech",
   1,
@@ -44294,6 +44392,13 @@
   0,
   "UA",
   1.0
+ ],
+ "2707-8728": [
+  "Sudovo-medična ekspertiza",
+  0,
+  0,
+  "UA",
+  0.2
  ],
  "2707-9031": [
   "Scientific Journal of Astana IT University",
@@ -46358,6 +46463,13 @@
   1,
   1,
   "",
+  0.8
+ ],
+ "2748-5625": [
+  "Weizenbaum Journal of the Digital Society",
+  0,
+  1,
+  "DE",
   0.8
  ],
  "2749-9049": [
@@ -52702,6 +52814,20 @@
   "",
   1.0
  ],
+ "2996-9506": [
+  "iMetaOmics",
+  1,
+  1,
+  "AU",
+  0.0
+ ],
+ "2996-9514": [
+  "iMetaOmics",
+  1,
+  1,
+  "AU",
+  0.0
+ ],
  "2996-9557": [
   "Southeast Business Research Association Journal",
   1,
@@ -56370,6 +56496,13 @@
   "EC",
   1.0
  ],
+ "3076-3010": [
+  "RPN",
+  0,
+  1,
+  "FR",
+  0.7
+ ],
  "3078-1574": [
   "Review of Law and Social Sciences",
   0,
@@ -59527,6 +59660,13 @@
   "",
   0.9
  ],
+ "3139-5627": [
+  "Bengal Physician Journal",
+  0,
+  1,
+  "IN",
+  0.0
+ ],
  "3139-5694": [
   "",
   0,
@@ -59827,6 +59967,13 @@
   0,
   "",
   0.2
+ ],
+ "3150-2318": [
+  "",
+  0,
+  0,
+  "",
+  0
  ],
  "3151-8338": [
   "Revista Médica de Loja",
