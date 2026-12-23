@@ -71,7 +71,7 @@ Solo hace falta Python 3.10 o posterior; no hay que instalar nada.
 - **Vigilar una colección nueva**: su ficha en `datos/base/colecciones.json`, con un lector de los que explica `ingesta/colecciones.py`. Si la colección registra sus DOI, basta `{"tipo": "crossref", "issn": "…"}`. Después, `python3 ingesta/colecciones.py --base` fija el punto de partida de las que no lo tienen y `python3 pruebas/libros.py` dice si falta algo.
 - **Dar por revisada una colección o un libro comprobado, o quitarlo**: en la hoja de trabajo, «Activa» o «Rechazada» en la columna Estado de `Fuentes_libros`, y «Validado» o «Rechazado» en la columna Validación de `Libros`.
 - **Sumar un libro comprobado**: `ingesta/comprobados.py`. El formato está en `EDICION.md`.
-- **Leer una revista nueva**: su línea en la lista `revistas` de `ingesta/fuentes.json` y su ficha en `datos/base/revistas.json`, las dos con el mismo ISSN. `python3 pruebas/revistas.py` dice si falta algo. Si Crossref no la tiene o la tiene sin resúmenes, y su web da OAI-PMH, se añade `oai` con esa dirección.
+- **Leer una revista nueva**: basta con su fila en la pestaña `Fuentes` de la hoja de trabajo, con el nombre y el ISSN. En cuanto la tarea diaria copia la hoja, se lee en Crossref y sale en Revistas sin medida. Para que tenga medida, plazo y ficha: su línea en la lista `revistas` de `ingesta/fuentes.json` y su ficha en `datos/base/revistas.json`, las dos con el mismo ISSN. `python3 pruebas/revistas.py` dice si falta algo. Si Crossref no la tiene o la tiene sin resúmenes, y su web da OAI-PMH, se añade `oai` con esa dirección.
 - **Vigilar una serie nueva**: basta con su ficha en `datos/base/series.json`. `python3 pruebas/series.py` dice si falta algo y `python3 ingesta/series.py ID` enseña lo que lee.
 
 ## Qué hace la vigilancia de series
@@ -100,7 +100,7 @@ Cada serie tiene un lector que mira si ha cambiado la edición, la versión o el
 
 ## Qué hace la vigilancia de revistas
 
-`ingesta/fuentes.json` tiene la lista de revistas que se leen enteras. La decide la dirección. Un artículo de otra revista también puede entrar, pero solo si está en el núcleo de OpenAlex o en DOAJ.
+`ingesta/fuentes.json` tiene la lista de revistas que se leen enteras, y se le suman las que la dirección añada en la pestaña `Fuentes` de la hoja. Un artículo de otra revista también puede entrar, pero solo si está en el núcleo de OpenAlex o en DOAJ.
 
 | Vía | Qué cubre | Por qué hace falta |
 |---|---|---|

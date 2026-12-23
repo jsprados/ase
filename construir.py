@@ -235,11 +235,11 @@ def compilar(dias, por_id, ediciones):
 # ---------- revistas ----------
 def compilar_revistas(por_id):
     """La lista de revistas que se leen cada día: su ficha, su último artículo y lo que han dado al archivo."""
-    from lectores import FUENTES, nombre_revista, titulo_revista
+    from lectores import LISTA, nombre_revista, titulo_revista
     from revistas import ESTADO, dias_callada
     cat, lec = leer(RAIZ / 'datos' / 'base' / 'revistas.json'), leer(RAIZ / 'datos' / 'estado' / 'fuentes.json', {})
     fichas, hoy = {f['issn']: f for f in cat['revistas']}, dt.datetime.now(ZoneInfo('Europe/Madrid')).date()
-    por_nombre = {norm(x): r['issn'] for r in FUENTES['revistas'] for x in (r['n'], titulo_revista(r))}  # lo archivado antes de anotar el ISSN
+    por_nombre = {norm(x): r['issn'] for r in LISTA.values() for x in (r['n'], titulo_revista(r))}  # lo archivado antes de anotar el ISSN
     suyas = collections.defaultdict(list)
     for p in por_id.values():
         i = p.get('revista') or (por_nombre.get(norm(p['fuente'])) if p['apartado'] == 'articulos' else None)
@@ -247,14 +247,16 @@ def compilar_revistas(por_id):
             suyas[i].append(p)
 
     def una(r):
-        f, e, n = fichas.get(r['issn']) or {}, ESTADO.get(r['issn']) or {}, dias_callada(r, hoy)
+        f, e, n = fichas.get(r['issn']), ESTADO.get(r['issn']) or {}, dias_callada(r, hoy)
+        if not f:  # recién añadida en la hoja: ya se lee, pero nadie la ha medido
+            f = {'url': r['url'] if str(r.get('url')).startswith('https://') else 'https://portal.issn.org/resource/ISSN/' + r['issn'], 'lenguas': [], 'nota': 'Sin medir todavía: la dirección la ha añadido después de la última medida.'}
         vias = [('Crossref', lec.get('Crossref, revistas de la lista'))] + ([('su web', lec.get(nombre_revista(r)))] if r.get('oai') else [])
         malas = [v for v, x in vias if x and x.get('error') and (hoy - dt.date.fromisoformat((x.get('ultima_lectura') or '2026-01-01')[:10])).days > 2]
         l = sorted(suyas[r['issn']], key=lambda p: (p['dia'], p.get('fecha') or ''), reverse=True)
         return {'n': r.get('t') or r['n'], **{k: v for k, v in f.items() if k != 'issn' and not (k == 'revisada' and v < f.get('comprobada', ''))}, 'issn': r['issn'], 'vias': [v for v, _ in vias], 'ultimo': e.get('ultimo', ''), 'plazo': r.get('plazo'), **({'callada': n} if n else {}), **({'fallan': malas} if malas else {}),
-                'archivo': len(l), 'recientes': [{'titulo': p['titulo'], 'url': p['url'], 'fecha': p.get('fecha', ''), 'dia': p['dia'], 'idioma': p['idioma'], 'ambitos': p.get('ambitos') or []} for p in l[:8]]}
+                'archivo': len(l), 'recientes': [{'titulo': p['titulo'], 'url': p['url'], 'fecha': p.get('fecha', ''), 'dia': p['dia'], 'idioma': p['idioma'], 'ambitos': p.get('ambitos') or []} for i, p in enumerate(l) if i < 8 or p['dia'] >= str(hoy - dt.timedelta(10))]}  # la tarea semanal necesita ver toda la semana
     R = {k: v for k, v in cat.items() if k != 'revistas'}
-    R.update(leida=max((x.get('ultima_lectura') or '' for n, x in lec.items() if n == 'Crossref, revistas de la lista'), default='')[:10], revistas=[una(r) for r in FUENTES['revistas']])
+    R.update(leida=max((x.get('ultima_lectura') or '' for n, x in lec.items() if n == 'Crossref, revistas de la lista'), default='')[:10], revistas=[una(r) for r in LISTA.values()])
     escribir('datos/revistas.json', R)
     return R
 

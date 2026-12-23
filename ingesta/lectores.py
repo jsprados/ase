@@ -17,7 +17,22 @@ from comun import RAIZ, consulta, doi_limpio, fecha_libre, fecha_partes, guardar
 import clasificar as K
 
 FUENTES = leer(RAIZ / 'ingesta' / 'fuentes.json')
-LISTA = {r['issn']: r for r in FUENTES['revistas']}
+
+
+def con_la_hoja(lista, filas):
+    """La lista, por ISSN, más las revistas y actas que la dirección ha añadido en la pestaña Fuentes de la hoja de trabajo.
+    Con el ISSN basta para leerlas en Crossref; la ficha y la medida se añaden después."""
+    out, nombres_ = {r['issn']: r for r in lista}, {norm(r['n']) for r in lista}
+    cab = [norm(c) for c in (filas or [[]])[0]]
+    for f in filas[1:] if {'nombre', 'issn'} <= set(cab) else []:
+        x = dict(zip(cab, f))
+        m = re.search(r'\b\d{4}-\d{3}[\dX]\b', x.get('issn', '').upper())
+        if m and m[0] not in out and norm(x['nombre']) not in nombres_:
+            out[m[0]] = {'n': x['nombre'].strip(), 'issn': m[0], 'url': x.get('url de seguimiento', '').strip()}
+    return out
+
+
+LISTA = con_la_hoja(FUENTES['revistas'], leer(RAIZ / 'datos' / 'hoja' / 'validado.json', {}).get('tabs', {}).get('Fuentes'))
 CR = 'https://api.crossref.org/works'
 CAMPOS = 'DOI,title,subtitle,author,editor,container-title,ISSN,ISBN,created,published,published-online,issued,abstract,publisher,volume,issue,page,article-number,type'
 IA_TITULOS = ['artificial intelligence', 'inteligencia artificial', 'inteligência artificial', 'intelligence artificielle', 'künstliche intelligenz', 'generative AI ChatGPT', 'algorithmic algorithms', 'algoritmos algorítmica', 'large language models chatbots', 'automated decision-making', 'AI governance ethics society']
@@ -545,7 +560,7 @@ def censo_eeuu(d1, d2):
 
 
 # ---------- registro de lectores ----------
-DE_LISTA = [('Crossref, revistas de la lista', crossref_revistas)] + [(nombre_revista(r), (lambda d1, d2, r=r: revista_oai(r, d1, d2))) for r in FUENTES['revistas'] if r.get('oai')]
+DE_LISTA = [('Crossref, revistas de la lista', crossref_revistas)] + [(nombre_revista(r), (lambda d1, d2, r=r: revista_oai(r, d1, d2))) for r in LISTA.values() if r.get('oai')]
 LECTORES = DE_LISTA + [
     ('Crossref, artículos', crossref_articulos), ('DOAJ', doaj),
     ('arXiv', arxiv), ('OSF (SocArXiv y otros)', osf), ('SSRN', ssrn), ('NBER', nber), ('SciELO Preprints', scielo_preprints), ('Banco Mundial', banco_mundial),

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vigila las revistas de la lista: cuándo sacó cada una su último artículo y cuáles llevan demasiado tiempo calladas.
 
-La lista está en ingesta/fuentes.json. Crossref las lee todas por su ISSN y, las que lo permiten, se leen además en su
+La lista está en ingesta/fuentes.json, más lo que la dirección añada en la pestaña Fuentes de su hoja. Crossref las lee todas por su ISSN y, las que lo permiten, se leen además en su
 propia web por OAI-PMH. Una revista puede dejar de llegar sin que nada falle: cambia de registro, publica sin DOI o se
 detiene. Por eso cada recogida anota aquí el último artículo visto, trate o no de la IA, y la web dice cuáles callan.
 
@@ -16,9 +16,9 @@ import re
 import sys
 
 from comun import RAIZ, consulta, guardar, hoy, leer, pedir_json
-from lectores import CR, FUENTES, paginas_oai
+from lectores import CR, LISTA, paginas_oai
 
-REVISTAS = FUENTES['revistas']
+REVISTAS = list(LISTA.values())
 RUTA = RAIZ / 'datos' / 'estado' / 'lista.json'
 ESTADO = leer(RUTA, {})
 PLAZO = 150

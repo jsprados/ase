@@ -56,6 +56,14 @@ for f in cat['revistas']:
         es(f'{f["issn"]}: pruebas de una ficha comprobada', sorted(f.get('enlaces') or {}), ['acreditacion', 'alcance', 'revision'])
 
 
+# 1 bis. Lo que la dirección añade en la pestaña Fuentes se lee desde el día siguiente, sin repetir lo que ya estaba
+FILAS = [['Nombre', 'Tipo', 'Bloque', 'URL de seguimiento', 'ISSN', 'ID OpenAlex', 'Estado de verificación'], ['Nueva', 'Revista', '', 'https://ejemplo.org', '1234-5679', '', ''], ['Big Data & Society', 'Revista', '', '', '2053-9517', '', ''],
+         ['Comunicar', 'Revista', '', '', '1134-3478', '', ''], ['ACM CHI', 'Congreso', '', 'https://chi.acm.org/', '', '', 'Pendiente'], ['Corta', 'Revista']]
+C = L.con_la_hoja(lista, FILAS)
+es('solo se suma la nueva', [C[i] for i in C if i not in {r['issn'] for r in lista}], [{'n': 'Nueva', 'issn': '1234-5679', 'url': 'https://ejemplo.org'}])
+es('sin la hoja vale la lista', [len(L.con_la_hoja(lista, x)) for x in (None, [], [['Otra', 'cosa'], ['a', 'b']])], [len(lista)] * 3)
+
+
 # 2. Una ficha de OAI-PMH: título y resumen en la lengua del artículo, DOI, fecha, volumen y autoría
 def registro(**k):
     d = {'datestamp': '2026-12-20', 'titulos': [('es', 'Algoritmos y prensa local'), ('en', 'Algorithms and the local press')], 'autores': ['PÉREZ GIL, Ana; Universidad de Ejemplo', 'Luis Marín Soto'], 'fecha': '2026-12-18', 'tipo': 'info:eu-repo/semantics/article',
