@@ -202,6 +202,13 @@
   "US",
   0.0
  ],
+ "0006-8950": [
+  "Brain",
+  1,
+  0,
+  "GB",
+  0.0
+ ],
  "0007-0610": [
   "BDJ",
   1,
@@ -706,6 +713,13 @@
   "US",
   0.9
  ],
+ "0022-1198": [
+  "Journal of Forensic Sciences",
+  1,
+  0,
+  "US",
+  0.3
+ ],
  "0022-1341": [
   "Journal of Geography",
   1,
@@ -1125,6 +1139,13 @@
   1,
   "US",
   0.0
+ ],
+ "0033-3352": [
+  "Public Administration Review",
+  1,
+  0,
+  "US",
+  1.0
  ],
  "0033-3506": [
   "Public Health",
@@ -6502,6 +6523,13 @@
   "US",
   0.6
  ],
+ "1046-7408": [
+  "American Journal of Reproductive Immunology",
+  1,
+  0,
+  "GB",
+  0.0
+ ],
  "1047-6210": [
   "Teaching Education",
   1,
@@ -7390,6 +7418,13 @@
   0,
   "US",
   0.3
+ ],
+ "1098-1241": [
+  "Systems Engineering",
+  1,
+  0,
+  "US",
+  0.4
  ],
  "1098-2353": [
   "Clinical Anatomy",
@@ -9379,6 +9414,13 @@
   "ID",
   0.9
  ],
+ "1411-2744": [
+  "JTP - Jurnal Teknologi Pendidikan",
+  0,
+  1,
+  "ID",
+  0.8
+ ],
  "1411-4054": [
   "Jurnal Aplikasi Bisnis",
   0,
@@ -10091,6 +10133,13 @@
   1,
   0,
   "US",
+  0.0
+ ],
+ "1460-2156": [
+  "Brain",
+  1,
+  0,
+  "GB",
   0.0
  ],
  "1460-2202": [
@@ -11829,6 +11878,13 @@
   "US",
   1.0
  ],
+ "1520-6858": [
+  "Systems Engineering",
+  1,
+  0,
+  "US",
+  0.4
+ ],
  "1520-6890": [
   "Chemical Reviews",
   1,
@@ -12045,6 +12101,13 @@
   0,
   "US",
   0.0
+ ],
+ "1527-6546": [
+  "Journal of Nursing Scholarship",
+  1,
+  0,
+  "US",
+  0.1
  ],
  "1527-7712": [
   "The Major Gifts Report",
@@ -12648,6 +12711,13 @@
   "US",
   1.0
  ],
+ "1540-6210": [
+  "Public Administration Review",
+  1,
+  0,
+  "US",
+  1.0
+ ],
  "1540-7314": [
   "Journal of Social Service Research",
   1,
@@ -12948,6 +13018,13 @@
   0,
   "US",
   0.9
+ ],
+ "1547-5069": [
+  "Journal of Nursing Scholarship",
+  1,
+  0,
+  "US",
+  0.1
  ],
  "1547-5271": [
   "Heart Rhythm",
@@ -13452,6 +13529,13 @@
   0,
   "US",
   0.0
+ ],
+ "1556-4029": [
+  "Journal of Forensic Sciences",
+  1,
+  0,
+  "US",
+  0.3
  ],
  "1556-4673": [
   "Journal on Computing and Cultural Heritage",
@@ -14682,6 +14766,13 @@
   "European Respiratory Review",
   1,
   1,
+  "GB",
+  0.0
+ ],
+ "1600-0897": [
+  "American Journal of Reproductive Immunology",
+  1,
+  0,
   "GB",
   0.0
  ],
@@ -19368,6 +19459,13 @@
   "US",
   0.0
  ],
+ "1873-6297": [
+  "Acta Psychologica",
+  1,
+  1,
+  "NL",
+  0.4
+ ],
  "1873-8036": [
   "International Review of Economics & Finance",
   1,
@@ -21075,6 +21173,13 @@
   1,
   "ID",
   1.0
+ ],
+ "1979-0716": [
+  "ULTIMART: Jurnal Komunikasi Visual",
+  0,
+  0,
+  "ID",
+  0.9
  ],
  "1979-6633": [
   "Jurnal Tematik",
@@ -24568,6 +24673,13 @@
   0,
   "US",
   0.2
+ ],
+ "2097-3330": [
+  "Visual Intelligence",
+  1,
+  1,
+  "",
+  0.0
  ],
  "2097-3918": [
   "Frontiers of Digital Education",
@@ -30414,6 +30526,20 @@
   "US",
   0.0
  ],
+ "2329-4906": [
+  "Business and Professional Communication Quarterly",
+  1,
+  0,
+  "US",
+  1.0
+ ],
+ "2329-4922": [
+  "Business and Professional Communication Quarterly",
+  1,
+  0,
+  "US",
+  1.0
+ ],
  "2329-7360": [
   "Open Journal of Legal Science",
   0,
@@ -31156,12 +31282,26 @@
   "IN",
   0.9
  ],
+ "2349-8919": [
+  "ScieXplore: International Journal of Research in Science",
+  1,
+  0,
+  "IN",
+  0.4
+ ],
  "2349-9788": [
   "International Journal of Research and Review",
   0,
   0,
   "IN",
   0.8
+ ],
+ "2350-0999": [
+  "ScieXplore: International Journal of Research in Science",
+  1,
+  0,
+  "IN",
+  0.4
  ],
  "2350-8949": [
   "Journal of Psychiatrists' Association of Nepal",
@@ -32969,6 +33109,13 @@
   "RU",
   1.0
  ],
+ "2411-7951": [
+  "Memoirs of NovSU",
+  0,
+  0,
+  "",
+  1.0
+ ],
  "2411-8621": [
   "Healthcare Management: News. Views. Education. Bulletin of VSHOUZ",
   0,
@@ -33759,6 +33906,20 @@
   1,
   "PL",
   0.3
+ ],
+ "2450-5358": [
+  "Studia Paedagogica Ignatiana",
+  0,
+  1,
+  "PL",
+  1.0
+ ],
+ "2450-5366": [
+  "Studia Paedagogica Ignatiana",
+  0,
+  1,
+  "PL",
+  1.0
  ],
  "2450-5455": [
   "Theory and Practice of Second Language Acquisition",
@@ -37477,6 +37638,13 @@
   "ID",
   1.0
  ],
+ "2579-4493": [
+  "Jurnal Abdi Masyarakat",
+  0,
+  0,
+  "ID",
+  0.6
+ ],
  "2579-5449": [
   "Jurnal Ilmiah Pendidikan Scholastic",
   0,
@@ -37777,6 +37945,13 @@
   0,
   "IN",
   0.2
+ ],
+ "2581-9763": [
+  "Journal of Geotechnical Studies",
+  0,
+  0,
+  "IN",
+  0.0
  ],
  "2582-0176": [
   "International Journal of Social Sciences and Management Review",
@@ -39297,6 +39472,13 @@
   "ID",
   0.9
  ],
+ "2615-8124": [
+  "ULTIMART: Jurnal Komunikasi Visual",
+  0,
+  0,
+  "ID",
+  0.9
+ ],
  "2615-8655": [
   "DIGLOSIA: Jurnal Kajian Bahasa, Sastra, dan Pengajarannya",
   0,
@@ -39667,6 +39849,13 @@
   0,
   "ID",
   0.9
+ ],
+ "2620-3081": [
+  "JTP - Jurnal Teknologi Pendidikan",
+  0,
+  1,
+  "ID",
+  0.8
  ],
  "2620-3103": [
   "Biblio Couns: Jurnal Kajian Konseling dan Pendidikan",
@@ -44715,6 +44904,13 @@
   "IR",
   0.0
  ],
+ "2717-8307": [
+  "Öğretim Teknolojisi ve Hayat Boyu Öğrenme Dergisi - Instructional Technology and Lifelong Learning",
+  0,
+  0,
+  "TR",
+  0.9
+ ],
  "2718-6423": [
   "Temas y Problemas de Comunicación",
   0,
@@ -45305,6 +45501,13 @@
  ],
  "2731-8389": [
   "Anesthesiology and Perioperative Science",
+  1,
+  1,
+  "",
+  0.0
+ ],
+ "2731-9008": [
+  "Visual Intelligence",
   1,
   1,
   "",
@@ -47004,6 +47207,13 @@
   "ID",
   1.0
  ],
+ "2774-9991": [
+  "Jurnal Abdi Masyarakat",
+  0,
+  0,
+  "ID",
+  0.6
+ ],
  "2775-0663": [
   "Journal of Nursing Practice and Education",
   0,
@@ -48543,6 +48753,13 @@
   0,
   "ID",
   1.0
+ ],
+ "2809-7297": [
+  "Jurnal Pengabdian Masyarakat Akademisi",
+  0,
+  0,
+  "ID",
+  0.7
  ],
  "2809-7971": [
   "Information Technology Education Journal",
@@ -52744,6 +52961,13 @@
   "PK",
   1.0
  ],
+ "3006-6646": [
+  "Journal of Regional Studies Review",
+  0,
+  0,
+  "PK",
+  1.0
+ ],
  "3006-6867": [
   "Food & Medicine Homology",
   1,
@@ -52791,6 +53015,13 @@
   0,
   1,
   "ZA",
+  1.0
+ ],
+ "3006-8118": [
+  "Journal of Regional Studies Review",
+  0,
+  0,
+  "PK",
   1.0
  ],
  "3006-8428": [
@@ -59058,6 +59289,13 @@
   "",
   0.3
  ],
+ "3139-4957": [
+  "Journal of Progress in Artificial Intelligence",
+  0,
+  0,
+  "",
+  0.6
+ ],
  "3139-5449": [
   "International Journal of Management and Sustainability Practices",
   0,
@@ -59821,6 +60059,13 @@
   "",
   0.9
  ],
+ "3165-5211": [
+  "",
+  0,
+  0,
+  "",
+  0
+ ],
  "3165-5440": [
   "Journal of Emerging Economic Research",
   0,
@@ -59834,6 +60079,13 @@
   0,
   "",
   1.0
+ ],
+ "3165-5785": [
+  "",
+  0,
+  0,
+  "",
+  0
  ],
  "3165-5823": [
   "Sustainability Education Review",
