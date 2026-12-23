@@ -346,5 +346,135 @@
   "fallos": 0,
   "ultima_lectura": "2026-12-23T10:01:25+01:00",
   "aportadas": 0
+ },
+ "Asociación de la Prensa de Madrid": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "Cetic.br (Brasil)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "ACE, escritores": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "EsadeEcPol": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "ICOM": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "Digital News Report España (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "Informe Anual de la Profesión Periodística (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "ultima_novedad": "2026-12-23",
+  "aportadas": 1
+ },
+ "Barómetro Andaluz, bloque sobre IA (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "Encuesta sobre el uso de las obras para entrenar modelos de IA (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "El impacto de la IA en el sector público español (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "Encuesta mundial UNESCO-ICOM sobre la IA en los museos (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "TIC Governo (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "TIC Cultura (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "Public Sector Tech Watch (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "Registro catalán de sistemas de IA y otros algoritmos (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "ultima_novedad": "2026-12-23",
+  "aportadas": 1
+ },
+ "GVA ConfIA, registro valenciano de algoritmos (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "Sistemas de IA en el sector público de América Latina y el Caribe (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "ultima_novedad": "2026-12-23",
+  "aportadas": 1
+ },
+ "Inteligencia artificial en el poder judicial de Brasil (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "Inventario federal de casos de uso de IA de Estados Unidos (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "parcial": "no se ha podido ver si hay un inventario de otro año",
+  "aportadas": 0
+ },
+ "Data Center Bombs (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
+ },
+ "Consumo eléctrico de los centros de datos (serie)": {
+  "ultimo_intento": "2026-12-23T10:11:56+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-23T10:11:56+01:00",
+  "aportadas": 0
  }
 }

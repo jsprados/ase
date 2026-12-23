@@ -1,0 +1,456 @@
+{
+ "dnr-espana": {
+  "marca": "20759096",
+  "edicion": "2026",
+  "fecha": "2026-06-16",
+  "url": "https://zenodo.org/records/20759096",
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "20759096",
+    "edicion": "2026",
+    "fecha": "2026-06-16",
+    "ia": true
+   }
+  ]
+ },
+ "apm-profesion": {
+  "marca": "2026, en abierto hasta 2025",
+  "edicion": "2026",
+  "fecha": "2026-12-14",
+  "url": "https://www.apmadrid.es/comunicado/el-renovado-informe-anual-de-la-profesion-periodistica-2026-alerta-del-deterioro-de-la-confianza-y-la-credibilidad-en-el-periodismo/",
+  "ia": true,
+  "nota": "Se descargan gratis las ediciones hasta la de 2025.",
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "2026, en abierto hasta 2025",
+    "edicion": "2026",
+    "fecha": "2026-12-14",
+    "ia": true,
+    "texto": "La APM presenta el Informe Anual de la Profesión Periodística 2026, con datos sobre IA"
+   }
+  ]
+ },
+ "barometro-andaluz": {
+  "marca": "24553237",
+  "edicion": "Junio de 2026",
+  "fecha": "2026-09-24",
+  "url": "https://doi.org/10.5281/zenodo.22936620",
+  "n": [
+   [
+    15,
+    "preguntas que nombran la IA"
+   ]
+  ],
+  "ia": true,
+  "nota": "El barómetro de septiembre de 2026, publicado el 26 de noviembre de 2026, no pregunta por la IA.",
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "24553237",
+    "edicion": "Junio de 2026",
+    "fecha": "2026-09-24",
+    "n": [
+     [
+      15,
+      "preguntas que nombran la IA"
+     ]
+    ],
+    "ia": true
+   }
+  ]
+ },
+ "ace-autores": {
+  "marca": "en línea",
+  "edicion": "2024",
+  "fecha": "2024-12",
+  "url": "https://acescritores.com/wp-content/uploads/Qbo-ENCUESTA-USO-DE-LAS-OBRAS-PARA-EL-ENTRENAMIENTO-IAG1.pdf",
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "en línea",
+    "edicion": "2024",
+    "fecha": "2024-12",
+    "ia": true
+   }
+  ]
+ },
+ "esade-publico": {
+  "marca": "en línea",
+  "edicion": "2025",
+  "fecha": "2025-09-01",
+  "url": "https://www.esade.edu/ecpol/es/publicaciones/ia-sector-publico/",
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "en línea",
+    "edicion": "2025",
+    "fecha": "2025-09-01",
+    "ia": true
+   }
+  ]
+ },
+ "unesco-icom": {
+  "marca": "en línea",
+  "edicion": "2026",
+  "fecha": "2026-09-17",
+  "url": "https://articles.unesco.org/sites/default/files/medias/fichiers/2026/09/UNESCO%20ICOM%202026%20Report%20on%20Use%20of%20AI%20in%20Museums_0.pdf",
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "en línea",
+    "edicion": "2026",
+    "fecha": "2026-09-17",
+    "ia": true
+   }
+  ]
+ },
+ "tic-governo": {
+  "marca": "2025, 2026-07-23",
+  "edicion": "2025",
+  "fecha": "2026-07-23",
+  "url": "https://cetic.br/pt/tics/governo/2025/prefeituras/H3/",
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "2025, 2026-07-23",
+    "edicion": "2025",
+    "fecha": "2026-07-23",
+    "ia": true
+   }
+  ]
+ },
+ "tic-cultura": {
+  "marca": "2024, 2025-10-07",
+  "edicion": "2024",
+  "fecha": "2025-10-07",
+  "url": "https://cetic.br/pt/tics/cultura/2024/geral/E1A/",
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "2024, 2025-10-07",
+    "edicion": "2024",
+    "fecha": "2025-10-07",
+    "ia": true
+   }
+  ]
+ },
+ "pstw": {
+  "marca": "https://interoperable-europe.ec.europa.eu/sites/default/files/custom-page/attachment/2026-09/pstw_dataset.csv",
+  "edicion": "Septiembre de 2026",
+  "fecha": "2026-09",
+  "url": "https://interoperable-europe.ec.europa.eu/collection/public-sector-tech-watch",
+  "n": [
+   [
+    1843,
+    "casos de IA"
+   ],
+   [
+    137,
+    "casos de IA en España"
+   ],
+   [
+    2350,
+    "casos en total"
+   ]
+  ],
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "https://interoperable-europe.ec.europa.eu/sites/default/files/custom-page/attachment/2026-09/pstw_dataset.csv",
+    "edicion": "Septiembre de 2026",
+    "fecha": "2026-09",
+    "n": [
+     [
+      1843,
+      "casos de IA"
+     ],
+     [
+      137,
+      "casos de IA en España"
+     ],
+     [
+      2350,
+      "casos en total"
+     ]
+    ],
+    "ia": true
+   }
+  ]
+ },
+ "registro-cataluna": {
+  "marca": "33 de IA, 4 sin IA, 4 de riesgo alto",
+  "edicion": "14 de diciembre de 2026",
+  "fecha": "2026-12-14",
+  "url": "https://analisi.transparenciacatalunya.cat/d/2auv-ctwd",
+  "n": [
+   [
+    33,
+    "sistemas de IA"
+   ],
+   [
+    4,
+    "algoritmos sin IA"
+   ],
+   [
+    4,
+    "sistemas de IA de riesgo alto"
+   ]
+  ],
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "33 de IA, 4 sin IA, 4 de riesgo alto",
+    "edicion": "14 de diciembre de 2026",
+    "fecha": "2026-12-14",
+    "n": [
+     [
+      33,
+      "sistemas de IA"
+     ],
+     [
+      4,
+      "algoritmos sin IA"
+     ],
+     [
+      4,
+      "sistemas de IA de riesgo alto"
+     ]
+    ],
+    "ia": true,
+    "texto": "El registro catalán de algoritmos recoge 33 sistemas de IA, 4 de ellos de riesgo alto"
+   }
+  ]
+ },
+ "registro-valencia": {
+  "marca": "9 con IA, 17 sin IA",
+  "edicion": "11 de noviembre de 2026",
+  "fecha": "2026-11-11",
+  "url": "https://gvaoberta.gva.es/es/confia/cerca",
+  "n": [
+   [
+    9,
+    "sistemas con IA"
+   ],
+   [
+    17,
+    "sistemas sin IA"
+   ]
+  ],
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "9 con IA, 17 sin IA",
+    "edicion": "11 de noviembre de 2026",
+    "fecha": "2026-11-11",
+    "n": [
+     [
+      9,
+      "sistemas con IA"
+     ],
+     [
+      17,
+      "sistemas sin IA"
+     ]
+    ],
+    "ia": true
+   }
+  ]
+ },
+ "uniandes-latam": {
+  "marca": "V3.3, BD_IA_LATAM-03-12-26-EN-PLATAFORMA-v3.3.xlsx",
+  "edicion": "V3.3",
+  "fecha": "2026-12-02",
+  "url": "https://algoritmos.uniandes.edu.co/sistemas-de-ia-en-america-latina/",
+  "n": [
+   [
+    1400,
+    "sistemas de IA"
+   ],
+   [
+    26,
+    "países y territorios"
+   ],
+   [
+    251,
+    "sistemas del poder judicial"
+   ]
+  ],
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "V3.3, BD_IA_LATAM-03-12-26-EN-PLATAFORMA-v3.3.xlsx",
+    "edicion": "V3.3",
+    "fecha": "2026-12-02",
+    "n": [
+     [
+      1400,
+      "sistemas de IA"
+     ],
+     [
+      26,
+      "países y territorios"
+     ],
+     [
+      251,
+      "sistemas del poder judicial"
+     ]
+    ],
+    "ia": true,
+    "texto": "La base de sistemas de IA públicos de América Latina llega a la versión 3.3, con 1.400 sistemas"
+   }
+  ]
+ },
+ "cnj-judicial": {
+  "marca": "2024, 3 informes",
+  "edicion": "2024",
+  "fecha": "2025-09-16",
+  "url": "https://www.cnj.jus.br/sistemas/plataforma-sinapses/paineis-e-publicacoes/",
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "2024, 3 informes",
+    "edicion": "2024",
+    "fecha": "2025-09-16",
+    "ia": true
+   }
+  ]
+ },
+ "omb-federal": {
+  "marca": "2025: 3611 casos",
+  "edicion": "2025",
+  "fecha": "2026-04-13",
+  "url": "https://github.com/ombegov/2025-Federal-Agency-AI-Use-Case-Inventory",
+  "n": [
+   [
+    3611,
+    "casos de uso"
+   ],
+   [
+    445,
+    "casos de alto impacto"
+   ]
+  ],
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "2025: 3611 casos",
+    "edicion": "2025",
+    "fecha": "2026-04-13",
+    "n": [
+     [
+      3611,
+      "casos de uso"
+     ],
+     [
+      445,
+      "casos de alto impacto"
+     ]
+    ],
+    "ia": true
+   }
+  ]
+ },
+ "data-center-bombs": {
+  "marca": "2026-12-03T21:28:55",
+  "edicion": "3 de diciembre de 2026",
+  "fecha": "2026-12-03",
+  "url": "https://datacenterbombs.org/",
+  "n": [
+   [
+    84,
+    "centros en funcionamiento en España"
+   ],
+   [
+    3078,
+    "GWh al año, calculados, en España"
+   ],
+   [
+    24,
+    "centros proyectados en España"
+   ],
+   [
+    2129,
+    "en funcionamiento en Europa"
+   ],
+   [
+    819,
+    "proyectados en Europa"
+   ]
+  ],
+  "ia": false,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "2026-12-03T21:28:55",
+    "edicion": "3 de diciembre de 2026",
+    "fecha": "2026-12-03",
+    "n": [
+     [
+      84,
+      "centros en funcionamiento en España"
+     ],
+     [
+      3078,
+      "GWh al año, calculados, en España"
+     ],
+     [
+      24,
+      "centros proyectados en España"
+     ],
+     [
+      2129,
+      "en funcionamiento en Europa"
+     ],
+     [
+      819,
+      "proyectados en Europa"
+     ]
+    ],
+    "ia": false,
+    "texto": "El mapa Data Center Bombs cuenta 84 centros de datos en funcionamiento en España y 24 proyectados"
+   }
+  ]
+ },
+ "eurostat-centros": {
+  "marca": "2024: 716.263",
+  "edicion": "2024",
+  "fecha": "2026-07-27",
+  "url": "https://ec.europa.eu/eurostat/databrowser/product/page/ISOC_ENV_ICT_NRG",
+  "n": [
+   [
+    716.263,
+    "GWh en España en 2024"
+   ]
+  ],
+  "ia": false,
+  "cambios": [
+   {
+    "d": "2026-12-23",
+    "marca": "2024: 716.263",
+    "edicion": "2024",
+    "fecha": "2026-07-27",
+    "n": [
+     [
+      716.263,
+      "GWh en España en 2024"
+     ]
+    ],
+    "ia": false
+   }
+  ]
+ }
+}
