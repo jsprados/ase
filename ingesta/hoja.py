@@ -184,13 +184,14 @@ def aplicar(tabs, dia):
         if filas.get(n, 0) < .9 * k:
             raise Alto(f'{n}: llegan {filas.get(n, 0)} filas y antes había {k}. Parece una lectura incompleta')
     cambios.append((SALIDA, {'leida': dia, 'filas': filas, 'tabs': publico}))
-    cola = {'total': 0, 'leida': dia}
+    cola, esperan = {'total': 0, 'leida': dia}, 0
     for n in ('Registro', 'Informes', 'Libros'):
         if n not in tabs:
             cola['total'] += filas[n]
             continue
         iw = col(tabs[n][0], 'Estado web')
-        cola['total'] += sum(any(c.strip() for c in f) and not norm(celda(f, iw)).startswith(('descartado', 'duplicado')) for f in tabs[n][1:])
+        iv, vivas = col(tabs[n][0], 'Validación', True), [f for f in tabs[n][1:] if any(c.strip() for c in f) and not norm(celda(f, iw)).startswith(('descartado', 'duplicado'))]
+        cola['total'], esperan = cola['total'] + len(vivas), esperan + sum(not celda(f, iv).strip() for f in vivas)
     cambios.append((RAIZ / 'datos' / 'cola.json', cola))
     A = aprobados(tabs)
     C = leer(BASE / 'series.json')
@@ -235,7 +236,7 @@ def aplicar(tabs, dia):
         avisos.append(f'salen del catálogo de libros {len(K["obras"]) - len(k2["obras"])} libros y {len(K["colecciones"]) - len(k2["colecciones"])} colecciones que la dirección ha rechazado')
     val = sum(ok for t in A.values() for ok, *_ in t.values())
     n = {k: max(len(v) - 1, 0) for k, v in publico.items()}
-    return cambios, f'De la hoja salen {n["Registro"]} artículos, {n["Informes"]} informes, {n["Libros"]} libros, {n["Fuentes_libros"]} colecciones, {n["Contradicciones"]} contradicciones, {n["Matriz"]} filas de la matriz y {n["Calendario"]} del calendario. Aprobado en {WEB}: {val}. En cola, {cola["total"]} fichas.', avisos
+    return cambios, f'De la hoja salen {n["Registro"]} artículos, {n["Informes"]} informes, {n["Libros"]} libros, {n["Fuentes_libros"]} colecciones, {n["Contradicciones"]} contradicciones, {n["Matriz"]} filas de la matriz y {n["Calendario"]} del calendario. Aprobado en {WEB}: {val}. Esperan decisión {esperan} de las {cola["total"]} fichas de la hoja.', avisos
 
 
 def main():
