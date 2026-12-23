@@ -1,0 +1,10 @@
+{
+ "activo": false,
+ "alta": {"es": "", "en": ""},
+ "campo": "EMAIL",
+ "listas": {"es": 0, "en": 0},
+ "remitente": {"nombre": "Observatorio ASE", "correo": ""},
+ "responsable": "",
+ "contacto": "",
+ "hora": "07:30"
+}

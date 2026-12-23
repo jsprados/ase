@@ -41,8 +41,9 @@ const vaciar = e => { while (e.firstChild) e.removeChild(e.firstChild); return e
 
 /* ---------- texto y números ---------- */
 const norm = t => String(t == null ? '' : t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-const num = (v, d = 1) => v == null || isNaN(v) ? 'sin dato' : Number(v).toFixed(d).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d),)/g, '.');
+const MILLAR = IDIOMA === 'es' ? '.' : ',', DECIMAL = IDIOMA === 'es' ? ',' : '.'; // 1.234,5 en español y 1,234.5 en inglés
+const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, MILLAR);
+const num = (v, d = 1) => { if (v == null || isNaN(v)) return 'sin dato'; const [e, f] = Number(v).toFixed(d).split('.'); return f ? e.replace(/\B(?=(\d{3})+(?!\d))/g, MILLAR) + DECIMAL + f : e; };
 const pct = (v, d = 1) => v == null || isNaN(v) ? 'sin dato' : num(v, d) + '%';
 const plural = (n, uno, varios) => miles(n) + ' ' + (n === 1 ? uno : varios);
 const cortar = (t, n) => { t = String(t || ''); return t.length > n ? t.slice(0, n - 1).replace(/[\s,;:.]+$/, '') + '…' : t; };
@@ -190,7 +191,7 @@ const INSTR = [
   {id: 'europa', q: '¿Quién va delante en Europa?', corto: 'Europa', c: 'anil'},
   {id: 'espana', q: '¿Dónde y para qué la usan las empresas en España?', corto: 'España', c: 'almagra'},
   {id: 'reglamento', q: '¿Qué obliga ya el Reglamento de IA?', corto: 'Reglamento de IA', c: 'noche'}];
-const RUTAS = INSTR.map(i => i.id).concat(['lecturas', 'encuestas', 'series', 'colecciones', 'revistas', 'mapa', 'metodo', 'facil', 'redaccion', 'dia', 'hemeroteca', 'archivo', 'resena', 'banco']);
+const RUTAS = INSTR.map(i => i.id).concat(['lecturas', 'encuestas', 'series', 'colecciones', 'revistas', 'mapa', 'metodo', 'facil', 'redaccion', 'dia', 'hemeroteca', 'suscripcion', 'archivo', 'resena', 'banco']);
 ASE.registrar = (id, def) => { ASE.vistas[id] = def; };
 function leerRuta() {
   const x = (location.hash || '').slice(1);
@@ -237,7 +238,7 @@ function siguiente(id) {
 }
 /* Ancho real de un rótulo con la letra de la página, para que las etiquetas no se queden cortas. */
 const medidor = document.createElement('canvas').getContext('2d');
-function anchoTexto(t, tam, peso) { medidor.font = `${peso} ${tam}px ${getComputedStyle(document.body).fontFamily}`; return medidor.measureText(t).width; }
+function anchoTexto(t, tam, peso) { medidor.font = `${peso} ${tam}px ${getComputedStyle(document.body).fontFamily}`; return medidor.measureText(traducir(t)).width; }
 /* Al arrastrar con el dedo, el gesto se ata a la caja, que no se borra al redibujar. Sin esto, en iPhone el arrastre se corta. */
 function capturar(caja, e) { try { caja.setPointerCapture(e.pointerId); } catch (x) { /* el puntero ya se ha soltado */ } }
 /* Redibuja un gráfico cuando cambia el ancho de su caja. */

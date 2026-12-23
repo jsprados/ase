@@ -4,8 +4,9 @@
   python3 construir.py                 # con lo validado que copió la tarea diaria, datos/hoja/validado.json
   ASE_HOJA_URL=https://script.google.com/macros/s/…/exec python3 construir.py --exigir-hoja     # leyendo la hoja en directo
 
-Hace cuatro cosas: copia la aplicación en modo público, compila el archivo diario en ficheros ligeros, escribe una
-página propia para cada día y cada reseña, y publica los canales de novedades. Solo usa la biblioteca estándar.
+Hace cinco cosas: copia la aplicación en modo público, compila el archivo diario en ficheros ligeros, escribe una
+página propia para cada día y cada reseña, publica los canales de novedades y saca de todo ello la versión en inglés, en
+_site/en/. Solo usa la biblioteca estándar. Los boletines en PDF los añade después prensa/boletin.py.
 """
 import argparse
 import collections
@@ -421,14 +422,33 @@ def pagina(ruta, titulo, resumen, cuerpo, spa, datos=None, tipo='article', migas
     ld = json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')
     return f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>{e(titulo)}. ASE</title><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="{e(resumen[:300])}"><link rel="canonical" href="{DIR}{ruta}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(resumen[:300])}"><meta property="og:type" content="{tipo}"><meta property="og:url" content="{DIR}{ruta}"><meta property="og:site_name" content="ASE. Algoritmos, Sociedad y Evidencia"><meta property="og:image" content="{DIR}ase.png">
+<meta name="description" content="{e(resumen[:300])}"><link rel="canonical" href="{DIR}{ruta}"><link rel="alternate" hreflang="es" href="{DIR}{ruta}"><link rel="alternate" hreflang="en" href="{DIR}en/{ruta}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(resumen[:300])}"><meta property="og:type" content="{tipo}"><meta property="og:url" content="{DIR}{ruta}"><meta property="og:site_name" content="ASE. Algoritmos, Sociedad y Evidencia"><meta property="og:image" content="{DIR}ase.png">
 <link rel="alternate" type="application/rss+xml" title="ASE, edición diaria" href="{base}canales/diario.xml"><link rel="icon" href="{base}icono.svg"><link rel="stylesheet" href="{base}css/base.css"><link rel="stylesheet" href="{base}css/vistas.css"><link rel="stylesheet" href="{base}css/diario.css">
 <script type="application/ld+json">{ld}</script></head>
-<body><header class="cab"><a class="cab__marca" href="{base}" aria-label="ASE, ir a la portada"><svg viewBox="0 0 32 32" style="width:34px" aria-hidden="true"><path d="M4 23a12 12 0 0 1 24 0h-6.5a5.5 5.5 0 0 0-11 0z" fill="currentColor"/></svg><b>ASE</b></a><nav class="cab__nav cab__nav--fija" aria-label="Secciones"><a href="{base}#inicio">Hoy</a><a href="{base}#hemeroteca">Hemeroteca</a><a href="{base}#metodo">Método</a></nav></header>
+<body><header class="cab"><a class="cab__marca" href="{base}" aria-label="ASE, ir a la portada"><svg viewBox="0 0 32 32" style="width:34px" aria-hidden="true"><path d="M4 23a12 12 0 0 1 24 0h-6.5a5.5 5.5 0 0 0-11 0z" fill="currentColor"/></svg><b>ASE</b></a><nav class="cab__nav cab__nav--fija" aria-label="Secciones"><a href="{base}#inicio">Hoy</a><a href="{base}#hemeroteca">Hemeroteca</a><a href="{base}#metodo">Método</a><a href="{base}en/{ruta}" hreflang="en" lang="en">English</a></nav></header>
 <main class="cont cuerpo" id="contenido">{cuerpo}<p><a class="boton boton--lleno" href="{base}{spa}">Abrir en la web del observatorio</a></p></main>
 <footer class="pie"><div class="cont pie__c"><p class="pie__n">Observatorio ASE</p><p>Dirección: Juan Sebastián Fernández-Prados, Universidad de Almería. Selección automática y reseñas redactadas con IA, sin revisar por la dirección salvo aviso.</p></div></footer>
 <script src="{base}js/infografia.js"></script><script>document.querySelectorAll('[data-if]').forEach(function(x){{var f=infografia(JSON.parse(x.dataset.if),{{tema:x.dataset.tema||'claro'}});if(f)x.replaceChildren(f)}})</script></body></html>
 '''
+
+
+def compilar_portadas():
+    """Las portadas y primeras páginas con licencia para enseñarlas, y su ficha. Las busca ingesta/portadas.py."""
+    P = {i: x for i, x in leer(RAIZ / 'datos' / 'portadas' / 'indice.json', {}).items() if (RAIZ / 'datos' / 'portadas' / x['f']).exists()}
+    (SALIDA / 'portadas').mkdir(exist_ok=True)
+    for f in {x['f'] for x in P.values()}:
+        shutil.copy2(RAIZ / 'datos' / 'portadas' / f, SALIDA / 'portadas' / f)
+    escribir('datos/portadas.json', {i: {k: x[k] for k in ('f', 'k', 'l', 'lu', 'w', 'h') if k in x} for i, x in P.items()})
+    return P
+
+
+def figura(P, p, base):
+    x = P.get(p['id'])
+    if not x:
+        return ''
+    que = 'Portada' if x['k'] == 'cubierta' else 'Primera página'
+    lic = f'<a href="{e(x["lu"])}" rel="noopener license">{e(x["l"])}</a>' if x.get('lu') else e(x['l'])
+    return f'<figure class="resena__p"><a href="{e(p["url"])}" rel="noopener"><img class="cub cub--foto" src="{base}portadas/{x["f"]}" width="{x["w"]}" height="{x["h"]}" alt="{que} de «{e(p["titulo"])}»"></a><figcaption class="cub__l">{que} del original. {lic}.</figcaption></figure>'
 
 
 def hueco_grafico(g, tema='albero'):
@@ -436,12 +456,12 @@ def hueco_grafico(g, tema='albero'):
     return f'<div data-tema="{tema}" data-if="{e(json.dumps(g, ensure_ascii=False))}"><p class="lim"><b>{e(g["titulo"])}</b> Fuente: {e(g["fuente"])}.</p></div>' if g else ''
 
 
-def paginas(dias, por_id, ediciones):
+def paginas(dias, por_id, ediciones, portadas):
     rutas = []
     for d, X in dias.items():
         ed = ediciones.get(d)
         ap = next((r for r in ed['piezas'] if r.get('lugar') == 'apertura'), ed['piezas'][0]) if ed else None
-        partes = [f'<h1 style="font:700 clamp(30px,4.4vw,48px)/1.06 var(--tit)">{e(dia_largo(d).capitalize())}</h1><p class="nota">{len(X["piezas"])} piezas nuevas' + (f' y {len(ed["piezas"])} reseñas' if ed else '') + '.</p>']
+        partes = [f'<h1 style="font:700 clamp(30px,4.4vw,48px)/1.06 var(--tit)">{e(dia_largo(d).capitalize())}</h1><p class="nota">{len(X["piezas"])} piezas nuevas' + (f' y {len(ed["piezas"])} reseñas' if ed else '') + '.</p>' + ('<!--boletin-->' if ed else '')]
         for r in ed['piezas'] if ed else []:
             p = por_id[r['id']]
             partes.append(f'<article class="nota1" style="grid-column:auto"><p class="que"><span>{APARTADOS[p["apartado"]][1]}</span></p><h2 style="font-size:clamp(24px,2.8vw,34px)"><a style="color:inherit" href="../../resena/{r["id"]}/">{e(r["titular"])}</a></h2><p class="res__t">{e(r["resena"])}</p><p class="deq">{e(de_quien(p))}. <a href="{e(p["url"])}" rel="noopener">Leer la fuente</a></p></article>')
@@ -459,7 +479,7 @@ def paginas(dias, por_id, ediciones):
             ruta = f'resena/{r["id"]}/'
             base = {'resumen': 'el resumen de la obra', 'texto': 'el texto completo', 'pagina': 'la página oficial de presentación', 'datos': 'los datos oficiales'}.get(r.get('base'), 'la fuente enlazada')
             c = f'''<div class="resena"><div><p class="que"><span>{APARTADOS[p["apartado"]][1]}</span><span>{e(p["fuente"])}</span></p><h1 style="font:700 clamp(32px,4.8vw,56px)/1.04 var(--tit)">{e(r["titular"])}</h1><p class="res__t" style="font-size:19px">{e(r["resena"])}</p><p class="deq"><b>{e(p["titulo"])}</b>. {e(de_quien(p))}.</p><p><a class="boton" href="{e(p["url"])}" rel="noopener">Leer la fuente</a></p>
-<div class="lim"><p><b>De dónde sale esta página.</b> Reseña redactada con IA el {e(fecha_larga(str(ed.get('hecha') or d)[:10]))} a partir de {base}. {"Validada por la dirección el " + e(fecha_larga(ed["revisada"])) if ed.get("revisada") else "La dirección no la ha revisado"}.</p></div></div><div>{hueco_grafico(r.get("cifra"))}{"".join(hueco_grafico(g, "claro") for g in r.get("cifras") or [])}</div></div>'''
+<div class="lim"><p><b>De dónde sale esta página.</b> Reseña redactada con IA el {e(fecha_larga(str(ed.get('hecha') or d)[:10]))} a partir de {base}. {"Validada por la dirección el " + e(fecha_larga(ed["revisada"])) if ed.get("revisada") else "La dirección no la ha revisado"}.</p></div></div><div>{figura(portadas, p, "../../")}{hueco_grafico(r.get("cifra"))}{"".join(hueco_grafico(g, "claro") for g in r.get("cifras") or [])}</div></div>'''
             escribir(ruta + 'index.html', pagina(ruta, r['titular'], r['resena'], c, f'#resena-{r["id"]}', {'datePublished': d, 'isBasedOn': p['url']}))
             rutas.append((ruta, d))
     return rutas
@@ -469,7 +489,7 @@ def canales(dias, por_id, ediciones, resenas, series, colecciones):
     rfc = lambda d, h='07:00:00': dt.datetime.fromisoformat(f'{d}T{h}').replace(tzinfo=ZoneInfo('Europe/Madrid')).strftime('%a, %d %b %Y %H:%M:%S %z')
 
     def canal(nombre, titulo, desc, items):
-        cuerpo = ''.join(f'<item><title>{e(t)}</title><link>{e(u)}</link><guid isPermaLink="{"true" if u.startswith(DIR) else "false"}">{e(g)}</guid><pubDate>{rfc(d)}</pubDate><description>{e(x)}</description></item>\n' for t, u, g, d, x in items)
+        cuerpo = ''.join(f'<item><title>{e(t)}</title><link>{e(u)}</link><guid isPermaLink="{"true" if u.startswith(DIR) else "false"}">{e(g)}</guid><pubDate>{rfc(d)}</pubDate><description>{e(x)}</description>{f"<!--boletin {d}-->" if nombre == "diario" and d in ediciones else ""}</item>\n' for t, u, g, d, x in items)
         escribir(f'canales/{nombre}.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>{e(titulo)}</title><link>{DIR}</link><atom:link href="{DIR}canales/{nombre}.xml" rel="self" type="application/rss+xml"/><description>{e(desc)}</description><language>es</language>\n{cuerpo}</channel></rss>\n')
     ult = [d for i, d in enumerate(sorted(dias, reverse=True)) if i or d in ediciones]  # el día en curso entra en el canal cuando ya tiene edición
     canal('diario', 'ASE, edición diaria', 'Lo nuevo sobre inteligencia artificial y sociedad. Selección automática, sin revisar por la dirección.', [((ediciones[d]['piezas'][0]['titular'] if d in ediciones else 'Novedades del ' + dia_largo(d)), f'{DIR}dia/{d}/', f'{DIR}dia/{d}/', d, '. '.join(r['titular'] for r in ediciones[d]['piezas']) + '.' if d in ediciones else f'{len(dias[d]["piezas"])} piezas nuevas.') for d in ult[:30]])
@@ -494,10 +514,12 @@ def main():
     for f in (RAIZ / 'datos' / 'base').glob('*.json'):
         escribir('datos/' + f.name, leer(f))
     escribir('datos/hoja.json', {'lectura': leida, 'tabs': tabs})
+    escribir('datos/boletines.json', {})  # lo rellena prensa/boletin.py cuando ha hecho los PDF
     dias, por_id, ediciones = cargar()
     I, resenas = compilar(dias, por_id, ediciones)
     S, C, R = compilar_series(), compilar_colecciones(tabs, leida), compilar_revistas(por_id)
-    rutas = paginas(dias, por_id, ediciones) + paginas_series(S) + paginas_colecciones(C) + pagina_revistas(R)
+    P = compilar_portadas()
+    rutas = paginas(dias, por_id, ediciones, P) + paginas_series(S) + paginas_colecciones(C) + pagina_revistas(R)
     canales(dias, por_id, ediciones, resenas, S, C)
     v = ahora.strftime('%Y%m%d%H%M')
     ind = (SALIDA / 'index.html').read_text(encoding='utf-8')
@@ -505,9 +527,18 @@ def main():
     if 'ASE_PUBLICO' not in ind:
         sys.exit('La plantilla no activa el modo público')
     escribir('index.html', ind)
+    import idioma
+    nen, faltan = 0, 0
+    if (idioma.EN / 'interfaz.json').exists():
+        nen, m = idioma.web(SALIDA, DIR)
+        faltan = len(m.faltan)
+        rutas += [('en/', str(ahora.date()))] + [('en/' + r, d) for r, d in rutas]
+    else:  # sin diccionario no hay versión inglesa, y ninguna página la anuncia
+        for f in SALIDA.rglob('index.html'):
+            f.write_text(re.sub(r'\s*<a [^>]*hreflang="en"[^>]*>.*?</a>|\n?<link rel="alternate" hreflang[^>]*>', '', f.read_text(encoding='utf-8'), flags=re.S), encoding='utf-8')
     escribir('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + f'<url><loc>{DIR}</loc><lastmod>{ahora.date()}</lastmod></url>' + ''.join(f'<url><loc>{DIR}{r}</loc><lastmod>{d}</lastmod></url>' for r, d in rutas) + '</urlset>\n')
     n = sum(max(len(tabs.get(p) or []) - 1, 0) for p in ('Registro', 'Informes', 'Libros'))
-    print(f'_site: {len(I["dias"])} días, {sum(I["totales"].values())} piezas {I["totales"]}, {len(resenas)} reseñas, {len(S["series"])} series, {len(C["colecciones"])} colecciones, {len(R["revistas"])} revistas, {n} fichas validadas de la hoja, {len(rutas)} páginas propias')
+    print(f'_site: {len(I["dias"])} días, {sum(I["totales"].values())} piezas {I["totales"]}, {len(resenas)} reseñas, {len(S["series"])} series, {len(C["colecciones"])} colecciones, {len(R["revistas"])} revistas, {n} fichas validadas de la hoja, {len(P)} portadas, {len(rutas) - nen} páginas propias' + (f' y {nen} en inglés, con {faltan} textos sin traducir' if nen else ''))
 
 
 if __name__ == '__main__':

@@ -5,6 +5,7 @@ import email.utils
 import gzip
 import hashlib
 import html
+import http.client
 import json
 import os
 import re
@@ -83,7 +84,7 @@ def pedir(url, cabeceras=None, datos=None, espera=45, intentos=4):
                 raise RuntimeError(f'{e.code} de {servidor}') from None
             aviso = e.headers.get('Retry-After') or ''
             time.sleep(min(max(_queda(), 0), min(int(aviso), 60) if aviso.isdigit() and int(aviso) else (12 if e.code == 429 else 4) * 2 ** i))  # quien pide calma la necesita de verdad
-        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError, http.client.HTTPException) as e:
             if i == intentos - 1:
                 raise RuntimeError(f'sin respuesta de {servidor}: {str(getattr(e, "reason", e))[:80]}') from None
             time.sleep(min(max(_queda(), 0), 3 * 2 ** i))

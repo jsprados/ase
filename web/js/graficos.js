@@ -81,6 +81,14 @@ function graficoDato(g, E, k) {
   });
   if (n > 7 && g.etq) k.push(txt(gx, gy + gh + 14, E.sub, FU, 9.5, 500, cortar(g.etq[0], 18)), txt(gx + gw, gy + gh + 14, E.sub, FU, 9.5, 500, cortar(g.etq[n - 1], 18), 'end'));
 }
+/* La portada o la primera página de la obra, cuando su licencia permite enseñarla. Si no, se compone una con sus datos. */
+const fotoDe = clave => (ASE.datos.portadas || {})[clave];
+const queFoto = x => x.k === 'cubierta' ? 'Portada' : 'Primera página';
+function foto(clave, titulo) {
+  const x = fotoDe(clave);
+  return x ? h('img', {class: 'cub cub--foto', src: RAIZ + 'portadas/' + x.f, width: x.w, height: x.h, loading: 'lazy', decoding: 'async', alt: queFoto(x) + ' de «' + titulo + '»'}) : null;
+}
+const creditoFoto = clave => { const x = fotoDe(clave); return x ? h('p', {class: 'cub__l'}, queFoto(x) + ' del original. ', x.lu ? h('a', {href: x.lu, rel: 'noopener license', text: x.l}) : x.l, '.') : null; };
 function caratula(c) {
   const E = ESTILOS[c.clase] || ESTILOS['artículo'], k = [s('rect', {width: 240, height: 340, fill: E.fondo})];
   let y;

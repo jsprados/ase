@@ -81,7 +81,7 @@ for s in S['series'] + S['contexto']:
         mal(f'Falta la página de la serie {s["id"]}')
     if not str(s['ahora'].get('url') or s['url']).startswith('https://'):
         mal(f'{s["id"]}: enlace no seguro')
-for n in ('series', 'libros', 'revistas', 'hoja'):
+for n in ('series', 'libros', 'revistas', 'hoja', 'correo'):
     prueba = subprocess.run([sys.executable, str(RAIZ / 'pruebas' / f'{n}.py')], capture_output=True, text=True)
     if prueba.returncode:
         mal(f'Pruebas de {n}: ' + (prueba.stdout.strip() or prueba.stderr.strip())[-600:])
@@ -113,7 +113,36 @@ for r in V['revistas']:
     if not r['ultimo']:
         print(f'aviso, {r["n"]}: todavía no se ha visto ningún artículo')
 
-# 7. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
+# 7. Portadas: solo con su licencia, su fichero y su texto alternativo. Y nada de la configuración del correo que no deba verse
+P = leer('datos/portadas.json')
+for i, x in P.items():
+    if not (SITE / 'portadas' / x['f']).exists() or not re.match(r'CC|Dominio público|Open Government|Con permiso', x['l']) or x['k'] not in ('cubierta', 'pagina'):
+        mal(f'{i}: portada sin fichero o sin licencia para enseñarla')
+for f in (SITE / 'portadas').glob('*'):
+    if f.name not in {x['f'] for x in P.values()}:
+        mal(f'{f.name}: imagen sin ficha de licencia')
+    if f.stat().st_size > 200_000:
+        mal(f'{f.name}: la imagen pesa demasiado')
+K = leer('datos/correo.json')
+if K['activo'] and not (K['contacto'] and K['responsable'] and any(K['listas'].values()) and any(str(u).startswith('https://') for u in K['alta'].values())):
+    mal('El correo está activado sin responsable, contacto, lista o formulario')
+if re.search(r'xkeysib|api[-_]?key', json.dumps(K), re.I):
+    mal('La configuración del correo lleva una clave')
+
+# 8. Versión inglesa: la misma web, en su carpeta
+if (SITE / 'en').exists():
+    es_ = {f.relative_to(SITE).as_posix() for f in SITE.rglob('index.html') if f.relative_to(SITE).parts[0] != 'en'}
+    en_ = {f.relative_to(SITE / 'en').as_posix() for f in (SITE / 'en').rglob('index.html')}
+    if es_ != en_:
+        mal(f'La versión inglesa no tiene las mismas páginas: {sorted(es_ ^ en_)[:4]}')
+    t = (SITE / 'en' / 'index.html').read_text(encoding='utf-8')
+    if "ASE_IDIOMA = 'en'" not in t or '<html lang="en"' not in t:
+        mal('La portada inglesa no activa el inglés')
+    for f in (SITE / 'datos').rglob('*.json'):
+        if f.name != 'boletines.json' and not (SITE / 'en' / f.relative_to(SITE)).exists():
+            mal(f'Falta en inglés {f.relative_to(SITE)}')
+
+# 9. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
 for f in SITE.rglob('*.html'):
     t = f.read_text(encoding='utf-8')
     for patron in (r'<link[^>]+rel="stylesheet"[^>]+href="https?://', r'<script[^>]+src="https?://', r'<img[^>]+src="https?://', r'<iframe', r'@import\s+url\(\s*["\']?https?://'):

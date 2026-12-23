@@ -10,10 +10,13 @@ const infografia = (() => {
     return n;
   };
   const sv = (t, at, ...h) => e(t, {svg: 1, ...at}, ...h);
+  /* En inglés cambian los pocos rótulos que pone este fichero y la forma de escribir las cifras. La ficha llega ya traducida. */
+  const EN = {'sin dato': 'no data', 'Valor': 'Value', 'Mínimo': 'Lowest', 'Máximo': 'Highest', 'Porcentaje': 'Percentage', 'Total': 'Total', 'Cómo leer este dato': 'How to read this figure', 'Ver los datos': 'See the data', 'Fuente: ': 'Source: ', ' y ': ' and ', ' a ': ' to '};
+  const ingles = () => document.documentElement.lang === 'en', r = t => ingles() ? EN[t] : t;
   const cifra = (v, g) => {
-    if (v == null) return 'sin dato';
+    if (v == null) return r('sin dato');
     const d = g.dec != null ? g.dec : Number.isInteger(v) ? 0 : 1, t = Number(v).toFixed(d).split('.');
-    return t[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (t[1] ? ',' + t[1] : '') + (g.unidad === '%' ? '%' : '');
+    return t[0].replace(/\B(?=(\d{3})+(?!\d))/g, ingles() ? ',' : '.') + (t[1] ? (ingles() ? '.' : ',') + t[1] : '') + (g.unidad === '%' ? '%' : '');
   };
   const conUnidad = (v, g) => cifra(v, g) + (g.unidad && g.unidad !== '%' ? ' ' + g.unidad : '');
   const tope = (g, l) => g.max || (g.unidad === '%' && Math.max(...l) > 50 ? 100 : Math.max(...l, 1e-9) * 1.06);
@@ -36,7 +39,7 @@ const infografia = (() => {
     const m = tope(g, g.datos.flatMap(d => [d.a, d.b])), algo = g.datos.some(d => d.d);
     return e('div', {class: 'if__pares'}, e('p', {class: 'if__ley'}, e('span', {class: 'if__a', texto: g.series[0]}), e('span', {class: 'if__b', texto: g.series[1]})), g.datos.map(d => {
       const x = v => v / m * 100, i = Math.min(x(d.a), x(d.b)), f = Math.max(x(d.a), x(d.b));
-      return e('div', {class: 'if__fila' + (d.d || !algo ? ' es-clave' : '')}, e('span', {class: 'if__n', texto: d.n}), e('span', {class: 'if__carril if__carril--par'}, e('i', {style: `left:${i.toFixed(1)}%;width:${(f - i).toFixed(1)}%`}), e('u', {style: `left:${x(d.a).toFixed(1)}%`}), e('s', {style: `left:${x(d.b).toFixed(1)}%`})), e('b', null, cifra(d.a, g), e('small', {texto: ' y '}), cifra(d.b, g)));
+      return e('div', {class: 'if__fila' + (d.d || !algo ? ' es-clave' : '')}, e('span', {class: 'if__n', texto: d.n}), e('span', {class: 'if__carril if__carril--par'}, e('i', {style: `left:${i.toFixed(1)}%;width:${(f - i).toFixed(1)}%`}), e('u', {style: `left:${x(d.a).toFixed(1)}%`}), e('s', {style: `left:${x(d.b).toFixed(1)}%`})), e('b', null, cifra(d.a, g), e('small', {texto: r(' y ')}), cifra(d.b, g)));
     }));
   }
   /* Respuestas de una pregunta: cada fila suma cien. */
@@ -61,7 +64,7 @@ const infografia = (() => {
   /* Estimación con su intervalo. */
   function rango(g) {
     const m = tope(g, g.datos.map(d => d.hi)), algo = g.datos.some(d => d.d), x = v => (v / m * 100).toFixed(1);
-    return e('div', {class: 'if__pares'}, g.datos.map(d => e('div', {class: 'if__fila' + (d.d || !algo ? ' es-clave' : '')}, e('span', {class: 'if__n', texto: d.n}), e('span', {class: 'if__carril if__carril--par'}, e('i', {style: `left:${x(d.lo)}%;width:${(d.hi - d.lo) / m * 100}%`}), e('s', {style: `left:${x(d.v)}%`})), e('b', null, cifra(d.v, g), e('small', {texto: ` (${cifra(d.lo, g)} a ${cifra(d.hi, g)})`})))));
+    return e('div', {class: 'if__pares'}, g.datos.map(d => e('div', {class: 'if__fila' + (d.d || !algo ? ' es-clave' : '')}, e('span', {class: 'if__n', texto: d.n}), e('span', {class: 'if__carril if__carril--par'}, e('i', {style: `left:${x(d.lo)}%;width:${(d.hi - d.lo) / m * 100}%`}), e('s', {style: `left:${x(d.v)}%`})), e('b', null, cifra(d.v, g), e('small', {texto: ` (${cifra(d.lo, g)}${r(' a ')}${cifra(d.hi, g)})`})))));
   }
   const numero = g => e('div', {class: 'if__num'}, g.datos.map((d, i) => e('p', {class: i ? 'if__num2' : null}, e('b', {texto: conUnidad(d.v, g)}), e('span', {texto: d.n}))));
   const FORMAS = {barras, cien, pares, apilada, linea, columnas, rango, numero};
@@ -69,10 +72,10 @@ const infografia = (() => {
   /* La misma información en una tabla, para quien no ve el dibujo o quiere copiarla. */
   function filas(g) {
     if (g.forma === 'linea') return [['', ...g.x], ...g.series.map(q => [q.n, ...q.v.map(v => cifra(v, g))])];
-    if (g.forma === 'apilada') return [['', ...g.opciones], ...g.filas.map(f => [f.n || 'Total', ...f.v.map(v => cifra(v, g))])];
+    if (g.forma === 'apilada') return [['', ...g.opciones], ...g.filas.map(f => [f.n || r('Total'), ...f.v.map(v => cifra(v, g))])];
     if (g.forma === 'pares') return [['', ...g.series], ...g.datos.map(d => [d.n, cifra(d.a, g), cifra(d.b, g)])];
-    if (g.forma === 'rango') return [['', 'Valor', 'Mínimo', 'Máximo'], ...g.datos.map(d => [d.n, cifra(d.v, g), cifra(d.lo, g), cifra(d.hi, g)])];
-    return [['', g.unidad === '%' ? 'Porcentaje' : g.unidad || 'Valor'], ...g.datos.map(d => [d.n, cifra(d.v, g)])];
+    if (g.forma === 'rango') return [['', r('Valor'), r('Mínimo'), r('Máximo')], ...g.datos.map(d => [d.n, cifra(d.v, g), cifra(d.lo, g), cifra(d.hi, g)])];
+    return [['', g.unidad === '%' ? r('Porcentaje') : g.unidad || r('Valor')], ...g.datos.map(d => [d.n, cifra(d.v, g)])];
   }
   const enPalabras = g => { const f = filas(g); return f.slice(1).map(x => x[0] + ': ' + x.slice(1).map((v, i) => (f[0].length > 2 ? f[0][i + 1] + ' ' : '') + v).join(', ')).join('. '); };
   return function (g, op = {}) {
@@ -80,8 +83,8 @@ const infografia = (() => {
     if (g.dec == null && g.forma !== 'numero') { const v = JSON.stringify([g.datos, g.series, g.filas]).match(/(?<=[:,[])-?\d+(?:\.\d+)?(?=[,}\]])/g) || []; g = {...g, dec: v.some(x => x.includes('.')) ? 1 : 0}; }
     let dib; try { dib = FORMAS[g.forma](g); } catch (x) { return null; }
     dib.setAttribute('role', 'img'); dib.setAttribute('aria-label', enPalabras(g));
-    const t = filas(g), d = e('details', {class: 'if__mas'}, e('summary', {texto: g.leer ? 'Cómo leer este dato' : 'Ver los datos'}), g.leer ? e('p', {texto: g.leer}) : null, e('div', {class: 'if__tabla'}, e('table', null, e('thead', null, e('tr', null, t[0].map(c => e('th', {scope: 'col', texto: c})))), e('tbody', null, t.slice(1).map(f => e('tr', null, f.map((c, i) => e(i ? 'td' : 'th', {scope: i ? null : 'row', texto: c}))))))));
+    const t = filas(g), d = e('details', {class: 'if__mas'}, e('summary', {texto: r(g.leer ? 'Cómo leer este dato' : 'Ver los datos')}), g.leer ? e('p', {texto: g.leer}) : null, e('div', {class: 'if__tabla'}, e('table', null, e('thead', null, e('tr', null, t[0].map(c => e('th', {scope: 'col', texto: c})))), e('tbody', null, t.slice(1).map(f => e('tr', null, f.map((c, i) => e(i ? 'td' : 'th', {scope: i ? null : 'row', texto: c}))))))));
     return e('figure', {class: `if if--${op.tema || 'claro'} if--f-${g.forma}` + (op.ancha ? ' if--ancha' : '')}, e('figcaption', null, e(op.titulo || 'h3', {class: 'if__t', texto: g.titulo}), g.sub ? e('p', {class: 'if__s', texto: g.sub}) : null), dib,
-      e('div', {class: 'if__pie'}, d, e('p', {class: 'if__f'}, 'Fuente: ', /^https:\/\//.test(g.url || '') ? e('a', {href: g.url, rel: 'noopener', texto: g.fuente}) : g.fuente, g.donde ? ', ' + g.donde : '', '.')));
+      e('div', {class: 'if__pie'}, d, e('p', {class: 'if__f'}, r('Fuente: '), /^https:\/\//.test(g.url || '') ? e('a', {href: g.url, rel: 'noopener', texto: g.fuente}) : g.fuente, g.donde ? ', ' + g.donde : '', '.')));
   };
 })();

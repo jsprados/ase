@@ -145,7 +145,8 @@ function tejuelo(p) {
     h('span', {text: p.ords.length ? p.ords.join(' ') : '?'}), h('span', {text: p.esc ? ESC[p.esc].a : '?'}), h('span', {text: p.em || '?'}), h('span', {text: (p.est || []).join(' ') || '?'}));
 }
 const CLASE_N = {'libro': 'Libro', 'capítulo': 'Capítulo', 'artículo': 'Artículo', 'preprint': 'Preprint', 'informe': 'Informe', 'encuesta': 'Encuesta'};
-const portadaDe = (p, rotulo) => caratula({clase: p.clase, rotulo, titulo: p.obra ? p.obra.titulo : p.titulo, firma: p.obra ? firmar(p.obra, 2) : p.firmaTxt, anio: p.anio, ordenes: p.ords, pie: p.obra ? (/art|pre/.test(p.clase) ? p.obra.fuente : p.obra.editorial) : ''});
+const claveFoto = p => p.crudo ? p.crudo.id : p.id;
+const portadaDe = (p, rotulo) => foto(claveFoto(p), p.titulo) || caratula({clase: p.clase === 'dato' ? 'informe' : p.clase, rotulo, titulo: p.obra ? p.obra.titulo : p.titulo, firma: p.obra ? firmar(p.obra, 2) : p.firmaTxt, anio: p.anio, ordenes: p.ords, pie: p.obra ? (/art|pre/.test(p.clase) ? p.obra.fuente : p.obra.editorial) : ''});
 function pildoras(p) {
   return [p.nueva ? h('span', {class: 'pill pill--nueva', text: 'Propuesta nueva'}) : null, p.origen === 'hoja' ? h('span', {class: 'pill' + (ESTADOS[p.estado][1] ? ' pill--' + ESTADOS[p.estado][1] : ''), text: ESTADOS[p.estado][0]}) : null, p.marcas ? h('span', {class: 'pill pill--marca', text: 'Datos por reverificar'}) : null];
 }
@@ -154,7 +155,7 @@ function abrirPieza(p) {
   if (p.enc && ASE.abrirEncuesta) return ASE.abrirEncuesta(p.enc);
   const o = p.obra, dl = h('dl', {class: 'ficha-dl'}), par = (a, b) => { if (b) dl.append(h('dt', {text: a}), h('dd', null, b)); };
   const cita = o ? apaObra(o) : p.apa, cuerpo = [];
-  cuerpo.push(h('div', {class: 'ficha-alto'}, portadaDe(p), h('div', null, h('p', {class: 'ficha-quien', text: p.firmaTxt}), h('p', {class: 'nota', text: [CLASE_N[p.clase], p.sub, p.fecha ? fechaLarga(p.fecha) : p.anio].filter(Boolean).join('. ')}), h('p', {class: 'chips', style: 'margin-top:10px'}, pildoras(p)),
+  cuerpo.push(h('div', {class: 'ficha-alto'}, fotoDe(claveFoto(p)) ? h('div', null, portadaDe(p), creditoFoto(claveFoto(p))) : portadaDe(p), h('div', null, h('p', {class: 'ficha-quien', text: p.firmaTxt}), h('p', {class: 'nota', text: [CLASE_N[p.clase], p.sub, p.fecha ? fechaLarga(p.fecha) : p.anio].filter(Boolean).join('. ')}), h('p', {class: 'chips', style: 'margin-top:10px'}, pildoras(p)),
     h('p', {class: 'chips', style: 'margin-top:12px'}, enlaceSeguro(p.url) ? h('a', {class: 'boton boton--lleno', href: p.url, rel: 'noopener', text: 'Abrir la fuente'}) : null, p.origen !== 'encuestas' ? botonEstante(p) : null))));
   if (p.em === 'C') cuerpo.push(h('p', {class: 'critica'}, h('b', {text: 'Emisor tipo C. '}), 'Consultora, laboratorio o fundación corporativa: conviene separar el dato de cómo lo presenta quien lo publica.'));
   const rot = p.rotulos || [p.pestana === 'Registro' ? 'Ideas principales' : 'Hallazgos', 'Metodología y límites'];

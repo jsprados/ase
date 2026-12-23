@@ -78,7 +78,7 @@ function pintarMesa() {
     x.obras.forEach(id => { const p = ASE.porId['obra-' + id]; if (p) fila.append(h('button', {class: 'pieza', type: 'button', onclick: () => abrirPieza(p)}, portadaDe(p), h('span', {class: 'pieza__r', text: CLASE_N[p.clase]}), h('b', {text: p.titulo}), h('span', {class: 'nota', text: p.firmaTxt + (p.sub ? '. ' + p.sub : '')}))); });
   };
   ant.onclick = () => { k--; pinta(); }; sig.onclick = () => { k++; pinta(); };
-  caja.append(h('div', {class: 'cont mesa'}, h('div', {class: 'mesa__t'}, h('h2', {text: 'De la biblioteca'}), rot, h('p', {class: 'nota', text: 'Tres obras del fondo elegido por la dirección, que cambian cada semana. Las portadas las compone el observatorio: el hemiciclo del pie señala los ámbitos de cada pieza.'}), h('div', {class: 'chips'}, ant, sig)), fila)); pinta();
+  caja.append(h('div', {class: 'cont mesa'}, h('div', {class: 'mesa__t'}, h('h2', {text: 'De la biblioteca'}), rot, h('p', {class: 'nota', text: 'Tres obras del fondo elegido por la dirección, que cambian cada semana. En las portadas que compone el observatorio, el hemiciclo del pie señala los ámbitos de cada pieza.'}), h('div', {class: 'chips'}, ant, sig)), fila)); pinta();
 }
 
 /* ---------- caminos por perfil ---------- */

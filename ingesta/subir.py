@@ -25,7 +25,11 @@ def git(*a, fallar=True):
 def unir(ruta):
     """Resuelve un conflicto en un fichero de datos. La fase 2 es lo que ya estaba subido; la 3, lo nuestro."""
     ya, nuestro = (git('show', f':{n}:{ruta}', fallar=False) for n in (2, 3))
-    if ya.returncode or nuestro.returncode or '/archivo/' not in ruta:
+    if not (ya.returncode or nuestro.returncode) and ruta.startswith(('datos/en/', 'datos/portadas/')) and ruta.endswith('.json'):
+        a, b = json.loads(ya.stdout), json.loads(nuestro.stdout)  # traducciones y portadas: se suman las de los dos
+        junto = {**a, **b, **({'textos': {**a['textos'], **b['textos']}} if 'textos' in a and 'textos' in b else {})}
+        (RAIZ / ruta).write_text(json.dumps(junto, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
+    elif ya.returncode or nuestro.returncode or '/archivo/' not in ruta:
         git('checkout', '--theirs', '--', ruta)  # estado, tablas y ediciones: vale lo último que se ha escrito
     else:
         a, b = json.loads(ya.stdout), json.loads(nuestro.stdout)
