@@ -49,6 +49,28 @@
    "nuevas": 3,
    "cribado": {},
    "sin_respuesta": []
+  },
+  {
+   "hora": "2026-12-23T10:31:01+01:00",
+   "nuevas": 1,
+   "cribado": {
+    "ya archivada": 200,
+    "sin resumen": 134,
+    "la IA no es central": 95,
+    "paratexto": 8,
+    "sin dimensión social": 171,
+    "publicada hace meses": 110,
+    "revista": 410,
+    "puntuación baja": 285,
+    "lengua": 23,
+    "editorial fuera de la lista": 27,
+    "por encima del tope diario": 108
+   },
+   "sin_respuesta": [
+    "DOAB",
+    "Encuesta mundial UNESCO-ICOM sobre la IA en los museos (serie)",
+    "Fedea"
+   ]
   }
  ],
  "dato": {
@@ -87,6 +109,7 @@
   {"id":"78df285641","clave":"10.1017/dap.2026.10119","apartado":"articulos","titulo":"Algorithmic peace or patriarchal persistence? Gendered power in digital diplomacy and conflict mediation","autores":[["Odusanya","Temitope Omotola"]],"fuente":"Data & Policy","fecha":"2026-12-23","url":"https://doi.org/10.1017/dap.2026.10119","doi":"10.1017/dap.2026.10119","vol":"9","pag":"e2","idioma":"en","ambitos":[7,12,2],"emisor":"B","ia":[1,9],"lista":true,"puntos":15.4},
   {"id":"7ed2fa59f8","clave":"10.1080/2331186x.2026.2780389","apartado":"articulos","titulo":"Integrating Generative AI in higher education: a case study of institutional transformation at Southern Cross University","autores":[["Quince","Zachery"],["Greenaway","Ruth"]],"fuente":"Cogent Education","fecha":"2026-12-22","url":"https://doi.org/10.1080/2331186x.2026.2780389","doi":"10.1080/2331186x.2026.2780389","vol":"13","num":"1","pag":"2780389","idioma":"en","ambitos":[5],"escala":"mundial","emisor":"B","estatuto":["d"],"abierto":true,"ia":[2,5],"puntos":11.2},
   {"id":"a6bb816d36","clave":"10.1016/j.ssaho.2026.103109","apartado":"articulos","titulo":"Governing the black box in adjudication: Policy frameworks for algorithmic transparency in international arbitration","autores":[["Alhasan","Tariq K."]],"fuente":"Social Sciences and Humanities Open","fecha":"2026-12","url":"https://doi.org/10.1016/j.ssaho.2026.103109","doi":"10.1016/j.ssaho.2026.103109","vol":"14","pag":"103109","idioma":"en","ambitos":[12,4],"escala":"ue","emisor":"B","estatuto":["d"],"abierto":true,"ia":[1,12],"puntos":11.1},
+  {"id":"24a381176c","clave":"10.31497/zrzyxb.20270112","apartado":"articulos","titulo":"Digital-intelligent assessment of carbon effects in territorial spatial planning and low-carbon governance paths based on multi-modal AI agents","autores":[["PAN","Peng"],["QI","Xin-xian"],["ZHOU","Hong-hao"],["HUANG","Xian-jin"]],"fuente":"JOURNAL OF NATURAL RESOURCES","fecha":"2027","url":"https://doi.org/10.31497/zrzyxb.20270112","doi":"10.31497/zrzyxb.20270112","vol":"42","num":"1","pag":"167","idioma":"en","ambitos":[8,12],"emisor":"B","estatuto":["d","c"],"abierto":true,"ia":[2,2],"puntos":11.1},
   {"id":"114b760a58","clave":"10.3390/educsci0004774084","apartado":"articulos","titulo":"University Teachers’ Self-Efficacy in Using Generative AI: A Scoping Review of Constructs and Measures","autores":[["Cantoia","Manuela"],["Rinaldi","Teresa"],["Della Zoppa","Letizia"],["Pasca","Paola"]],"fuente":"Education Sciences","fecha":"2026-12-22","url":"https://doi.org/10.3390/educsci0004774084","doi":"10.3390/educsci0004774084","vol":"17","num":"1","pag":"1","idioma":"en","ambitos":[5],"escala":"otro","detalle":"China","emisor":"B","ia":[2,7],"puntos":10.7},
   {"id":"aa906593dd","clave":"10.69828/4d4mh4","apartado":"articulos","titulo":"Human-AI Partnership in Education: Reclaiming Democratic Agency in International AI Policy","autores":[["Pane","Sara"]],"fuente":"Journal of Artificial Intelligence for Sustainable Development","fecha":"2026-12-21","url":"https://doi.org/10.69828/4d4mh4","doi":"10.69828/4d4mh4","vol":"3","num":"1","idioma":"en","ambitos":[3,5],"escala":"mundial","emisor":"B","ia":[2,7],"puntos":10.6},
   {"id":"88d72517e7","clave":"10.69828/4d4m4w","apartado":"articulos","titulo":"Regulating Interactive AI Propaganda: The EU Legal Framework and the Democratic Risks of AI Persuasion","autores":[["Della Valentina","Elena"]],"fuente":"Journal of Artificial Intelligence for Sustainable Development","fecha":"2026-12-21","url":"https://doi.org/10.69828/4d4m4w","doi":"10.69828/4d4m4w","vol":"3","num":"1","idioma":"en","ambitos":[3,12,4],"escala":"ue","emisor":"B","estatuto":["d"],"ia":[2,15],"puntos":10.6},
