@@ -62,12 +62,26 @@
   "GB",
   0.1
  ],
+ "0002-3442": [
+  "Vestnik Akademii nauk SSSR",
+  0,
+  0,
+  "",
+  0.5
+ ],
  "0002-3752": [
   "Die Aktiengesellschaft",
   0,
   0,
   "DE",
   1.0
+ ],
+ "0002-3914": [
+  "",
+  0,
+  0,
+  "",
+  0
  ],
  "0002-8614": [
   "Journal of the American Geriatrics Society",
@@ -3884,6 +3898,13 @@
   "CN",
   0.0
  ],
+ "0366-8584": [
+  "",
+  0,
+  0,
+  "",
+  0
+ ],
  "0368-1025": [
   "Izmeritel`naya Tekhnika",
   0,
@@ -6278,6 +6299,13 @@
   "IN",
   0.1
  ],
+ "0975-8887": [
+  "International Journal of Computer Applications",
+  1,
+  0,
+  "IN",
+  0.0
+ ],
  "0975-9484": [
   "Carmelight",
   0,
@@ -6481,6 +6509,13 @@
   "HK",
   0.1
  ],
+ "1010-660X": [
+  "Medicina",
+  1,
+  1,
+  "LT",
+  0.0
+ ],
  "1011-3487": [
   "South African Journal of Higher Education",
   0,
@@ -6634,6 +6669,13 @@
   1,
   "GB",
   0.2
+ ],
+ "1026-180X": [
+  "",
+  0,
+  0,
+  "",
+  0
  ],
  "1026-955X": [
   "Alma mater Vestnik Vysshey Shkoly",
@@ -8653,6 +8695,13 @@
  ],
  "1300-0632": [
   "TURKISH JOURNAL OF ELECTRICAL ENGINEERING & COMPUTER SCIENCES",
+  1,
+  1,
+  "TR",
+  0.0
+ ],
+ "1300-686X": [
+  "Mathematical and Computational Applications",
   1,
   1,
   "TR",
@@ -11206,6 +11255,13 @@
   "GB",
   1.0
  ],
+ "1470-160X": [
+  "Ecological Indicators",
+  1,
+  1,
+  "GB",
+  0.0
+ ],
  "1470-3297": [
   "Innovations in Education and Teaching International",
   1,
@@ -11219,6 +11275,13 @@
   0,
   "GB",
   1.0
+ ],
+ "1470-949X": [
+  "International Journal of Mobile Communications",
+  1,
+  0,
+  "GB",
+  0.8
  ],
  "1471-1753": [
   "Journal of Dermatological Treatment",
@@ -15007,6 +15070,13 @@
   "ES",
   1.0
  ],
+ "1578-7559": [
+  "Tradumàtica tecnologies de la traducció",
+  1,
+  1,
+  "ES",
+  0.7
+ ],
  "1581-5374": [
   "Lex localis - Journal of Local Self-Government",
   1,
@@ -16974,6 +17044,13 @@
   "GB",
   0.9
  ],
+ "1741-5217": [
+  "International Journal of Mobile Communications",
+  1,
+  0,
+  "GB",
+  0.8
+ ],
  "1741-5292": [
   "International Journal of Technology Policy and Management",
   1,
@@ -18068,6 +18145,20 @@
  ],
  "1755-599X": [
   "International Emergency Nursing",
+  1,
+  0,
+  "GB",
+  0.0
+ ],
+ "1755-9758": [
+  "International Journal of Engineering Systems Modelling and Simulation",
+  1,
+  0,
+  "GB",
+  0.0
+ ],
+ "1755-9766": [
+  "International Journal of Engineering Systems Modelling and Simulation",
   1,
   0,
   "GB",
@@ -22483,6 +22574,13 @@
   "IQ",
   0.9
  ],
+ "1995-8692": [
+  "Journal of Eye Movement Research",
+  1,
+  1,
+  "CH",
+  0.3
+ ],
  "1996-1073": [
   "Energies",
   1,
@@ -23077,6 +23175,13 @@
   1,
   "IT",
   0.9
+ ],
+ "2039-439X": [
+  "Nursing Reports",
+  1,
+  1,
+  "CH",
+  0.2
  ],
  "2039-4403": [
   "Nursing Reports",
@@ -24310,6 +24415,13 @@
   "CH",
   0.1
  ],
+ "2073-4336": [
+  "Games",
+  1,
+  1,
+  "CH",
+  1.0
+ ],
  "2073-4344": [
   "Catalysts",
   1,
@@ -24484,6 +24596,13 @@
   0,
   "HK",
   0.1
+ ],
+ "2075-0250": [
+  "Buhuchet v sel'skom hozjajstve (Accounting in Agriculture)",
+  0,
+  0,
+  "RU",
+  1.0
  ],
  "2075-0277": [
   "Terapevt (General Physician)",
@@ -28601,6 +28720,13 @@
   "PE",
   1.0
  ],
+ "2224-2708": [
+  "Journal of Sensor and Actuator Networks",
+  1,
+  1,
+  "CH",
+  0.0
+ ],
  "2224-2899": [
   "WSEAS TRANSACTIONS ON BUSINESS AND ECONOMICS",
   1,
@@ -28824,6 +28950,13 @@
   0,
   "CH",
   0.1
+ ],
+ "2227-9040": [
+  "Chemosensors",
+  1,
+  1,
+  "CH",
+  0.0
  ],
  "2227-9059": [
   "Biomedicines",
@@ -30190,6 +30323,13 @@
   "CH",
   0.1
  ],
+ "2297-8747": [
+  "Mathematical and Computational Applications",
+  1,
+  1,
+  "TR",
+  0.0
+ ],
  "2297-900X": [
   "Frontiers in Communication",
   1,
@@ -30490,6 +30630,13 @@
   1,
   "RU",
   0.0
+ ],
+ "2307-4906": [
+  "Collection of Scientific Papers of Uman State Pedagogical University",
+  0,
+  0,
+  "UA",
+  1.0
  ],
  "2307-5252": [
   "Transaction Kola Science Centre",
@@ -30917,6 +31064,20 @@
   0,
   "BR",
   1.0
+ ],
+ "2316-4883": [
+  "Coleção Meira Mattos",
+  0,
+  1,
+  "BR",
+  0.8
+ ],
+ "2316-4891": [
+  "Coleção Meira Mattos",
+  0,
+  1,
+  "BR",
+  0.8
  ],
  "2317-0824": [
   "Anthesis",
@@ -31750,6 +31911,13 @@
   1,
   "GB",
   1.0
+ ],
+ "2331-7019": [
+  "Physical Review Applied",
+  1,
+  0,
+  "US",
+  0.0
  ],
  "2331-799X": [
   "Creative Education Studies",
@@ -34271,6 +34439,13 @@
   "",
   0.9
  ],
+ "2411-5142": [
+  "Journal of Functional Morphology and Kinesiology",
+  1,
+  1,
+  "CH",
+  0.1
+ ],
  "2411-5150": [
   "Vision",
   1,
@@ -35202,6 +35377,13 @@
   "CN",
   0.0
  ],
+ "2452-2325": [
+  "Journal of Current Ophthalmology",
+  1,
+  1,
+  "JO",
+  0.0
+ ],
  "2452-3216": [
   "Procedia Structural Integrity",
   1,
@@ -35347,6 +35529,20 @@
   1,
   1,
   "IN",
+  0.0
+ ],
+ "2454-8766": [
+  "Genetic Clinics",
+  0,
+  0,
+  "",
+  0.0
+ ],
+ "2454-8774": [
+  "Genetic Clinics",
+  0,
+  0,
+  "",
   0.0
  ],
  "2454-9479": [
@@ -35579,6 +35775,13 @@
   0,
   "",
   0.4
+ ],
+ "2456-9623": [
+  "IP Indian Journal of Library Science and Information Technology",
+  0,
+  0,
+  "IN",
+  0.9
  ],
  "2456-978X": [
   "The Chitrolekha Journal on Art and Design",
@@ -36091,6 +36294,13 @@
   "US",
   0.9
  ],
+ "2474-9192": [
+  "Journal of informatics nursing",
+  0,
+  0,
+  "US",
+  0.0
+ ],
  "2474-9567": [
   "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies",
   1,
@@ -36552,6 +36762,20 @@
   1,
   "CH",
   1.0
+ ],
+ "2504-3129": [
+  "Nitrogen",
+  1,
+  1,
+  "CH",
+  0.0
+ ],
+ "2504-3900": [
+  "Proceedings",
+  0,
+  1,
+  "CH",
+  0.4
  ],
  "2504-4990": [
   "Machine Learning and Knowledge Extraction",
@@ -38744,6 +38968,13 @@
   "CH",
   0.4
  ],
+ "2571-631X": [
+  "Vibration",
+  1,
+  1,
+  "CH",
+  0.0
+ ],
  "2571-9408": [
   "Heritage",
   1,
@@ -39338,6 +39569,13 @@
   1,
   "IN",
   0.0
+ ],
+ "2582-1555": [
+  "IP Indian Journal of Library Science and Information Technology",
+  0,
+  0,
+  "IN",
+  0.9
  ],
  "2582-2160": [
   "International Journal For Multidisciplinary Research",
@@ -40535,6 +40773,13 @@
   1,
   "ID",
   1.0
+ ],
+ "2600-5565": [
+  "Investigación Tecnológica IST Central Técnico",
+  0,
+  0,
+  "EC",
+  0.2
  ],
  "2600-5883": [
   "Revista de Ciencias Agropecuarias ALLPA",
@@ -41803,6 +42048,13 @@
   "GB",
   1.0
  ],
+ "2633-8823": [
+  "Function",
+  1,
+  1,
+  "GB",
+  0.0
+ ],
  "2634-1573": [
   "IET Blockchain",
   1,
@@ -42052,6 +42304,13 @@
   "World Journal of Ophthalmology & Vision Research",
   0,
   0,
+  "US",
+  0.0
+ ],
+ "2641-7650": [
+  "Kidney360",
+  1,
+  1,
   "US",
   0.0
  ],
@@ -43931,6 +44190,13 @@
   "CH",
   0.0
  ],
+ "2673-3986": [
+  "Epidemiologia",
+  1,
+  1,
+  "CH",
+  0.3
+ ],
  "2673-4052": [
   "Automation",
   1,
@@ -43940,6 +44206,13 @@
  ],
  "2673-4079": [
   "Sustainable Chemistry",
+  1,
+  1,
+  "CH",
+  0.0
+ ],
+ "2673-4095": [
+  "Surgeries",
   1,
   1,
   "CH",
@@ -43958,6 +44231,13 @@
   1,
   "CH",
   0.5
+ ],
+ "2673-4591": [
+  "Engineering Proceedings",
+  0,
+  1,
+  "CH",
+  0.0
  ],
  "2673-4834": [
   "Earth",
@@ -44029,6 +44309,13 @@
   "CH",
   0.0
  ],
+ "2673-7523": [
+  "Onco",
+  1,
+  1,
+  "CH",
+  0.0
+ ],
  "2673-7647": [
   "Frontiers in Bioinformatics",
   1,
@@ -44036,12 +44323,33 @@
   "CH",
   0.1
  ],
+ "2673-8244": [
+  "Metrology",
+  1,
+  1,
+  "CH",
+  0.0
+ ],
  "2673-8392": [
   "Encyclopedia",
   0,
   1,
   "CH",
   0.6
+ ],
+ "2673-8732": [
+  "Network",
+  1,
+  1,
+  "CH",
+  0.0
+ ],
+ "2673-8937": [
+  "International Journal of Translational Medicine",
+  1,
+  1,
+  "CH",
+  0.0
  ],
  "2673-8945": [
   "Architecture",
@@ -44077,6 +44385,13 @@
   1,
   "CH",
   0.0
+ ],
+ "2674-0710": [
+  "Venereology",
+  1,
+  1,
+  "CH",
+  0.1
  ],
  "2674-1024": [
   "Seeds",
@@ -50756,6 +51071,13 @@
   "CH",
   0.9
  ],
+ "2813-5075": [
+  "Aerobiology",
+  1,
+  1,
+  "CH",
+  0.0
+ ],
  "2813-5288": [
   "Blockchains",
   1,
@@ -51052,6 +51374,13 @@
  ],
  "2828-5271": [
   "J-CEKI: Jurnal Cendekia Ilmiah",
+  0,
+  0,
+  "ID",
+  1.0
+ ],
+ "2828-5336": [
+  "Riyahuna: Jurnal Pendidikan Bahasa Arab",
   0,
   0,
   "ID",
@@ -55012,6 +55341,20 @@
   "IQ",
   0.1
  ],
+ "3007-1887": [
+  "NIU Journal of Management Sciences",
+  0,
+  0,
+  "UG",
+  1.0
+ ],
+ "3007-1895": [
+  "NIU Journal of Management Sciences",
+  0,
+  0,
+  "UG",
+  1.0
+ ],
  "3007-1976": [
   "Journal of Pharma and Biomedics",
   0,
@@ -55754,6 +56097,13 @@
   "CO",
   0.3
  ],
+ "3028-8827": [
+  "Nexus Research Journal",
+  0,
+  0,
+  "EC",
+  0.9
+ ],
  "3028-9033": [
   "Mantsiari",
   0,
@@ -56236,6 +56586,13 @@
   0,
   "CH",
   0.2
+ ],
+ "3042-5042": [
+  "Metrics",
+  1,
+  1,
+  "CH",
+  0.8
  ],
  "3042-6529": [
   "Peace Studies",
@@ -58588,6 +58945,20 @@
   0,
   "CN",
   1.0
+ ],
+ "3080-8022": [
+  "Sci Online",
+  0,
+  0,
+  "",
+  0.4
+ ],
+ "3080-8030": [
+  "Sci Online",
+  0,
+  0,
+  "",
+  0.4
  ],
  "3080-9924": [
   "Academic Journal of Art and Design",

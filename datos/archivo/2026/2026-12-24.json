@@ -68,6 +68,27 @@
     "Encuesta de hábitos culturales de Dinamarca (serie)",
     "Real Instituto Elcano"
    ]
+  },
+  {
+   "hora": "2026-12-24T18:31:06+01:00",
+   "nuevas": 1,
+   "cribado": {
+    "ya archivada": 234,
+    "sin resumen": 131,
+    "la IA no es central": 224,
+    "paratexto": 14,
+    "publicada hace meses": 96,
+    "sin dimensión social": 208,
+    "revista": 468,
+    "puntuación baja": 315,
+    "lengua": 21,
+    "editorial fuera de la lista": 39,
+    "por encima del tope diario": 195
+   },
+   "sin_respuesta": [
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Real Instituto Elcano"
+   ]
   }
  ],
  "dato": {
@@ -159,6 +180,7 @@
   {"id":"daa7e99eeb","clave":"10.2139/ssrn.7820118","apartado":"preprints","titulo":"When and Why Consumers Discount Products Made with AI-Involved Processes","autores":[["Singha","Souvik"],["S","Sreejesh"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7820118","doi":"10.2139/ssrn.7820118","idioma":"en","ambitos":[11,9],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[1,12],"puntos":7.3},
   {"id":"13aefc9ae8","clave":"10.2139/ssrn.7815880","apartado":"preprints","titulo":"Zero Dead-Time Justice: Why Indian Court Registries Need 'Glass-Box' AI under BNSS","autores":[["Negi","Chitranjali"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7815880","doi":"10.2139/ssrn.7815880","idioma":"en","ambitos":[4],"escala":"otro","detalle":"India","emisor":"B","abierto":true,"ia":[1,5],"puntos":7.0},
   {"id":"4690510029","clave":"10.3386/w36084","apartado":"informes","titulo":"What Would Jeeves Do? Inflation Expectations, AI Advice, and Household Spending","autores":[["Gorodnichenko","Yuriy"],["Heil","Philipp"]],"fuente":"National Bureau of Economic Research","fecha":"2026-11","url":"https://doi.org/10.3386/w36084","doi":"10.3386/w36084","idioma":"en","ambitos":[11],"ia":[1,0],"puntos":3.8},
+  {"id":"8617bbefe3","clave":"10.5281/zenodo.25602322","apartado":"encuestas","titulo":"Anonymized Survey Dataset on Generative AI Dependence and Employment Anxiety among University Students","autores":[["yao","dejiang"]],"fuente":"Zenodo","fecha":"2026-12-24","url":"https://doi.org/10.5281/zenodo.25602322","doi":"10.5281/zenodo.25602322","idioma":"en","ambitos":[5,1],"emisor":"B","estatuto":["b","d"],"abierto":true,"ia":[2,0],"microdatos":true,"puntos":6.8},
   {"id":"6d46071fc5","clave":"10.5281/zenodo.25595282","apartado":"encuestas","titulo":"Aggregated survey responses: perceptions of artificial intelligence among public servants in Uzbekistan","autores":[["Khujakulov","Sadriddin"],["Omonov","Mansur"]],"fuente":"Zenodo","fecha":"2026-12-24","url":"https://doi.org/10.5281/zenodo.25595282","doi":"10.5281/zenodo.25595282","idioma":"en","ambitos":[10,11],"escala":"otro","detalle":"Rusia","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,0],"microdatos":true,"puntos":6.5}
  ]
 }
