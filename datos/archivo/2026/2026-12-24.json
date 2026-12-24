@@ -46,6 +46,28 @@
     "Encuesta mundial UNESCO-ICOM sobre la IA en los museos (serie)",
     "Fedea"
    ]
+  },
+  {
+   "hora": "2026-12-24T13:39:52+01:00",
+   "nuevas": 2,
+   "cribado": {
+    "ya archivada": 241,
+    "sin resumen": 127,
+    "la IA no es central": 219,
+    "paratexto": 14,
+    "publicada hace meses": 112,
+    "sin dimensión social": 187,
+    "revista": 451,
+    "puntuación baja": 286,
+    "lengua": 20,
+    "editorial fuera de la lista": 38,
+    "por encima del tope diario": 166
+   },
+   "sin_respuesta": [
+    "EU-OSHA",
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Real Instituto Elcano"
+   ]
   }
  ],
  "dato": {
@@ -132,9 +154,11 @@
   {"id":"2586827219","clave":"10.48550/arxiv.2612.39375","apartado":"preprints","titulo":"The Missing First Rung: Young Workers in AI-Exposed Occupations Before and After ChatGPT","autores":[["Peláez","Leonardo Camacho"]],"fuente":"arXiv","fecha":"2026-12-23","url":"https://arxiv.org/abs/2612.39375","doi":"10.48550/arxiv.2612.39375","idioma":"en","ambitos":[1],"emisor":"B","abierto":true,"ia":[2,5],"puntos":8.0},
   {"id":"1cb8548ca4","clave":"10.48550/arxiv.2612.38000","apartado":"preprints","titulo":"Making Co-Creativity Observable: Mapping Claims to Evidence in Evaluations of Generative AI Creativity Support Tools at CHI","autores":[["Yang","Daijin"],["Kleinman","Erica"],["Harteveld","Casper"]],"fuente":"arXiv","fecha":"2026-12-22","url":"https://arxiv.org/abs/2612.38000","doi":"10.48550/arxiv.2612.38000","idioma":"en","ambitos":[9],"emisor":"B","abierto":true,"ia":[2,5],"puntos":8.0},
   {"id":"280c997c8b","clave":"10.48550/arxiv.2612.38399","apartado":"preprints","titulo":"Eliciting Applicants' Perceptions of Fairness in Algorithmic Hiring","autores":[["Zhang","Jieyi"],["Duan","Ye"],["Zhang","Liyang"],["Ng","Chiu Hung"],["Zhang","Kaihang"]],"fuente":"arXiv","fecha":"2026-12-23","url":"https://arxiv.org/abs/2612.38399","doi":"10.48550/arxiv.2612.38399","idioma":"en","ambitos":[4,1],"emisor":"B","estatuto":["b","c"],"abierto":true,"ia":[1,4],"puntos":7.8},
+  {"id":"435e626fbc","clave":"10.2139/ssrn.7820300","apartado":"preprints","titulo":"Same Firm, Two Voices Same Firm, Two Voices: Accountability and What Generative AI Writes in Corporate Climate Disclosure","autores":[["Khan","Ajab"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7820300","doi":"10.2139/ssrn.7820300","idioma":"en","ambitos":[8,12],"escala":"eeuu","emisor":"B","abierto":true,"ia":[2,10],"puntos":7.4},
   {"id":"f028d87804","clave":"10.2139/ssrn.7818819","apartado":"preprints","titulo":"Regulatory Governance in Digital China: Three Reforms Shaped by AI","autores":[["Yuan","Fang"],["Daly","Angela"],["Li","Bin"],["Sourdin","Tania"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7818819","doi":"10.2139/ssrn.7818819","idioma":"en","ambitos":[12,10],"escala":"otro","detalle":"China","emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,7],"puntos":7.3},
   {"id":"daa7e99eeb","clave":"10.2139/ssrn.7820118","apartado":"preprints","titulo":"When and Why Consumers Discount Products Made with AI-Involved Processes","autores":[["Singha","Souvik"],["S","Sreejesh"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7820118","doi":"10.2139/ssrn.7820118","idioma":"en","ambitos":[11,9],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[1,12],"puntos":7.3},
   {"id":"13aefc9ae8","clave":"10.2139/ssrn.7815880","apartado":"preprints","titulo":"Zero Dead-Time Justice: Why Indian Court Registries Need 'Glass-Box' AI under BNSS","autores":[["Negi","Chitranjali"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7815880","doi":"10.2139/ssrn.7815880","idioma":"en","ambitos":[4],"escala":"otro","detalle":"India","emisor":"B","abierto":true,"ia":[1,5],"puntos":7.0},
-  {"id":"4690510029","clave":"10.3386/w36084","apartado":"informes","titulo":"What Would Jeeves Do? Inflation Expectations, AI Advice, and Household Spending","autores":[["Gorodnichenko","Yuriy"],["Heil","Philipp"]],"fuente":"National Bureau of Economic Research","fecha":"2026-11","url":"https://doi.org/10.3386/w36084","doi":"10.3386/w36084","idioma":"en","ambitos":[11],"ia":[1,0],"puntos":3.8}
+  {"id":"4690510029","clave":"10.3386/w36084","apartado":"informes","titulo":"What Would Jeeves Do? Inflation Expectations, AI Advice, and Household Spending","autores":[["Gorodnichenko","Yuriy"],["Heil","Philipp"]],"fuente":"National Bureau of Economic Research","fecha":"2026-11","url":"https://doi.org/10.3386/w36084","doi":"10.3386/w36084","idioma":"en","ambitos":[11],"ia":[1,0],"puntos":3.8},
+  {"id":"6d46071fc5","clave":"10.5281/zenodo.25595282","apartado":"encuestas","titulo":"Aggregated survey responses: perceptions of artificial intelligence among public servants in Uzbekistan","autores":[["Khujakulov","Sadriddin"],["Omonov","Mansur"]],"fuente":"Zenodo","fecha":"2026-12-24","url":"https://doi.org/10.5281/zenodo.25595282","doi":"10.5281/zenodo.25595282","idioma":"en","ambitos":[10,11],"escala":"otro","detalle":"Rusia","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,0],"microdatos":true,"puntos":6.5}
  ]
 }
