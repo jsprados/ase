@@ -31,6 +31,7 @@ LETRAS = re.compile(r'[a-záéíóúüñç]', re.I)
 MAYUS = re.compile(r'^(?:English|Spanish|French|German|Italian|Portuguese|Catalan|Galician|Basque|Spain|Europe|Latin|United|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Eurostat|Regulation)')
 FRASE = re.compile(r'(?<=[.?!:;])\s+')
 CORTES = [(FRASE, ' ', ' '), (re.compile(r',\s+'), ', ', ', '), (re.compile(r'\s+(?:y|e)\s+'), ' y ', ' and '), (re.compile(r'\s+(?:o|ni por)\s+'), ' o ', ' or ')]
+LINDE = re.compile(r'[.?!] [A-ZÁÉÍÓÚÑ¿¡]')  # donde acaba una frase y empieza otra
 
 
 def _fecha(m):
@@ -106,7 +107,7 @@ class Motor:
 
     def propio(self, t):
         s = t.rstrip('.')
-        return t not in self.D and s not in self.D and (t in self.propios or s in self.propios)
+        return (t in self.propios or s in self.propios) and not any(x in self.D for x in (t, s, t[:1].swapcase() + t[1:]))
 
     def busca(self, t, hondo=0):
         if not LETRAS.search(t):
@@ -117,15 +118,18 @@ class Motor:
         r = self.exacto(t)
         if r is not None:
             return r
+        tarde = None
+        pon = lambda x, en: re.sub(r'\$(\d)', lambda m: self.suelto(x[int(m[1])]) if x[int(m[1])] is not None else '', en)
         for rx, en in self.P:
             if x := rx.search(t):
-                return re.sub(r'\$(\d)', lambda m: self.suelto(x[int(m[1])]) if x[int(m[1])] is not None else '', en)
-        if hondo > 3:
-            return None
-        for corte, une, sale in CORTES:  # por frases y, si no, como enumeración
-            if (r := self.frases(t, hondo, False, corte, une, sale)) is not None:
-                return r
-        return None
+                if not any(y and LINDE.search(y) and not self.propio(y) and self.exacto(y) is None for y in x.groups()):
+                    return pon(x, en)
+                tarde = tarde or (x, en)  # un hueco que se come otra frase, solo si no hay nada mejor
+        if hondo < 4:
+            for corte, une, sale in CORTES:  # por frases y, si no, como enumeración
+                if (r := self.frases(t, hondo, False, corte, une, sale)) is not None:
+                    return r
+        return pon(*tarde) if tarde else None
 
     def frases(self, t, hondo, parcial=False, corte=FRASE, une=' ', sale=' '):
         """Frase a frase, probando antes con las más largas: un titular o un título pueden llevar dentro dos puntos. Con «parcial»,
@@ -152,7 +156,7 @@ class Motor:
 
     def dudosos(self):
         """De lo que no tiene traducción, lo que parece una frase en español y no un nombre propio."""
-        return sorted(t for t in self.faltan if re.search(r'\b(?:el|en|los|las|con|por|que|una?|para|se|su|es|no|al)\b', t) and not t.startswith(('Revista', 'Centro', 'Universidad')))
+        return sorted(t for t in self.faltan if re.search(r'\b(?:el|en|los|las|con|por|que|una?|para|se|su|es|no|al)\b', re.sub(r'\S+\.\w{2,}\S*', '', t)) and not t.startswith(('Revista', 'Centro', 'Universidad')))
 
     def nombres(self, piezas):
         """Las firmas no se buscan palabra por palabra: se unen en inglés desde los datos. Los títulos se quedan en su lengua, y las
@@ -175,7 +179,11 @@ class Motor:
 
     def suelto(self, t):
         r = t if self.propio(t) else self.busca(t, 1)
-        return r if r is not None else ', '.join(fechas(x) if (y := self.busca(x, 2)) is None else y for x in t.split(', '))
+        if r is None:
+            l = [(x, self.busca(x, 2)) for x in t.split(', ')]
+            self.faltan.update(x for x, y in l if y is None)
+            r = ', '.join(fechas(x) if y is None else y for x, y in l)
+        return r
 
     def __call__(self, t):
         if not isinstance(t, str) or not t.strip():
@@ -302,6 +310,12 @@ def resena(r, m):
     return {**r, **{k: m(r[k]) for k in ('titular', 'resena', 'critica', 'detalle') if r.get(k)}, **({'cifra': grafico(r['cifra'], m)} if r.get('cifra') else {}), **({'cifras': [grafico(g, m) for g in r['cifras']]} if r.get('cifras') else {})}
 
 
+def fuente(n, m):
+    """El nombre de una fuente vigilada, que puede llevar al lado de qué clase es."""
+    x = re.fullmatch(r'(.+) \((serie|revista)\)', n)
+    return f"{m(x[1]) if x[2] == 'serie' else x[1]} ({'series' if x[2] == 'serie' else 'journal'})" if x else m(n)
+
+
 def pieza(p, m):
     """De una pieza del archivo solo se traduce lo que escribe el observatorio: los títulos de las obras se quedan como son."""
     q = {**p, 'fuente': m.D.get(p['fuente'], p['fuente']), **({'detalle': m(p['detalle'])} if p.get('detalle') else {}), **({'resena': resena(p['resena'], m)} if p.get('resena') else {})}
@@ -387,15 +401,15 @@ def _json(ruta, d, m):
     """Un fichero ya compilado de _site/datos, en inglés. `ruta` es relativa a esa carpeta."""
     n = Path(ruta).stem
     if ruta.startswith('diario/dias/'):
-        return {**d, 'piezas': [pieza(p, m) for p in d['piezas']], 'dato': grafico(d.get('dato'), m), 'edicion': d['edicion'] and {**d['edicion'], 'piezas': [{**resena(r, m), **({'pieza': pieza(r['pieza'], m)} if r.get('pieza') else {})} for r in d['edicion']['piezas']]}}
+        return {**d, 'pases': [{**x, 'sin_respuesta': [fuente(n, m) for n in x.get('sin_respuesta') or []]} for x in d.get('pases') or []], 'piezas': [pieza(p, m) for p in d['piezas']], 'dato': grafico(d.get('dato'), m), 'edicion': d['edicion'] and {**d['edicion'], 'piezas': [{**resena(r, m), **({'pieza': pieza(r['pieza'], m)} if r.get('pieza') else {})} for r in d['edicion']['piezas']]}}
     if ruta.startswith('diario/apartados/') or ruta in ('diario/cielo.json', 'diario/resenas.json'):
         return [pieza(p, m) for p in d]
     if ruta == 'diario/cifras.json':
         return [{**x, 'g': grafico(x['g'], m)} for x in d]
     if ruta == 'diario/indice.json':
-        return {**d, 'dias': [{**x, **({'t': m(x['t'])} if x.get('t') else {})} for x in d['dias']], 'titulares': [{**x, 't': m(x['t'])} for x in d['titulares']], 'correcciones': [{**x, 'texto': m(x['texto'])} for x in d['correcciones']], 'fuentes': [{**x, 'n': m(x['n'])} for x in d['fuentes']]}
+        return {**d, 'dias': [{**x, **({'t': m(x['t'])} if x.get('t') else {})} for x in d['dias']], 'titulares': [{**x, 't': m(x['t'])} for x in d['titulares']], 'correcciones': [{**x, 'texto': m(x['texto'])} for x in d['correcciones']], 'fuentes': [{**x, 'n': fuente(x['n'], m), **({'error': m(x['error'])} if x.get('error') else {})} for x in d['fuentes']]}
     if ruta == 'hoja.json':  # solo los textos: la aplicación busca las columnas y los estados por su nombre en español
-        return {**d, 'tabs': {n: t and [t[0]] + [[m.D.get(c, c) if t[0][i] in HOJA.get(n, ()) else c for i, c in enumerate(f)] for f in t[1:]] for n, t in (d.get('tabs') or {}).items()}}
+        return {**d, 'tabs': {n: t and [t[0]] + [[(m.busca(c) or c) if c and t[0][i] in HOJA.get(n, ()) else c for i, c in enumerate(f)] for f in t[1:]] for n, t in (d.get('tabs') or {}).items()}}
     d = fichero(n, d, m)
     if n in ('series', 'colecciones'):
         d['cambios'] = [{**c, 'texto': m(c['texto'])} for c in d['cambios']]
@@ -475,9 +489,9 @@ def ediciones(dia=None, n=12):
 
 
 def sin_traducir(m, t):
-    """No tiene traducción, o es un texto largo que solo casa con el patrón de una frase corta y por dentro seguiría en español."""
+    """No tiene traducción, o solo casa con el patrón de otra frase y por dentro seguiría en español: «All los que usaron IA»."""
     r = m.busca(t)
-    return r is None or len(t) > 160 and t not in m.D and len(re.findall(r'\b(?:el|los|las|una|que|para|con|del|por)\b', r)) > 2
+    return r is None or t not in m.D and bool(re.search(r'\b(?:el|los|las|una|un|que|para|con|del|por|en|de|la|su|se|al|es|más)\b', r))
 
 
 def pendientes(dia=None):

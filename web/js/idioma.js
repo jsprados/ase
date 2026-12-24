@@ -40,18 +40,21 @@ const traducir = (() => {
     r = conInicial(m[2] + (punto ? '.' : '')); if (r != null) return m[1] + r + (punto ? m[3].slice(1) : m[3]);
     r = conInicial(m[2]); return r == null ? null : m[1] + r + m[3];
   }
-  const propio = x => { const s = x.replace(/\.$/, ''); return !Object.hasOwn(D, x) && !Object.hasOwn(D, s) && (propios.has(x) || propios.has(s) || propios.has(cambiaInicial(x))); };
+  const propio = x => { const s = x.replace(/\.$/, ''), o = cambiaInicial(x); return (propios.has(x) || propios.has(s) || propios.has(o)) && !Object.hasOwn(D, x) && !Object.hasOwn(D, s) && !Object.hasOwn(D, o); };
   function buscar(t, hondo) {
     if (!letras.test(t) || propio(t)) return t;
     const e = /^(\s*)([\s\S]*?)(\s*)$/.exec(t); if (e[1] || e[3]) { const q = buscar(e[2], hondo); return q == null ? null : e[1] + q + e[3]; }
-    let r = exacto(t); if (r != null) return r;
-    for (const [re, en] of P) { const x = re.exec(t); if (x) return en.replace(/\$(\d)/g, (_, i) => x[i] == null ? '' : suelto(x[i])); }
-    if (hondo > 3) return null;
-    for (const c of CORTES) { r = frases(t, hondo, false, ...c); if (r != null) return r; } // por frases y, si no, como enumeración
-    return null;
+    let r = exacto(t), tarde = null; if (r != null) return r;
+    for (const [re, en] of P) {
+      const x = re.exec(t); if (!x) continue;
+      const pon = () => en.replace(/\$(\d)/g, (_, i) => x[i] == null ? '' : suelto(x[i])); if (!x.slice(1).some(y => y && LINDE.test(y) && !propio(y) && exacto(y) == null)) return pon(); tarde = tarde || pon; // un hueco que se come otra frase, solo si no hay nada mejor
+    }
+    if (hondo < 4) for (const c of CORTES) { r = frases(t, hondo, false, ...c); if (r != null) return r; } // por frases y, si no, como enumeración
+    return tarde ? tarde() : null;
   }
   /* Frase a frase, probando antes con las más largas: un titular o un título pueden llevar dentro dos puntos. Con «parcial»,
      lo que no tiene traducción, casi siempre un nombre propio, se deja como está. */
+  const LINDE = /[.?!] [A-ZÁÉÍÓÚÑ¿¡]/;
   const CORTES = [[/(?<=[.?!:;])\s+/, ' '], [/,\s+/, ', '], [/\s+(?:y|e)\s+/, ' y ', ' and '], [/\s+(?:o|ni por)\s+/, ' o ', ' or ']];
   function frases(t, hondo, parcial, corte = CORTES[0][0], une = ' ', sale = une) {
     const l = t.split(corte), r = []; if (l.length < 2 && !parcial) return null;
@@ -64,7 +67,7 @@ const traducir = (() => {
     return r.join(sale);
   }
   /* Un trozo de una frase con huecos, que puede ser un nombre propio o una lista de nombres: lo que no tiene traducción se deja. */
-  const suelto = t => propio(t) ? t : buscar(t, 1) ?? t.split(', ').map(x => buscar(x, 2) ?? x.replace(FECHA, fecha)).join(', ');
+  const suelto = t => propio(t) ? t : buscar(t, 1) ?? t.split(', ').map(x => { const r = buscar(x, 2); if (r == null) faltan.add(x); return r ?? x.replace(FECHA, fecha); }).join(', ');
   function di(t) {
     if (t == null || typeof t === 'boolean') return t; t = String(t); if (!t.trim()) return t;
     if (memoria.has(t)) return memoria.get(t);

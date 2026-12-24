@@ -147,11 +147,12 @@ function construirCorpus() {
   ASE.porId = Object.fromEntries(ASE.corpus.concat(ASE.libros).map(p => [p.id, p]));
   ((D.colecciones || {}).colecciones || []).forEach(c => c.vols.concat(c.espera || []).forEach(v => traducir.propio(v.t, v.a))); ((D.revistas || {}).revistas || []).forEach(r => traducir.propio(r.n));
   ASE.corpus.concat(ASE.libros).forEach(p => traducir.propio(p.titulo, p.firmaTxt, p.apa, p.origen === 'encuestas' ? '' : p.sub));
+  ASE.corpus.forEach(p => { if (p.origen === 'hoja') traducir.propio(p.hallazgos, p.metodo, p.relacion); });
 }
 /* Un libro de la primera tanda comprobada, con el formato común. */
 function libroComprobado(o) {
   const nom = l => (l || []).map(a => [a[1], a[0]].filter(Boolean).join(' ')), obra = {tipo: 'libro', titulo: o.titulo, ap: o.autores || [], ap_ed: o.editores || [], autores: nom(o.autores), editores: nom(o.editores), anio: o.anio, editorial: o.editorial, doi: o.doi, isbn: o.isbn, idioma: o.idioma, enlace: o.url, acceso: o.abierto ? 'gold' : o.abierto === false ? 'closed' : ''};
-  const p = {id: 'libro-' + o.id, origen: 'libros', clase: 'libro', titulo: o.titulo, firmaTxt: firmar(obra), sub: o.editorial + (o.coleccion ? ', ' + o.coleccion : ''), fecha: o.fecha, anio: o.anio, ords: o.ambitos, esc: o.escala, em: o.emisor, est: o.estatuto, idioma: o.idioma, abierta: !!o.abierto, publica: true, activa: true, url: o.url, obra, libro: o, rotulos: ['De qué trata', 'Garantías'], hallazgos: o.trata, metodo: mayus(o.garantia) + (o.rigor === 'R2' && !/declar/.test(o.garantia) ? ', sin declaración expresa de revisión para este libro.' : '.'),
+  const p = {id: 'libro-' + o.id, origen: 'libros', clase: 'libro', titulo: o.titulo, firmaTxt: firmar(obra), sub: o.editorial + (o.coleccion ? ', ' + o.coleccion : ''), fecha: o.fecha, anio: o.anio, ords: o.ambitos, esc: o.escala, em: o.emisor, est: o.estatuto, idioma: o.idioma, abierta: !!o.abierto, publica: true, activa: true, url: o.url, obra, libro: o, rotulos: ['De qué trata', 'Garantías'], hallazgos: o.trata, metodo: mayus(o.garantia) + (o.rigor === 'R2' && !/declar/.test(o.garantia) ? ', ' + traducir('sin declaración expresa de revisión para este libro') + '.' : '.'),
     accion: q => h('p', {class: 'nota'}, h('b', {text: 'Dónde consta. '}), (o.registros || []).map((x, i) => [i ? ', ' : '', h('a', {href: x[1], rel: 'noopener', text: x[0]})]), o.garantia_url ? [o.registros && o.registros.length ? '. ' : '', h('a', {href: o.garantia_url, rel: 'noopener', text: 'Dónde se declara la revisión'})] : null, '. ' + (o.validada || q.origen === 'hoja' && q.publica ? 'Validado por la dirección.' : 'La dirección no lo ha revisado.'))};
   p.busca = norm([p.titulo, p.firmaTxt, p.sub, o.trata, o.doi, o.isbn.join(' '), p.anio].join(' ')); return p;
 }

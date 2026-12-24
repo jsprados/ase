@@ -23,7 +23,7 @@ async function arrancar(guardado) {
   if ($('#b-lengua')) $('#b-lengua').addEventListener('click', cambiarIdioma);
   $('#nav').addEventListener('click', e => { if (e.target.matches('a')) $('#nav').classList.remove('abierto'); });
   try {
-    await Promise.all(FICHEROS.map(async f => { const r = await fetch(DATOS + f + '.json'); if (!r.ok) throw new Error(f + ' ' + r.status); ASE.datos[f] = traducir.hecho(await r.json()); }));
+    await Promise.all(FICHEROS.map(async f => { const r = await fetch(DATOS + f + '.json'); if (!r.ok) throw new Error(f + ' ' + r.status); const d = await r.json(); ASE.datos[f] = f === 'hoja' ? d : traducir.hecho(d); })); // la hoja trae también códigos en español, que se traducen al enseñarlos
   } catch (e) {
     $('#s-instrumentos').replaceChildren(h('div', {class: 'cont'}, h('p', {class: 'vacio'}, h('b', {text: 'No se han podido cargar los datos.'}), 'Recarga la página. Si sigue igual, falta algún fichero de la carpeta «datos».', ' (' + e.message + ')'))); return;
   }

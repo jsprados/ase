@@ -2067,7 +2067,9 @@
 "El alta por correo no está abierta. Mientras tanto, puedes escucharlo como podcast, seguirlo por RSS o descargarlo en PDF.": "Email sign-up is not open. In the meantime, you can listen to it as a podcast, follow it by RSS or download it as a PDF.",
 "La edición del día en unas páginas: titulares, reseñas breves, infografías y la lista completa de lo que ha entrado. También en audio, como podcast. En español y en inglés, gratis.": "The day's edition in a few pages: headlines, short reviews, infographics and the full list of what came in. Also in audio, as a podcast. In Spanish and English, free.",
 "La primera validación, del @, la decidió la dirección en bloque, no ficha a ficha.": "The first validation, on @, was decided by the director in bulk, not entry by entry.",
-"# fichas validadas de #.": "# validated entries out of #."
+"# fichas validadas de #.": "# validated entries out of #.",
+"Repositorio de preprints": "Preprint repository",
+"Naciones Unidas, Panel Científico Internacional Independiente sobre IA (40 expertos de las 5 regiones ONU)": "United Nations, Independent International Scientific Panel on AI (40 experts from the 5 UN regions)"
 },
 "patrones": [
 [
@@ -2507,8 +2509,8 @@
 "The last attempt failed: $1."
 ],
 [
-"^Qué separa a la población (.*?)$",
-"What sets people apart $1"
+"^Qué separa a la población en (.+)$",
+"What sets people apart in $1"
 ],
 [
 "^Guardar en mi estantería: (.*?)$",
@@ -2749,6 +2751,10 @@
 [
 "^(.+) ×$",
 "$1 ×"
+],
+[
+"^sin respuesta de (.+)$",
+"no answer from $1"
 ]
 ]
 }

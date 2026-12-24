@@ -46,13 +46,17 @@ document.getElementById('f').onload = async () => {
   const w = document.getElementById('f').contentWindow, donde = {}; w.addEventListener('error', e => errores.push(String(e.message))); await espera(3000);
   const F = w.ASE_FALTAN, suma = F.add.bind(F); F.add = t => { donde[t] = donde[t] || (new w.Error().stack.split('\\n').map(l => /js\\/([a-z-]+\\.js)[^:]*:(\\d+)/.exec(l)).find(m => m && !/^(idioma|nucleo)/.test(m[1])) || []).slice(1).join(':'); return suma(t); };
   const I = w.ASE.diario.indice, dias = I.dias.map(x => x.d), ruta = async (r, ms) => { w.location.hash = r; await espera(ms); };
+  /* Además de lo que el motor da por no traducido, lo que se ve: un texto en español que el motor tome por un nombre no se apunta solo. */
+  const ES = /(?:^|[^\\wáéíóúñ])(?:de|la|el|los|las|con|que|más|del|una|para|en|se|su|por|al|sin|inglés|español|francés|alemán|italiano|portugués|catalán|gallego|euskera|revista|serie|informes?|encuestas?|artículos?|libros?|semanas?|mes|meses|años?|días?|hoy|ayer|abiert[oa]|fuentes?|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?![\\wáéíóúñ])/i, vistos = {}, dibujos = {};
+  const mira = r => { const d = w.document, t = d.createTreeWalker(d.body, 5); let n; const pon = (x, svg) => { x = x.trim(); if (x.length > 2 && ES.test(x)) { const o = svg ? dibujos : vistos; o[x] = o[x] || r; } };
+    while ((n = t.nextNode())) { if (n.nodeType === 3) { if (!/^(SCRIPT|STYLE|NOSCRIPT)$/.test(n.parentNode.nodeName) && !n.parentNode.closest('body [lang]')) pon(n.data, !!n.parentNode.closest('svg')); } else if (!n.closest('body [lang]')) for (const a of ['aria-label', 'title', 'placeholder', 'alt']) if (n.hasAttribute(a)) pon(n.getAttribute(a)); } };
   const vistas = w.eval('RUTAS').filter(r => !['redaccion', 'dia', 'archivo', 'resena'].includes(r)).concat(['inicio', 'instrumentos'], ['ensenanza', 'administracion', 'trabajo', 'investigacion', 'ciudadania'].map(x => 'reglamento-' + x), w.eval('APARTADOS').map(a => 'archivo-' + a.id));
-  for (const r of vistas) { await ruta(r, r.startsWith('archivo') ? 1100 : 500); try { await Promise.race([V(w), espera(60000)]); } catch (e) { errores.push(r + ': ' + e.message); } }
-  for (const d of [dias[0], dias[1], dias[dias.length - 1]]) await ruta('dia-' + d, 1200);
-  for (const r of w.ASE.datos.series.series.slice(0, 3)) await ruta('series-' + r.id, 200);
+  for (const r of vistas) { await ruta(r, r.startsWith('archivo') ? 1100 : 500); try { await Promise.race([V(w), espera(60000)]); } catch (e) { errores.push(r + ': ' + e.message); } mira(r); }
+  for (const d of [dias[0], dias[1], dias[dias.length - 1]]) { await ruta('dia-' + d, 1200); mira('dia-' + d); }
+  for (const r of w.ASE.datos.series.series.slice(0, 3)) { await ruta('series-' + r.id, 200); mira('series-' + r.id); }
   const P = w.eval('abrirPieza'), por = {}; // una o dos fichas de cada clase
-  for (const p of w.ASE.corpus.concat(w.ASE.libros || [], Object.values(w.ASE.porId))) { const c = p.crudo || {}, k = [p.origen, p.clase, p.apartado, p.idioma, !!c.lista, !!c.solo_titulo, !!c.serie, c.catalogo, !!c.coleccion].join('/'); if ((por[k] = (por[k] || 0) + 1) > 2) continue; try { P(p); } catch (e) { errores.push(p.id + ': ' + e.message); } await espera(2); w.document.getElementById('panel').close(); }
-  await fetch('/__sale', {method: 'POST', body: JSON.stringify({faltan: [...F], donde, fichas: Object.keys(por).length, vistas: vistas.length, errores})});
+  for (const p of w.ASE.corpus.concat(w.ASE.libros || [], Object.values(w.ASE.porId))) { const c = p.crudo || {}, k = [p.origen, p.clase, p.apartado, p.idioma, !!c.lista, !!c.solo_titulo, !!c.serie, c.catalogo, !!c.coleccion].join('/'); if ((por[k] = (por[k] || 0) + 1) > 2) continue; try { P(p); mira('ficha de ' + p.id); } catch (e) { errores.push(p.id + ': ' + e.message); } await espera(2); w.document.getElementById('panel').close(); }
+  await fetch('/__sale', {method: 'POST', body: JSON.stringify({faltan: [...F], donde, vistos, dibujos, fichas: Object.keys(por).length, vistas: vistas.length, errores})});
 };
 </script>'''
 
@@ -100,6 +104,11 @@ def recorrer():
     return sale
 
 
+NOMBRES_HOJA = ('Título exacto', 'Institución', 'Fuente', 'Autoría o edición', 'Editorial', 'Colección', 'Referencia APA 7', 'Serie', 'Nombre')
+ESPANOL = re.compile(r'\b(?:de|la|el|en|los|las|con|por|que|más|y|del|una?|para|se|su|es|al|sin|lo|le|son|ya|hoy|esta?|este|inglés|español|francés|alemán|italiano|portugués|catalán|gallego|euskera|revista|serie|informes?|encuestas?|artículos?|libros?|abiert[oa]|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b|[a-z]ción\b|[a-z]ado\b|[a-z]ada\b', re.I)
+INGLES = re.compile(r"\b(?:the|of|and|in|to|is|a|for|with|by|or|on|from|at|are|its)\b", re.I)
+
+
 def nombres():
     """Todo lo que ya viene de los datos en su lengua final: títulos, autores, revistas, instituciones, países. No se traduce."""
     l = set()
@@ -112,30 +121,47 @@ def nombres():
             for v in x:
                 anda(v)
         elif isinstance(x, str):
-            l.add(re.sub(r'\s+', ' ', x).strip(' .,;:').lower())
+            l.add(plano(x))
     for f in (SITIO / 'en' / 'datos').rglob('*.json'):
-        if f.name != 'idioma.json':
-            anda(json.loads(f.read_text(encoding='utf-8')))
+        d = json.loads(f.read_text(encoding='utf-8'))
+        if f.name == 'hoja.json':  # trae también códigos en español, que la aplicación traduce al enseñarlos
+            anda([[c for i, c in enumerate(r) if t[0][i] in NOMBRES_HOJA + idioma.HOJA.get(n, ())] for n, t in d['tabs'].items() if t for r in t[1:]])
+        elif f.name != 'idioma.json':
+            anda(d)
     return l, '\n'.join(sorted(l))
 
 
-def frases(faltan, donde):
-    espanol = re.compile(r'\b(?:de|la|el|en|los|las|con|por|que|más|y|o|del|una?|para|se|su|es|no|al|sin|lo|le|son|ya|hoy|esta?|este)\b|[a-z]ción\b|[a-z]ado\b|[a-z]ada\b', re.I)
-    ingles = re.compile(r"\b(?:the|of|and|in|to|is|a|for|with|by|or|on|from|at|are|its)\b", re.I)
-    ya, junto = nombres()
+def plano(t):
+    return re.sub(r'[«»“”]', '"', re.sub(r'\s+', ' ', t)).strip(' .,;:()"·').lower()
 
-    def dato(v):  # un dato, o el principio de un dato que se ha recortado
-        v = v.strip(' .,;:()«»“”·').lower()
-        return len(v) < 3 or v in ya or (v.endswith('…') and v[:-1].strip() in junto) or (len(v) > 20 and v in junto)
+
+def frases(x):
+    ya, junto = nombres()
+    largos = sorted((z for z in ya if len(z) > 12 or ' ' in z), key=len, reverse=True)
+
+    def dato(v, corto=20):  # un dato, o un trozo de un dato que se ha recortado o partido en líneas
+        v = plano(v)
+        return len(v) < 3 or v in ya or (v.endswith('…') and v[:-1].strip() in junto) or (len(v) > corto and v in junto)
+
+    def queda(v, corto):
+        """Lo que sigue en español al quitar los nombres y datos que lleva dentro: «Cover of “Título”», «Universidad de Girona (Spain)»."""
+        if dato(v, corto):
+            return ''
+        w = plano(re.sub(r"\b(?:https?://|www\.)\S+|\b[A-ZÁÉÍÓÚÑ][\w'’-]*, (?:[A-ZÁÉÍÓÚÑ]\.[ -]?)+", ' ', v))  # sin direcciones ni «Apellido, N.»
+        for z in largos:
+            if z in w:
+                w = w.replace(z, ' ; ')
+        trozos = [z.strip() for z in re.split(r'[,:;()"]|\. | and | in |\d+(?:[.,]\d+)*%?', w)]
+        nombre = lambda z: ' ' in z and all(x[0].isupper() for x in re.findall(r"[^\W\d_]{3,}", v[max(0, plano(v).find(z)):][:len(z)]) if x)  # «Fei Su»
+        return next((z for z in trozos if ESPANOL.search(z) and not dato(z, corto) and not nombre(z)), '')
     r = {}
-    for t in faltan:
+    for t, donde, corto in [(t, x['donde'].get(t, ''), 20) for t in x['faltan']] + [(*z, 20) for z in x['vistos'].items()] + [(*z, 3) for z in x['dibujos'].items()]:
         for u in t.split('\n'):
             v = re.sub(r'\s+', ' ', u).strip(' .,;:()«»“”·')
-            if len(v) < 4 or not espanol.search(v) or len(ingles.findall(v)) > 1 or v.startswith('http') or re.match(r'Ver -\d', v):
+            if len(v) < 4 or not ESPANOL.search(v) or v.startswith('http') or re.match(r'Ver -\d', v) or re.fullmatch(r'(?:Copy |Download )?[\w-]+\.(?:json|csv|xml)', v):
                 continue
-            if dato(v) or all(map(dato, re.split(r'[,:;()]| and |\d+(?:[.,]\d+)*%?', v))):  # «Universidad de Girona (Spain)», «More jobs 9.9%»
-                continue
-            r[idioma.FICHAS.sub(lambda m: '@' if m[1] else '#', idioma.fechas(u.strip()))] = donde.get(t, '')
+            if queda(v, corto):
+                r.setdefault(idioma.FICHAS.sub(lambda m: '@' if m[1] else '#', idioma.fechas(u.strip())), donde)
     return r
 
 
@@ -151,7 +177,7 @@ if __name__ == '__main__':
         print(f'Interfaz: sin recorrer, porque aquí no está {CHROME}. Queda para otro día')
         sys.exit(0)
     x = recorrer()
-    f = frases(x['faltan'], x['donde'])
+    f = frases(x)
     if args:
         Path(args[0]).write_text(json.dumps(dict.fromkeys(f, ''), ensure_ascii=False, indent=1), encoding='utf-8')
     print(f'Interfaz: {x["vistas"]} vistas y {x["fichas"]} clases de ficha recorridas. Frases en español: {len(f)}')
