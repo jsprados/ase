@@ -1,0 +1,56 @@
+{"dia": "2026-12-24", "hecho": "2026-12-24T07:00:00+01:00",
+ "gancho": "La mitad de los votantes de Estados Unidos que consultaron a una IA sobre las elecciones dice que eso cambió su voto. ¿Se puede medir algo así preguntándolo?",
+ "bloques": [
+  {"tipo": "fondo", "id": "4f04537ec9", "turnos": [
+    ["A", "Empezamos por las elecciones de noviembre en Estados Unidos. El instituto Epoch AI y PF Global preguntaron a 2.114 adultos dónde se habían informado. El 11% usó un chatbot."],
+    ["B", "¿Eso es mucho o poco?"],
+    ["A", "Lo mismo que los influentes de internet. Muy por debajo de las redes sociales, con el 43%, y de los buscadores, con el 33%."],
+    ["B", "Pero en el mismo informe aparece otra cifra, el 27%."],
+    ["A", "Porque la pregunta era otra: si habían usado IA, en general, para algún tema concreto. Y de quienes votaron y la usaron, el 51% dice que probablemente o seguro cambió su voto."],
+    ["B", "Eso es lo que creen, no una prueba de que ocurriera. Además, cambiar el voto puede referirse a la forma de votar. Y la encuesta se hizo por internet, sin muestra al azar."],
+    ["A", "Un aviso más: el informe cita como ejemplo a Claude, de la misma familia que el modelo que escribe este guion."]]},
+  {"tipo": "fondo", "id": "2586827219", "turnos": [
+    ["B", "Pasamos al empleo. ¿Está quitando la IA el primer peldaño a los jóvenes?"],
+    ["A", "Leonardo Camacho Peláez ha seguido 294 ocupaciones de Estados Unidos entre 2014 y 2025. Compara cuántos trabajadores de 20 a 24 años hay por cada uno de 35 a 44."],
+    ["B", "¿Y qué pasa donde más se usa la IA?"],
+    ["A", "Que esa proporción está un 20% por debajo de su media de 2014 a 2019. Pero ojo a la fecha: en 2022 ya faltaba un 15%. Y casi todo ese año es anterior a ChatGPT."],
+    ["B", "O sea, que un gráfico que empiece en 2022 se deja fuera buena parte de la historia. ¿Y es por la IA?"],
+    ["A", "El autor no lo sabe: no puede separarla del teletrabajo o de otras causas. Es un preprint sin revisión por pares, y su índice de exposición usa datos de Claude."]]},
+  {"tipo": "fondo", "id": "1cb8548ca4", "turnos": [
+    ["A", "¿Ayuda la IA a crear mejor? Antes de responder, tres investigadores han mirado en qué se apoyan los estudios. Daijin Yang, Erica Kleinman y Casper Harteveld revisan 202 trabajos del congreso CHI."],
+    ["B", "¿Y la prueba encaja con lo que afirman?"],
+    ["A", "En el 87,8% de las afirmaciones, sí. En parte, porque muchas solo hablan de lo que percibió quien participó."],
+    ["B", "¿Y cuándo se recogen esas pruebas?"],
+    ["A", "El 51%, justo después de la tarea. En un seguimiento posterior, solo el 4,4%. Así que se sabe poco de si los efectos duran."],
+    ["B", "Es un solo congreso, con tareas estructuradas, y una sola persona extrajo la mayor parte de los datos. También es un preprint."]]},
+  {"tipo": "fondo", "id": "4690510029", "turnos": [
+    ["A", "Vamos con la inflación y el bolsillo. Yuriy Gorodnichenko y Philipp Heil hicieron un experimento dentro de una gran encuesta. Al azar, cambiaron la inflación que esperaba la gente y si podía conversar con una IA."],
+    ["B", "¿Qué le preguntaban a la máquina?"],
+    ["A", "La mayoría, por su propio presupuesto. Y la IA solía aconsejar recortar. Eso alteró el paso de lo que esperaban a lo que gastaban."],
+    ["B", "¿Entendían mejor la economía después de hablar con ella?"],
+    ["A", "Casi igual que antes. Tampoco cambió mucho su incertidumbre."],
+    ["B", "Aquí el límite es nuestro: solo hemos leído la presentación, que no dice cuánta gente participó ni lo grande que es el efecto. Es un documento de trabajo."]]},
+  {"tipo": "breve", "id": "3d851f2831", "turnos": [
+    ["A", "En Corea del Sur, las ofertas de empleo más expuestas a la IA piden algo más de experiencia desde que salió ChatGPT. Lo estiman Hyunjae Jay Kang, TaeYong Kang y Sunham Kim, con 10,4 millones de anuncios."],
+    ["B", "Algo más es muy poco: 0,07 años de media por cada desviación típica de exposición, que es la medida que usan. También bajan las ofertas para principiantes."]]},
+  {"tipo": "breve", "id": "2380c9069a", "turnos": [
+    ["A", "La herramienta brasileña Radar Antigênero usa la IA contra el discurso antigénero, con validación humana continua. Kérley Winques y Júlia Valgas Freitas Galvão identifican nueve tácticas para frenar los sesgos."],
+    ["B", "Se basan en entrevistas con cinco responsables del proyecto. No miden cuánto acierta la herramienta."]]},
+  {"tipo": "breve", "id": "22fcb512f8", "turnos": [
+    ["A", "Un libro italiano sigue la huella ambiental de la IA generativa, desde que se fabrican los equipos hasta el uso diario. Lo firman Alberto Bellini y Andrea Bartolini."],
+    ["B", "Preguntan si es una carga más para el planeta o una ayuda en la transición energética. De este libro solo hemos leído la presentación editorial."]]},
+  {"tipo": "breve", "id": "350cd1aede", "turnos": [
+    ["A", "Si la IA aprende con datos de la plantilla, ¿quién se queda con ese valor? El jurista Marco Peruzzi plantea que el convenio debería repartirlo."],
+    ["B", "Analiza el derecho italiano y los cambios propuestos en la protección de datos europea. No mide cuántas empresas lo hacen."]]},
+  {"tipo": "breve", "id": "de05db77fb", "turnos": [
+    ["A", "Muchos sistemas de IA de la Administración francesa podrían ser de alto riesgo, según la jurista Marine Placca. Piensa en las prestaciones sociales o en el orden público."],
+    ["B", "Es un análisis de la norma europea, no un recuento de sistemas."]]},
+  {"tipo": "breve", "id": "14fc8e0b29", "turnos": [
+    ["A", "Y una IA jurídica entrenada con leyes de muchos países falla al citar las de uno solo. Lo cuentan Paul Burgess, Jiuzhou Han y Ehsan Shareghi."],
+    ["B", "Con datos del propio país acierta mucho más, aunque no lo bastante para un uso profesional. La prueba mide las citas, no todo el trabajo jurídico."]]},
+  {"tipo": "dato", "turnos": [
+    ["A", "En Rumanía, el 40% de la población usó IA generativa en los tres meses anteriores a la encuesta de 2026. En España, el 55%, y en el conjunto de la Unión Europea, el 48%."],
+    ["B", "Son datos de Eurostat, sobre personas de 16 a 74 años. No miden cuánto la usan ni para qué."]]},
+  {"tipo": "metodo", "ids": ["2586827219"], "turnos": [
+    ["A", "Hoy, un consejo para leer gráficos: mirar dónde empiezan."],
+    ["B", "Si el del empleo joven arranca en 2022, parece que todo ocurre después de ChatGPT. Si arranca en 2014, se ve que buena parte de la caída venía de antes. El punto de partida también se elige."]]}]}

@@ -2066,7 +2066,8 @@
 "Todos los episodios": "All episodes",
 "El alta por correo no está abierta. Mientras tanto, puedes escucharlo como podcast, seguirlo por RSS o descargarlo en PDF.": "Email sign-up is not open. In the meantime, you can listen to it as a podcast, follow it by RSS or download it as a PDF.",
 "La edición del día en unas páginas: titulares, reseñas breves, infografías y la lista completa de lo que ha entrado. También en audio, como podcast. En español y en inglés, gratis.": "The day's edition in a few pages: headlines, short reviews, infographics and the full list of what came in. Also in audio, as a podcast. In Spanish and English, free.",
-"La primera validación, del @, la decidió la dirección en bloque, no ficha a ficha.": "The first validation, on @, was decided by the director in bulk, not entry by entry."
+"La primera validación, del @, la decidió la dirección en bloque, no ficha a ficha.": "The first validation, on @, was decided by the director in bulk, not entry by entry.",
+"# fichas validadas de #.": "# validated entries out of #."
 },
 "patrones": [
 [

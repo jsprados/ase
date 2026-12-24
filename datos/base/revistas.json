@@ -18,7 +18,8 @@
    ],
    "ambitos": [
     4
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "0951-5666",
@@ -32,7 +33,8 @@
    ],
    "ambitos": [
     12
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1369-118X",
@@ -47,7 +49,8 @@
    "ambitos": [
     11,
     12
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1461-4448",
@@ -61,7 +64,8 @@
    ],
    "ambitos": [
     11
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "0306-3127",
@@ -72,7 +76,8 @@
    ],
    "lenguas": [
     "en"
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "0162-2439",
@@ -86,7 +91,8 @@
    ],
    "ambitos": [
     1
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1388-1957",
@@ -100,7 +106,8 @@
    ],
    "ambitos": [
     12
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2210-5433",
@@ -114,7 +121,8 @@
    ],
    "ambitos": [
     12
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2730-5953",
@@ -130,7 +138,8 @@
     12,
     4
    ],
-   "nota": "Solo la mitad de sus artículos tiene resumen en OpenAlex. Contando títulos en vez de resúmenes, el 29%."
+   "nota": "Solo la mitad de sus artículos tiene resumen en OpenAlex. Contando títulos en vez de resúmenes, el 29%.",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2197-6775",
@@ -145,7 +154,8 @@
    "ambitos": [
     12,
     4
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1477-7487",
@@ -159,7 +169,8 @@
    ],
    "ambitos": [
     4
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2632-3249",
@@ -174,7 +185,8 @@
    "ambitos": [
     12,
     4
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1396-0466",
@@ -188,7 +200,8 @@
    ],
    "ambitos": [
     3
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2834-703X",
@@ -202,7 +215,8 @@
    ],
    "ambitos": [
     5
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2731-4650",
@@ -217,7 +231,8 @@
    "ambitos": [
     12,
     4
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1549-2230",
@@ -232,7 +247,8 @@
    ],
    "ambitos": [
     12
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "0751-7971",
@@ -243,7 +259,8 @@
    ],
    "lenguas": [
     "fr"
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "0263-2764",
@@ -254,7 +271,8 @@
    ],
    "lenguas": [
     "en"
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "0360-0572",
@@ -265,7 +283,8 @@
    ],
    "lenguas": [
     "en"
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1550-3585",
@@ -276,7 +295,8 @@
    ],
    "lenguas": [
     "en"
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2378-0231",
@@ -292,7 +312,8 @@
     1,
     5,
     2
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1609-4069",
@@ -306,7 +327,8 @@
    ],
    "ambitos": [
     5
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1366-9877",
@@ -321,7 +343,8 @@
    "ambitos": [
     12,
     11
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "0341-2059",
@@ -332,7 +355,8 @@
    ],
    "lenguas": [
     "en"
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1578-2824",
@@ -344,7 +368,8 @@
    "lenguas": [
     "es",
     "en"
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "0210-5233",
@@ -355,7 +380,8 @@
    ],
    "lenguas": [
     "es"
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1139-5737",
@@ -366,7 +392,8 @@
    ],
    "lenguas": [
     "es"
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1133-6595",
@@ -378,7 +405,8 @@
    "lenguas": [
     "es",
     "en"
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1668-0030",
@@ -393,7 +421,8 @@
    "ambitos": [
     7,
     5
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1386-6710",
@@ -409,7 +438,8 @@
    "ambitos": [
     5,
     11
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1988-3293",
@@ -425,7 +455,8 @@
    "ambitos": [
     5,
     3
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "0102-4302",
@@ -438,7 +469,8 @@
     "pt",
     "en",
     "es"
-   ]
+   ],
+   "revisada": "2026-12-23"
   },
   {
    "issn": "3033-3733",
@@ -464,7 +496,8 @@
     "revision": "https://www.cambridge.org/core/journals/cambridge-forum-on-ai-law-and-governance/information/peer-review-information/review-process",
     "acreditacion": "https://doaj.org/toc/3033-3733"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2638-602X",
@@ -491,7 +524,8 @@
     "revision": "https://stars.library.ucf.edu/hmc/publication_ethics.html",
     "acreditacion": "https://doaj.org/toc/2638-6038"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2421-2695",
@@ -519,7 +553,8 @@
     "revision": "https://labourlaw.unibo.it/about",
     "acreditacion": "https://doaj.org/toc/2421-2695"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2447-1097",
@@ -545,7 +580,8 @@
     "revision": "https://direitoeti.com.br/direitoeti/about",
     "acreditacion": "https://doaj.org/toc/2447-1097"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2652-4074",
@@ -571,7 +607,8 @@
     "revision": "https://lthj.qut.edu.au/policies",
     "acreditacion": "https://doaj.org/toc/2652-4074"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2748-5625",
@@ -598,7 +635,8 @@
     "revision": "https://ojs.weizenbaum-institut.de/index.php/wjds/publishing-with-us",
     "acreditacion": "https://doaj.org/toc/2748-5625"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "3076-3010",
@@ -623,7 +661,8 @@
     "revision": "https://revue-rpn.fr/peerReview",
     "acreditacion": "https://doaj.org/toc/3076-3010"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2704-7318",
@@ -650,7 +689,8 @@
     "revision": "https://www.rivistaitalianadiinformaticaediritto.it/index.php/RIID/en/journalRegulation",
     "acreditacion": "https://doaj.org/toc/2704-7318"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2368-7959",
@@ -675,7 +715,8 @@
     "revision": "https://mental.jmir.org/author-information/peer-review-process",
     "acreditacion": "https://doaj.org/toc/2368-7959"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1726-670X",
@@ -701,7 +742,8 @@
     "revision": "https://www.triple-c.at/index.php/tripleC/about/editorialPolicies",
     "acreditacion": "https://doaj.org/toc/1726-670X"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2567-8833",
@@ -728,7 +770,8 @@
     "revision": "https://tatup.de/index.php/tatup/en/peerReview",
     "acreditacion": "https://doaj.org/toc/2567-8833"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2173-6405",
@@ -756,7 +799,8 @@
     "acreditacion": "https://doaj.org/toc/2531-2103"
    },
    "comprobada": "2026-12-23",
-   "nota": "La mayor parte viene de un monográfico de noviembre de 2026. Sin él sería el 9% (4 de 44)."
+   "nota": "La mayor parte viene de un monográfico de noviembre de 2026. Sin él sería el 9% (4 de 44).",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1138-2783",
@@ -782,7 +826,8 @@
     "revision": "https://revistas.uned.es/index.php/ried/about",
     "acreditacion": "https://doaj.org/toc/1390-3306"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1988-2629",
@@ -810,7 +855,8 @@
     "acreditacion": "https://doaj.org/toc/1988-2629"
    },
    "comprobada": "2026-12-23",
-   "nota": "Solo la mitad de sus artículos tiene resumen en OpenAlex. Contando títulos en vez de resúmenes, el 18% (13 de 72)."
+   "nota": "Solo la mitad de sus artículos tiene resumen en OpenAlex. Contando títulos en vez de resúmenes, el 18% (13 de 72).",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "1699-8154",
@@ -837,7 +883,8 @@
     "revision": "https://raco.cat/index.php/IDP/en/about",
     "acreditacion": "https://doaj.org/toc/1699-8154"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2422-569X",
@@ -864,7 +911,8 @@
     "revision": "https://ojs.austral.edu.ar/index.php/ripi/about",
     "acreditacion": "https://doaj.org/toc/2422-569X"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2014-6752",
@@ -892,7 +940,8 @@
     "revision": "https://communicationpapers.revistes.udg.edu/about",
     "acreditacion": "https://www.latindex.org/latindex/ficha/20287"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2663-4910",
@@ -919,7 +968,8 @@
     "revision": "https://revistas.usat.edu.pe/index.php/apuntes/pares",
     "acreditacion": "https://doaj.org/toc/2663-4910"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "3065-8365",
@@ -927,7 +977,8 @@
    "lenguas": [
     "en"
    ],
-   "nota": "Sin medir: OpenAlex clasifica sus trabajos como ponencias y la medida solo cuenta artículos."
+   "nota": "Sin medir: OpenAlex clasifica sus trabajos como ponencias y la medida solo cuenta artículos.",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2573-0142",
@@ -939,7 +990,8 @@
    "lenguas": [
     "en"
    ],
-   "nota": "Reúne las actas de CSCW y de otros congresos de la ACM."
+   "nota": "Reúne las actas de CSCW y de otros congresos de la ACM.",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2162-3449",
@@ -947,7 +999,8 @@
    "lenguas": [
     "en"
    ],
-   "nota": "Sin medir: OpenAlex clasifica sus trabajos como ponencias y la medida solo cuenta artículos."
+   "nota": "Sin medir: OpenAlex clasifica sus trabajos como ponencias y la medida solo cuenta artículos.",
+   "revisada": "2026-12-23"
   },
   {
    "issn": "2162-3317",
@@ -958,7 +1011,8 @@
    ],
    "lenguas": [
     "en"
-   ]
+   ],
+   "revisada": "2026-12-23"
   }
  ]
 }

@@ -57,7 +57,8 @@
     "b"
    ],
    "se_mira": "Si aparece una edición nueva en Zenodo y si su web trae un capítulo sobre inteligencia artificial",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "apm-profesion",
@@ -107,7 +108,8 @@
     "b"
    ],
    "se_mira": "Si la APM presenta una edición nueva, si su nota habla de inteligencia artificial y qué ediciones están ya en abierto",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cis-tendencias",
@@ -163,7 +165,8 @@
    "original": "Encuesta sobre tendencias sociales",
    "metodo": "https://www.cis.es/documents/20117/14507915/FT3586.pdf",
    "datos": "https://www.cis.es/documents/20117/14507915/cues3586.pdf",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "barometro-andaluz",
@@ -217,7 +220,8 @@
     "b"
    ],
    "se_mira": "Cada barómetro nuevo de Zenodo: se abre su libro de códigos y se cuentan las preguntas que nombran la IA",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "ace-autores",
@@ -267,7 +271,8 @@
    "vigila": {
     "tipo": "documento"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "esade-publico",
@@ -322,7 +327,8 @@
     "tipo": "documento",
     "enlace": "https://www.esade.edu/ecpol/wp-content/uploads/2025/05/AAFF_EsadeEcPolxGoogle_AIbenefits__ES-final.pdf"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "unesco-icom",
@@ -373,7 +379,8 @@
    "vigila": {
     "tipo": "documento"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "ons-empresas",
@@ -433,7 +440,8 @@
    },
    "original": "Artificial intelligence in UK businesses",
    "detalle": "Reino Unido",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cultura-dinamarca",
@@ -491,7 +499,8 @@
    "original": "Kulturvaneundersøgelsen",
    "detalle": "Dinamarca",
    "metodo": "https://www.dst.dk/documentationofstatistics/9f9e5f52-5586-46d1-b868-e13036d207ae",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "confianza-irlanda",
@@ -550,7 +559,8 @@
    "original": "Trust Survey",
    "detalle": "Irlanda",
    "metodo": "https://www.cso.ie/en/releasesandpublications/ep/p-trsu/trustsurvey2025/backgroundnotes/",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "ons-opinion",
@@ -607,7 +617,8 @@
    },
    "original": "Public opinions and social trends, Great Britain: artificial intelligence (AI)",
    "detalle": "Reino Unido",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "tic-domicilios",
@@ -664,7 +675,8 @@
     "indicador": "individuos/M1",
     "donde": "los hogares"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "tic-empresas",
@@ -721,7 +733,8 @@
     "donde": "las empresas",
     "ruta": "pesquisa"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "tic-educacao",
@@ -777,7 +790,8 @@
     "indicador": "escolas/E5A",
     "donde": "las escuelas"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "tic-saude",
@@ -833,7 +847,8 @@
     "indicador": "estabelecimentos/D6",
     "donde": "los centros sanitarios"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "tic-governo",
@@ -889,7 +904,8 @@
     "indicador": "prefeituras/H3",
     "donde": "la Administración"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "tic-cultura",
@@ -945,7 +961,8 @@
     "indicador": "geral/E1A",
     "donde": "los centros culturales"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "tic-kids",
@@ -1004,7 +1021,8 @@
     "donde": "los menores",
     "ruta": "kidsonline"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "tic-osfil",
@@ -1061,7 +1079,8 @@
     "indicador": "geral/B15",
     "donde": "las organizaciones sin ánimo de lucro"
    },
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "subtel-internet",
@@ -1118,7 +1137,8 @@
    },
    "detalle": "Chile",
    "metodo": "https://www.subtel.gob.cl/wp-content/uploads/2026/02/Informe-Final-Acceso-y-Uso-Internet-2025_03.pdf",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "eutic-uruguay",
@@ -1169,7 +1189,8 @@
     "tipo": "documento"
    },
    "detalle": "Uruguay",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "statcan-empresas",
@@ -1229,7 +1250,8 @@
    "original": "Canadian Survey on Business Conditions",
    "detalle": "Canadá",
    "metodo": "https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&SDDS=5318",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "registro-cataluna",
@@ -1279,7 +1301,8 @@
     "a"
    ],
    "se_mira": "Cuántos sistemas hay en el fichero abierto y cuántos son de riesgo alto",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "registro-valencia",
@@ -1328,7 +1351,8 @@
     "a"
    ],
    "se_mira": "Cuántos sistemas hay en el fichero abierto y cuántos usan IA. No se guarda ningún dato de contacto",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "pstw",
@@ -1377,7 +1401,8 @@
     "a"
    ],
    "se_mira": "Si el catálogo europeo enlaza un fichero nuevo. Entonces se descarga y se cuentan los casos de IA, en total y en España",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "algoritmos-paises-bajos",
@@ -1447,7 +1472,8 @@
    "detalle": "Países Bajos",
    "metodo": "https://algoritmes.overheid.nl/nl/footer/over-algoritmes",
    "datos": "https://algoritmes.overheid.nl/api/downloads/NLD?filetype=csv",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "atrs-reino-unido",
@@ -1510,7 +1536,8 @@
    },
    "original": "Algorithmic transparency records",
    "detalle": "Reino Unido",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cplt-chile",
@@ -1572,7 +1599,8 @@
    "original": "Evaluación Transparencia Algorítmica",
    "detalle": "Chile",
    "metodo": "https://www.consejotransparencia.cl/el-consejo-para-la-transparencia-cplt-evaluo-en-septiembre-de-2025-el-nivel-de-acceso-a-la-informacion-sobre-sistemas-de-decisiones-automatizadas-y-semiautomatizadas-en-organismos-de-la-administraci/",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "uniandes-latam",
@@ -1619,7 +1647,8 @@
     "a"
    ],
    "se_mira": "El número de versión. Si cambia, se descarga la base y se cuentan los sistemas, los países y los del poder judicial",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "uniandes-regulacion",
@@ -1666,7 +1695,8 @@
    ],
    "se_mira": "El número de versión. Si cambia, se descarga la base y se cuentan los textos, los aprobados y los países",
    "original": "Regulación sobre inteligencia artificial en América Latina y el Caribe",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cnj-judicial",
@@ -1716,7 +1746,8 @@
     "a"
    ],
    "se_mira": "Si el Consejo abre el panel de otro año o cuelga un informe nuevo",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "omb-federal",
@@ -1763,7 +1794,8 @@
     "a"
    ],
    "se_mira": "Las cifras de la portada del inventario y si la oficina abre un repositorio para otro año",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "ocde-incidentes",
@@ -1818,7 +1850,8 @@
    },
    "original": "AI Incidents and Hazards Monitor (AIM)",
    "metodo": "https://oecd.ai/en/incidents-methodology",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "aiid",
@@ -1880,7 +1913,8 @@
    },
    "original": "AI Incident Database",
    "metodo": "https://incidentdatabase.ai/about/",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   },
   {
    "id": "data-center-bombs",
@@ -1928,7 +1962,8 @@
     "c"
    ],
    "se_mira": "La fecha de la versión. Si cambia, se leen los totales de Europa y de España",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   }
  ],
  "contexto": [
@@ -1962,7 +1997,8 @@
     "a"
    ],
    "se_mira": "El último año con dato de España",
-   "comprobada": "2026-12-23"
+   "comprobada": "2026-12-23",
+   "revisada": "2026-12-23"
   }
  ]
 }

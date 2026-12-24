@@ -58,7 +58,8 @@
    "url": "https://www.centrodeestudiosandaluces.es/barometro",
    "como": "Consulta a Zenodo, donde la fundación publica en abierto los microdatos de cada oleada, y lectura de los cuestionarios y del diseño de registro.",
    "res": "Dos oleadas llevan bloque propio sobre IA: marzo de 2024 y junio de 2026. La descripción de marzo de 2026 en Zenodo también menciona la IA, pero su diseño de registro no contiene ninguna variable sobre ella: es un falso positivo del catálogo.",
-   "est": "con"
+   "est": "con",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cis",
@@ -67,7 +68,8 @@
    "url": "https://www.cis.es/es/estudios/acceso-a-datos",
    "como": "Consulta por código al catálogo de datos.gob.es, donde el banco está federado, usando la palabra clave que asigna el propio CIS. Lectura de cuestionarios y fichas técnicas.",
    "res": "Un estudio monográfico (3495), un bloque de IA en salud en el Barómetro Sanitario de 2025 y 2026 y preguntas sueltas en otros seis estudios, el más antiguo de 2018. La búsqueda por título o descripción solo encuentra el monográfico: hay que buscar por palabra clave.",
-   "est": "con"
+   "est": "con",
+   "revisada": "2026-12-23"
   },
   {
    "id": "ine",
@@ -76,7 +78,8 @@
    "url": "https://www.ine.es/",
    "como": "Consulta por código a datos.gob.es por título de tabla. Las notas de prensa de 2026 se han leído en la web del INE.",
    "res": "Mide uso, no actitudes. La encuesta de empresas (ETICCE) tiene bloque de IA y la de hogares (TIC-H) pregunta por la IA generativa al menos desde 2025.",
-   "est": "con"
+   "est": "con",
+   "revisada": "2026-12-23"
   },
   {
    "id": "ieca",
@@ -85,7 +88,8 @@
    "url": "https://www.juntadeandalucia.es/institutodeestadisticaycartografia/",
    "como": "Búsqueda web.",
    "res": "No se ha localizado ninguna encuesta propia sobre actitudes hacia la IA. El instituto explota para Andalucía las encuestas TIC del INE.",
-   "est": "sin"
+   "est": "sin",
+   "revisada": "2026-12-23"
   },
   {
    "id": "eurobarometro",
@@ -94,7 +98,8 @@
    "url": "https://eurobarometer.europa.eu/",
    "como": "Consulta por código al portal de datos de la UE, que publica las tablas de cada Eurobarómetro.",
    "res": "La serie más larga de Europa: robots en 2012 y 2014, automatización en 2017, módulo de IA en 2019, un monográfico sobre IA y trabajo en 2024 y preguntas sobre IA en la Década Digital de 2025 y 2026. Las ediciones de 2023 y 2024 de la Década Digital y el especial de 2021 sobre derechos digitales no mencionan la IA en la ficha del portal; sus cuestionarios no se han revisado.",
-   "est": "con"
+   "est": "con",
+   "revisada": "2026-12-23"
   },
   {
    "id": "gesis-eb",
@@ -103,7 +108,8 @@
    "url": "https://www.gesis.org/en/eurobarometer-data-service",
    "como": "Consulta a DataCite por el prefijo de DOI de GESIS.",
    "res": "Microdatos de las seis oleadas estándar con módulo de robots o IA (77.1, 82.4, 87.1, 92.3, 95.2 y 101.4) y de dos Flash. Los microdatos de los especiales de 2025 y 2026 no se han localizado todavía.",
-   "est": "con"
+   "est": "con",
+   "revisada": "2026-12-23"
   },
   {
    "id": "ess",
@@ -112,7 +118,8 @@
    "url": "https://www.europeansocialsurvey.org/",
    "como": "Consulta a DataCite por el prefijo de DOI de ESS ERIC.",
    "res": "Ninguna ronda principal menciona la IA en su registro. Sí la mide su panel web CRONOS-3, con un módulo en 11 países.",
-   "est": "parcial"
+   "est": "parcial",
+   "revisada": "2026-12-23"
   },
   {
    "id": "evs",
@@ -121,7 +128,8 @@
    "url": "https://europeanvaluesstudy.eu/",
    "como": "Consulta al catálogo de GESIS por DataCite y búsqueda web.",
    "res": "Sin preguntas sobre IA localizadas en las oleadas publicadas. La sexta oleada está en campo en 2026 y su cuestionario no se ha consultado. GESIS publica un fichero armonizado sobre digitalización que combina cinco programas, entre ellos EVS, ESS, ISSP y Eurobarómetro (DOI 10.4232/1.14723).",
-   "est": "sin"
+   "est": "sin",
+   "revisada": "2026-12-23"
   },
   {
    "id": "wvs",
@@ -130,7 +138,8 @@
    "url": "https://www.worldvaluessurvey.org/WVSContents.jsp?CMSID=DataDoc",
    "como": "Consulta a DataCite, sin resultados, y lectura de un cuestionario nacional de la octava oleada.",
    "res": "La octava oleada (2024-2026) pregunta si la IA es buena o mala para la humanidad. Las oleadas anteriores no se han revisado.",
-   "est": "con"
+   "est": "con",
+   "revisada": "2026-12-23"
   },
   {
    "id": "issp",
@@ -139,7 +148,8 @@
    "url": "https://issp.org/data-download/",
    "como": "Lectura del cuestionario fuente de 2024 y consulta a DataCite.",
    "res": "El módulo de 2024, «Digital Societies I», tiene un bloque sobre IA y robots. Los módulos anteriores no se han revisado.",
-   "est": "con"
+   "est": "con",
+   "revisada": "2026-12-23"
   },
   {
    "id": "latinobarometro",
@@ -148,7 +158,8 @@
    "url": "https://www.latinobarometro.org/",
    "como": "Tres búsquedas web. No se ha consultado el libro de códigos ni el análisis en línea.",
    "res": "Sin preguntas sobre IA localizadas. La ausencia no está confirmada. En la región sí hay encuestas nacionales: las de Brasil están en el directorio, y las de Chile y Argentina esperan a que se pueda abrir su fuente.",
-   "est": "sin"
+   "est": "sin",
+   "revisada": "2026-12-23"
   },
   {
    "id": "pew",
@@ -157,7 +168,8 @@
    "url": "https://www.pewresearch.org/internet/datasets/",
    "como": "Búsqueda web y lectura de siete cuestionarios o tablas de resultados.",
    "res": "La serie más densa localizada: seis oleadas del panel estadounidense entre 2024 y 2026 y dos encuestas mundiales, en 2025 y 2026. Las oleadas anteriores a 2024 no se han revisado una a una.",
-   "est": "con"
+   "est": "con",
+   "revisada": "2026-12-23"
   },
   {
    "id": "gesis",
@@ -166,7 +178,8 @@
    "url": "https://search.gesis.org/",
    "como": "Consulta a DataCite por el prefijo de DOI de GESIS, en título y descripción.",
    "res": "Seis encuestas alemanas con preguntas sobre IA, tres de ellas encargadas por el gobierno federal en 2023 y 2026.",
-   "est": "con"
+   "est": "con",
+   "revisada": "2026-12-23"
   },
   {
    "id": "icpsr",
@@ -175,7 +188,8 @@
    "url": "https://www.icpsr.umich.edu/",
    "como": "Consulta a DataCite por el prefijo de DOI de ICPSR.",
    "res": "La mayoría de los registros son depósitos de réplica de artículos. Del archivo principal se han fichado dos encuestas; guarda además una copia del Eurobarómetro 87.1.",
-   "est": "con"
+   "est": "con",
+   "revisada": "2026-12-23"
   },
   {
    "id": "dataverse",
@@ -184,7 +198,8 @@
    "url": "https://dataverse.harvard.edu/",
    "como": "Consulta a la API de búsqueda de Dataverse.",
    "res": "Casi todo son datos de réplica de artículos. Se han fichado tres conjuntos con una encuesta propia sobre actitudes hacia la IA; el resto está por revisar.",
-   "est": "con"
+   "est": "con",
+   "revisada": "2026-12-23"
   },
   {
    "id": "ukds",
@@ -193,7 +208,8 @@
    "url": "https://ukdataservice.ac.uk/",
    "como": "Consulta a DataCite por el prefijo de DOI del servicio.",
    "res": "Cinco encuestas británicas, entre ellas la serie del gobierno sobre actitudes ante los datos y la IA, de la que en el catálogo solo se ha localizado la primera oleada.",
-   "est": "con"
+   "est": "con",
+   "revisada": "2026-12-23"
   }
  ],
  "encuestas": [
@@ -341,7 +357,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Ficha técnica y distribuciones marginales del CIS; registro en datos.gob.es"
+   "fv": "Ficha técnica y distribuciones marginales del CIS; registro en datos.gob.es",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cis-bs-2026",
@@ -385,7 +402,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionarios y fichas técnicas de los estudios 3551 y 3574"
+   "fv": "Cuestionarios y fichas técnicas de los estudios 3551 y 3574",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cis-bs-2025",
@@ -461,7 +479,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionarios de los estudios 3509, 3519 y 3531 y fichas técnicas, incluida la del fichero conjunto 8825"
+   "fv": "Cuestionarios de los estudios 3509, 3519 y 3531 y fichas técnicas, incluida la del fichero conjunto 8825",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cis-3586",
@@ -522,7 +541,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario y ficha técnica del CIS"
+   "fv": "Cuestionario y ficha técnica del CIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cis-3535",
@@ -583,7 +603,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario y ficha técnica del CIS"
+   "fv": "Cuestionario y ficha técnica del CIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cis-3486",
@@ -644,7 +665,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario y ficha técnica del CIS"
+   "fv": "Cuestionario y ficha técnica del CIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cis-3443",
@@ -699,7 +721,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario y ficha técnica del CIS"
+   "fv": "Cuestionario y ficha técnica del CIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cis-3406",
@@ -746,7 +769,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario y ficha técnica del CIS"
+   "fv": "Cuestionario y ficha técnica del CIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cis-3216",
@@ -808,7 +832,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario y ficha técnica del CIS"
+   "fv": "Cuestionario y ficha técnica del CIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "ine-tich-2026",
@@ -854,7 +879,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Nota de prensa del INE con su nota metodológica, abierta el 21 de diciembre de 2026"
+   "fv": "Nota de prensa del INE con su nota metodológica, abierta el 21 de diciembre de 2026",
+   "revisada": "2026-12-23"
   },
   {
    "id": "ine-eticce-2026",
@@ -890,7 +916,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Nota de prensa del INE con su nota metodológica, abierta el 21 de diciembre de 2026, y tablas registradas en datos.gob.es"
+   "fv": "Nota de prensa del INE con su nota metodológica, abierta el 21 de diciembre de 2026, y tablas registradas en datos.gob.es",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cnmc-panel-2026",
@@ -933,7 +960,8 @@
    ],
    "ver": "V",
    "fv": "Nota de prensa de la CNMC, 6 de noviembre de 2026, abierta el 21 de diciembre",
-   "muestra": "6.009 hogares y 8.853 personas"
+   "muestra": "6.009 hogares y 8.853 personas",
+   "revisada": "2026-12-23"
   },
   {
    "id": "centra-2026-06",
@@ -1092,7 +1120,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario y ficha técnica de la fundación; diseño de registro en Zenodo"
+   "fv": "Cuestionario y ficha técnica de la fundación; diseño de registro en Zenodo",
+   "revisada": "2026-12-23"
   },
   {
    "id": "centra-2024-03",
@@ -1310,7 +1339,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Publicación de la fundación con ficha técnica y cuestionario; registro en Zenodo"
+   "fv": "Publicación de la fundación con ficha técnica y cuestionario; registro en Zenodo",
+   "revisada": "2026-12-23"
   },
   {
    "id": "eb-fl578",
@@ -1336,7 +1366,8 @@
    "desc": "Encuesta a empresas sobre los factores del lugar de trabajo que impulsan o frenan la adopción de IA y de sistemas automatizados de gestión de personal. El cuestionario no se ha leído.",
    "url": "https://data.europa.eu/data/datasets/s3696_fl578_eng",
    "ver": "V",
-   "fv": "Registro del portal de datos de la UE"
+   "fv": "Registro del portal de datos de la UE",
+   "revisada": "2026-12-23"
   },
   {
    "id": "eb-fl564",
@@ -1369,7 +1400,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registro del portal de datos de la UE"
+   "fv": "Registro del portal de datos de la UE",
+   "revisada": "2026-12-23"
   },
   {
    "id": "eb-sp554",
@@ -1422,7 +1454,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registros del portal de datos de la UE y de GESIS"
+   "fv": "Registros del portal de datos de la UE y de GESIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "eb-sp557",
@@ -1456,7 +1489,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registro del portal de datos de la UE"
+   "fv": "Registro del portal de datos de la UE",
+   "revisada": "2026-12-23"
   },
   {
    "id": "eb-95-2",
@@ -1492,7 +1526,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registros de GESIS y del portal de datos de la UE"
+   "fv": "Registros de GESIS y del portal de datos de la UE",
+   "revisada": "2026-12-23"
   },
   {
    "id": "eb-sp496",
@@ -1526,7 +1561,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registro del portal de datos de la UE"
+   "fv": "Registro del portal de datos de la UE",
+   "revisada": "2026-12-23"
   },
   {
    "id": "eb-fl486",
@@ -1563,7 +1599,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registro de GESIS"
+   "fv": "Registro de GESIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "eb-92-3",
@@ -1587,7 +1624,8 @@
    "doi": "10.4232/1.13564",
    "url": "https://search.gesis.org/research_data/ZA7601?doi=10.4232/1.13564",
    "ver": "V",
-   "fv": "Registro de GESIS"
+   "fv": "Registro de GESIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "eb-87-1",
@@ -1622,7 +1660,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registros de GESIS y del portal de datos de la UE"
+   "fv": "Registros de GESIS y del portal de datos de la UE",
+   "revisada": "2026-12-23"
   },
   {
    "id": "eb-82-4",
@@ -1688,7 +1727,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registro de GESIS"
+   "fv": "Registro de GESIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "eb-77-1",
@@ -1742,7 +1782,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registro de GESIS"
+   "fv": "Registro de GESIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "osh-pulse-2025",
@@ -1779,7 +1820,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registro de GESIS"
+   "fv": "Registro de GESIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "ess-cronos3",
@@ -1850,7 +1892,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registro del informe en DataCite"
+   "fv": "Registro del informe en DataCite",
+   "revisada": "2026-12-23"
   },
   {
    "id": "de-za9179",
@@ -1878,7 +1921,8 @@
    "doi": "10.4232/1.14841",
    "url": "https://search.gesis.org/research_data/ZA9179?doi=10.4232/1.14841",
    "ver": "V",
-   "fv": "Registro de GESIS"
+   "fv": "Registro de GESIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "de-za9156",
@@ -1904,7 +1948,8 @@
    "doi": "10.4232/1.14800",
    "url": "https://search.gesis.org/research_data/ZA9156?doi=10.4232/1.14800",
    "ver": "V",
-   "fv": "Registro de GESIS"
+   "fv": "Registro de GESIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "de-za8804",
@@ -1941,7 +1986,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registro de GESIS"
+   "fv": "Registro de GESIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "de-za8719",
@@ -1994,7 +2040,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registro de GESIS"
+   "fv": "Registro de GESIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "de-za8718",
@@ -2030,7 +2077,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registro de GESIS"
+   "fv": "Registro de GESIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "de-gip54",
@@ -2066,7 +2114,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registro de GESIS"
+   "fv": "Registro de GESIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "uk-pes",
@@ -2091,7 +2140,8 @@
    "desc": "Serie del gobierno británico sobre actitudes hacia la ciencia, la tecnología y los datos. Incluye conocimiento, adopción y percepción de tecnologías emergentes como la IA.",
    "doi": "10.5255/ukda-series-2000165",
    "ver": "V",
-   "fv": "Registro de la serie en DataCite"
+   "fv": "Registro de la serie en DataCite",
+   "revisada": "2026-12-23"
   },
   {
    "id": "uk-ai-companions-2024",
@@ -2118,7 +2168,8 @@
    "desc": "Encuesta representativa sobre lo que siente la población británica ante los compañeros de IA. Hay una segunda encuesta, de 2025, a adolescentes que los usan (DOI 10.5255/ukda-sn-858439).",
    "doi": "10.5255/ukda-sn-857731",
    "ver": "V",
-   "fv": "Registro en DataCite"
+   "fv": "Registro en DataCite",
+   "revisada": "2026-12-23"
   },
   {
    "id": "uk-ifow-2023",
@@ -2144,7 +2195,8 @@
    "desc": "Relación entre la adopción de tecnología en el puesto de trabajo, incluidas la IA y la automatización, y la calidad del empleo y el bienestar.",
    "doi": "10.5255/ukda-sn-858369",
    "ver": "V",
-   "fv": "Registro en DataCite"
+   "fv": "Registro en DataCite",
+   "revisada": "2026-12-23"
   },
   {
    "id": "uk-employers-digital",
@@ -2170,7 +2222,8 @@
    "desc": "Encuesta a empleadores británicos sobre la adopción y el uso de tecnologías digitales, incluidas la IA y el aprendizaje automático.",
    "doi": "10.5255/ukda-sn-858096",
    "ver": "V",
-   "fv": "Registro en DataCite"
+   "fv": "Registro en DataCite",
+   "revisada": "2026-12-23"
   },
   {
    "id": "uk-padai-w1",
@@ -2214,7 +2267,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registro en DataCite"
+   "fv": "Registro en DataCite",
+   "revisada": "2026-12-23"
   },
   {
    "id": "pew-global-2026",
@@ -2284,7 +2338,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Tabla de resultados de Pew"
+   "fv": "Tabla de resultados de Pew",
+   "revisada": "2026-12-23"
   },
   {
    "id": "pew-global-2025",
@@ -2336,7 +2391,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Página del informe, que da la muestra y las fechas; tabla de resultados de 2026, que da la serie de 2025"
+   "fv": "Página del informe, que da la muestra y las fechas; tabla de resultados de 2026, que da la serie de 2025",
+   "revisada": "2026-12-23"
   },
   {
    "id": "issp-2024",
@@ -2399,7 +2455,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario fuente del ISSP y registro de GESIS"
+   "fv": "Cuestionario fuente del ISSP y registro de GESIS",
+   "revisada": "2026-12-23"
   },
   {
    "id": "wvs-8",
@@ -2432,7 +2489,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario nacional griego de la octava oleada"
+   "fv": "Cuestionario nacional griego de la octava oleada",
+   "revisada": "2026-12-23"
   },
   {
    "id": "undp-ai-2025",
@@ -2527,7 +2585,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario del PNUD"
+   "fv": "Cuestionario del PNUD",
+   "revisada": "2026-12-23"
   },
   {
    "id": "gpo-ai-2023",
@@ -2551,7 +2610,8 @@
    "desc": "Encuesta comparada sobre percepciones y actitudes hacia la IA. Es el fichero abierto de mayor cobertura geográfica localizado.",
    "doi": "10.5683/SP3/WCUN0S",
    "ver": "V",
-   "fv": "Registro en DataCite"
+   "fv": "Registro en DataCite",
+   "revisada": "2026-12-23"
   },
   {
    "id": "pew-w201",
@@ -2603,7 +2663,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario de Pew"
+   "fv": "Cuestionario de Pew",
+   "revisada": "2026-12-23"
   },
   {
    "id": "pew-w187",
@@ -2680,7 +2741,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario de Pew"
+   "fv": "Cuestionario de Pew",
+   "revisada": "2026-12-23"
   },
   {
    "id": "pew-w173",
@@ -2798,7 +2860,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario de Pew"
+   "fv": "Cuestionario de Pew",
+   "revisada": "2026-12-23"
   },
   {
    "id": "pew-w157",
@@ -2875,7 +2938,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario de Pew"
+   "fv": "Cuestionario de Pew",
+   "revisada": "2026-12-23"
   },
   {
    "id": "pew-w153",
@@ -2919,7 +2983,8 @@
    "ver": "V",
    "fv": "Cuestionario de Pew y página del análisis, que da la muestra y las fechas",
    "url": "https://www.pewresearch.org/short-reads/2024/09/19/concern-over-the-impact-of-ai-on-2024-presidential-campaign/",
-   "durl": "https://www.pewresearch.org/dataset/american-trends-panel-wave-153/"
+   "durl": "https://www.pewresearch.org/dataset/american-trends-panel-wave-153/",
+   "revisada": "2026-12-23"
   },
   {
    "id": "pew-w152",
@@ -3073,7 +3138,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Cuestionario de Pew"
+   "fv": "Cuestionario de Pew",
+   "revisada": "2026-12-23"
   },
   {
    "id": "us-zhang-dafoe-2019",
@@ -3097,7 +3163,8 @@
    "desc": "Datos y código de un informe académico sobre actitudes de la población estadounidense ante la IA y su gobernanza. Sirve de referencia anterior a la IA generativa.",
    "doi": "10.7910/DVN/SGFRYA",
    "ver": "V",
-   "fv": "Registro en DataCite"
+   "fv": "Registro en DataCite",
+   "revisada": "2026-12-23"
   },
   {
    "id": "us-molnar-genai",
@@ -3120,7 +3187,8 @@
    "desc": "Fichero de tres oleadas sobre adopción y percepción de la IA generativa en la comunicación.",
    "doi": "10.7910/DVN/JOTCMH",
    "ver": "V",
-   "fv": "Registro en DataCite"
+   "fv": "Registro en DataCite",
+   "revisada": "2026-12-23"
   },
   {
    "id": "us-work-in-america",
@@ -3156,7 +3224,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Registro en DataCite"
+   "fv": "Registro en DataCite",
+   "revisada": "2026-12-23"
   },
   {
    "id": "us-dmacs-22",
@@ -3180,7 +3249,8 @@
    "desc": "Panel local. La IA figura entre los temas de la oleada según el registro, que no detalla las preguntas.",
    "doi": "10.3886/icpsr39692",
    "ver": "V",
-   "fv": "Registro en DataCite"
+   "fv": "Registro en DataCite",
+   "revisada": "2026-12-23"
   },
   {
    "id": "fbbva-ia-2026",
@@ -3258,7 +3328,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Informe completo, julio de 2026"
+   "fv": "Informe completo, julio de 2026",
+   "revisada": "2026-12-23"
   },
   {
    "id": "dnr-es-2026",
@@ -3340,7 +3411,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Informe completo y cuestionario internacional de 2026"
+   "fv": "Informe completo y cuestionario internacional de 2026",
+   "revisada": "2026-12-23"
   },
   {
    "id": "apm-profesion-2025",
@@ -3462,7 +3534,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Informe completo, tablas 46 a 56 (páginas 41 a 46)"
+   "fv": "Informe completo, tablas 46 a 56 (páginas 41 a 46)",
+   "revisada": "2026-12-23"
   },
   {
    "id": "ace-autores-2024",
@@ -3538,7 +3611,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Informe de resultados, diciembre de 2024"
+   "fv": "Informe de resultados, diciembre de 2024",
+   "revisada": "2026-12-23"
   },
   {
    "id": "esade-publico-2025",
@@ -3635,7 +3709,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Informe completo, páginas 28 a 40 y 61"
+   "fv": "Informe completo, páginas 28 a 40 y 61",
+   "revisada": "2026-12-23"
   },
   {
    "id": "unesco-icom-2026",
@@ -3745,7 +3820,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Informe completo y cuestionario (anexo 2), septiembre de 2026"
+   "fv": "Informe completo y cuestionario (anexo 2), septiembre de 2026",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cetic-tic-governo-2025",
@@ -3830,7 +3906,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Tablas, presentación de resultados y ficha de microdatos de Cetic.br"
+   "fv": "Tablas, presentación de resultados y ficha de microdatos de Cetic.br",
+   "revisada": "2026-12-23"
   },
   {
    "id": "cetic-tic-cultura-2024",
@@ -3866,7 +3943,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Tablas y presentación de resultados de Cetic.br"
+   "fv": "Tablas y presentación de resultados de Cetic.br",
+   "revisada": "2026-12-23"
   },
   {
    "id": "upf-cr13-2025",
@@ -3992,7 +4070,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Informe de resultados, diciembre de 2025"
+   "fv": "Informe de resultados, diciembre de 2025",
+   "revisada": "2026-12-23"
   },
   {
    "id": "ugt-docentes-2026",
@@ -4103,7 +4182,8 @@
     }
    ],
    "ver": "V",
-   "fv": "Informe de resultados, enero de 2026"
+   "fv": "Informe de resultados, enero de 2026",
+   "revisada": "2026-12-23"
   }
  ]
 }

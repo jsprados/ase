@@ -4515,6 +4515,1264 @@
     4,
     12
    ]
+  },
+  {
+   "clave": "be43ee325dd2",
+   "titulo": "Social Research Methods and Applications",
+   "subtitulo": "Qualitative, Quantitative, and Mixed Methods Approaches",
+   "autores": [
+    "Kultar Singh"
+   ],
+   "ap": [
+    [
+     "Singh",
+     "Kultar"
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2025,
+   "fecha": "2025-08-18",
+   "tipo": "libro",
+   "editorial": "Routledge",
+   "doi": "10.4324/9781003593225",
+   "isbn": [
+    "9781003593225"
+   ],
+   "ol": "/works/OL45148436W",
+   "acceso": "closed",
+   "idioma": "en",
+   "ords": [
+    5
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "7b3ca0b2979a",
+   "titulo": "Handbuch Soziale Praktiken und Digitale Alltagswelten",
+   "editores": [
+    "Heidrun Friese",
+    "Marcus Nolden",
+    "Miriam Schreiter"
+   ],
+   "ap_ed": [
+    [
+     "Friese",
+     "Heidrun"
+    ],
+    [
+     "Nolden",
+     "Marcus"
+    ],
+    [
+     "Schreiter",
+     "Miriam"
+    ]
+   ],
+   "n_autores": 0,
+   "anio": 2026,
+   "fecha": "2026",
+   "tipo": "libro",
+   "editorial": "Springer Fachmedien Wiesbaden",
+   "doi": "10.1007/978-3-658-44521-8",
+   "isbn": [
+    "9783658445201",
+    "9783658445218"
+   ],
+   "acceso": "closed",
+   "idioma": "de",
+   "ords": [],
+   "via": "hoja"
+  },
+  {
+   "clave": "00c6e5d544b0",
+   "titulo": "TechnoFeudalism",
+   "subtitulo": "What Killed Capitalism",
+   "autores": [
+    "Yanis Varoufakis"
+   ],
+   "n_autores": 1,
+   "anio": 2023,
+   "tipo": "libro",
+   "editorial": "Vintage Digital (Penguin)",
+   "isbn": [
+    "9781529194609",
+    "1529194601"
+   ],
+   "ol": "/works/OL34024904W",
+   "idioma": "en",
+   "ords": [
+    2
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "fed46832659c",
+   "titulo": "The Technologisation of the Social",
+   "subtitulo": "A Political Anthropology of the Digital Machine",
+   "autores": [
+    "Paul O'Connor",
+    "Marius Ion Bența"
+   ],
+   "ap": [
+    [
+     "O'Connor",
+     "Paul"
+    ],
+    [
+     "Ion Bența",
+     "Marius"
+    ]
+   ],
+   "n_autores": 2,
+   "anio": 2021,
+   "fecha": "2021-11-09",
+   "tipo": "libro",
+   "editorial": "Routledge",
+   "doi": "10.4324/9781003052678",
+   "isbn": [
+    "9781003052678"
+   ],
+   "ol": "/works/OL25345673W",
+   "acceso": "closed",
+   "idioma": "en",
+   "ords": [
+    3,
+    5
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "88c900784af2",
+   "titulo": "The Philosopher in the Valley",
+   "subtitulo": "Alex Karp, Palantir, and the Rise of the Surveillance State",
+   "autores": [
+    "Michael Steinberger"
+   ],
+   "n_autores": 1,
+   "anio": 2025,
+   "tipo": "libro",
+   "editorial": "Simon & Schuster",
+   "isbn": [
+    "9781668012970",
+    "1668012979"
+   ],
+   "ol": "/works/OL44579953W",
+   "idioma": "en",
+   "ords": [
+    4
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "45541e780d43",
+   "titulo": "Against Tech Oligarchy",
+   "subtitulo": "Worker Resistance in the World's Most Powerful Industry",
+   "autores": [
+    "JS Tan",
+    "Clarissa Redwine"
+   ],
+   "n_autores": 2,
+   "anio": 2026,
+   "tipo": "libro",
+   "editorial": "Haymarket Books",
+   "isbn": [
+    "9798888908570"
+   ],
+   "ol": "/works/OL46595282W",
+   "idioma": "en",
+   "ords": [
+    1,
+    2
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "7ef221fc6189",
+   "titulo": "Barriers and facilitators to the implementation and adoption of computerised clinical decision support systems: an overview of reviews",
+   "autores": [
+    "Anna Katharina Böhm-Hustede",
+    "Johanna Sophie Lubasch",
+    "Anna Thalea Hoogestraat",
+    "Eike Buhr",
+    "Antje Wulff"
+   ],
+   "ap": [
+    [
+     "Böhm-Hustede",
+     "Anna Katharina"
+    ],
+    [
+     "Lubasch",
+     "Johanna Sophie"
+    ],
+    [
+     "Hoogestraat",
+     "Anna Thalea"
+    ],
+    [
+     "Buhr",
+     "Eike"
+    ],
+    [
+     "Wulff",
+     "Antje"
+    ]
+   ],
+   "n_autores": 5,
+   "anio": 2026,
+   "fecha": "2026-05-13",
+   "tipo": "artículo",
+   "fuente": "Systematic Reviews",
+   "editorial": "Springer Science and Business Media LLC",
+   "volumen": "15",
+   "numero": "1",
+   "paginas": "166",
+   "doi": "10.1186/s13643-026-03200-2",
+   "acceso": "gold",
+   "licencia": "https://creativecommons.org/licenses/by/4.0",
+   "url_abierta": "https://link.springer.com/content/pdf/10.1186/s13643-026-03200-2.pdf",
+   "idioma": "en",
+   "ords": [
+    1,
+    4,
+    6,
+    11,
+    12
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "b90aff0f0c35",
+   "titulo": "The Algorithmic Divide and Equality in the Age of Artificial Intelligence",
+   "autores": [
+    "Peter K. Yu"
+   ],
+   "n_autores": 1,
+   "anio": 2020,
+   "fecha": "2020-01-01",
+   "tipo": "artículo",
+   "fuente": "Florida law review",
+   "editorial": "Fredric G. Levin College of Law",
+   "volumen": "72",
+   "numero": "2",
+   "paginas": "331-389",
+   "acceso": "green",
+   "licencia": "other-oa",
+   "url_abierta": "https://scholarship.law.tamu.edu/context/facscholar/article/2425/viewcontent/72FlaLRev331.pdf",
+   "idioma": "en",
+   "ords": [
+    2,
+    4,
+    9,
+    12
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "5e17b2f086e6",
+   "titulo": "Glosario básico de Inteligencia Artificial Jurídica",
+   "autores": [
+    "Miguel Angel Adame Martínez",
+    "Pilar Blanco-Morales Limones",
+    "Fernando Higinio Llano-Alonso",
+    "Ignacio Lledó Benito",
+    "Juan Antonio Ortega Ramírez",
+    "Álvaro Avelino Sánchez Bravo",
+    "António José Sánchez Sáez",
+    "María del Carmen Vida Carrión",
+    "David Vila Viñas",
+    "César A. Villegas Delgado",
+    "Javier Nisa Ávila",
+    "José Ignacio Solar Cayón"
+   ],
+   "n_autores": 14,
+   "anio": 2026,
+   "fecha": "2026-01-01",
+   "tipo": "libro",
+   "editorial": "Universidad de Sevilla",
+   "acceso": "green",
+   "licencia": "cc-by-nc-nd",
+   "url_abierta": "https://idus.us.es/bitstreams/f6331bf6-7b2b-43b2-9f33-8f2051bb9419/download",
+   "idioma": "es",
+   "ords": [
+    12
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "4518405bf173",
+   "titulo": "Deep Theorizing: The Conceptual Logic of Social Ontology and Theory of Society",
+   "autores": [
+    "Fabian Anicker"
+   ],
+   "ap": [
+    [
+     "Anicker",
+     "Fabian"
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2026,
+   "fecha": "2026",
+   "tipo": "capítulo",
+   "fuente": "Begriffe als Werkzeuge der Soziologie",
+   "editorial": "Nomos Verlagsgesellschaft mbH & Co. KG",
+   "paginas": "213-244",
+   "doi": "10.5771/9783748963417-213",
+   "isbn": [
+    "9783748963417"
+   ],
+   "acceso": "hybrid",
+   "licencia": "https://creativecommons.org/licenses/by/4.0/",
+   "url_abierta": "https://www.inlibra.com/document/download/pdf/uuid/05cc2c2c-1220-3bb9-bb58-d38f04650580",
+   "idioma": "de",
+   "ords": [
+    5
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "b836441cfedc",
+   "titulo": "Computational Text Analysis for Building and Testing Social Theory",
+   "autores": [
+    "Miriam Hurtado Bodell",
+    "Marc Keuschnigg",
+    "Ana Macanovic",
+    "Anastasia Menshikova"
+   ],
+   "ap": [
+    [
+     "Hurtado Bodell",
+     "Miriam"
+    ],
+    [
+     "Keuschnigg",
+     "Marc"
+    ],
+    [
+     "Macanovic",
+     "Ana"
+    ],
+    [
+     "Menshikova",
+     "Anastasia"
+    ]
+   ],
+   "n_autores": 4,
+   "anio": 2026,
+   "fecha": "2026-03-18",
+   "tipo": "artículo",
+   "fuente": "KZfSS Kölner Zeitschrift für Soziologie und Sozialpsychologie",
+   "editorial": "Springer Science and Business Media LLC",
+   "volumen": "78",
+   "numero": "3",
+   "paginas": "1059-1088",
+   "doi": "10.1007/s11577-026-01065-w",
+   "acceso": "hybrid",
+   "licencia": "https://creativecommons.org/licenses/by/4.0/deed.de",
+   "url_abierta": "https://link.springer.com/content/pdf/10.1007/s11577-026-01065-w.pdf",
+   "idioma": "en",
+   "ords": [
+    5,
+    12
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "8b0364ac91bc",
+   "titulo": "The Age of Surveillance Capitalism",
+   "subtitulo": "The Fight for a Human Future at the New Frontier of Power",
+   "autores": [
+    "Shoshana Zuboff"
+   ],
+   "n_autores": 1,
+   "anio": 2019,
+   "tipo": "libro",
+   "editorial": "Public Affairs",
+   "isbn": [
+    "9781610395694",
+    "1610395697"
+   ],
+   "ol": "/works/OL18201749W",
+   "idioma": "en",
+   "ords": [
+    2,
+    4,
+    12
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "a02794cecbd2",
+   "titulo": "Intersectionality and the Internet: Race, Class, Gender, Sexuality, and the Digital",
+   "autores": [
+    "Safiya U. Noble",
+    "André Brock",
+    "Kishonna Gray",
+    "Sarah T. Roberts"
+   ],
+   "ap": [
+    [
+     "Noble",
+     "Safiya U."
+    ],
+    [
+     "Brock",
+     "André"
+    ],
+    [
+     "Gray",
+     "Kishonna"
+    ],
+    [
+     "Roberts",
+     "Sarah T."
+    ]
+   ],
+   "n_autores": 4,
+   "anio": 2026,
+   "fecha": "2026-07-30",
+   "tipo": "artículo",
+   "fuente": "Annual Review of Sociology",
+   "editorial": "Annual Reviews",
+   "volumen": "52",
+   "numero": "1",
+   "paginas": "81-99",
+   "doi": "10.1146/annurev-soc-090325-023632",
+   "acceso": "hybrid",
+   "licencia": "https://creativecommons.org/licenses/by-nc-nd/4.0",
+   "url_abierta": "https://doi.org/10.1146/annurev-soc-090325-023632",
+   "idioma": "en",
+   "ords": [
+    2,
+    3,
+    5,
+    6,
+    7
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "83a4b3d397ed",
+   "titulo": "The Trajectory of Sociology: Paradigms, Discourses and Methodology for Social Inquiry",
+   "autores": [
+    "Ajit Kumar Pandey"
+   ],
+   "ap": [
+    [
+     "Pandey",
+     "Ajit Kumar"
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2026,
+   "fecha": "2026",
+   "tipo": "libro",
+   "editorial": "Springer Nature Singapore",
+   "doi": "10.1007/978-981-92-0014-6",
+   "isbn": [
+    "9789819200139",
+    "9789819200146"
+   ],
+   "acceso": "closed",
+   "idioma": "en",
+   "ords": [
+    5
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "c1e925526a20",
+   "titulo": "Technocracy",
+   "subtitulo": "Knowledge and Power in the Information Age",
+   "autores": [
+    "Paul O'Connor"
+   ],
+   "ap": [
+    [
+     "O'Connor",
+     "Paul"
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2026,
+   "fecha": "2026-02-02",
+   "tipo": "libro",
+   "editorial": "Routledge",
+   "doi": "10.4324/9781003434177",
+   "isbn": [
+    "9781003434177"
+   ],
+   "acceso": "closed",
+   "idioma": "en",
+   "ords": [
+    3,
+    5,
+    6
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "d9ffa31483be",
+   "titulo": "Epistemocracy: New Forms of Power in the Age of Technology",
+   "autores": [
+    "Dennis Petrone"
+   ],
+   "ap": [
+    [
+     "Petrone",
+     "Dennis"
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2026,
+   "fecha": "2026",
+   "tipo": "preprint",
+   "fuente": "SSRN Electronic Journal",
+   "editorial": "Elsevier BV",
+   "doi": "10.2139/ssrn.6555759",
+   "acceso": "green",
+   "url_abierta": "https://doi.org/10.2139/ssrn.6555759",
+   "idioma": "en",
+   "ords": [
+    3,
+    5
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "0523d2541270",
+   "titulo": "Unveiling digital entrepreneurial networks: an actor-network and social network analysis approach using instagram data",
+   "autores": [
+    "Navid Mohammadi",
+    "Mehrdad Maghsoudi",
+    "Zahedeh Abarghouezade"
+   ],
+   "ap": [
+    [
+     "Mohammadi",
+     "Navid"
+    ],
+    [
+     "Maghsoudi",
+     "Mehrdad"
+    ],
+    [
+     "Abarghouezade",
+     "Zahedeh"
+    ]
+   ],
+   "n_autores": 3,
+   "anio": 2026,
+   "fecha": "2026-02-28",
+   "tipo": "artículo",
+   "fuente": "Computing",
+   "editorial": "Springer Science and Business Media LLC",
+   "volumen": "108",
+   "numero": "3",
+   "paginas": "42",
+   "doi": "10.1007/s00607-026-01634-z",
+   "acceso": "closed",
+   "idioma": "en",
+   "ords": [],
+   "via": "hoja"
+  },
+  {
+   "clave": "6f0d92a44786",
+   "titulo": "Information Systems for Intelligent Systems",
+   "subtitulo": "Proceedings of ISBM 2024, Volume 5",
+   "editores": [
+    "Andres Iglesias",
+    "Jungpil Shin",
+    "Bharat Patel",
+    "Amit Joshi"
+   ],
+   "ap_ed": [
+    [
+     "Iglesias",
+     "Andres"
+    ],
+    [
+     "Shin",
+     "Jungpil"
+    ],
+    [
+     "Patel",
+     "Bharat"
+    ],
+    [
+     "Joshi",
+     "Amit"
+    ]
+   ],
+   "n_autores": 0,
+   "anio": 2025,
+   "fecha": "2025",
+   "tipo": "libro",
+   "editorial": "Springer Nature Singapore",
+   "doi": "10.1007/978-981-96-1747-0",
+   "isbn": [
+    "9789819617463",
+    "9789819617470"
+   ],
+   "acceso": "closed",
+   "idioma": "en",
+   "ords": [],
+   "via": "hoja"
+  },
+  {
+   "clave": "252b844cd971",
+   "titulo": "Love’s Ontology in a Liminal Space: Reconfiguring Intimacy in the Age of Artificial Intelligence",
+   "n_autores": 1,
+   "anio": 2026,
+   "fecha": "2026-06-01",
+   "tipo": "artículo",
+   "fuente": "Literariness Journal",
+   "editorial": "Literariness",
+   "volumen": "1",
+   "numero": "3",
+   "doi": "10.67147/literariness.v1i3.013",
+   "acceso": "gold",
+   "idioma": "en",
+   "ords": [
+    7
+   ],
+   "autores": [
+    "Shareefa Beegam"
+   ],
+   "ap": [
+    [
+     "Beegam",
+     "Shareefa"
+    ]
+   ],
+   "licencia": "CC BY 4.0",
+   "via": "hoja"
+  },
+  {
+   "clave": "9a76ff1c6f9f",
+   "titulo": "‘Rescuing’ data justice? Mobilising the collective in responses to datafication",
+   "autores": [
+    "Lina Dencik"
+   ],
+   "ap": [
+    [
+     "Dencik",
+     "Lina"
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2025,
+   "fecha": "2025-02-17",
+   "tipo": "artículo",
+   "fuente": "Information, Communication & Society",
+   "editorial": "Informa UK Limited",
+   "volumen": "28",
+   "numero": "6",
+   "paginas": "1023-1038",
+   "doi": "10.1080/1369118x.2025.2465874",
+   "acceso": "hybrid",
+   "licencia": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+   "url_abierta": "https://doi.org/10.1080/1369118x.2025.2465874",
+   "idioma": "en",
+   "ords": [
+    3,
+    4,
+    7
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "83919bafcadd",
+   "titulo": "Subjectivity, culture and the datafication of music",
+   "autores": [
+    "David Hesmondhalgh"
+   ],
+   "ap": [
+    [
+     "Hesmondhalgh",
+     "David"
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2025,
+   "fecha": "2025-04-26",
+   "tipo": "artículo",
+   "fuente": "Convergence: The International Journal of Research into New Media Technologies",
+   "editorial": "SAGE Publications",
+   "volumen": "31",
+   "numero": "6",
+   "paginas": "1886-1900",
+   "doi": "10.1177/13548565251336465",
+   "acceso": "hybrid",
+   "licencia": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "url_abierta": "https://doi.org/10.1177/13548565251336465",
+   "idioma": "en",
+   "ords": [
+    2,
+    3,
+    4,
+    5,
+    9
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "13541a77900b",
+   "titulo": "Social media, ai, and the transformation of social behavior: a sociological study of digital society in the 21st century",
+   "autores": [
+    "Mohammad Naveed",
+    "Mian Muhammad Khalil",
+    "Manzoor Hussain"
+   ],
+   "n_autores": 3,
+   "anio": 2026,
+   "fecha": "2026-04-10",
+   "tipo": "artículo",
+   "fuente": "Pakistan Journal of Social Science Review",
+   "volumen": "5",
+   "numero": "4",
+   "acceso": "diamond",
+   "url_abierta": "https://pjssrjournal.com/index.php/Journal/article/download/748/752",
+   "idioma": "en",
+   "ords": [
+    3,
+    4,
+    5,
+    6,
+    11
+   ],
+   "via": "hoja"
+  },
+  {
+   "clave": "2ecae10499ad",
+   "titulo": "¿Ética o ideología de la inteligencia artificial?",
+   "autores": [
+    "Adela Cortina"
+   ],
+   "ap": [
+    [
+     "Cortina",
+     "Adela"
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2024,
+   "tipo": "libro",
+   "ords": [
+    3,
+    4
+   ],
+   "subtitulo": "El eclipse de la razón comunicativa en una sociedad tecnologizada",
+   "editorial": "Paidós",
+   "isbn": [
+    "9788449342790"
+   ],
+   "fecha": "2024-10-09",
+   "idioma": "es",
+   "via": "hoja"
+  },
+  {
+   "clave": "dd7d7fe9b521",
+   "titulo": "Inteligencia artificial. Cartografía de una revolución",
+   "autores": [
+    "Carlos del Castillo"
+   ],
+   "ap": [
+    [
+     "Castillo",
+     "Carlos del"
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2026,
+   "tipo": "libro",
+   "ords": [
+    2,
+    12
+   ],
+   "editorial": "Península",
+   "isbn": [
+    "9788411005081"
+   ],
+   "fecha": "2026-06-10",
+   "idioma": "es",
+   "via": "hoja"
+  },
+  {
+   "clave": "bbce3ecca122",
+   "titulo": "La ola que viene",
+   "autores": [
+    "Mustafa Suleyman",
+    "Michael Bhaskar"
+   ],
+   "ap": [
+    [
+     "Suleyman",
+     "Mustafa"
+    ],
+    [
+     "Bhaskar",
+     "Michael"
+    ]
+   ],
+   "n_autores": 2,
+   "anio": 2023,
+   "tipo": "libro",
+   "ords": [
+    12
+   ],
+   "subtitulo": "Tecnología, poder y el gran dilema del siglo XXI",
+   "editorial": "Debate",
+   "isbn": [
+    "9788419399649"
+   ],
+   "fecha": "2023-10-11",
+   "idioma": "es",
+   "via": "hoja"
+  },
+  {
+   "clave": "78d09d6024f3",
+   "titulo": "Esta vez es diferente",
+   "autores": [
+    "Omar Hatamleh"
+   ],
+   "ap": [
+    [
+     "Hatamleh",
+     "Omar"
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2024,
+   "tipo": "libro",
+   "ords": [],
+   "subtitulo": "Cuando la inteligencia artificial trasciende a la humanidad",
+   "editorial": "Deusto",
+   "isbn": [
+    "9788423437740"
+   ],
+   "fecha": "2024-09-10",
+   "idioma": "es",
+   "via": "hoja"
+  },
+  {
+   "clave": "0819bfa3d76a",
+   "titulo": "La singularidad",
+   "autores": [
+    "Carlos Fenollosa"
+   ],
+   "ap": [
+    [
+     "Fenollosa",
+     "Carlos"
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2024,
+   "tipo": "libro",
+   "ords": [],
+   "editorial": "Arpa",
+   "isbn": [
+    "9788410313286"
+   ],
+   "fecha": "2024-09",
+   "idioma": "es",
+   "via": "hoja"
+  },
+  {
+   "clave": "8c311a540ef2",
+   "titulo": "La revolución inevitable",
+   "autores": [
+    "Genís Roca"
+   ],
+   "ap": [
+    [
+     "Roca",
+     "Genís"
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2025,
+   "tipo": "libro",
+   "ords": [],
+   "editorial": "Càpsula",
+   "isbn": [
+    "9791387801090"
+   ],
+   "fecha": "2025-09",
+   "idioma": "es",
+   "via": "hoja"
+  },
+  {
+   "clave": "4ac641a3f978",
+   "titulo": "Hacia un Estado inteligente: derechos digitales e innovación pública",
+   "autores": [
+    "Centro Latinoamericano de Administración para el Desarrollo",
+    "Secretaría General Iberoamericana"
+   ],
+   "ap": [
+    [
+     "Centro Latinoamericano de Administración para el Desarrollo",
+     ""
+    ],
+    [
+     "Secretaría General Iberoamericana",
+     ""
+    ]
+   ],
+   "n_autores": 2,
+   "anio": 2026,
+   "tipo": "libro",
+   "ords": [
+    4,
+    10
+   ],
+   "editorial": "CLAD y Segib",
+   "isbn": [
+    "9789807925341"
+   ],
+   "fecha": "2026",
+   "idioma": "es",
+   "via": "hoja"
+  },
+  {
+   "clave": "2607956ece55",
+   "titulo": "Plan de Acción «Continente de IA»",
+   "autores": [
+    "Comisión Europea"
+   ],
+   "ap": [
+    [
+     "Comisión Europea",
+     ""
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2025,
+   "tipo": "informe",
+   "ords": [
+    12
+   ],
+   "editorial": "Comisión Europea, COM(2025) 165 final",
+   "fecha": "2025-04-09",
+   "idioma": "es",
+   "enlace": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:52025DC0165",
+   "via": "hoja"
+  },
+  {
+   "clave": "1ab59db13a5c",
+   "titulo": "AI's Sociological Era",
+   "autores": [
+    "Jenny L. Davis",
+    "Mona Sloane"
+   ],
+   "ap": [
+    [
+     "Davis",
+     "Jenny L."
+    ],
+    [
+     "Sloane",
+     "Mona"
+    ]
+   ],
+   "n_autores": 2,
+   "anio": 2026,
+   "tipo": "artículo",
+   "ords": [
+    5
+   ],
+   "fuente": "Social Science Computer Review",
+   "volumen": "44",
+   "numero": "1",
+   "paginas": "3-9",
+   "doi": "10.1177/08944393251394690",
+   "fecha": "2025-11-07",
+   "idioma": "en",
+   "editorial": "SAGE",
+   "via": "hoja"
+  },
+  {
+   "clave": "29452628d963",
+   "titulo": "Towards a Critical Social Theory of AI: The Dialectic of Hyperintelligence",
+   "autores": [
+    "Harry F. Dahms"
+   ],
+   "ap": [
+    [
+     "Dahms",
+     "Harry F."
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2026,
+   "tipo": "artículo",
+   "ords": [
+    2
+   ],
+   "fuente": "Journal of AI, Society, and Critique",
+   "volumen": "1",
+   "numero": "1",
+   "fecha": "2026-07",
+   "idioma": "en",
+   "via": "hoja"
+  },
+  {
+   "clave": "8dad74d74b74",
+   "titulo": "Organizational Recapitulation: Toward a Sociological Theory of Multi-Agent AI Systems",
+   "autores": [
+    "Riccardo Crosa"
+   ],
+   "ap": [
+    [
+     "Crosa",
+     "Riccardo"
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2026,
+   "tipo": "preprint",
+   "ords": [
+    1
+   ],
+   "fuente": "Montecristo International OÜ",
+   "fecha": "2026-04",
+   "idioma": "en",
+   "licencia": "CC BY-NC-ND",
+   "via": "hoja"
+  },
+  {
+   "clave": "5a0721d8c579",
+   "titulo": "Estudio Fundación BBVA sobre actitudes hacia la inteligencia artificial en España",
+   "autores": [
+    "Fundación BBVA"
+   ],
+   "ap": [
+    [
+     "Fundación BBVA",
+     ""
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2026,
+   "tipo": "informe",
+   "ords": [
+    11
+   ],
+   "editorial": "Fundación BBVA",
+   "fecha": "2026-07",
+   "idioma": "es",
+   "em": "C",
+   "enlace": "https://www.fbbva.es/wp-content/uploads/2026/07/DE_2026_estudio-actitudes-hacia-ia-espana_web.pdf",
+   "via": "hoja"
+  },
+  {
+   "clave": "3f5a33749eb9",
+   "titulo": "Agents, robots, and us: How AI reshapes work and skills in Europe",
+   "autores": [
+    "Sylvain Johansson",
+    "Anu Madgavkar",
+    "Ulf Schrader",
+    "María Jesús Ramírez",
+    "Xavier Rigby"
+   ],
+   "ap": [
+    [
+     "Johansson",
+     "Sylvain"
+    ],
+    [
+     "Madgavkar",
+     "Anu"
+    ],
+    [
+     "Schrader",
+     "Ulf"
+    ],
+    [
+     "Ramírez",
+     "María Jesús"
+    ],
+    [
+     "Rigby",
+     "Xavier"
+    ]
+   ],
+   "n_autores": 5,
+   "anio": 2026,
+   "tipo": "informe",
+   "ords": [
+    1
+   ],
+   "editorial": "McKinsey Global Institute",
+   "fecha": "2026-05",
+   "idioma": "en",
+   "em": "C",
+   "enlace": "https://www.mckinsey.com/mgi/our-research/agents-robots-and-us-how-ai-reshapes-work-and-skills-in-europe",
+   "via": "hoja"
+  },
+  {
+   "clave": "f02861178a41",
+   "titulo": "The agentic organization: Contours of the next paradigm for the AI era",
+   "autores": [
+    "Alexander Sukharevsky",
+    "Alexis Krivkovich",
+    "Arne Gast",
+    "Arsen Storozhev",
+    "Dana Maor",
+    "Deepak Mahadevan",
+    "Lari Hämäläinen",
+    "Sandra Durth"
+   ],
+   "ap": [
+    [
+     "Sukharevsky",
+     "Alexander"
+    ],
+    [
+     "Krivkovich",
+     "Alexis"
+    ],
+    [
+     "Gast",
+     "Arne"
+    ],
+    [
+     "Storozhev",
+     "Arsen"
+    ],
+    [
+     "Maor",
+     "Dana"
+    ],
+    [
+     "Mahadevan",
+     "Deepak"
+    ],
+    [
+     "Hämäläinen",
+     "Lari"
+    ],
+    [
+     "Durth",
+     "Sandra"
+    ]
+   ],
+   "n_autores": 8,
+   "anio": 2025,
+   "tipo": "informe",
+   "ords": [
+    1
+   ],
+   "editorial": "McKinsey & Company",
+   "fecha": "2025-09-26",
+   "idioma": "en",
+   "em": "C",
+   "enlace": "https://www.mckinsey.com/capabilities/people-and-organizational-performance/our-insights/the-agentic-organization-contours-of-the-next-paradigm-for-the-ai-era",
+   "via": "hoja"
+  },
+  {
+   "clave": "ebdfc738f750",
+   "titulo": "Cómo lograr una transparencia real con los registros de algoritmos",
+   "autores": [
+    "Soizic Pénicaud"
+   ],
+   "ap": [
+    [
+     "Pénicaud",
+     "Soizic"
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2025,
+   "tipo": "informe",
+   "ords": [
+    4,
+    10
+   ],
+   "editorial": "IA Ciudadana",
+   "subtitulo": "Avances y políticas para diseñar, implementar y evaluar registros algorítmicos",
+   "fecha": "2025-03",
+   "idioma": "es",
+   "licencia": "CC BY-SA",
+   "acceso": "gold",
+   "enlace": "https://iaciudadana.org/wp-content/uploads/2025/03/Informe_ES.pdf",
+   "via": "hoja"
+  },
+  {
+   "clave": "ce57e38512a4",
+   "titulo": "Inteligencia artificial y servicios sociales",
+   "autores": [
+    "SIIS Servicio de Información e Investigación Social"
+   ],
+   "ap": [
+    [
+     "SIIS Servicio de Información e Investigación Social",
+     ""
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2026,
+   "tipo": "informe",
+   "ords": [
+    10
+   ],
+   "editorial": "Behatuz, Observatorio Vasco de Servicios Sociales",
+   "fecha": "2026-11",
+   "idioma": "es",
+   "licencia": "CC BY-NC-ND 4.0",
+   "acceso": "gold",
+   "enlace": "https://www.euskadi.eus/contenidos/documentacion/behatuz_dosieres_6/es_def/GZM06_CAS.pdf",
+   "via": "hoja"
+  },
+  {
+   "clave": "44b707124fa2",
+   "titulo": "Derechos digitales hoy: libertades, garantías y democracia",
+   "autores": [
+    "Fundación Hermes"
+   ],
+   "ap": [
+    [
+     "Fundación Hermes",
+     ""
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2026,
+   "tipo": "informe",
+   "ords": [
+    4
+   ],
+   "editorial": "Observatorio de Derechos Digitales",
+   "fecha": "2026",
+   "idioma": "es",
+   "via": "hoja"
+  },
+  {
+   "clave": "685a3904d9e7",
+   "titulo": "AI Futures Model",
+   "autores": [
+    "AI Futures Project"
+   ],
+   "ap": [
+    [
+     "AI Futures Project",
+     ""
+    ]
+   ],
+   "n_autores": 1,
+   "anio": 2025,
+   "tipo": "informe",
+   "ords": [
+    12
+   ],
+   "editorial": "AI Futures Project",
+   "fecha": "2025-12",
+   "idioma": "en",
+   "enlace": "https://www.aifuturesmodel.com/",
+   "acceso": "gold",
+   "via": "hoja"
   }
  ]
 }

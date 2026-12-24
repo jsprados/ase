@@ -1,12 +1,12 @@
 {
  "Biblioteca Nacional de Alemania": {
-  "lectura": "2026-12-23",
+  "lectura": "2026-12-24",
   "consultas": {
    "Arbeit* Ungleichheit Kapitalismus Macht": "2026-12-23",
    "Bildung* Schule Hochschule Kunst Kultur* Urheberrecht": "2026-12-23",
    "Demokratie Politik* Öffentlichkeit Desinformation Medien": "2026-12-23",
    "Geschlecht* Gender Kinder Jugend* Alter Diskriminierung": "2026-12-23",
-   "Gesellschaft* Soziologie soziale* Alltag*": "2026-12-23",
+   "Gesellschaft* Soziologie soziale* Alltag*": "2026-12-24",
    "Gesundheit* Pflege Medizin Umwelt Klima* Nachhaltigkeit": "2026-12-23",
    "Recht* Datenschutz Verwaltung Staat Ethik": "2026-12-23"
   },
@@ -760,7 +760,7 @@
   }
  },
  "swisscovery": {
-  "lectura": "2026-12-23",
+  "lectura": "2026-12-24",
   "consultas": {
    "Algorithmen": "2026-12-23",
    "IA": "2026-12-23",
@@ -768,9 +768,9 @@
    "algorithmes": "2026-12-23",
    "algorithmique": "2026-12-23",
    "algoritmi": "2026-12-23",
-   "intelligence artificielle": "2026-12-23",
-   "intelligenza artificiale": "2026-12-23",
-   "künstliche Intelligenz": "2026-12-23"
+   "intelligence artificielle": "2026-12-24",
+   "intelligenza artificiale": "2026-12-24",
+   "künstliche Intelligenz": "2026-12-24"
   },
   "vistos": {
    "991173184587805501": "2026",
@@ -860,11 +860,14 @@
    "991173195417205501": "2026",
    "991173195422305501": "2026",
    "991173195718505501": "2027",
-   "991173197521505501": "2026"
+   "991173197181505501": "2026",
+   "991173197182605501": "2026",
+   "991173197521505501": "2026",
+   "991173197806405501": "2026"
   }
  },
  "SBN": {
-  "lectura": "2026-12-23",
+  "lectura": "2026-12-24",
   "consultas": {
    "algoritmi democrazia": "2026-12-23",
    "algoritmi diritto": "2026-12-23",
@@ -882,8 +885,8 @@
    "intelligenza artificiale disinformazione": "2026-12-23",
    "intelligenza artificiale disuguaglianze": "2026-12-23",
    "intelligenza artificiale donne": "2026-12-23",
-   "intelligenza artificiale etica": "2026-12-23",
-   "intelligenza artificiale filosofia": "2026-12-23",
+   "intelligenza artificiale etica": "2026-12-24",
+   "intelligenza artificiale filosofia": "2026-12-24",
    "intelligenza artificiale genere": "2026-12-23",
    "intelligenza artificiale geopolitica": "2026-12-23",
    "intelligenza artificiale giustizia penale": "2026-12-23",
@@ -896,9 +899,9 @@
    "intelligenza artificiale salute": "2026-12-23",
    "intelligenza artificiale sanità": "2026-12-23",
    "intelligenza artificiale scuola": "2026-12-23",
-   "intelligenza artificiale sociale": "2026-12-23",
-   "intelligenza artificiale società": "2026-12-23",
-   "intelligenza artificiale sociologia": "2026-12-23",
+   "intelligenza artificiale sociale": "2026-12-24",
+   "intelligenza artificiale società": "2026-12-24",
+   "intelligenza artificiale sociologia": "2026-12-24",
    "intelligenza artificiale sostenibilità": "2026-12-23",
    "intelligenza artificiale università": "2026-12-23"
   },
@@ -954,6 +957,7 @@
    "IT\\ICCU\\MIL\\1181699": "2026",
    "IT\\ICCU\\MIL\\1182340": "2026",
    "IT\\ICCU\\MIL\\1182613": "2026",
+   "IT\\ICCU\\MIL\\1182657": "2026",
    "IT\\ICCU\\MIL\\1186408": "2026",
    "IT\\ICCU\\MIL\\1186816": "2026",
    "IT\\ICCU\\MIL\\1190410": "2026",
@@ -989,6 +993,7 @@
    "IT\\ICCU\\PAR\\1311885": "2026",
    "IT\\ICCU\\PAR\\1313180": "2026",
    "IT\\ICCU\\PAV\\3227425": "2026",
+   "IT\\ICCU\\PAV\\3228687": "2026",
    "IT\\ICCU\\PAV\\3230354": "2026",
    "IT\\ICCU\\PBE\\0265263": "2026",
    "IT\\ICCU\\PBE\\0267978": "2026",
@@ -1001,6 +1006,7 @@
    "IT\\ICCU\\PCM\\0058762": "2026",
    "IT\\ICCU\\PCM\\0060166": "2026",
    "IT\\ICCU\\PCM\\0060878": "2026",
+   "IT\\ICCU\\PCM\\0061327": "2026",
    "IT\\ICCU\\PIS\\0076226": "2026",
    "IT\\ICCU\\PIS\\0076451": "2026",
    "IT\\ICCU\\PUG\\0108809": "2026",
@@ -1064,6 +1070,7 @@
    "IT\\ICCU\\TSA\\1930241": "2026",
    "IT\\ICCU\\TSA\\1931199": "2026",
    "IT\\ICCU\\TSA\\1932642": "2026",
+   "IT\\ICCU\\TSA\\1951697": "2026",
    "IT\\ICCU\\UBG\\0002717": "2026",
    "IT\\ICCU\\UBG\\0002910": "2026",
    "IT\\ICCU\\UBO\\4934272": "2026",
@@ -1100,6 +1107,7 @@
    "IT\\ICCU\\UBS\\0030953": "2026",
    "IT\\ICCU\\UBS\\0031324": "2026",
    "IT\\ICCU\\UBS\\0031729": "2026",
+   "IT\\ICCU\\UFE\\1085486": "2026",
    "IT\\ICCU\\UM1\\0318265": "2026",
    "IT\\ICCU\\UMC\\1044849": "2026",
    "IT\\ICCU\\UMC\\1044934": "2026",
@@ -1130,6 +1138,7 @@
    "IT\\ICCU\\UTO\\1625136": "2026",
    "IT\\ICCU\\UTO\\1627595": "2026",
    "IT\\ICCU\\UTO\\1628019": "2026",
+   "IT\\ICCU\\UTO\\1628674": "2026",
    "IT\\ICCU\\VEA\\1456319": "2026",
    "IT\\ICCU\\VEA\\1469985": "2026",
    "IT\\ICCU\\VIA\\0645052": "2026",
