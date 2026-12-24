@@ -28,7 +28,7 @@
 "Estudios bajos": "Low education",
 "Estudios medios": "Medium education",
 "Estudios altos": "High education",
-"Una de cada cincuenta sentencias federales de EE. UU. llevaría texto escrito con IA": "One in fifty US federal rulings would contain text written with AI",
+"Una de cada cincuenta sentencias federales de EE. UU. llevaría texto escrito con IA": "An estimated one in fifty US federal rulings contains text written with AI",
 "El estudio busca rastros de IA en las resoluciones de 2026 disponibles en CourtListener. Los encuentra en todos los niveles menos en el Tribunal Supremo. En las sentencias señaladas, el texto asistido va del 10% al 99%, y un tercio de los fragmentos aplica la ley a los hechos del caso. Todo depende de un detector, que puede equivocarse, y por eso hay que mirar los márgenes. Detectar IA en el texto no significa que decidiera ella. Es un preprint.": "The study looks for traces of AI in the 2026 rulings available on CourtListener. It finds them at every level except the Supreme Court. In the rulings flagged, assisted text ranges from 10% to 99%, and a third of the passages apply the law to the facts of the case. Everything depends on a detector, which can be wrong, and that is why the margins matter. Detecting AI in the text does not mean that it made the decision. It is a preprint.",
 "Los supremos de los estados, donde más se detecta": "State supreme courts, where most is detected",
 "Sentencias de 2026 con texto asistido por IA en Estados Unidos, estimación y margen": "2026 rulings with AI-assisted text in the United States, estimate and margin",
