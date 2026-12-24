@@ -111,6 +111,13 @@
   "US",
   0.0
  ],
+ "0002-9343": [
+  "The American Journal of Medicine",
+  1,
+  0,
+  "US",
+  0.0
+ ],
  "0002-9459": [
   "American Journal of Pharmaceutical Education",
   1,
@@ -410,6 +417,13 @@
   1,
   0,
   "US",
+  0.0
+ ],
+ "0014-2565": [
+  "Revista Clínica Española",
+  1,
+  0,
+  "ES",
   0.0
  ],
  "0014-4894": [
@@ -1175,6 +1189,13 @@
   "GB",
   0.1
  ],
+ "0032-1052": [
+  "Plastic & Reconstructive Surgery",
+  1,
+  0,
+  "US",
+  0.0
+ ],
  "0032-2687": [
   "Policy Sciences",
   1,
@@ -1370,6 +1391,13 @@
   1,
   "ZA",
   0.1
+ ],
+ "0038-5832": [
+  "Soviet soil science",
+  0,
+  0,
+  "US",
+  0.0
  ],
  "0038-6308": [
   "Space Science Reviews",
@@ -2809,6 +2837,13 @@
  "0211-5743": [
   "Revista Española de Derecho Constitucional",
   0,
+  0,
+  "ES",
+  1.0
+ ],
+ "0212-1867": [
+  "ESIC MARKET Economic and Business Journal",
+  1,
   0,
   "ES",
   1.0
@@ -12683,6 +12718,13 @@
   "US",
   0.7
  ],
+ "1529-4242": [
+  "Plastic & Reconstructive Surgery",
+  1,
+  0,
+  "US",
+  0.0
+ ],
  "1529-5192": [
   "Parenting",
   1,
@@ -16826,6 +16868,13 @@
   0,
   "GB",
   0.2
+ ],
+ "1740-1445": [
+  "Body Image",
+  1,
+  0,
+  "GB",
+  0.7
  ],
  "1740-1666": [
   "Journal for Cultural Research",
@@ -22385,6 +22434,13 @@
   "ES",
   0.0
  ],
+ "1989-3574": [
+  "ESIC MARKET Economic and Business Journal",
+  1,
+  0,
+  "ES",
+  1.0
+ ],
  "1989-4155": [
   "Cuadernos de Educación y Desarrollo",
   0,
@@ -22937,6 +22993,13 @@
   1,
   "MX",
   1.0
+ ],
+ "2007-4107": [
+  "El cálculo y su enseñanza",
+  0,
+  1,
+  "MX",
+  0.8
  ],
  "2007-5340": [
   "Universidades",
@@ -29300,6 +29363,13 @@
   0,
   "BR",
   0.9
+ ],
+ "2238-4391": [
+  "Retratos da Escola",
+  0,
+  0,
+  "BR",
+  1.0
  ],
  "2238-6149": [
   "Revista de Terapia Ocupacional da Universidade de São Paulo",
@@ -37547,6 +37617,13 @@
   "BR",
   0.6
  ],
+ "2525-5169": [
+  "Revista Falange Miúda",
+  0,
+  0,
+  "BR",
+  0.9
+ ],
  "2525-5215": [
   "Diversitas Journal",
   0,
@@ -40781,6 +40858,13 @@
   "EC",
   0.2
  ],
+ "2600-5859": [
+  "ConcienciaDigital",
+  0,
+  0,
+  "EC",
+  1.0
+ ],
  "2600-5883": [
   "Revista de Ciencias Agropecuarias ALLPA",
   0,
@@ -40990,6 +41074,13 @@
   0,
   "ES",
   0.1
+ ],
+ "2605-1044": [
+  "Journal of Management and Business Education",
+  1,
+  1,
+  "ES",
+  1.0
  ],
  "2610-8763": [
   "Rivista Italiana di Public Management",
@@ -42853,6 +42944,13 @@
   "PL",
   1.0
  ],
+ "2658-347X": [
+  "Digital sociology",
+  0,
+  1,
+  "RU",
+  1.0
+ ],
  "2658-3488": [
   "Automation and modeling in design and management of",
   0,
@@ -44231,6 +44329,13 @@
   1,
   "CH",
   0.5
+ ],
+ "2673-4532": [
+  "Analytica—A Journal of Analytical Chemistry and Chemical Analysis",
+  1,
+  1,
+  "CH",
+  0.0
  ],
  "2673-4591": [
   "Engineering Proceedings",
@@ -46555,6 +46660,13 @@
   0,
   "RU",
   0.1
+ ],
+ "2713-1653": [
+  "Digital sociology",
+  0,
+  1,
+  "RU",
+  1.0
  ],
  "2713-167X": [
   "Journal of oncology: diagnostic radiology and radiotherapy",
@@ -49643,6 +49755,20 @@
   "",
   1.0
  ],
+ "2783-2619": [
+  "Rhetoric and Grammar Studies",
+  0,
+  0,
+  "",
+  1.0
+ ],
+ "2783-2627": [
+  "Rhetoric and Grammar Studies",
+  0,
+  0,
+  "",
+  1.0
+ ],
  "2783-4638": [
   "تحقیقات کتابداری و اطلاع رسانی  دانشگاهی",
   0,
@@ -52687,6 +52813,20 @@
   1,
   "CN",
   0.2
+ ],
+ "2958-3152": [
+  "Journal of Humanities and Social Sciences Research",
+  0,
+  0,
+  "PK",
+  0.7
+ ],
+ "2958-3160": [
+  "Journal of Humanities and Social Sciences Research",
+  0,
+  0,
+  "PK",
+  0.7
  ],
  "2958-373X": [
   "Educational Science Literature",
@@ -61486,6 +61626,13 @@
   0,
   "",
   0.0
+ ],
+ "3136-8409": [
+  "Archives des sciences: a multidisciplinary journal",
+  0,
+  0,
+  "",
+  0.7
  ],
  "3136-8883": [
   "Algorithms and Intelligence",
