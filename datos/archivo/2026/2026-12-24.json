@@ -22,6 +22,30 @@
     "Anuário Antropológico (revista)",
     "Encuesta de hábitos culturales de Dinamarca (serie)"
    ]
+  },
+  {
+   "hora": "2026-12-24T10:06:51+01:00",
+   "nuevas": 5,
+   "cribado": {
+    "ya archivada": 233,
+    "la IA no es central": 225,
+    "paratexto": 14,
+    "sin resumen": 125,
+    "publicada hace meses": 103,
+    "sin dimensión social": 186,
+    "revista": 453,
+    "puntuación baja": 284,
+    "lengua": 21,
+    "editorial fuera de la lista": 38,
+    "por encima del tope diario": 156
+   },
+   "sin_respuesta": [
+    "BOE",
+    "Empiria (revista)",
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Encuesta mundial UNESCO-ICOM sobre la IA en los museos (serie)",
+    "Fedea"
+   ]
   }
  ],
  "dato": {
@@ -57,8 +81,11 @@
   }
  },
  "piezas": [
+  {"id":"a3c34658c3","clave":"10.55323/9788413699264","apartado":"libros","titulo":"Inteligencia artificial y libertad sindical","autores":[["García García","Ana"]],"fuente":"Editorial Comares","fecha":"2025-12-01","url":"https://doi.org/10.55323/9788413699264","doi":"10.55323/9788413699264","isbn":"9788413699264","idioma":"es","ambitos":[1,4],"ia":[1,6],"puntos":10.5},
+  {"id":"fcf0439235","clave":"10.51952/9781529256871","apartado":"libros","titulo":"Feminist Machine Learning","autores":[["Klumbytė","Goda"]],"fuente":"Bristol University Press","fecha":"2026","url":"https://doi.org/10.51952/9781529256871","doi":"10.51952/9781529256871","isbn":"9781529256864","idioma":"en","ambitos":[7],"estatuto":["a"],"abierto":true,"ia":[1,4],"puntos":8.0},
   {"id":"13c277d8de","clave":"isbn:9791257710828","apartado":"libros","titulo":"Deontologia forense e intelligenza artificiale: come prevenire la responsabilita disciplinare","autores":[["Gambogi","Gianluca"]],"fuente":"Pacini Giuridica","fecha":"2026","url":"https://opac.sbn.it/bid/UFE1085486","isbn":"9791257710828","idioma":"it","ambitos":[4],"ia":[1,0],"solo_titulo":true,"catalogo":"SBN","puntos":7.8},
   {"id":"e8e9fd0c0b","clave":"isbn:9791222332406","apartado":"libros","titulo":"Lessico filosofico per un'IA antropocentrica","fuente":"Mimesis","fecha":"2026","url":"https://opac.sbn.it/bid/MIL1182657","isbn":"9791222332406","idioma":"it","ambitos":[8],"estatuto":["e"],"ia":[1,0],"solo_titulo":true,"catalogo":"SBN","puntos":7.8},
+  {"id":"1bf1590a58","clave":"10.4324/9781003666035","apartado":"libros","titulo":"AI in Food and Agriculture","autores":[["Noll","Samantha"],["Conklin","Sherri Lynn"]],"fuente":"Taylor & Francis","fecha":"2026","url":"https://doi.org/10.4324/9781003666035","doi":"10.4324/9781003666035","isbn":"9781040592441","idioma":"en","ambitos":[8,4,12],"estatuto":["e"],"abierto":true,"ia":[1,10],"puntos":7.4},
   {"id":"89a623903d","clave":"isbn:9788835193791","apartado":"libros","titulo":"Intelligenza artificiale: tra società e economia: Un nuovo equilibrio per il sistema Italia","autores":[["Farinet","Andrea"]],"fuente":"Franco Angeli","fecha":"2026","url":"https://opac.sbn.it/bid/UTO1628674","isbn":"9788835193791","idioma":"it","escala":"ue","ia":[1,0],"solo_titulo":true,"catalogo":"SBN","puntos":5.8},
   {"id":"2380c9069a","clave":"10.33115/udg_bib/cp.v15i31.23353","apartado":"articulos","titulo":"Algorithmic subversion tactics: The potential and limitations of Radar Antigênero as an artificial intelligence tool for social justice in Brazil","autores":[["Winques","Kérley"],["Valgas Freitas Galvão","Júlia"]],"fuente":"Communication Papers. Media Literacy and Gender Studies","fecha":"2026-12-22","url":"https://doi.org/10.33115/udg_bib/cp.v15i31.23353","doi":"10.33115/udg_bib/cp.v15i31.23353","vol":"15","num":"31","pag":"203-217","idioma":"en","ambitos":[4,7],"escala":"latam","emisor":"B","estatuto":["d"],"abierto":true,"ia":[2,5],"lista":true,"revista":"2014-6752","puntos":13.9},
   {"id":"14fc8e0b29","clave":"10.1017/cfl.2026.10064","apartado":"articulos","titulo":"Trained elsewhere, deployed here? Legal AI across jurisdictions and the limits of transferability","autores":[["Burgess","Paul"],["Han","Jiuzhou"],["Shareghi","Ehsan"]],"fuente":"Cambridge Forum on AI: Law and Governance","fecha":"2026-12-15","url":"https://doi.org/10.1017/cfl.2026.10064","doi":"10.1017/cfl.2026.10064","vol":"2","pag":"e28","idioma":"en","ambitos":[4],"emisor":"B","estatuto":["d","a"],"abierto":true,"ia":[1,9],"lista":true,"revista":"3033-3733","puntos":13.8},
@@ -106,6 +133,8 @@
   {"id":"1cb8548ca4","clave":"10.48550/arxiv.2612.38000","apartado":"preprints","titulo":"Making Co-Creativity Observable: Mapping Claims to Evidence in Evaluations of Generative AI Creativity Support Tools at CHI","autores":[["Yang","Daijin"],["Kleinman","Erica"],["Harteveld","Casper"]],"fuente":"arXiv","fecha":"2026-12-22","url":"https://arxiv.org/abs/2612.38000","doi":"10.48550/arxiv.2612.38000","idioma":"en","ambitos":[9],"emisor":"B","abierto":true,"ia":[2,5],"puntos":8.0},
   {"id":"280c997c8b","clave":"10.48550/arxiv.2612.38399","apartado":"preprints","titulo":"Eliciting Applicants' Perceptions of Fairness in Algorithmic Hiring","autores":[["Zhang","Jieyi"],["Duan","Ye"],["Zhang","Liyang"],["Ng","Chiu Hung"],["Zhang","Kaihang"]],"fuente":"arXiv","fecha":"2026-12-23","url":"https://arxiv.org/abs/2612.38399","doi":"10.48550/arxiv.2612.38399","idioma":"en","ambitos":[4,1],"emisor":"B","estatuto":["b","c"],"abierto":true,"ia":[1,4],"puntos":7.8},
   {"id":"f028d87804","clave":"10.2139/ssrn.7818819","apartado":"preprints","titulo":"Regulatory Governance in Digital China: Three Reforms Shaped by AI","autores":[["Yuan","Fang"],["Daly","Angela"],["Li","Bin"],["Sourdin","Tania"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7818819","doi":"10.2139/ssrn.7818819","idioma":"en","ambitos":[12,10],"escala":"otro","detalle":"China","emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,7],"puntos":7.3},
+  {"id":"daa7e99eeb","clave":"10.2139/ssrn.7820118","apartado":"preprints","titulo":"When and Why Consumers Discount Products Made with AI-Involved Processes","autores":[["Singha","Souvik"],["S","Sreejesh"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7820118","doi":"10.2139/ssrn.7820118","idioma":"en","ambitos":[11,9],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[1,12],"puntos":7.3},
+  {"id":"13aefc9ae8","clave":"10.2139/ssrn.7815880","apartado":"preprints","titulo":"Zero Dead-Time Justice: Why Indian Court Registries Need 'Glass-Box' AI under BNSS","autores":[["Negi","Chitranjali"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7815880","doi":"10.2139/ssrn.7815880","idioma":"en","ambitos":[4],"escala":"otro","detalle":"India","emisor":"B","abierto":true,"ia":[1,5],"puntos":7.0},
   {"id":"4690510029","clave":"10.3386/w36084","apartado":"informes","titulo":"What Would Jeeves Do? Inflation Expectations, AI Advice, and Household Spending","autores":[["Gorodnichenko","Yuriy"],["Heil","Philipp"]],"fuente":"National Bureau of Economic Research","fecha":"2026-11","url":"https://doi.org/10.3386/w36084","doi":"10.3386/w36084","idioma":"en","ambitos":[11],"ia":[1,0],"puntos":3.8}
  ]
 }
