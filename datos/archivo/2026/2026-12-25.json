@@ -45,6 +45,29 @@
     "Profesional de la Información (revista)",
     "Real Instituto Elcano"
    ]
+  },
+  {
+   "hora": "2026-12-25T13:26:36+01:00",
+   "nuevas": 4,
+   "cribado": {
+    "ya archivada": 199,
+    "la IA no es central": 199,
+    "paratexto": 13,
+    "sin resumen": 110,
+    "sin dimensión social": 223,
+    "revista": 458,
+    "publicada hace meses": 83,
+    "puntuación baja": 292,
+    "lengua": 20,
+    "editorial fuera de la lista": 34,
+    "por encima del tope diario": 184
+   },
+   "sin_respuesta": [
+    "BOE",
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Encuesta mundial UNESCO-ICOM sobre la IA en los museos (serie)",
+    "Fedea"
+   ]
   }
  ],
  "dato": {
@@ -105,6 +128,7 @@
   }
  },
  "piezas": [
+  {"id":"932d0e3a45","clave":"10.83804/editoramanual19","apartado":"libros","titulo":"Inteligência artificial e educação inclusiva: Possibilidades para a personalização das práticas pedagógicas","autores":[["Velho","Daiane de Lourdes Alves"]],"fuente":"Editora Manual","fecha":"2026-12-24","url":"https://doi.org/10.83804/editoramanual19","doi":"10.83804/editoramanual19","isbn":"9786583121738","idioma":"pt","ambitos":[5],"ia":[1,0],"solo_titulo":true,"puntos":5.0},
   {"id":"004ccd94d6","clave":"10.35383/apuntes.v9i2.1543","apartado":"articulos","titulo":"The legal profession facing the ethical and bio-legal challenges of the use of artificial intelligence: Análisis bioético de los agentes implicados en la obesidad infantil","autores":[["Coaquira-Flores","Angel Jeancarlo"]],"fuente":"Apuntes de Bioética","fecha":"2026-12-24","url":"https://doi.org/10.35383/apuntes.v9i2.1543","doi":"10.35383/apuntes.v9i2.1543","vol":"9","num":"2","pag":"AdB1543","idioma":"es","ambitos":[4],"emisor":"B","estatuto":["e"],"ia":[1,6],"lista":true,"revista":"2663-4910","puntos":14.5},
   {"id":"0ee778ccb5","clave":"10.3390/journalmedia7040252","apartado":"articulos","titulo":"AI at the News Desk: How Journalists in Bangladesh’s English-Language Newspapers Perceive Generative AI","autores":[["Akon","Forkan"],["Islam","Md. Shariful"],["Talukder","Md. Uzzal"],["Hossen","Safayat"],["Sohel","Abdur Razzak"],["Hossain","Md. Shamim"]],"fuente":"Journalism and Media","fecha":"2026-11","url":"https://doi.org/10.3390/journalmedia7040252","doi":"10.3390/journalmedia7040252","vol":"7","num":"4","pag":"252","idioma":"en","ambitos":[3],"escala":"otro","detalle":"Bangladés","emisor":"B","estatuto":["d"],"abierto":true,"ia":[3,11],"puntos":12.2},
   {"id":"1e667588ad","clave":"10.1016/j.ssaho.2026.104115","apartado":"articulos","titulo":"Big data and copyright at scale: Rethinking the Three-Step Test in the age of generative AI","autores":[["Awad","Taysir"],["Dhali","Mohsin"]],"fuente":"Social Sciences & Humanities Open","fecha":"2027-03","url":"https://doi.org/10.1016/j.ssaho.2026.104115","doi":"10.1016/j.ssaho.2026.104115","vol":"15","pag":"104115","idioma":"en","ambitos":[9,4],"escala":"eeuu","emisor":"B","estatuto":["d","a"],"abierto":true,"ia":[2,4],"puntos":12.1},
@@ -143,12 +167,15 @@
   {"id":"41a2371c7c","clave":"10.33115/udg_bib/cp.v15i31.23348","apartado":"articulos","titulo":"From Private Prompt to Public Harm: Grok and Image-Based Sexual Abuse on X","autores":[["Barba Arteaga","Cecilia"]],"fuente":"Communication Papers. Media Literacy and Gender Studies","fecha":"2026-12-22","url":"https://doi.org/10.33115/udg_bib/cp.v15i31.23348","doi":"10.33115/udg_bib/cp.v15i31.23348","vol":"15","num":"31","pag":"188-202","idioma":"en","ambitos":[11,12],"emisor":"B","abierto":true,"ia":[0,5],"lista":true,"revista":"2014-6752","puntos":9.2},
   {"id":"b56d1b965a","clave":"10.22430/21457778.4176","apartado":"articulos","titulo":"Percepción estudiantil sobre el uso de herramientas digitales e inteligencia artificial generativa en la investigación documental","autores":[["Jiménez-Martínez","Karla Alejandra"],["Perez-Gomez","Ali"],["Gómez Bernal","Eugenio"],["Taxilaga-Jiménez","Adriana"]],"fuente":"Trilogía Ciencia Tecnología Sociedad","fecha":"2026-12-17","url":"https://doi.org/10.22430/21457778.4176","doi":"10.22430/21457778.4176","vol":"18","num":"40","pag":"e4176","idioma":"es","ambitos":[5],"escala":"latam","emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[1,2],"puntos":9.1},
   {"id":"3f54955be5","clave":"10.34669/wi.wjds/6.4.8","apartado":"articulos","titulo":"The PARRY Effect: The 1972 PARRY–ELIZA Exchange and the Persistent Illusion of Machine Culture","autores":[["Fredrikzon","Johan"]],"fuente":"Weizenbaum Journal of the Digital Society","fecha":"2026-12-22","url":"https://doi.org/10.34669/wi.wjds/6.4.8","doi":"10.34669/wi.wjds/6.4.8","vol":"6","num":"4","idioma":"en","ambitos":[6],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[0,3],"lista":true,"revista":"2748-5625","puntos":8.8},
+  {"id":"dc3cbeea1f","clave":"10.6035/dl.10051","apartado":"articulos","titulo":"Detectar el ChatGPT en textos universitarios: fiabilidad de los detectores y patrones lingüísticos característicos de la IA","autores":[["Kotátková","Adéla"],["Nastasescu","Diana"]],"fuente":"Diálogo de la Lengua","fecha":"2026-12-24","url":"https://doi.org/10.6035/dl.10051","doi":"10.6035/dl.10051","vol":"18","pag":"91-105","idioma":"es","ambitos":[5],"emisor":"B","ia":[2,8],"puntos":8.7},
   {"id":"b72751db34","clave":"10.34669/wi.wjds/6.4.4","apartado":"articulos","titulo":"The Psychic Apparatus: ELIZA Between Computers and Psychoanalysis","autores":[["Schröter","Jens"],["Höltgen","Stefan"]],"fuente":"Weizenbaum Journal of the Digital Society","fecha":"2026-11-23","url":"https://doi.org/10.34669/wi.wjds/6.4.4","doi":"10.34669/wi.wjds/6.4.4","vol":"6","num":"4","idioma":"en","ambitos":[6],"emisor":"B","abierto":true,"ia":[0,3],"lista":true,"revista":"2748-5625","puntos":8.4},
   {"id":"dcc9ca4c38","clave":"10.61174/recacym.v22i2.264","apartado":"articulos","titulo":"Evidencias, Retos y Proyecciones de la Inteligencia Artificial Generativa en la enseñanza del Cálculo","autores":[["Bedoya Álvarez","Juan Camilo"],["Torres Ibarra","Mónica del Rocío"]],"fuente":"El cálculo y su enseñanza","fecha":"2026-12-24","url":"https://doi.org/10.61174/recacym.v22i2.264","doi":"10.61174/recacym.v22i2.264","vol":"22","num":"2","pag":"41-68","idioma":"es","ambitos":[5],"emisor":"B","estatuto":["c"],"ia":[1,1],"puntos":8.3},
   {"id":"0713c4063c","clave":"10.33324/te6tck46","apartado":"articulos","titulo":"La inteligencia artificial como tecnología revolucionaria coproductora del conocimiento","autores":[["González-Vega","Norma Alejandra"],["Molina-Ayala","María Elena"],["Martínez-Loera","Ruth Verónica"]],"fuente":"Diseño, Arte y Arquitectura","fecha":"2026-12-23","url":"https://doi.org/10.33324/te6tck46","doi":"10.33324/te6tck46","num":"21","pag":"273-285","idioma":"es","ambitos":[5,9],"emisor":"B","estatuto":["e"],"ia":[1,7],"puntos":7.0},
   {"id":"66e3746d08","clave":"10.48550/arxiv.2612.40114","apartado":"preprints","titulo":"Youth Employment Shares and Prime-Age Educational Upgrading in AI-Exposed Occupations in Korea","autores":[["Heo","Jiseon"],["Jang","Myeonghyeon"]],"fuente":"arXiv","fecha":"2026-12-24","url":"https://arxiv.org/abs/2612.40114","doi":"10.48550/arxiv.2612.40114","idioma":"en","ambitos":[1,7,5],"escala":"otro","detalle":"Corea del Sur","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,3],"puntos":7.8},
   {"id":"68a56fbc13","clave":"10.48550/arxiv.2612.40050","apartado":"preprints","titulo":"Artificial intelligence, energy demand, and territorial governance: A cybernetic threshold framework for data center expansion","autores":[["Reyne-Pugh","Francisco"]],"fuente":"arXiv","fecha":"2026-12-23","url":"https://arxiv.org/abs/2612.40050","doi":"10.48550/arxiv.2612.40050","idioma":"en","ambitos":[8,12,10],"emisor":"B","estatuto":["c"],"abierto":true,"ia":[1,3],"puntos":7.3},
   {"id":"39d81a5c23","clave":"10.2139/ssrn.7821898","apartado":"preprints","titulo":"Artificial Intelligence-Driven Sustainable Marketing Transforming Consumers, Brands, and Society","autores":[["Das","Saumendra"],["Bansal","Rohit"],["Subudhi","Rabi"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7821898","doi":"10.2139/ssrn.7821898","idioma":"en","ambitos":[8,11,12],"emisor":"B","abierto":true,"ia":[1,19],"puntos":7.3},
+  {"id":"3f2c621528","clave":"10.2139/ssrn.7825241","apartado":"preprints","titulo":"Training Artificial Intelligence on Indigenous Knowledge and The Risk of Digital Appropriation in the Global South: A Response to Digital Colonialism","autores":[["Chepkwony","Priyanka Loice"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7825241","doi":"10.2139/ssrn.7825241","idioma":"en","ambitos":[2,7,4],"escala":"mundial","emisor":"B","estatuto":["a"],"abierto":true,"ia":[1,7],"puntos":7.3},
+  {"id":"9c12f3c33e","clave":"10.2139/ssrn.7824940","apartado":"preprints","titulo":"AI Output and Human Creativity: Enhancement V Replacement","autores":[["De La Durantaye","Katharina"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7824940","doi":"10.2139/ssrn.7824940","idioma":"en","ambitos":[9,4],"emisor":"B","estatuto":["c"],"abierto":true,"ia":[1,3],"puntos":7.3},
   {"id":"21c14a410e","clave":"10.48550/arxiv.2612.39877","apartado":"preprints","titulo":"No AI, AI Before, AI After, or AI Throughout? How AI Workflow Configuration Shapes Experiences and Outcomes in Workplace Tasks","autores":[["Dahmani","Annya"],["Roesti","Markelle"],["Barreto","Renata"],["Tahaei","Mohammad"]],"fuente":"arXiv","fecha":"2026-12-23","url":"https://arxiv.org/abs/2612.39877","doi":"10.48550/arxiv.2612.39877","idioma":"en","ambitos":[1],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[5,10],"puntos":7.0},
   {"id":"5737540d07","clave":"10.2139/ssrn.7821278","apartado":"preprints","titulo":"Governing AI in Humanitarian Crises: A Context-Sensitive Security, Ethics, and Accountability Framework for Conflict and Displacement Settings","autores":[["Almoallem","Hazm"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7821278","doi":"10.2139/ssrn.7821278","idioma":"en","ambitos":[12,4],"emisor":"B","estatuto":["c"],"abierto":true,"ia":[1,4],"puntos":7.0},
   {"id":"0c031fbdde","clave":"10.2139/ssrn.7858138","apartado":"preprints","titulo":"AI-Assisted Medical Record Summarization, Documentation Integrity, and Audit Risk in U.S. Healthcare Revenue Cycle Management: Governance Frameworks and Compliance Safeguards (2024–2026)","autores":[["Bell","Ricky"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7858138","doi":"10.2139/ssrn.7858138","idioma":"en","ambitos":[6,12],"escala":"eeuu","emisor":"B","estatuto":["b","d"],"abierto":true,"ia":[1,8],"puntos":6.8},
