@@ -1,0 +1,60 @@
+{"dia": "2026-12-25", "hecho": "2026-12-25T06:55:00+01:00",
+ "gancho": "Con la IA abierta de principio a fin, el trabajo recibe mejor nota. Pero quien lo firma lo siente menos suyo. ¿Compensa?",
+ "bloques": [
+  {"tipo": "fondo", "id": "21c14a410e", "turnos": [
+    ["A", "Una gran empresa de comercio electrónico, 103 empleados y un reparto al azar. Unos trabajan sin IA. Otros la tienen antes, después o durante toda la tarea."],
+    ["B", "¿Quién hace el experimento?"],
+    ["A", "Annya Dahmani y su equipo, vinculado a la empresa eBay. Sin IA, la nota media fue 2,77 sobre 7. Con IA, entre 4,71 y 5,08."],
+    ["B", "Una diferencia grande. ¿Y quién puso esas notas?"],
+    ["A", "Las puso Claude, de la misma familia que el modelo que escribe este guion. Tres personas comprobaron una décima parte."],
+    ["B", "Conviene tenerlo en cuenta. ¿Y qué contaron los propios empleados?"],
+    ["A", "Quienes tuvieron la IA todo el rato dijeron haberse implicado menos, y sintieron el resultado menos suyo. No quedaron más satisfechos ni acabaron claramente antes."],
+    ["B", "Casi todos eran ya usuarios habituales, y no se midió si los efectos duran. Además, es un preprint sin revisión por pares."],
+    ["A", "La encuesta previa deja otra pista. De quienes están muy de acuerdo con pensar antes por su cuenta, el 81% usa la IA durante toda la tarea."]]},
+  {"tipo": "fondo", "id": "49b12517c1", "turnos": [
+    ["B", "De la oficina a la Administración. ¿Qué algoritmos usa la Generalitat de Catalunya?"],
+    ["A", "Los publica en un registro abierto, y hemos leído el fichero. Hay 37 sistemas, 33 de ellos con IA."],
+    ["B", "¿Y esos sistemas deciden solos?"],
+    ["A", "En 24 interviene una persona, porque decide con ayuda del sistema o porque valida el resultado. Seis se declaran del todo automáticos. Por ejemplo, un buscador web y un generador de resúmenes de normas."],
+    ["B", "¿Hay alguno de riesgo alto entre esos seis?"],
+    ["A", "Ninguno figura así. Pero hay casillas sin rellenar. Tampoco consta en 25 cómo reclamar, ni en 34 la evaluación de su funcionamiento."],
+    ["B", "Y el registro recoge lo que cada unidad inscribe, no todo lo que se usa."]]},
+  {"tipo": "fondo", "id": "66e3746d08", "turnos": [
+    ["A", "En Corea del Sur, los jóvenes pesan cada vez menos en los empleos más expuestos a la IA. Lo fácil sería pensar que los están echando."],
+    ["B", "¿Y no es eso?"],
+    ["A", "Jiseon Heo y Myeonghyeon Jang han descompuesto la caída, con 20 oleadas de la encuesta laboral. Casi todo viene de que crece el otro grupo, el de 35 a 54 años."],
+    ["B", "¿Por qué crece justo ahí?"],
+    ["A", "Es un grupo con muchos más titulados que antes. En 2016 tenía estudios superiores el 52,5% de esos asalariados. En 2026, el 71%."],
+    ["B", "Entonces, ¿los jóvenes no han perdido empleo?"],
+    ["A", "No se ve una caída clara, aunque el margen de error no la descarta. Y las diferencias ya venían de antes de 2023."],
+    ["B", "Los autores avisan de que no miden el efecto causal de la IA. Y también esto es un preprint."]]},
+  {"tipo": "fondo", "id": "6d46071fc5", "turnos": [
+    ["A", "Viajamos a Uzbekistán. Sadriddin Khujakulov y Mansur Omonov publican los recuentos de una encuesta a empleados públicos. El 80,9% ve la IA como una ayuda para la Administración y la ciudadanía."],
+    ["B", "¿Sin ningún miedo?"],
+    ["A", "Con varios. El 74,5% señala los ciberataques, y el 68,1%, la pérdida de puestos de trabajo. Además, el 85% pide leyes claras."],
+    ["B", "Son 220 respuestas válidas en la pregunta principal, por internet y sin muestra al azar. Casi la mitad de quienes contestan tiene un doctorado, así que no representa a todo el funcionariado."],
+    ["A", "Y hay un aviso poco común: los autores ya no conservan el cuestionario original ni pueden dar las fechas."]]},
+  {"tipo": "breve", "id": "61a7a8ce1c", "turnos": [
+    ["A", "En Chile, el alumnado de docentes que usan IA a diario mejora un poco. Lo estiman Gabriel Cruz y Satyaki Sensarma con las pruebas nacionales de 2025."],
+    ["B", "Un poco es entre 0,024 y 0,05 desviaciones típicas, según el método. Es un documento de trabajo, y solo hemos leído el resumen."]]},
+  {"tipo": "breve", "id": "c50e584f7b", "turnos": [
+    ["A", "El reglamento europeo de IA deja huecos ante la discriminación algorítmica, según Sophie Sereno. Las garantías se concentran en los sistemas de más riesgo."],
+    ["B", "Muchos otros pueden discriminar y quedan casi sin obligaciones. Es un análisis jurídico, sin recuento de casos."]]},
+  {"tipo": "breve", "id": "0ee778ccb5", "turnos": [
+    ["A", "En la prensa en inglés de Bangladés, la IA ayuda a traducir, a corregir y a buscar palabras. Pero los periodistas temen perder soltura y acabar escribiendo todos igual."],
+    ["B", "Lo cuentan Forkan Akon y su equipo a partir de 22 entrevistas. Es un grupo pequeño, no toda la profesión."]]},
+  {"tipo": "breve", "id": "f501998ecd", "turnos": [
+    ["A", "¿Y si la IA disparara la productividad? Stephane Hallegatte razona que el bienestar no subiría sin límite, porque un clima estable o una vivienda bien situada no se fabrican."],
+    ["B", "Si esos bienes siguen en pocas manos, los trabajadores más pobres podrían salir perdiendo. Es un modelo teórico, no una previsión."]]},
+  {"tipo": "breve", "id": "fcf0439235", "turnos": [
+    ["A", "Un libro de Goda Klumbytė lleva las teorías feministas del conocimiento al diseño de algoritmos. Examina tres muy usados y propone otras maneras de construirlos."],
+    ["B", "Solo hemos leído la presentación de la editorial."]]},
+  {"tipo": "breve", "id": "1bf1590a58", "turnos": [
+    ["A", "Y otro libro va al campo. Samantha Noll y Sherri Lynn Conklin preguntan quién paga los costes sociales y ambientales de la IA en la agricultura."],
+    ["B", "Parten de visitas en el noroeste de Estados Unidos. También aquí nos hemos quedado en la presentación."]]},
+  {"tipo": "dato", "turnos": [
+    ["A", "¿Para qué usan la IA las empresas que ya la tienen? En España, lo primero es la administración y la gestión, con el 42,4%. En la Unión Europea, el marketing o las ventas, con el 41,2%."],
+    ["B", "Son datos de Eurostat de 2026. El total son las empresas que ya usan IA, no todas las empresas, y cada una puede señalar varios fines."]]},
+  {"tipo": "metodo", "ids": ["66e3746d08"], "turnos": [
+    ["A", "Hoy, una idea sobre los porcentajes: el peso de un grupo puede bajar aunque ese grupo no pierda a nadie."],
+    ["B", "Basta con que crezca el de al lado. En Corea, el peso de los jóvenes baja sobre todo porque suman más los de 35 a 54 años. Ante un reparto, hay que mirar las dos partes."]]}]}

@@ -1,0 +1,288 @@
+{
+ "dia": "2026-12-25",
+ "hecha": "2026-12-25T06:08:32+01:00",
+ "piezas": [
+  {
+   "id": "21c14a410e",
+   "lugar": "apertura",
+   "base": "texto",
+   "ambitos": [
+    1
+   ],
+   "emisor": "C",
+   "estatuto": [
+    "a",
+    "b"
+   ],
+   "critica": "El equipo estaba vinculado a eBay cuando hizo el trabajo, y los participantes son empleados de una gran empresa de comercio electrónico que ya fomenta el uso de la IA.",
+   "titular": "Con IA de principio a fin, el trabajo recibe mejor nota pero se siente menos propio, según un experimento",
+   "resena": "Un equipo vinculado a eBay repartió al azar a 103 empleados de una gran empresa de comercio electrónico: sin IA, con IA antes, después o durante toda la tarea. Los trabajos con IA sacaron de media entre 4,71 y 5,08 puntos sobre 7, y 2,77 sin ella. Quienes la tuvieron todo el rato dijeron haberse implicado menos y sintieron el resultado menos suyo. No quedaron más satisfechos ni acabaron claramente antes. Casi todos eran ya usuarios habituales, y no se midió si los efectos duran. Es un preprint sin revisión por pares. La nota la puso Claude, de la familia del modelo que redacta esta edición, y tres personas comprobaron una décima parte.",
+   "cifra": {
+    "forma": "pares",
+    "unidad": "%",
+    "titulo": "Creen que es mejor pensar antes, pero la mayoría usa la IA todo el rato",
+    "sub": "Cuándo usan la IA quienes creen que conviene desarrollar antes las ideas propias. Empleados de una gran empresa de comercio electrónico, julio de 2026",
+    "series": [
+     "Durante toda la tarea",
+     "Tras un primer borrador"
+    ],
+    "datos": [
+     {
+      "n": "Muy de acuerdo con pensar antes",
+      "a": 81,
+      "b": 9
+     },
+     {
+      "n": "De acuerdo con pensar antes",
+      "a": 66,
+      "b": 20
+     }
+    ],
+    "leer": "Sale de la encuesta previa, no del experimento. El total son 70 personas muy de acuerdo y 94 de acuerdo, de las 251 que contestaron. No suma cien porque faltan otras respuestas. Contestó quien quiso, y el 87% ya usaba IA a diario: no describe a toda la plantilla ni a otras empresas.",
+    "fuente": "Dahmani, Roesti, Barreto y Tahaei, preprint en arXiv",
+    "url": "https://arxiv.org/abs/2612.39877",
+    "donde": "apartado 4 y figura 2"
+   }
+  },
+  {
+   "id": "49b12517c1",
+   "lugar": "principal",
+   "base": "datos",
+   "ambitos": [
+    10,
+    4
+   ],
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "titular": "En el registro catalán de algoritmos, 6 de los 37 sistemas declaran un resultado del todo automático",
+   "resena": "La Generalitat publica qué algoritmos usan ella y su sector público. Hemos leído el fichero abierto: hay 37 sistemas, 33 con IA. En 24 interviene una persona, porque decide con ayuda del sistema o porque valida el resultado. Seis se declaran del todo automáticos, como un buscador web o un generador de resúmenes de normas, y ninguno de ellos figura como de riesgo alto. En los otros siete el dato no consta. Tampoco consta en 25 cómo reclamar, ni en 34 la evaluación de su funcionamiento. El registro recoge lo que cada unidad inscribe, no todo lo que se usa.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "sistemas",
+    "titulo": "En la mayoría de los sistemas inscritos interviene una persona",
+    "sub": "Intervención humana declarada en los 37 sistemas del registro de algoritmos de la Generalitat de Catalunya, diciembre de 2026",
+    "datos": [
+     {
+      "n": "Automático, con validación final de una persona",
+      "v": 15
+     },
+     {
+      "n": "Decide una persona, con apoyo del sistema",
+      "v": 9
+     },
+     {
+      "n": "Del todo automático",
+      "v": 6,
+      "d": 1
+     },
+     {
+      "n": "No consta",
+      "v": 7
+     }
+    ],
+    "leer": "Cada barra cuenta sistemas inscritos, no decisiones ni personas afectadas. Es lo que declara la unidad responsable, sin comprobación externa. Incluye 33 sistemas de IA y 4 algoritmos sin IA. «No consta» son las casillas marcadas como NA. No se debe comparar con otros registros, que tienen reglas distintas.",
+    "fuente": "Generalitat de Catalunya, datos abiertos",
+    "url": "https://analisi.transparenciacatalunya.cat/d/2auv-ctwd",
+    "donde": "columna sobre intervención o supervisión humana; fichero actualizado el 14 de diciembre de 2026"
+   }
+  },
+  {
+   "id": "66e3746d08",
+   "lugar": "principal",
+   "base": "texto",
+   "ambitos": [
+    1,
+    7
+   ],
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "c"
+   ],
+   "titular": "En Corea, los jóvenes pierden peso en empleos expuestos a la IA sobre todo porque suman más los de 35 a 54 años",
+   "resena": "Jiseon Heo y Myeonghyeon Jang descomponen esa caída con 20 oleadas de la encuesta laboral coreana, de 2016 a 2026. Por cada desviación típica más de exposición a la IA, el peso de los jóvenes baja 1,08 puntos más. Casi todo viene de que crece el grupo de 35 a 54 años, hoy con muchos más titulados. El empleo joven no muestra una caída clara, aunque el margen de error no la descarta. Las diferencias ya venían de antes de 2023, y los autores avisan de que no miden el efecto causal de la IA. Es un preprint.",
+   "cifra": {
+    "forma": "pares",
+    "unidad": "%",
+    "dec": 1,
+    "titulo": "Los asalariados de 35 a 54 años ya superan en estudios a los jóvenes",
+    "sub": "Asalariados con título universitario o de formación superior, por edad. Corea del Sur",
+    "series": [
+     "2016",
+     "2026"
+    ],
+    "datos": [
+     {
+      "n": "De 35 a 54 años",
+      "a": 52.5,
+      "b": 71.0
+     },
+     {
+      "n": "De 20 a 29 años",
+      "a": 59.6,
+      "b": 63.4
+     }
+    ],
+    "leer": "Porcentaje sobre los asalariados de cada edad con estudios terminados, no sobre toda la población. Muchos jóvenes siguen estudiando y no cuentan como titulados. El gráfico no mide la IA: enseña cómo ha cambiado el grupo con el que se compara a los jóvenes.",
+    "fuente": "Heo y Jang, preprint en arXiv",
+    "url": "https://arxiv.org/abs/2612.40114",
+    "donde": "tabla 1 y figura 1"
+   }
+  },
+  {
+   "id": "6d46071fc5",
+   "lugar": "principal",
+   "base": "datos",
+   "ambitos": [
+    10,
+    11
+   ],
+   "escala": "otro",
+   "detalle": "Uzbekistán",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Ocho de cada diez funcionarios uzbekos encuestados ven la IA como una ayuda, aunque temen los ciberataques",
+   "resena": "Sadriddin Khujakulov y Mansur Omonov publican los recuentos de una encuesta por internet a empleados públicos de Uzbekistán. De 220 respuestas válidas, el 80,9% ve la IA como ayudante de la Administración y de la ciudadanía. El 85% pide leyes claras. Entre los riesgos, el 74,5% señala los ciberataques y el 68,1%, la pérdida de puestos de trabajo. La muestra no es al azar y casi la mitad tiene un doctorado, así que no representa a todo el funcionariado. Los autores ya no conservan el cuestionario original ni pueden dar las fechas.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "%",
+    "dec": 1,
+    "titulo": "Los ciberataques preocupan más que la desigualdad y los sesgos",
+    "sub": "Riesgos de la IA en el servicio público que señalan empleados públicos de Uzbekistán",
+    "datos": [
+     {
+      "n": "Ciberataques",
+      "v": 74.5,
+      "d": 1
+     },
+     {
+      "n": "Pérdida de puestos de trabajo",
+      "v": 68.1
+     },
+     {
+      "n": "Coste de implantarla",
+      "v": 68.1
+     },
+     {
+      "n": "Problemas éticos",
+      "v": 66.4
+     },
+     {
+      "n": "Armas autónomas",
+      "v": 58.7
+     },
+     {
+      "n": "Desigualdad y sesgos",
+      "v": 45.5
+     },
+     {
+      "n": "Otros",
+      "v": 26.4
+     }
+    ],
+    "leer": "Porcentaje de 235 respuestas válidas. Se podía marcar más de un riesgo, así que no suma cien. La muestra no es al azar: describe a quienes contestaron, no a todo el funcionariado. No se conocen las fechas ni cuánta gente recibió el cuestionario.",
+    "fuente": "Khujakulov y Omonov, Zenodo (CC BY)",
+    "url": "https://doi.org/10.5281/zenodo.25595282",
+    "donde": "fichero de recuentos, versión 2, pregunta C3"
+   }
+  },
+  {
+   "id": "61a7a8ce1c",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    5
+   ],
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "c"
+   ],
+   "titular": "En Chile, el alumnado de docentes que usan IA a diario mejora un poco, estima un documento de trabajo",
+   "resena": "Gabriel Cruz y Satyaki Sensarma cruzan una encuesta a docentes con las pruebas nacionales de 2025. Estiman una mejora de 0,024 o de 0,05 desviaciones típicas, según el método. Uno de cada cinco docentes usa IA cada día. Solo hemos leído el resumen, que no da la muestra."
+  },
+  {
+   "id": "c50e584f7b",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    4,
+    12
+   ],
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "El reglamento europeo de IA deja huecos ante la discriminación algorítmica, sostiene un artículo francés",
+   "resena": "Sophie Sereno critica que las garantías se concentren en los sistemas de más riesgo. Muchos otros que también pueden discriminar quedan casi sin obligaciones, y la norma no describe cómo se manifiesta esa discriminación. Es un análisis jurídico y no mide casos."
+  },
+  {
+   "id": "0ee778ccb5",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    3,
+    1
+   ],
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "En la prensa en inglés de Bangladés, la IA ayuda con el idioma, pero los periodistas temen perder soltura",
+   "resena": "Seis autores entrevistan a 22 periodistas. Valoran la IA para traducir al inglés, corregir y buscar palabras, aunque ven poco fiable la traducción automática desde el bengalí. También temen que todos acaben escribiendo igual. Son opiniones de un grupo pequeño, no de toda la profesión."
+  },
+  {
+   "id": "f501998ecd",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    2,
+    8
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "c",
+    "e"
+   ],
+   "titular": "Ni un gran salto de productividad con IA subiría el bienestar sin límite, plantea un modelo teórico",
+   "resena": "Stephane Hallegatte razona que la vivienda bien situada o un clima estable no se fabrican. Si la productividad crece y esos bienes siguen en pocas manos, los trabajadores más pobres pueden salir perdiendo. Es un ejercicio mental con dos supuestos muy simples, no una previsión."
+  },
+  {
+   "id": "fcf0439235",
+   "lugar": "breve",
+   "base": "pagina",
+   "ambitos": [
+    7
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "titular": "Un libro lleva las teorías feministas del conocimiento al diseño del aprendizaje automático",
+   "resena": "Goda Klumbytė examina tres algoritmos muy usados y cómo su diseño arrastra relaciones de poder y sesgos históricos. Después propone otras maneras de construirlos, a base de apropiación y experimentos. Solo hemos leído la presentación editorial."
+  },
+  {
+   "id": "1bf1590a58",
+   "lugar": "breve",
+   "base": "pagina",
+   "ambitos": [
+    8,
+    12
+   ],
+   "escala": "eeuu",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "e"
+   ],
+   "titular": "Un libro pregunta quién paga los costes sociales y ambientales de llevar la IA al campo",
+   "resena": "Samantha Noll y Sherri Lynn Conklin parten de visitas en el noroeste de Estados Unidos y de la ética agrícola. Proponen tres marcos para valorar la IA en la agricultura antes de que sus costes se vuelvan difíciles de corregir. Solo hemos leído la presentación editorial."
+  }
+ ]
+}

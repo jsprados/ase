@@ -1,14 +1,14 @@
 {
- "leida": "2026-12-24",
+ "leida": "2026-12-25",
  "filas": {
   "Registro": 69,
-  "Informes": 119,
+  "Informes": 126,
   "Libros": 29,
   "Contradicciones": 8,
   "Matriz": 12,
   "Calendario": 52,
   "Fuentes": 57,
-  "Fuentes_informes": 126,
+  "Fuentes_informes": 127,
   "Fuentes_libros": 10
  },
  "tabs": {
@@ -3154,15 +3154,6 @@
     "Validado"
    ],
    [
-    "TIC Cultura",
-    "Cetic.br, NIC.br (Brasil)",
-    "Cuarto trimestre, cada dos años",
-    "2025-10-07",
-    "Edición 2026, sin fecha localizada",
-    "Ficha de microdatos de la edición 2024",
-    "Validado"
-   ],
-   [
     "Pesquisa Inteligência Artificial no Poder Judiciário",
     "Conselho Nacional de Justiça (CNJ, Brasil) y PNUD",
     "Anual, sin mes fijo",
@@ -4065,7 +4056,7 @@
     "https://ec.europa.eu/eurostat",
     "",
     "mensual",
-    "2026-12-03"
+    "2026-12-24"
    ],
    [
     "Comisión Europea, Joint Research Centre (JRC)",
@@ -4681,7 +4672,7 @@
     "https://www.normaltech.ai/archive",
     "",
     "mensual",
-    "2026-11-20",
+    "2026-12-24",
     "Análisis rápido"
    ],
    [
@@ -4691,7 +4682,7 @@
     "https://themarkup.org/",
     "",
     "mensual",
-    "2026-11-20",
+    "2026-12-24",
     "Análisis rápido"
    ],
    [
@@ -4701,7 +4692,7 @@
     "https://www.bloodinthemachine.com/archive",
     "",
     "mensual",
-    "2026-11-20",
+    "2026-12-24",
     "Análisis rápido"
    ],
    [
@@ -4711,7 +4702,7 @@
     "https://www.404media.co/",
     "",
     "mensual",
-    "2026-11-20",
+    "2026-12-24",
     "Análisis rápido"
    ],
    [
@@ -4721,7 +4712,7 @@
     "https://botpopuli.net/",
     "",
     "mensual",
-    "2026-11-20",
+    "2026-12-24",
     "Análisis rápido"
    ],
    [
@@ -4731,7 +4722,7 @@
     "https://disconnect.blog/",
     "",
     "mensual",
-    "2026-11-20",
+    "2026-12-24",
     "Análisis rápido"
    ],
    [
@@ -4741,7 +4732,7 @@
     "https://www.noemamag.com/",
     "",
     "mensual",
-    "2026-11-20",
+    "2026-12-24",
     "Análisis rápido"
    ],
    [
@@ -4751,7 +4742,7 @@
     "https://networkcultures.org/",
     "",
     "mensual",
-    "2026-11-20",
+    "2026-12-24",
     "Análisis rápido"
    ],
    [
@@ -4770,7 +4761,7 @@
     "https://www.cepal.org/es/publicaciones",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-24"
    ],
    [
     "IAON (Gobierno de Aragón, Microsoft, Ibercaja y Fundación Ibercaja)",
@@ -4878,7 +4869,7 @@
     "https://www.apmadrid.es/publicaciones/informe-anual-de-la-profesion/",
     "https://www.apmadrid.es/feed/",
     "trimestral",
-    "2026-12-23"
+    "2026-12-24"
    ],
    [
     "Data for Good, Hubblo e Investigate Europe",
@@ -4923,7 +4914,7 @@
     "https://cetic.br/pt/publicacoes/indice/",
     "https://cetic.br/pt/noticias/feed.rss",
     "trimestral",
-    "2026-12-23"
+    "2026-12-24"
    ],
    [
     "Conselho Nacional de Justiça (CNJ, Brasil) y PNUD",

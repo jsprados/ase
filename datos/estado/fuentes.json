@@ -1,687 +1,689 @@
 {
  "Crossref, revistas de la lista": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
-  "aportadas": 31,
-  "ultima_novedad": "2026-12-24"
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
+  "aportadas": 36,
+  "ultima_novedad": "2026-12-25"
  },
  "Crossref, artículos": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
-  "ultima_novedad": "2026-12-24",
-  "aportadas": 63
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
+  "ultima_novedad": "2026-12-25",
+  "aportadas": 89
  },
  "DOAJ": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
-  "ultima_novedad": "2026-12-24",
-  "aportadas": 19
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
+  "ultima_novedad": "2026-12-25",
+  "aportadas": 27
  },
  "arXiv": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
-  "aportadas": 14,
-  "ultima_novedad": "2026-12-24"
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
+  "aportadas": 17,
+  "ultima_novedad": "2026-12-25"
  },
  "OSF (SocArXiv y otros)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 1,
   "ultima_novedad": "2026-12-22"
  },
  "SSRN": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
-  "aportadas": 17,
-  "ultima_novedad": "2026-12-24"
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
+  "aportadas": 20,
+  "ultima_novedad": "2026-12-25"
  },
  "NBER": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "SciELO Preprints": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Banco Mundial": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Crossref, libros": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
-  "fallos": 0,
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
+  "fallos": 1,
   "ultima_lectura": "2026-12-24T23:04:34+01:00",
   "aportadas": 12,
-  "ultima_novedad": "2026-12-24"
+  "ultima_novedad": "2026-12-24",
+  "error": "429 de api.crossref.org"
  },
  "Open Library": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "DOAB": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
   "aportadas": 2,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "ultima_novedad": "2026-12-24"
  },
  "Crossref, informes y OCDE": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
-  "ultima_novedad": "2026-12-24",
-  "aportadas": 6
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
+  "ultima_novedad": "2026-12-25",
+  "aportadas": 7
  },
  "Oficina de Publicaciones de la UE": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "GOV.UK": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "CIS": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "DataCite": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 3,
   "ultima_novedad": "2026-12-24"
  },
  "Eurostat": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Censo de EE. UU., BTOS": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "BOE": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
-  "fallos": 0,
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
+  "fallos": 1,
   "ultima_lectura": "2026-12-24T23:04:34+01:00",
   "aportadas": 3,
-  "ultima_novedad": "2026-12-23"
+  "ultima_novedad": "2026-12-23",
+  "error": "sin respuesta de www.boe.es: [Errno 104] Connection reset by peer"
  },
  "Banco de Pagos Internacionales": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "CEPR": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Pew Research Center": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "KFF": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Ipsos": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Reuters Institute": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Parlamento del Reino Unido, POST": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "AlgorithmWatch": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "AlgorithmWatch (alemán)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "UGT": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Fedea": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Real Instituto Elcano": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
-  "fallos": 3,
-  "ultima_lectura": "2026-12-24T10:06:51+01:00",
-  "aportadas": 0,
-  "error": "403 de www.realinstitutoelcano.org"
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
+  "fallos": 0,
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
+  "aportadas": 0
  },
  "OdiseIA": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "CaixaBank Research": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "RAND": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "AI Now Institute": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Data & Society": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Access Now": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "GAO": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Epoch AI": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 2,
   "ultima_novedad": "2026-12-23"
  },
  "INSEE": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Comité Europeo de Protección de Datos": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "CNIL": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "EU-OSHA": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Agencia de los Derechos Fundamentales de la UE": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Centro Común de Investigación de la UE": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "R3D (México)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Hiperderecho (Perú)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Fundación Karisma (Colombia)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "TEDIC (Paraguay)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "CIPESA": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Institute for Government": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Resolution Foundation": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "International IDEA": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Fundación Cotec": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Research ICT Africa": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Asociación de la Prensa de Madrid": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Cetic.br (Brasil)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "ACE, escritores": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "EsadeEcPol": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "ICOM": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Digital News Report España (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Informe Anual de la Profesión Periodística (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "ultima_novedad": "2026-12-23",
   "aportadas": 1
  },
  "Barómetro Andaluz, bloque sobre IA (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Encuesta sobre el uso de las obras para entrenar modelos de IA (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "El impacto de la IA en el sector público español (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Encuesta mundial UNESCO-ICOM sobre la IA en los museos (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "TIC Governo (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "TIC Cultura (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Public Sector Tech Watch (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Registro catalán de sistemas de IA y otros algoritmos (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "ultima_novedad": "2026-12-23",
   "aportadas": 1
  },
  "GVA ConfIA, registro valenciano de algoritmos (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Sistemas de IA en el sector público de América Latina y el Caribe (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "ultima_novedad": "2026-12-23",
   "aportadas": 1
  },
  "Inteligencia artificial en el poder judicial de Brasil (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Inventario federal de casos de uso de IA de Estados Unidos (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
-  "aportadas": 0
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
+  "aportadas": 0,
+  "parcial": "no se ha podido ver si hay un inventario de otro año"
  },
  "Data Center Bombs (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Consumo eléctrico de los centros de datos (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Tendencias sociales del CIS (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
   "aportadas": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00"
+  "ultima_lectura": "2026-12-25T06:03:39+01:00"
  },
  "Uso de la IA en las empresas británicas (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Encuesta de hábitos culturales de Dinamarca (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
-  "fallos": 7,
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
+  "fallos": 8,
   "ultima_lectura": "2026-12-23T13:33:04+01:00",
   "aportadas": 0,
-  "error": "sin respuesta de api.statbank.dk: timed out"
+  "error": "sin respuesta de api.statbank.dk: [Errno 104] Connection reset by peer"
  },
  "Encuesta de confianza de Irlanda (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Opinión pública sobre la IA en Gran Bretaña (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "TIC Domicílios (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "TIC Empresas (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "TIC Educação (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "TIC Saúde (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "TIC Kids Online Brasil (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "TIC Organizações Sem Fins Lucrativos (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Encuesta de acceso y usos de internet de Chile (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Encuesta de usos de las tecnologías de Uruguay (EUTIC) (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Uso de la IA en las empresas de Canadá (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Registro de algoritmos de los Países Bajos (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Registro británico de transparencia algorítmica (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "ultima_novedad": "2026-12-23",
   "aportadas": 1
  },
  "Evaluación de la transparencia algorítmica en Chile (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Regulación de la IA en América Latina (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "ultima_novedad": "2026-12-23",
   "aportadas": 1
  },
  "Monitor de incidentes de IA de la OCDE (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Base de datos de incidentes de IA (serie)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "OAPEN": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Co-Opting AI (colección)": {
-  "ultimo_intento": "2026-12-24T06:02:56+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T06:02:56+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Elements in AI Ethics and Society (colección)": {
-  "ultimo_intento": "2026-12-24T06:02:56+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T06:02:56+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Data Science, Machine Intelligence, and Law (colección)": {
-  "ultimo_intento": "2026-12-24T06:02:56+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T06:02:56+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Inteligencia Artificial (IA), Robots y Bioderecho (colección)": {
-  "ultimo_intento": "2026-12-24T06:02:56+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T06:02:56+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Inteligencia Artificial Jurídica (colección)": {
-  "ultimo_intento": "2026-12-24T06:02:56+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T06:02:56+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Tecnologie emergenti e diritto (colección)": {
-  "ultimo_intento": "2026-12-24T06:02:56+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T06:02:56+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Derecho Digital y Propiedad Intelectual (colección)": {
-  "ultimo_intento": "2026-12-24T06:02:56+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T06:02:56+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Information Technology and Law Series (colección)": {
-  "ultimo_intento": "2026-12-24T06:02:56+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T06:02:56+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "The International Library of Ethics, Law and Technology (colección)": {
-  "ultimo_intento": "2026-12-24T06:02:56+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T06:02:56+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Philosophy of Engineering and Technology (colección)": {
-  "ultimo_intento": "2026-12-24T06:02:56+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T06:02:56+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Biblioteca Nacional de Alemania": {
-  "ultimo_intento": "2026-12-24T06:02:56+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T06:02:56+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "swisscovery": {
-  "ultimo_intento": "2026-12-24T06:02:56+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T06:02:56+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "SBN": {
-  "ultimo_intento": "2026-12-24T06:02:56+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T06:02:56+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 3,
   "ultima_novedad": "2026-12-24"
  },
@@ -698,71 +700,72 @@
   "aportadas": 0
  },
  "Revista Española de Investigaciones Sociológicas (REIS) (revista)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Empiria (revista)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
   "aportadas": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00"
+  "ultima_lectura": "2026-12-25T06:03:39+01:00"
  },
  "Revista Iberoamericana de Ciencia, Tecnología y Sociedad (CTS) (revista)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Profesional de la Información (revista)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Comunicar (revista)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Anuário Antropológico (revista)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
-  "fallos": 0,
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
+  "fallos": 1,
   "ultima_lectura": "2026-12-24T23:04:34+01:00",
-  "aportadas": 0
+  "aportadas": 0,
+  "error": "sin respuesta de oai.openedition.org: [Errno 104] Connection reset by peer"
  },
  "Weizenbaum Journal of the Digital Society (revista)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
-  "aportadas": 1,
-  "ultima_novedad": "2026-12-24"
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
+  "aportadas": 3,
+  "ultima_novedad": "2026-12-25"
  },
  "Revue des Plateformes Numériques (RPN) (revista)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "ultima_novedad": "2026-12-24",
   "aportadas": 12
  },
  "Rivista italiana di informatica e diritto (RIID) (revista)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Derecom. Derecho de la Comunicación y de Nuevas Tecnologías (revista)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  },
  "Revista Iberoamericana de la Propiedad Intelectual (revista)": {
-  "ultimo_intento": "2026-12-24T23:04:34+01:00",
+  "ultimo_intento": "2026-12-25T06:03:39+01:00",
   "fallos": 0,
-  "ultima_lectura": "2026-12-24T23:04:34+01:00",
+  "ultima_lectura": "2026-12-25T06:03:39+01:00",
   "aportadas": 0
  }
 }

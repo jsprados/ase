@@ -1,10 +1,10 @@
 {
  "Biblioteca Nacional de Alemania": {
-  "lectura": "2026-12-24",
+  "lectura": "2026-12-25",
   "consultas": {
    "Arbeit* Ungleichheit Kapitalismus Macht": "2026-12-23",
    "Bildung* Schule Hochschule Kunst Kultur* Urheberrecht": "2026-12-23",
-   "Demokratie Politik* Öffentlichkeit Desinformation Medien": "2026-12-23",
+   "Demokratie Politik* Öffentlichkeit Desinformation Medien": "2026-12-25",
    "Geschlecht* Gender Kinder Jugend* Alter Diskriminierung": "2026-12-23",
    "Gesellschaft* Soziologie soziale* Alltag*": "2026-12-24",
    "Gesundheit* Pflege Medizin Umwelt Klima* Nachhaltigkeit": "2026-12-23",
@@ -760,14 +760,14 @@
   }
  },
  "swisscovery": {
-  "lectura": "2026-12-24",
+  "lectura": "2026-12-25",
   "consultas": {
    "Algorithmen": "2026-12-23",
    "IA": "2026-12-23",
-   "KI": "2026-12-23",
-   "algorithmes": "2026-12-23",
+   "KI": "2026-12-25",
+   "algorithmes": "2026-12-25",
    "algorithmique": "2026-12-23",
-   "algoritmi": "2026-12-23",
+   "algoritmi": "2026-12-25",
    "intelligence artificielle": "2026-12-24",
    "intelligenza artificiale": "2026-12-24",
    "künstliche Intelligenz": "2026-12-24"
@@ -867,7 +867,7 @@
   }
  },
  "SBN": {
-  "lectura": "2026-12-24",
+  "lectura": "2026-12-25",
   "consultas": {
    "algoritmi democrazia": "2026-12-23",
    "algoritmi diritto": "2026-12-23",
@@ -878,11 +878,11 @@
    "intelligenza artificiale ambiente": "2026-12-23",
    "intelligenza artificiale arte": "2026-12-23",
    "intelligenza artificiale cura": "2026-12-23",
-   "intelligenza artificiale democrazia": "2026-12-23",
+   "intelligenza artificiale democrazia": "2026-12-25",
    "intelligenza artificiale diritti fondamentali": "2026-12-23",
    "intelligenza artificiale diritto": "2026-12-23",
    "intelligenza artificiale diritto d'autore": "2026-12-23",
-   "intelligenza artificiale disinformazione": "2026-12-23",
+   "intelligenza artificiale disinformazione": "2026-12-25",
    "intelligenza artificiale disuguaglianze": "2026-12-23",
    "intelligenza artificiale donne": "2026-12-23",
    "intelligenza artificiale etica": "2026-12-24",
@@ -890,11 +890,11 @@
    "intelligenza artificiale genere": "2026-12-23",
    "intelligenza artificiale geopolitica": "2026-12-23",
    "intelligenza artificiale giustizia penale": "2026-12-23",
-   "intelligenza artificiale informazione giornalismo": "2026-12-23",
+   "intelligenza artificiale informazione giornalismo": "2026-12-25",
    "intelligenza artificiale lavoro": "2026-12-23",
    "intelligenza artificiale minori": "2026-12-23",
-   "intelligenza artificiale politica": "2026-12-23",
-   "intelligenza artificiale potere": "2026-12-23",
+   "intelligenza artificiale politica": "2026-12-25",
+   "intelligenza artificiale potere": "2026-12-25",
    "intelligenza artificiale pubblica amministrazione": "2026-12-23",
    "intelligenza artificiale salute": "2026-12-23",
    "intelligenza artificiale sanità": "2026-12-23",
