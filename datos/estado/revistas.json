@@ -1322,6 +1322,13 @@
   "BR",
   0.0
  ],
+ "0036-0368": [
+  "",
+  0,
+  0,
+  "",
+  0
+ ],
  "0036-1429": [
   "SIAM Journal on Numerical Analysis",
   1,
@@ -1391,6 +1398,13 @@
   1,
   "ZA",
   0.1
+ ],
+ "0038-5204": [
+  "",
+  0,
+  0,
+  "",
+  0
  ],
  "0038-5832": [
   "Soviet soil science",
@@ -4150,6 +4164,13 @@
   "ES",
   1.0
  ],
+ "0502-9902": [
+  "",
+  0,
+  0,
+  "",
+  0
+ ],
  "0522-8468": [
   "Анали Филолошког факултета",
   0,
@@ -5059,6 +5080,13 @@
   0,
   "US",
   0.5
+ ],
+ "0899-9007": [
+  "Nutrition",
+  1,
+  0,
+  "US",
+  0.0
  ],
  "0900-9671": [
   "MedieKultur: Journal of media and communication research",
@@ -6739,6 +6767,13 @@
   0,
   "RU",
   1.0
+ ],
+ "1027-3646": [
+  "Fiziologičeskij žurnal imeni I.M. Sečenova",
+  0,
+  0,
+  "",
+  0
  ],
  "1027-7218": [
   "Healthcare",
@@ -8845,6 +8880,13 @@
   0,
   0,
   "",
+  1.0
+ ],
+ "1305-2411": [
+  "Galatasaray Üniversitesi İleti-ş-im Dergisi",
+  0,
+  0,
+  "TR",
   1.0
  ],
  "1305-4740": [
@@ -15154,6 +15196,20 @@
   "NL",
   0.0
  ],
+ "1573-9015": [
+  "",
+  0,
+  0,
+  "",
+  0
+ ],
+ "1573-9236": [
+  "",
+  0,
+  0,
+  "",
+  0
+ ],
  "1573-9295": [
   "Systemic Practice and Action Research",
   1,
@@ -15503,6 +15559,13 @@
   0,
   "YE",
   0.3
+ ],
+ "1607-5781": [
+  "",
+  0,
+  0,
+  "",
+  0
  ],
  "1607-887X": [
   "Discrete Dynamics in Nature and Society",
@@ -16448,6 +16511,13 @@
   0,
   "RU",
   0.0
+ ],
+ "1684-7903": [
+  "Bukovinian Medical Herald",
+  0,
+  0,
+  "UA",
+  0.1
  ],
  "1686-4360": [
   "Computer-Aided Design and Applications",
@@ -22483,6 +22553,13 @@
   "BR",
   1.0
  ],
+ "1984-7505": [
+  "Areté.",
+  0,
+  0,
+  "BR",
+  0.9
+ ],
  "1984-8234": [
   "Filosofia Unisinos",
   1,
@@ -22629,6 +22706,13 @@
   0,
   "KZ",
   0.0
+ ],
+ "1991-6639": [
+  "News of the Kabardin-Balkar Scientific Center of RAS",
+  0,
+  0,
+  "RU",
+  0.4
  ],
  "1991-7074": [
   "Banks and Bank Systems",
@@ -31646,6 +31730,13 @@
   "IN",
   0.0
  ],
+ "2321-0435": [
+  "Journal of Ayurveda",
+  0,
+  1,
+  "IN",
+  0.3
+ ],
  "2321-2217": [
   "Journal of Pharmaceutical Technology Research and Management",
   1,
@@ -34810,6 +34901,13 @@
   "RU",
   0.2
  ],
+ "2412-2157": [
+  "Proceedings of the National Aviation University. Series: Philosophy, Cultural",
+  0,
+  0,
+  "UA",
+  1.0
+ ],
  "2412-2343": [
   "BRICS Law Journal",
   1,
@@ -34837,6 +34935,13 @@
   0,
   "RU",
   0.0
+ ],
+ "2413-0737": [
+  "Bukovinian Medical Herald",
+  0,
+  0,
+  "UA",
+  0.1
  ],
  "2413-1016": [
   "Вестник Южно-Уральского государственного университета. Серия: Экономика и менеджмент",
@@ -34889,6 +34994,13 @@
  ],
  "2413-9084": [
   "Philosophy of Science and Technology",
+  0,
+  0,
+  "RU",
+  1.0
+ ],
+ "2413-9645": [
+  "Izvestiya of the Samara Science Centre of the Russian Academy of Sciences Social Humanitarian Medicobiological Sciences",
   0,
   0,
   "RU",
@@ -36935,6 +37047,13 @@
   "Foresight-Russia",
   1,
   1,
+  "RU",
+  1.0
+ ],
+ "2500-2902": [
+  "Ural-Altaic Studies",
+  0,
+  0,
   "RU",
   1.0
  ],
@@ -40109,6 +40228,13 @@
   "IN",
   0.2
  ],
+ "2582-7693": [
+  "Journal of Ayurveda",
+  0,
+  1,
+  "IN",
+  0.3
+ ],
  "2582-7820": [
   "Jus Corpus Law Journal",
   0,
@@ -41326,6 +41452,13 @@
   0,
   "EC",
   0.7
+ ],
+ "2602-814X": [
+  "Mediciencias UTA",
+  0,
+  0,
+  "EC",
+  0.1
  ],
  "2603-3089": [
   "21st Century Media and Communications",
@@ -43224,12 +43357,26 @@
   "ID",
   1.0
  ],
+ "2656-4882": [
+  "Journal of Information Systems and Informatics",
+  0,
+  1,
+  "ID",
+  0.4
+ ],
  "2656-5161": [
   "As-Sidanah: Jurnal Pengabdian Masyarakat",
   0,
   1,
   "ID",
   0.7
+ ],
+ "2656-5935": [
+  "Journal of Information Systems and Informatics",
+  0,
+  1,
+  "ID",
+  0.4
  ],
  "2656-6745": [
   "JUPE: Jurnal Pendidikan Mandala",
@@ -43636,6 +43783,20 @@
   0,
   "KZ",
   1.0
+ ],
+ "2663-3213": [
+  "International Journal of Research in Human Resource Management",
+  1,
+  0,
+  "BD",
+  0.9
+ ],
+ "2663-3361": [
+  "International Journal of Research in Human Resource Management",
+  1,
+  0,
+  "BD",
+  0.9
  ],
  "2663-3450": [
   "Bulletin of Kyiv Polytechnic Institute Series Instrument Making",
@@ -44470,11 +44631,25 @@
   "CN",
   0.0
  ],
+ "2667-4211": [
+  "Eskişehir Technical University Journal of Science and Technology A - Applied Sciences and Engineering",
+  0,
+  1,
+  "TR",
+  0.0
+ ],
  "2667-4289": [
   "Aydın insan ve toplum dergisi",
   0,
   0,
   "TR",
+  1.0
+ ],
+ "2667-4793": [
+  "Fides Hukuk Dergisi",
+  0,
+  0,
+  "",
   1.0
  ],
  "2667-4815": [
@@ -50434,6 +50609,13 @@
   "PE",
   0.4
  ],
+ "2788-4724": [
+  "DULATY UNIVERSITY BULLETIN",
+  0,
+  0,
+  "KZ",
+  1.0
+ ],
  "2788-5771": [
   "Journal of Wound Management Official journal of the European Wound Management Association",
   1,
@@ -50714,6 +50896,13 @@
   "PK",
   1.0
  ],
+ "2790-833X": [
+  "DULATY UNIVERSITY BULLETIN",
+  0,
+  0,
+  "KZ",
+  1.0
+ ],
  "2790-8402": [
   "Ciencia y Educación",
   0,
@@ -50749,6 +50938,13 @@
   "VE",
   1.0
  ],
+ "2791-2612": [
+  "Journal of Socioeconomic and Contemporary Review",
+  0,
+  0,
+  "",
+  0.8
+ ],
  "2791-2671": [
   "Integration of Industry and Education Journal",
   1,
@@ -50768,6 +50964,13 @@
   0,
   0,
   "AE",
+  0.7
+ ],
+ "2791-3627": [
+  "Pedagogical Research and Development",
+  0,
+  0,
+  "",
   0.7
  ],
  "2791-7584": [
@@ -53219,6 +53422,20 @@
   0,
   "",
   1.0
+ ],
+ "2957-4110": [
+  "Learning Policies and Strategies",
+  0,
+  0,
+  "",
+  0.6
+ ],
+ "2957-4153": [
+  "Perception Motivation and Attitude Studies",
+  0,
+  0,
+  "",
+  0.8
  ],
  "2957-6067": [
   "Medical and Pharmaceutical Journal",
@@ -55753,6 +55970,20 @@
   0,
   "BD",
   0.3
+ ],
+ "3006-3167": [
+  "Liberal Journal of Language and Literature Review",
+  0,
+  0,
+  "PK",
+  1.0
+ ],
+ "3006-3175": [
+  "Liberal Journal of Language and Literature Review",
+  0,
+  0,
+  "PK",
+  1.0
  ],
  "3006-3205": [
   "Journal of Language, Culture and Education",
@@ -61249,6 +61480,13 @@
   "",
   0.6
  ],
+ "3111-5349": [
+  "Journal of Artificial Intelligence and Sustainable Business",
+  0,
+  0,
+  "",
+  0.5
+ ],
  "3115-0675": [
   "Ingeniería e Innovación Universidad de Sucre -INGENIUS",
   0,
@@ -62956,6 +63194,13 @@
   0,
   "",
   0.2
+ ],
+ "3154-8172": [
+  "",
+  0,
+  0,
+  "",
+  0
  ],
  "3155-6043": [
   "Pantao (International Journal of the Humanities and Social Sciences)",
