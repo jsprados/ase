@@ -23,6 +23,28 @@
     "Crossref, libros",
     "Encuesta de hábitos culturales de Dinamarca (serie)"
    ]
+  },
+  {
+   "hora": "2026-12-25T10:23:48+01:00",
+   "nuevas": 1,
+   "cribado": {
+    "ya archivada": 206,
+    "la IA no es central": 187,
+    "paratexto": 13,
+    "sin resumen": 208,
+    "sin dimensión social": 191,
+    "publicada hace meses": 82,
+    "revista": 452,
+    "puntuación baja": 277,
+    "lengua": 20,
+    "editorial fuera de la lista": 32,
+    "por encima del tope diario": 149
+   },
+   "sin_respuesta": [
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Profesional de la Información (revista)",
+    "Real Instituto Elcano"
+   ]
   }
  ],
  "dato": {
@@ -126,6 +148,7 @@
   {"id":"0713c4063c","clave":"10.33324/te6tck46","apartado":"articulos","titulo":"La inteligencia artificial como tecnología revolucionaria coproductora del conocimiento","autores":[["González-Vega","Norma Alejandra"],["Molina-Ayala","María Elena"],["Martínez-Loera","Ruth Verónica"]],"fuente":"Diseño, Arte y Arquitectura","fecha":"2026-12-23","url":"https://doi.org/10.33324/te6tck46","doi":"10.33324/te6tck46","num":"21","pag":"273-285","idioma":"es","ambitos":[5,9],"emisor":"B","estatuto":["e"],"ia":[1,7],"puntos":7.0},
   {"id":"66e3746d08","clave":"10.48550/arxiv.2612.40114","apartado":"preprints","titulo":"Youth Employment Shares and Prime-Age Educational Upgrading in AI-Exposed Occupations in Korea","autores":[["Heo","Jiseon"],["Jang","Myeonghyeon"]],"fuente":"arXiv","fecha":"2026-12-24","url":"https://arxiv.org/abs/2612.40114","doi":"10.48550/arxiv.2612.40114","idioma":"en","ambitos":[1,7,5],"escala":"otro","detalle":"Corea del Sur","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,3],"puntos":7.8},
   {"id":"68a56fbc13","clave":"10.48550/arxiv.2612.40050","apartado":"preprints","titulo":"Artificial intelligence, energy demand, and territorial governance: A cybernetic threshold framework for data center expansion","autores":[["Reyne-Pugh","Francisco"]],"fuente":"arXiv","fecha":"2026-12-23","url":"https://arxiv.org/abs/2612.40050","doi":"10.48550/arxiv.2612.40050","idioma":"en","ambitos":[8,12,10],"emisor":"B","estatuto":["c"],"abierto":true,"ia":[1,3],"puntos":7.3},
+  {"id":"39d81a5c23","clave":"10.2139/ssrn.7821898","apartado":"preprints","titulo":"Artificial Intelligence-Driven Sustainable Marketing Transforming Consumers, Brands, and Society","autores":[["Das","Saumendra"],["Bansal","Rohit"],["Subudhi","Rabi"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7821898","doi":"10.2139/ssrn.7821898","idioma":"en","ambitos":[8,11,12],"emisor":"B","abierto":true,"ia":[1,19],"puntos":7.3},
   {"id":"21c14a410e","clave":"10.48550/arxiv.2612.39877","apartado":"preprints","titulo":"No AI, AI Before, AI After, or AI Throughout? How AI Workflow Configuration Shapes Experiences and Outcomes in Workplace Tasks","autores":[["Dahmani","Annya"],["Roesti","Markelle"],["Barreto","Renata"],["Tahaei","Mohammad"]],"fuente":"arXiv","fecha":"2026-12-23","url":"https://arxiv.org/abs/2612.39877","doi":"10.48550/arxiv.2612.39877","idioma":"en","ambitos":[1],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[5,10],"puntos":7.0},
   {"id":"5737540d07","clave":"10.2139/ssrn.7821278","apartado":"preprints","titulo":"Governing AI in Humanitarian Crises: A Context-Sensitive Security, Ethics, and Accountability Framework for Conflict and Displacement Settings","autores":[["Almoallem","Hazm"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7821278","doi":"10.2139/ssrn.7821278","idioma":"en","ambitos":[12,4],"emisor":"B","estatuto":["c"],"abierto":true,"ia":[1,4],"puntos":7.0},
   {"id":"0c031fbdde","clave":"10.2139/ssrn.7858138","apartado":"preprints","titulo":"AI-Assisted Medical Record Summarization, Documentation Integrity, and Audit Risk in U.S. Healthcare Revenue Cycle Management: Governance Frameworks and Compliance Safeguards (2024–2026)","autores":[["Bell","Ricky"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7858138","doi":"10.2139/ssrn.7858138","idioma":"en","ambitos":[6,12],"escala":"eeuu","emisor":"B","estatuto":["b","d"],"abierto":true,"ia":[1,8],"puntos":6.8},
