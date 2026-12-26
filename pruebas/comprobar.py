@@ -181,6 +181,11 @@ for en, frases in (('', ('Texto redactado con IA', 'redactadas con IA')), ('en/'
         if sin:
             mal(f'{en}canales/{c}.xml: {len(sin)} de {len(items)} entradas sin el aviso de texto hecho con IA')
 
+# 8 ter. Lo que Método dice de quién ha revisado cada cosa no contradice a los datos
+fila = re.search(r"\['Revistas: qué parte trata de la IA, y ficha'.*?\]", (SITE / 'js' / 'metodo.js').read_text(encoding='utf-8'))
+if not fila or 'pendiente de la dirección' in fila[0] and all(r.get('revisada') for r in V['revistas']):
+    mal('Método dice que las revistas están pendientes de la dirección, y todas llevan su sello')
+
 # 9. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
 for f in SITE.rglob('*.html'):
     t = f.read_text(encoding='utf-8')
