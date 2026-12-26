@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Mide en un navegador de verdad lo que las demás pruebas solo pueden suponer: cuánto salta la página al cargar (CLS), qué título
-queda en la pestaña al pasar de una vista a otra, si los botones tienen nombre en el móvil, si las letras se distinguen del fondo, si se
-llega con el teclado a las tablas que no caben y si queda alguna cabecera de tabla vacía.
+queda en la pestaña al pasar de una vista a otra, si los botones tienen nombre en el móvil y ese nombre incluye lo que se ve escrito, si los
+encabezados bajan de nivel sin saltarse ninguno, si las letras se distinguen del fondo, si se llega con el teclado a las tablas que no caben
+y si queda alguna cabecera de tabla vacía.
 
   python3 construir.py && python3 pruebas/navegador.py
 
-Tarda un minuto y necesita Google Chrome (variable CHROME si se llama de otra forma). No la lanza comprobar.py, para que publicar no
+Tarda tres minutos y necesita Google Chrome (variable CHROME si se llama de otra forma). No la lanza comprobar.py, para que publicar no
 dependa de un navegador: se pasa a mano cuando cambia algo en web/. Los datos se sirven con retraso, como en una red lenta, porque en
 el móvil el salto solo se ve así.
 """
@@ -23,7 +24,7 @@ from pathlib import Path
 
 SITIO, CHROME = Path(__file__).resolve().parent.parent / '_site', os.environ.get('CHROME', 'google-chrome')
 PANTALLAS = {'escritorio': (1366, 900), 'móvil': (500, 844)}
-VISTAS = ['', 'en/', '#lecturas', '#metodo', '#colecciones', '#cifras', '#archivo-libros', '#hemeroteca', '#suscripcion']
+VISTAS = ['', 'en/', '#lecturas', '#metodo', '#colecciones', '#cifras', '#archivo-libros', '#hemeroteca', '#suscripcion', '#mapa', '#encuestas', '#espana', '#banco', '#revistas', '#series', '#resena-0a52f4cae9']
 SONDA = '''<script>
 const saltos = [], espera = ms => new Promise(r => setTimeout(r, ms));
 new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) saltos.push(e.value); })).observe({type: 'layout-shift', buffered: true});
@@ -34,9 +35,13 @@ const contraste = e => { let f = null; for (let x = e; x && !f; x = x.parentElem
   let o = 1; for (let x = e; x; x = x.parentElement) o *= +getComputedStyle(x).opacity; const t = color(getComputedStyle(e).color, f).slice(0, 3).map((v, i) => v * o + f[i] * (1 - o)); const [a, b] = [luz(t), luz(f)].sort((x, y) => y - x); return +((a + .05) / (b + .05)).toFixed(2); };
 const seVe = e => e.offsetParent && getComputedStyle(e).visibility !== 'hidden' && !e.closest('details:not([open]) > :not(summary)');
 const nombre = b => (b.getAttribute('aria-label') || b.innerText || '').trim();
+const plano = t => t.toLowerCase().replace(/[^\\p{L}\\p{N}%]+/gu, ' ').trim(), pinta = e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !e.closest('[aria-hidden=true],details:not([open]) > :not(summary)');
+const escrito = b => { const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), l = []; while (w.nextNode()) if (plano(w.currentNode.data) && w.currentNode.parentElement.tagName !== 'title' && pinta(w.currentNode.parentElement)) l.push(plano(w.currentNode.data)); return l; };
 addEventListener('load', async () => {
   await espera(4500); const sale = {cls: +saltos.reduce((a, b) => a + b, 0).toFixed(3)}, vista = document.querySelector('.vista:not([hidden])');
   sale.sinNombre = [...document.querySelectorAll('button')].filter(b => seVe(b) && !nombre(b)).map(b => b.id || b.className);
+  sale.otroNombre = [...document.querySelectorAll('a[aria-label],button[aria-label],[role=button][aria-label]')].filter(b => pinta(b) && escrito(b).some(t => !plano(b.getAttribute('aria-label')).includes(t))).map(b => escrito(b).join(' ').slice(0, 40) + ' / ' + b.getAttribute('aria-label').slice(0, 60));
+  const cab = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(pinta); sale.niveles = cab.filter((e, i) => +e.tagName[1] > (i ? +cab[i - 1].tagName[1] : 0) + 1).map(e => e.tagName + ' ' + e.textContent.trim().slice(0, 50));
   sale.contraste = [...vista.querySelectorAll('.que > span:first-child, .ed__dias > *, .cal__g a, .cal__g small')].filter(seVe).map(e => [contraste(e), e.className || e.parentElement.className, e.textContent.slice(0, 20)]).sort((a, b) => a[0] - b[0])[0] || null;
   sale.sinTeclado = [...vista.querySelectorAll('*')].filter(e => seVe(e) && /auto|scroll/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 1 && e.tabIndex < 0 && !e.querySelector('a[href],button,input,select,[tabindex]')).map(e => e.className || e.tagName);
   sale.sinCabecera = [...vista.querySelectorAll('th')].filter(t => !t.textContent.trim() && !t.getAttribute('aria-label')).length;
@@ -108,6 +113,10 @@ def main():
                 fallos.append(f'{q}: la página salta al cargar, CLS {x["cls"]} y no debe pasar de 0,1')
             if x['sinNombre']:
                 fallos.append(f'{q}: botones sin nombre, {", ".join(x["sinNombre"])}')
+            if x['otroNombre']:
+                fallos.append(f'{q}: {len(x["otroNombre"])} botones o enlaces cuyo nombre no incluye lo que se ve, {"; ".join(x["otroNombre"][:3])}')
+            if x['niveles']:
+                fallos.append(f'{q}: encabezados que se saltan un nivel, {"; ".join(x["niveles"][:3])}')
             if x['sinTeclado']:
                 fallos.append(f'{q}: zonas con desplazamiento a las que no llega el teclado, {", ".join(x["sinTeclado"])}')
             if x['sinCabecera']:
@@ -131,7 +140,7 @@ def main():
     if fallos:
         print(*('FALLO ' + f for f in fallos), sep='\n')
         sys.exit(1)
-    print('Navegador: la página no salta, cada vista tiene su título, los botones tienen nombre y las letras se leen.')
+    print('Navegador: la página no salta, cada vista tiene su título, los encabezados van en orden, los botones tienen nombre y las letras se leen.')
 
 
 if __name__ == '__main__':

@@ -166,6 +166,8 @@ function tejuelo(p) {
 }
 const CLASE_N = {'libro': 'Libro', 'capítulo': 'Capítulo', 'artículo': 'Artículo', 'preprint': 'Preprint', 'informe': 'Informe', 'encuesta': 'Encuesta'};
 const claveFoto = p => p.crudo ? p.crudo.id : p.id;
+/* Un libro en la estantería. La portada dibuja lo que ya dice el texto, a veces cortado: el lector de pantalla oye el texto entero. */
+const lomo = (pieza, portada, titulo, firma, ...pie) => { portada.setAttribute('aria-hidden', 'true'); return h('button', {type: 'button', onclick: () => abrirPieza(pieza)}, portada, h('span', {class: 'oculto', text: titulo + '.'}), firma ? h('span', {class: 'oculto', text: firma + '.'}) : null, pie, h('span', {class: 'oculto', text: 'Ver la ficha'})); };
 const portadaDe = (p, rotulo) => foto(claveFoto(p), p.titulo) || caratula({clase: p.clase === 'dato' ? 'informe' : p.clase, rotulo, titulo: p.obra ? p.obra.titulo : p.titulo, firma: p.obra ? firmar(p.obra, 2) : p.firmaTxt, anio: p.anio, ordenes: p.ords, pie: p.obra ? (/art|pre/.test(p.clase) ? p.obra.fuente : p.obra.editorial) : p.origen === 'hoja' ? p.sub : ''});
 function pildoras(p) {
   const pub = ASE.vista === 'publica', e = ESTADOS[p.estado];
@@ -192,6 +194,7 @@ function abrirPieza(p) {
   if (p.motivo) cuerpo.push(h('p', {class: 'nota'}, h('b', {text: 'Por qué está aquí. '}), p.motivo + ' Entró el ' + fechaLarga(p.dia) + '.'));
   if (o && o.nota) cuerpo.push(h('p', {class: 'nota', text: o.nota}));
   par('Ámbitos', p.ords.length ? h('span', null, p.ords.map((n, i) => [i ? ', ' : '', ORDEN(n).largo]).flat(), p.origen !== 'hoja' && p.origen !== 'encuestas' ? h('span', {class: 'nota', text: p.origen === 'diario' ? ' (automáticos, sin revisar)' : ' (propuesta, sin validar)'}) : null) : null);
+  if (p.crudo && p.crudo.publicada) par('Versión publicada', h('a', {href: 'https://doi.org/' + p.crudo.publicada.doi, rel: 'noopener', text: p.crudo.publicada.en}));
   par('Escala', p.esc ? ESC[p.esc].n + (p.escDet ? ' (' + p.escDet + ')' : '') : ''); par('Emisor', p.em ? 'Tipo ' + p.em + ', ' + EMISOR[p.em] : ''); par('Estatuto', (p.est || []).map(e => e + ', ' + ESTATUTO[e]).join('; '));
   if (o) { par('Idioma', IDIOMAS[(o.idioma || '').slice(0, 2)]); par('Acceso', ABIERTO[o.acceso] || (o.acceso === 'closed' ? 'Cerrado' : '')); par('ISBN', (o.isbn || [])[0]); par('DOI', o.doi); }
   else { // al público no le dicen nada la fila de la hoja ni de qué lista salió la ficha

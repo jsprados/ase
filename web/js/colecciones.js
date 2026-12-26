@@ -27,7 +27,7 @@
       h('div', {class: 'ser__t'}, h('h3', null, h('button', {type: 'button', onclick: () => ASE.abrirColeccion(x), text: x.nombre})), h('p', {class: 'nota', text: x.editorial + '. En ' + x.lenguas.map(k => lengua(k).toLowerCase()).join(' y ')}), h('p', {class: 'ser__m'}, h('b', {text: 'Publica. '}), x.publica), h('p', {class: 'ser__m ser__m--no'}, h('b', {text: 'Garantías. '}), x.garantias)),
       h('div', {class: 'ser__f'}, h('p', {class: 'chips'}, sello(x)), v ? h('p', null, h('b', {text: 'Último: '}), h('a', {href: v.u, rel: 'noopener', text: corto(v.t)}), '. ' + mayus(fechaLarga(v.f)) + '.') : null, x.espera.length ? h('p', null, h('b', {text: 'Anunciado: '}), corto(x.espera[0].t) + ', para ' + fechaLarga(x.espera[0].f) + '.') : null, x.error ? h('p', {class: 'ser__av', text: 'No responde desde el ' + (fechaLarga(x.lectura) || 'primer intento') + '.'}) : null));
   }
-  const libro = p => h('button', {type: 'button', onclick: () => abrirPieza(p), 'aria-label': p.titulo + '. ' + p.firmaTxt + '. Ver la ficha'}, portadaDe(p), h('span', {text: [lengua(p.idioma), p.libro.rigor === 'R1' ? 'Revisión declarada' : '', p.abierta ? 'En abierto' : ''].filter(Boolean).join('. ')}), h('span', null, sello(p.libro)));
+  const libro = p => lomo(p, portadaDe(p), p.titulo, p.firmaTxt, h('span', {text: [lengua(p.idioma), p.libro.rigor === 'R1' ? 'Revisión declarada' : '', p.abierta ? 'En abierto' : ''].filter(Boolean).join('. ')}), h('span', null, sello(p.libro)));
 
   /* Cuántos libros hay de cada ámbito en cada lengua, sumando el fondo de la dirección y los comprobados. */
   function lagunas() {

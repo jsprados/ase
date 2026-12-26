@@ -50,7 +50,7 @@ ASE.cielo = (() => {
     });
     cupula.append(s('text', {x: X, y: cy + 25, 'text-anchor': 'middle', fill: '#b9c1f2', style: 'font-size:13px'}, 'hoy'));
     DOCE.forEach(i => {
-      const o = ORDEN(i + 1), g = anguloMed(i), sec = s('g', {class: 'cup', tabindex: 0, role: 'button', 'aria-pressed': 'false', 'aria-label': o.largo, 'data-i': i});
+      const o = ORDEN(i + 1), g = anguloMed(i), sec = s('g', {class: 'cup', tabindex: 0, role: 'button', 'aria-pressed': 'false', 'aria-label': i + 1 + '. ' + o.largo, 'data-i': i});
       sec.append(s('path', {class: 'cup__haz', d: sectorD(i, X, cy, Rm + 6, R0 + 5)}), s('path', {class: 'cup__s', d: sectorD(i, X, cy, R0, r)}));
       const [tx, ty] = polar(X, cy, ancho ? R0 - 8 : (R0 + r) / 2 + 2, g), izq = g > 90;
       sec.append(ancho ? s('text', {class: 'cup__t', x: tx, y: ty, dy: '.35em', transform: `rotate(${izq ? 180 - g : -g} ${tx} ${ty})`, 'text-anchor': izq ? 'start' : 'end'}, o.corto)

@@ -20,7 +20,7 @@ html{scroll-padding-top:calc(var(--cab) + 12px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papel);color:var(--tinta);font:400 16.5px/1.55 var(--ui);overflow-x:clip;-webkit-font-smoothing:antialiased}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 h1,h2,h3{font-family:var(--tit);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(29px,3.6vw,44px)} h3{font-size:clamp(21px,2.2vw,26px);line-height:1.15} h4{font:650 15px/1.35 var(--ui);margin:0}
+h2{font-size:clamp(29px,3.6vw,44px)} h3,.h3{font-size:clamp(21px,2.2vw,26px);line-height:1.15} h4,.h4{font:650 15px/1.35 var(--ui);margin:0}
 p{margin:0} a{color:var(--anil);text-underline-offset:3px;text-decoration-thickness:1px} a:hover{text-decoration-thickness:2px}
 ul,ol{margin:0;padding:0;list-style:none} svg{display:block;max-width:100%;overflow:visible} svg text{font-family:var(--ui)}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -49,7 +49,7 @@ body[data-ruta=inicio] .cab{background:var(--f-noche);color:var(--claro);border-
 .cab__buscar,.cab__menu{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);background:none;border-radius:22px;font-weight:550;font-size:15px}
 .cab__buscar svg{width:16px} .cab__menu{display:none}
 .cab__lengua{display:flex;align-items:center;min-height:44px;padding:0 10px;color:inherit;font-weight:550;font-size:15px;text-decoration:none;border-radius:3px} .cab__lengua:hover{background:color-mix(in srgb,currentColor 10%,transparent)} .cab__lengua span+span{display:none}
-@media(max-width:1080px){.cab__lengua span{display:none}.cab__lengua span+span{display:inline}}
+@media(max-width:1080px){.cab__lengua{position:relative} .cab__lengua span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.cab__lengua span+span{display:inline}}
 @media(max-width:860px){.cab__menu{display:flex}
   .cab__nav{position:absolute;inset:var(--cab) 0 auto 0;display:none;flex-direction:column;background:var(--papel);color:var(--tinta);padding:8px 20px 20px;border-bottom:1px solid var(--linea);box-shadow:0 18px 30px rgb(13 18 64/.25)}
   .cab__nav.abierto{display:flex}.cab__nav a{font:700 25px/1.2 var(--tit);padding:12px 0;border-bottom:1px solid var(--linea);border-radius:0}.cab__nav a[aria-current]{box-shadow:none;color:var(--anil)}
