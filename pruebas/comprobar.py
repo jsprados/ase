@@ -85,9 +85,19 @@ for x in I['dias']:
         mal(f'Falta la página del {x["d"]}')
 if sum(I['totales'].values()) != len(ids):
     mal('Los totales no cuadran con las piezas')
-for r in leer('datos/diario/resenas.json'):
-    if not (SITE / 'resena' / r['id'] / 'index.html').exists():
+RS, CO = leer('datos/diario/resenas.json'), {x['id'] for x in I['correcciones'] if x.get('id')}
+for r in RS:
+    f = SITE / 'resena' / r['id'] / 'index.html'
+    if not f.exists():
         mal(f'Falta la página de la reseña {r["id"]}')
+        continue
+    h = f.read_text(encoding='utf-8')
+    if 'class="Z3988"' not in h:
+        mal(f'{r["id"]}: la página de la reseña no lleva los datos de la obra que leen los gestores de referencias')
+    if (r['id'] in CO) != ('Corregida el' in h):
+        mal(f'{r["id"]}: la página de la reseña no dice bien si se ha corregido')
+if CO - {r['id'] for r in RS}:
+    mal(f'Correcciones de reseñas que no existen: {sorted(CO - {r["id"] for r in RS})}')
 
 # 4. Series y registros: fichas completas, con su página, sin datos de contacto y con la vigilancia probada
 S = leer('datos/series.json')
@@ -100,7 +110,7 @@ for s in S['series'] + S['contexto']:
         mal(f'Falta la página de la serie {s["id"]}')
     if not str(s['ahora'].get('url') or s['url']).startswith('https://'):
         mal(f'{s["id"]}: enlace no seguro')
-for n in ('series', 'libros', 'revistas', 'cotejo', 'hoja', 'copia', 'correo', 'podcast', 'metadatos', 'edicion'):
+for n in ('series', 'libros', 'revistas', 'cotejo', 'hoja', 'copia', 'correo', 'podcast', 'metadatos', 'edicion', 'entrada', 'boletin'):
     prueba = subprocess.run([sys.executable, str(RAIZ / 'pruebas' / f'{n}.py')], capture_output=True, text=True)
     if prueba.returncode:
         mal(f'Pruebas de {n}: ' + (prueba.stdout.strip() or prueba.stderr.strip())[-600:])
