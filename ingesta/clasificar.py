@@ -17,7 +17,7 @@ IA_LARGO = re.compile(
     r"|algorithm(?:s|us|en|ic|ically|es|ique|iques|ization)?\b|algorism\w+|algoritm\w+|algor[ií]tm\w+|algorithmisch\w*"
     r"|automated decision|decisi(?:ones|ón) automatizad\w+|decis(?:ões|ão) automatizad\w+|d[eé]cisions? automatis[eé]\w+|decision[ei] automatizzat\w+|automatisierte[nr]? entscheidung\w*|automated (?:hiring|scoring|facial|content)"
     r"|facial recognition|reconocimiento facial|reconhecimento facial|reconnaissance faciale|riconoscimento facciale|gesichtserkennung|predictive policing|deep-?fakes?|ultrafals\w+|synthetic media|recommend(?:er|ation) (?:systems?|algorithms?)|sistemas? de recomendaci[oó]n", I)
-IA_SIGLAS = re.compile(r"\b(?:AI|IA|KI|LLMs?|MLLMs?|AGI|GPT-?\d*)\b(?!-?\d)")
+IA_SIGLAS = re.compile(r"\b(?:AI|IA|KI|LLMs?|MLLMs?|AGI|GPT-?\d*)\b(?!-?\d|/AN\b)")  # en Estados Unidos, AI/AN son los pueblos indígenas
 # «Algoritmo» en sentido de cálculo o de protocolo clínico no cuenta como sistema algorítmico con efectos sociales
 FALSO = re.compile(r"(?:genetic|optimi[sz]ation|clustering|sorting|search|numerical|encryption|greedy|heuristic|evolutionary|treatment|diagnostic|surgical|clinical|therapeutic) algorithms?|algoritmos? (?:gen[eé]tic|de optimizaci|quir[uú]rgic|terap[eé]utic|diagn[oó]stic|de tratamiento)", I)
 

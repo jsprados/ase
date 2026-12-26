@@ -44,7 +44,7 @@ VETO_ED = re.compile(r'\bEWA\b|deep science|bentham|gbp publications|igi global|
 EMISOR_A = re.compile(r'\bocde\b|\boecd\b|world bank|banco mundial|unesco|united nations|naciones unidas|\bilo\b|\boit\b|international idea|asian development bank|inter-american development|banco interamericano|african development|council of europe|european (?:commission|union|parliament)|uni[oó]n europea|international monetary|ministerio|ministry|department (?:for|of)|instituto nacional|parliament|national audit', re.I)
 EMISOR_C = re.compile(r'linux foundation|microsoft|google|openai|anthropic|\bibm\b|mckinsey|deloitte|accenture|\bpwc\b|kpmg|capgemini|\binc\.?$|\bllc\b|\bltd\b|gmbh|bbva research|caixabank|telef[oó]nica', re.I)
 COMO_INFORME = re.compile(r'international idea|world bank|\boecd\b|unesco|united nations|asian development|inter-american development|council of europe|royal society$|food and agriculture', re.I)
-SUPLEMENTO = re.compile(r'supplementa(?:ry|l)|codebook|scoring guide|screening data|analysis outputs?|transformation log|\bscripts?\b|reliability analysis|replication (?:package|files)', re.I)
+SUPLEMENTO = re.compile(r'(?:systematic|scoping|literature) (?:survey|review)|revisi[oó]n (?:sistem[aá]tica|bibliogr[aá]fica)|supplementa(?:ry|l)|codebook|scoring guide|screening data|analysis outputs?|transformation log|\bscripts?\b|reliability analysis|replication (?:package|files)', re.I)
 OA = 'https://api.openalex.org'
 CAMPOS_SOCIALES = {'Social Sciences', 'Arts and Humanities', 'Economics, Econometrics and Finance', 'Business, Management and Accounting', 'Psychology', 'Decision Sciences'}
 

@@ -37,6 +37,12 @@ BOE = {'data': {'sumario': {'diario': [{'seccion': [
 L.pedir_json = lambda u, **k: BOE
 igual('normas de un día del BOE', [p['claveurl'] for p in L.boe(date(2026, 12, 22), date(2026, 12, 22))], ['boe-a-2026-1'])
 
+# «AI/AN» (American Indian and Alaska Native) no es inteligencia artificial
+igual('AI/AN no cuenta como IA', [R.K.cuenta_ia('Coverage of American Indian and Alaska Native (AI/AN) people'), R.K.cuenta_ia('the AI Act and AI/ML tools')], [0, 3])
+
+# Los datos de una revisión de estudios («systematic survey») no son una encuesta
+igual('material de una revisión', [bool(R.SUPLEMENTO.search(t)) for t in ('Data and code for "Security of Generative AI Agents: A Systematic Survey"', 'Survey data on AI use among primary teachers')], [True, False])
+
 # 2. Un documento de trabajo no es un informe
 una = lambda doi, ed, inst=None: {'DOI': doi, 'type': 'report', 'title': ['Artificial intelligence and work: what changes'], 'publisher': ed, 'institution': [{'name': inst}] if inst else None, 'author': [{'family': 'Ruiz', 'given': 'Ana'}], 'issued': {'date-parts': [[2026, 12, 1]]}, 'created': {'date-parts': [[2026, 12, 1]]}}
 FICHAS = [una('10.65864/a', 'CESifo GmbH', 'CESifo'), una('10.3386/w36084', 'National Bureau of Economic Research'), una('10.7249/b', 'RAND Corporation'), una('10.1787/c', 'Organisation for Economic Co-Operation and Development (OECD)', 'OECD Working Papers')]
