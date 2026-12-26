@@ -2081,9 +2081,46 @@
 "La portada ya no salta al cargar. El botón de buscar, las tablas y el calendario se usan mejor con lector de pantalla, con teclado o con poca vista.": "The front page no longer jumps while it loads. The search button, the tables and the calendar are easier to use with a screen reader, with a keyboard or with low vision.",
 "El aviso de que un texto lo ha escrito una IA va también en los canales, en los buscadores y en la tarjeta que sale al compartir un enlace.": "The notice that a text was written by AI now also travels with the feeds, the search results and the card shown when a link is shared.",
 "Un título ya no se une con su traducción y los dos apellidos no se parten al citar. Vale para lo que entra desde hoy; lo publicado antes conserva esos errores hasta que se corrija.": "A title is no longer joined to its translation, and double surnames are no longer split in citations. This applies to what comes in from today; earlier items keep those errors until they are corrected.",
-"Si un día no sale la edición, la portada lo dice.": "If a day's edition does not come out, the front page says so."
+"Si un día no sale la edición, la portada lo dice.": "If a day's edition does not come out, the front page says so.",
+"Eurostat, tablas isoc_r_e_aitn (regiones), isoc_e_aips (fines) e isoc_e_airnus (barreras), actualizadas el @. Empresas de # o más empleados, sin sector financiero, agrario ni minero.": "Eurostat, tables isoc_r_e_aitn (regions), isoc_e_aips (purposes) and isoc_e_airnus (obstacles), updated on @. Businesses with # or more employees, excluding the financial, agricultural and mining sectors.",
+"Lo que entra en el archivo no se borra. Los errores se corrigen y se anotan, y lo que no debió entrar se retira de las listas con su motivo.": "What enters the archive is not deleted. Mistakes are corrected and recorded, and what should not have come in is withdrawn from the lists, with the reason.",
+"Cada día. Se rehace si cambia la edición y, una vez, al cerrarse el día": "Every day. It is rebuilt if the edition changes and once more when the day closes",
+"Ver la reseña": "See the review",
+"Se corrige lo ya publicado: autorías, títulos, enlaces, reseñas y su episodio del podcast. Cada cambio está en Correcciones, con lo que decía y lo que dice.": "What was already published is corrected: authors, titles, links, reviews and their podcast episode. Every change is in Corrections, with what it said and what it says.",
+"Lo que entró sin cumplir el criterio se retira de las listas, con su motivo. No se borra del archivo.": "What came in without meeting the criterion is withdrawn from the lists, with the reason. It is not deleted from the archive.",
+"Los documentos de trabajo van en Preprints, no en Informes. En Normas ya no entran anuncios de contratación, convenios ni planes de estudios.": "Working papers go in Preprints, not in Reports. Contract notices, agreements and curricula no longer come into Regulations.",
+"Cada reseña se puede descargar en RIS y en BibTeX, y Zotero reconoce la obra al abrir su página.": "Every review can be downloaded as RIS and BibTeX, and Zotero recognises the work when its page is open.",
+"El PDF del día dice a qué hora se hizo el recuento y se completa al día siguiente.": "The day’s PDF says at what time the count was made and is completed the next day.",
+"Los encabezados y los botones se siguen mejor con lector de pantalla y con control por voz.": "Headings and buttons are easier to follow with a screen reader and with voice control.",
+"Un título ya no se une con su traducción y los dos apellidos no se parten al citar. Vale para lo que entra desde hoy; lo publicado antes se corrige en la versión #.": "A title is no longer joined to its translation, and double surnames are no longer split in citations. This applies to what comes in from today; earlier items are corrected in version #.",
+"Qué se ha corregido en cada pieza: # cambios": "What has been corrected in each item: # changes",
+"Qué se ha corregido en cada pieza: # cambio": "What has been corrected in each item: # change",
+"Qué se ha corregido en cada pieza": "What has been corrected in each item",
+"# piezas retiradas, con su motivo": "# items withdrawn, with the reason",
+"# pieza retirada, con su motivo": "# item withdrawn, with the reason",
+"Entraron sin cumplir el criterio, o estaban repetidas. Siguen en el archivo para que no vuelvan a entrar, pero no se cuentan ni salen en las listas.": "They came in without meeting the criterion, or were duplicates. They stay in the archive so that they do not come in again, but they are not counted and do not appear in the lists.",
+"Por día de entrada": "By day of arrival",
+"Calendario": "Calendar",
+"Pieza": "Item",
+"Qué": "What",
+"Decía": "It said",
+"Dice": "It says",
+"Corregida el @.": "Corrected on @.",
+"Corregida el @": "Corrected on @",
+"Recuento de las #:#.": "Count at #:#.",
+"# corrección": "# correction",
+"corrección": "correction",
+"Pregunta hecha a # personas de # años o más que conocían alguna herramienta de IA, entre el # y el @.": "Question put to # people aged # or over who knew of some AI tool, between # and @.",
+"Ver la ficha": "See the entry",
+"Ya publicado en": "Now published in",
+"Versión publicada": "Published version",
+"Un preprint que ya ha salido en una revista enlaza esa versión, si su depósito la declara.": "A preprint that has already come out in a journal links to that version, if its deposit declares it."
 },
 "patrones": [
+[
+"^En España, las empresas usan la IA sobre todo para (.+)$",
+"In Spain, businesses use AI mainly for $1"
+],
 [
 "^(.+), publicada el (.+)$",
 "$1, published on $2"
@@ -2609,14 +2646,6 @@
 "Original name: $1"
 ],
 [
-"^(.*?)\\. (.*?)\\. Ver la ficha$",
-"$1. $2. See the entry"
-],
-[
-"^(.*?)\\. (.*?)\\. Ver la ficha$",
-"$1. $2. See the entry"
-],
-[
 "^Cómo se buscó: (.*?)$",
 "How it was searched: $1"
 ],
@@ -2767,6 +2796,10 @@
 [
 "^sin respuesta de (.+)$",
 "no answer from $1"
+],
+[
+"^(.+) \\(([A-ZÁÉÍÓÚÑ]{2,4})\\)$",
+"$1 ($2)"
 ]
 ]
 }
