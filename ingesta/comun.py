@@ -149,6 +149,12 @@ def clave_de(p):
     return doi_limpio(p.get('doi')) or url_clave(p.get('url'))
 
 
+def sin_version(clave):
+    """La clave de una obra sin el número de versión. Figshare, ICPSR, OSF, Preprints.org, Research Square y Authorea dan un DOI nuevo a
+    cada versión del mismo depósito («….v1», «…_v2», «…/v3»)."""
+    return re.sub(r'^(10\.(?:6084|3886|31234|31235|31219|31222|35542|20944|21203|22541)/\S+?)[./_]v\d+$', r'\1', clave or '')
+
+
 def isbn13(x):
     """El ISBN en trece cifras y con el dígito de control correcto. Devuelve una cadena vacía si no lo es."""
     m = re.search(r'97[89][-\s]?(?:\d[-\s]?){9}\d|(?<!\d)(?:\d[-\s]?){9}[\dXx](?![\d-])', str(x or ''))

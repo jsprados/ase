@@ -23,7 +23,7 @@ import colecciones
 import revistas as vigia
 import series
 from comun import (APARTADOS, ARCHIVO, CACHE, RAIZ, ahora_iso, clave_de, consulta, dias, guardar, hoy, huella, isbn13, leer, limpiar,
-                   pedir, pedir_json, persona, ruta_dia, titulo_clave, tope)
+                   pedir, pedir_json, persona, ruta_dia, sin_version, titulo_clave, tope)
 from lectores import DE_LISTA, EDIT, LECTORES
 
 VENTANA = 4          # días hacia atrás que se releen en cada pase diario
@@ -54,7 +54,7 @@ def conocidas():
     claves, titulos, isbn = set(), set(), set()
     for f in ARCHIVO.glob('*/*.json'):
         for p in leer(f)['piezas']:
-            claves.add(p['clave'])
+            claves |= {p['clave'], sin_version(p['clave'])}
             titulos.add(titulo_clave(p['titulo']))
             isbn.add(isbn13(p.get('isbn')))
     for o in leer(RAIZ / 'datos' / 'base' / 'biblioteca.json', {'obras': []})['obras'] + colecciones.CATALOGO['obras']:
@@ -309,13 +309,16 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
     motivos, unicas = collections.Counter(), {}
     for p in brutas:
         p['clave'] = p.get('claveurl') or clave_de(p)
+    brutas.sort(key=lambda p: -int((re.search(r'v(\d+)$', p['clave']) or [0, 0])[1]) if sin_version(p['clave']) != p['clave'] else 0)  # de dos versiones, primero la última
+    for p in brutas:
         if not p['clave'] or not p.get('titulo'):
             continue
         tk, isbn = tclave(p), isbn13(p.get('isbn')) if p['apartado'] == 'libros' else ''
-        if p['clave'] in vistas or (len(tk) > 24 and tk in titulos) or isbn in isbns:
+        una = sin_version(p['clave'])
+        if p['clave'] in vistas or una in vistas or (len(tk) > 24 and tk in titulos) or isbn in isbns:
             motivos['ya archivada'] += 1
             continue
-        k = next((q for q in (p['clave'], 't:' + tk if len(tk) > 24 else '', 'isbn:' + isbn if isbn else '') if q in unicas), None)
+        k = next((q for q in (p['clave'], una, 't:' + tk if len(tk) > 24 else '', 'isbn:' + isbn if isbn else '') if q in unicas), None)
         if k:
             q = unicas[k]  # la misma pieza por dos vías: se completa la primera
             for c in ('resumen', 'idioma', 'issn', 'isbn', 'vol', 'num', 'pag', 'doi', 'autores', 'escala', 'detalle', 'coleccion', 'claves'):
@@ -324,7 +327,7 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
             for c in ('lista', 'revista', 'doaj', 'abierto'):
                 q[c] = q.get(c) or p.get(c)
             continue
-        unicas[p['clave']] = p
+        unicas[p['clave']] = unicas[una] = p
         if len(tk) > 24:
             unicas['t:' + tk] = p
         if isbn:

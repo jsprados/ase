@@ -51,7 +51,18 @@ igual('nombre mal depositado en Crossref', r.get('10.1000/b'), [['Manoharan', 'G
 for i, (n, p, espera) in enumerate(CASOS):
     igual(f'«{n}» en una revista de {p}', r.get(f'10.1000/c{i}'), [espera])
 
+# 3. Dos versiones de un depósito son la misma obra
+sin_version = getattr(C, 'sin_version', lambda c: c)
+for a, b in (('10.6084/m9.figshare.35167441.v1', '10.6084/m9.figshare.35167441'), ('10.31234/osf.io/t62sc_v1', '10.31234/osf.io/t62sc'), ('10.20944/preprints202612.0001/v2', '10.20944/preprints202612.0001'),
+             ('10.21071/edmetic.v16i1.19470', '10.21071/edmetic.v16i1.19470'), ('10.1344/oxi.2026.v12', '10.1344/oxi.2026.v12'), ('ase.es/x.v2', 'ase.es/x.v2')):
+    igual(f'versión de {a}', sin_version(a), b)
+import recoger  # noqa: E402
+vistas = recoger.conocidas()[0]
+for c in ('10.6084/m9.figshare.35167441.v3', '10.31235/osf.io/s8ab5_v3'):
+    if sin_version(c) not in vistas:
+        fallos.append(f'{c}, versión nueva de algo ya archivado, volvería a entrar')
+
 if fallos:
     print('\n'.join('FALLO ' + x for x in fallos))
     sys.exit(1)
-print('Metadatos: los títulos no mezclan lenguas y los apellidos no se parten.')
+print('Metadatos: los títulos no mezclan lenguas, los apellidos no se parten y las versiones no se repiten.')
