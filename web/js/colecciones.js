@@ -37,7 +37,7 @@
   function tablaLagunas() {
     const x = lagunas(), vacias = x.filas.reduce((a, f) => a + f.slice(1, -1).filter(v => !v).length, 0);
     return h('section', null, h('div', {class: 'sec__t'}, h('h2', {text: 'Dónde faltan libros'}), h('p', {text: `${x.T.length} libros, entre el fondo de la dirección y los comprobados. Quedan ${vacias} casillas vacías de ${12 * COLS.length}: por ahí se empieza a buscar. Un libro puede contar en varios ámbitos.`})),
-      h('div', {class: 'scroll'}, h('table', {class: 'col__t'}, h('thead', null, h('tr', null, x.cab.map((t, i) => h('th', {scope: 'col', class: i ? 'n' : null, text: t})))), h('tbody', null, x.filas.map(f => h('tr', null, f.map((v, i) => h(i ? 'td' : 'th', {scope: i ? null : 'row', class: i ? 'n' + (v ? '' : ' col__0') : null, style: i && i < f.length - 1 && v ? `--p:${Math.min(100, 12 + v * 9)}` : null, text: v}))))))));
+      deslizable('Dónde faltan libros', h('table', {class: 'col__t'}, h('thead', null, h('tr', null, x.cab.map((t, i) => h('th', {scope: 'col', class: i ? 'n' : null, text: t})))), h('tbody', null, x.filas.map(f => h('tr', null, f.map((v, i) => h(i ? 'td' : 'th', {scope: i ? null : 'row', class: i ? 'n' + (v ? '' : ' col__0') : null, style: i && i < f.length - 1 && v ? `--p:${Math.min(100, 12 + v * 9)}` : null, text: v}))))))));
   }
   function recientes() {
     const l = C().flatMap(x => x.vols.filter(v => v.ia).map(v => ({...v, id: x.id}))).sort((a, b) => String(b.f).localeCompare(String(a.f))).slice(0, 7);

@@ -46,7 +46,7 @@
     const dif = b ? at.filter(x => a[x[0]] !== b[x[0]]).length : 0;
     if (b) compara.append(h('h3', {text: `${a.n} y ${b.n}: ${limpia(Math.abs(a.v - b.v))} puntos y ${dif} de ${at.length} condiciones distintas`}));
     const cab = p => h('th', null, h('b', {class: 'medio', text: cifra(p)}), h('span', {class: 'cif__em'}, h('i', {style: 'background:' + COL[p.em]}), p.n + ', emisor tipo ' + p.em));
-    compara.append(h('table', {class: 'cif__tb' + (b ? '' : ' uno')}, h('thead', null, h('tr', null, h('th', {text: ''}), cab(a), b ? cab(b) : null)), h('tbody', null, at.map(x => h('tr', {class: b && a[x[0]] === b[x[0]] ? 'igual' : ''}, h('th', {scope: 'row', text: x[1]}), h('td', {text: a[x[0]]}), b ? h('td', {text: a[x[0]] === b[x[0]] ? 'Igual' : b[x[0]]}) : null)), h('tr', null, h('th', {scope: 'row', text: 'Fuente'}), [a, b].filter(Boolean).map(p => h('td', null, h('a', {href: p.url, rel: 'noopener', text: p.src})))))));
+    compara.append(h('table', {class: 'cif__tb' + (b ? '' : ' uno')}, h('thead', null, h('tr', null, h('td'), cab(a), b ? cab(b) : null)), h('tbody', null, at.map(x => h('tr', {class: b && a[x[0]] === b[x[0]] ? 'igual' : ''}, h('th', {scope: 'row', text: x[1]}), h('td', {text: a[x[0]]}), b ? h('td', {text: a[x[0]] === b[x[0]] ? 'Igual' : b[x[0]]}) : null)), h('tr', null, h('th', {scope: 'row', text: 'Fuente'}), [a, b].filter(Boolean).map(p => h('td', null, h('a', {href: p.url, rel: 'noopener', text: p.src})))))));
     if ([a, b].some(p => p && p.em === 'C')) compara.append(h('p', {class: 'critica'}, h('b', {text: 'Hay un emisor de tipo C. '}), 'Consultoras, laboratorios y fundaciones corporativas pueden tener interés en el resultado. Compara el dato, no el titular.'));
   }
   function mandosOficial() {

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Mide en un navegador de verdad lo que las demás pruebas solo pueden suponer: cuánto salta la página al cargar (CLS), qué título
-queda en la pestaña al pasar de una vista a otra, si los botones tienen nombre en el móvil y si las letras se distinguen del fondo.
+queda en la pestaña al pasar de una vista a otra, si los botones tienen nombre en el móvil, si las letras se distinguen del fondo, si se
+llega con el teclado a las tablas que no caben y si queda alguna cabecera de tabla vacía.
 
   python3 construir.py && python3 pruebas/navegador.py
 
@@ -22,7 +23,7 @@ from pathlib import Path
 
 SITIO, CHROME = Path(__file__).resolve().parent.parent / '_site', os.environ.get('CHROME', 'google-chrome')
 PANTALLAS = {'escritorio': (1366, 900), 'móvil': (500, 844)}
-VISTAS = ['', '#metodo', '#archivo-libros', '#hemeroteca', '#suscripcion']
+VISTAS = ['', '#metodo', '#colecciones', '#cifras', '#archivo-libros', '#hemeroteca', '#suscripcion']
 SONDA = '''<script>
 const saltos = [], espera = ms => new Promise(r => setTimeout(r, ms));
 new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) saltos.push(e.value); })).observe({type: 'layout-shift', buffered: true});
@@ -37,6 +38,8 @@ addEventListener('load', async () => {
   await espera(4500); const sale = {cls: +saltos.reduce((a, b) => a + b, 0).toFixed(3)}, vista = document.querySelector('.vista:not([hidden])');
   sale.sinNombre = [...document.querySelectorAll('button')].filter(b => seVe(b) && !nombre(b)).map(b => b.id || b.className);
   sale.contraste = [...vista.querySelectorAll('.que > span:first-child, .ed__dias > *, .cal__g a, .cal__g small')].filter(seVe).map(e => [contraste(e), e.className || e.parentElement.className, e.textContent.slice(0, 20)]).sort((a, b) => a[0] - b[0])[0] || null;
+  sale.sinTeclado = [...vista.querySelectorAll('*')].filter(e => seVe(e) && /auto|scroll/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 1 && e.tabIndex < 0 && !e.querySelector('a[href],button,input,select,[tabindex]')).map(e => e.className || e.tagName);
+  sale.sinCabecera = [...vista.querySelectorAll('th')].filter(t => !t.textContent.trim() && !t.getAttribute('aria-label')).length;
   sale.titulos = []; if (!location.hash) for (const r of ['lecturas', 'encuestas', 'metodo', 'suscripcion', 'inicio']) { location.hash = 'archivo-libros'; await espera(700); location.hash = r; await espera(900); const h = document.querySelector('.vista:not([hidden]) h1'); sale.titulos.push([r, document.title, h ? h.textContent : '']); }
   fetch('/__sale', {method: 'POST', body: JSON.stringify(sale)});
 });
@@ -100,6 +103,10 @@ def main():
                 fallos.append(f'{q}: la página salta al cargar, CLS {x["cls"]} y no debe pasar de 0,1')
             if x['sinNombre']:
                 fallos.append(f'{q}: botones sin nombre, {", ".join(x["sinNombre"])}')
+            if x['sinTeclado']:
+                fallos.append(f'{q}: zonas con desplazamiento a las que no llega el teclado, {", ".join(x["sinTeclado"])}')
+            if x['sinCabecera']:
+                fallos.append(f'{q}: {x["sinCabecera"]} cabeceras de tabla vacías')
             if x['contraste'] and x['contraste'][0] < 4.5:
                 fallos.append(f'{q}: «{x["contraste"][2]}» ({x["contraste"][1]}) tiene un contraste de {x["contraste"][0]} y el mínimo es 4,5')
             for r, t, h in x['titulos']:

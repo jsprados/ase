@@ -154,9 +154,11 @@ async function descargar(nombre, texto, tipo) {
 const celdaCsv = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
 const aCsv = (cab, filas) => [cab].concat(filas).map(f => f.map(celdaCsv).join(',')).join('\n');
 
+/* Caja con desplazamiento lateral. En el móvil la tabla no cabe: con el teclado también hay que poder recorrerla. */
+const deslizable = (rotulo, tabla, estilo) => h('div', {class: 'scroll', tabindex: '0', role: 'region', 'aria-label': rotulo, style: estilo || null}, tabla);
 /* Pie común de los gráficos: fuente, lectura, tabla de datos y salidas. */
 function tablaDatos(cab, filas, numericas) {
-  return h('div', {class: 'scroll'}, h('table', null, h('thead', null, h('tr', null, cab.map((c, i) => h('th', {text: c, class: numericas && i >= numericas ? 'n' : null})))),
+  return deslizable('Datos del gráfico', h('table', null, h('thead', null, h('tr', null, cab.map((c, i) => h('th', {text: c, class: numericas && i >= numericas ? 'n' : null})))),
     h('tbody', null, filas.map(f => h('tr', null, f.map((c, i) => h('td', {text: c == null ? '' : typeof c === 'number' ? num(c, 1) : c, class: numericas && i >= numericas ? 'n' : null})))))));
 }
 function pieDato({fuente, notas, datos, nombre, enlace, numericas = 1}) {
