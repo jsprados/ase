@@ -51,6 +51,9 @@ for l in ('es', 'en') if (B.idioma.EN / 'ediciones' / f'{ultimo}.json').exists()
     es(f'{l}: la pieza nueva sale en la lista', luego.count('Una pieza que entra a media mañana'), 1)
     es(f'{l}: con el día abierto, una pieza nueva no obliga a rehacerlo', B.huella(luego), B.huella(antes))
     es(f'{l}: una corrección sí', B.huella(compuesto(se_corrige, l)) != B.huella(antes))
+    B.C.RETIRADAS['0' * 10] = {'dia': ultimo, 'fecha': ultimo, 'titulo': 'x', 'fuente': 'x', 'url': 'x', 'motivo': 'x'}
+    es(f'{l}: retirar una pieza de ese día, también', B.huella(compuesto(lengua=l)) != B.huella(antes))
+    del B.C.RETIRADAS['0' * 10]
     es(f'{l}: el recuento dice su hora', bool(re.search(r'12:50', luego)))
     cerrado = compuesto(entra_una, l, manana)
     es(f'{l}: al cerrarse el día se rehace, con todo lo que entró', B.huella(cerrado) != B.huella(luego))

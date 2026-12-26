@@ -240,8 +240,14 @@ def numeros(dias, por_id, ediciones):
     return {d: Numero(d, dias, por_id, ediciones, cambios) for d in ediciones if d >= PRIMERO}
 
 
+def corregido(num):
+    """Lo que se ha retirado o corregido de ese día. Va en un comentario que no se ve: si cambia, el PDF se rehace aunque el día siga abierto."""
+    l = [i for i, x in C.RETIRADAS.items() if x['dia'] == num.dia] + [f'{x["id"]} {x["que"]} {x["fecha"]}' for x in leer('datos/base/enmiendas.json', []) if (num.por_id.get(x['id']) or {}).get('dia') == num.dia]
+    return f'<!--corregido: {", ".join(sorted(l))}-->' if l else ''
+
+
 def composicion(num, lengua):
-    h = num.pagina()
+    h = num.pagina() + corregido(num)
     if lengua == 'es':
         return h
     if not (idioma.EN / 'ediciones' / f'{num.dia}.json').exists() or not (idioma.EN / 'interfaz.json').exists():
