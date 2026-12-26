@@ -75,7 +75,7 @@ const ACENTOS = ['albero', 'almagra', 'anil', 'noche'];
       const o = ORDEN(i + 1), v = cuenta[i], r = v ? r0 + 16 + (R - r0 - 16) * Math.sqrt(v / m) : r0 + 2, g = anguloMed(i), dentro = r + 24 > R, [x, y] = polar(cx, cy, dentro ? r - 15 : r + 13, g), [nx, ny] = polar(cx, cy, R + 9, g), izq = g > 90;
       k.push(s('path', {d: sectorD(i, cx, cy, R, r0), fill: 'var(--cal2)'}), s('path', {d: sectorD(i, cx, cy, r, r0), fill: v ? 'var(--es)' : 'var(--gris)', 'data-t': o.largo + '\n' + plural(v, 'pieza', 'piezas') + ' en este ámbito'}),
         v ? s('text', {x, y: y + 5, 'text-anchor': 'middle', fill: dentro ? '#fff' : 'var(--tinta)', style: 'font-size:15px;font-weight:750;pointer-events:none'}, v) : null,
-        s('text', {transform: `translate(${nx.toFixed(1)} ${ny.toFixed(1)}) rotate(${(izq ? 180 - g : -g).toFixed(1)})`, 'text-anchor': izq ? 'end' : 'start', dy: '.34em', fill: 'var(--tinta2)', style: 'font-size:14px;font-weight:550'}, o.corto.replace('Administración', 'Administr.').replace('Opinión pública', 'Opinión')));
+        s('text', {transform: `translate(${nx.toFixed(1)} ${ny.toFixed(1)}) rotate(${(izq ? 180 - g : -g).toFixed(1)})`, 'text-anchor': izq ? 'end' : 'start', dy: '.34em', fill: 'var(--tinta2)', style: 'font-size:14px;font-weight:550'}, o.corto.replace('Opinión pública', 'Opinión')));
     });
     return s('svg', {viewBox: '0 0 560 300', role: 'img', 'aria-label': 'Piezas de hoy por ámbito: ' + DOCE.map(i => ORDEN(i + 1).corto + ' ' + cuenta[i]).join(', ')}, k);
   }

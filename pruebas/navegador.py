@@ -23,7 +23,7 @@ from pathlib import Path
 
 SITIO, CHROME = Path(__file__).resolve().parent.parent / '_site', os.environ.get('CHROME', 'google-chrome')
 PANTALLAS = {'escritorio': (1366, 900), 'móvil': (500, 844)}
-VISTAS = ['', '#metodo', '#colecciones', '#cifras', '#archivo-libros', '#hemeroteca', '#suscripcion']
+VISTAS = ['', 'en/', '#lecturas', '#metodo', '#colecciones', '#cifras', '#archivo-libros', '#hemeroteca', '#suscripcion']
 SONDA = '''<script>
 const saltos = [], espera = ms => new Promise(r => setTimeout(r, ms));
 new PerformanceObserver(l => l.getEntries().forEach(e => { if (!e.hadRecentInput) saltos.push(e.value); })).observe({type: 'layout-shift', buffered: true});
@@ -32,7 +32,7 @@ const lienzo = document.createElement('canvas').getContext('2d', {willReadFreque
 const color = (c, base) => { lienzo.clearRect(0, 0, 1, 1); if (base) { lienzo.fillStyle = `rgb(${base})`; lienzo.fillRect(0, 0, 1, 1); } lienzo.fillStyle = c; lienzo.fillRect(0, 0, 1, 1); return [...lienzo.getImageData(0, 0, 1, 1).data]; };
 const contraste = e => { let f = null; for (let x = e; x && !f; x = x.parentElement) { const c = color(getComputedStyle(x).backgroundColor); if (c[3] > 250) f = c; } f = (f || [255, 255, 255]).slice(0, 3);
   let o = 1; for (let x = e; x; x = x.parentElement) o *= +getComputedStyle(x).opacity; const t = color(getComputedStyle(e).color, f).slice(0, 3).map((v, i) => v * o + f[i] * (1 - o)); const [a, b] = [luz(t), luz(f)].sort((x, y) => y - x); return +((a + .05) / (b + .05)).toFixed(2); };
-const seVe = e => e.offsetParent && getComputedStyle(e).visibility !== 'hidden';
+const seVe = e => e.offsetParent && getComputedStyle(e).visibility !== 'hidden' && !e.closest('details:not([open]) > :not(summary)');
 const nombre = b => (b.getAttribute('aria-label') || b.innerText || '').trim();
 addEventListener('load', async () => {
   await espera(4500); const sale = {cls: +saltos.reduce((a, b) => a + b, 0).toFixed(3)}, vista = document.querySelector('.vista:not([hidden])');
@@ -41,6 +41,8 @@ addEventListener('load', async () => {
   sale.sinTeclado = [...vista.querySelectorAll('*')].filter(e => seVe(e) && /auto|scroll/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 1 && e.tabIndex < 0 && !e.querySelector('a[href],button,input,select,[tabindex]')).map(e => e.className || e.tagName);
   sale.sinCabecera = [...vista.querySelectorAll('th')].filter(t => !t.textContent.trim() && !t.getAttribute('aria-label')).length;
   sale.espera = ASE.diario.queEspera ? [['2026-12-26', '2026-12-26T05:30:00Z'], ['2026-12-26', '2026-12-26T22:00:00Z'], ['2026-12-25', '2026-12-26T05:30:00Z']].map(([d, t]) => ASE.diario.queEspera(d, new Date(t)).includes('no ha salido')) : null;
+  const cup = document.getElementById('cielo-cupula'); sale.fuera = !cup.dataset.tecla ? ['sin medir'] : [...cup.querySelectorAll('.cup__t[transform]')].filter(x => x.getComputedTextLength() > cup.dataset.tecla - 10).map(x => x.textContent);
+  sale.plurales = [...document.querySelectorAll('[aria-label]')].map(x => x.getAttribute('aria-label')).filter(x => /(?:^|[^\\d.,])1 (?:piezas|encuestas|reseñas|items|surveys|reviews)\\b/.test(x)).length;
   sale.titulos = []; if (!location.hash) for (const r of ['lecturas', 'encuestas', 'metodo', 'suscripcion', 'inicio']) { location.hash = 'archivo-libros'; await espera(700); location.hash = r; await espera(900); const h = document.querySelector('.vista:not([hidden]) h1'); sale.titulos.push([r, document.title, h ? h.textContent : '']); }
   if (sale.titulos.length) { location.hash = 'resena-' + (await fetch('datos/diario/resenas.json').then(r => r.json()))[0].id; await espera(1500); const m = /[^.]*\\b(?:de|a) el [a-záéíóúñ][^.]*/.exec(document.querySelector('.vista:not([hidden])').innerText); sale.contraccion = m && m[0].trim(); }
   fetch('/__sale', {method: 'POST', body: JSON.stringify(sale)});
@@ -55,10 +57,10 @@ class Servidor(http.server.SimpleHTTPRequestHandler):
         pass
 
     def do_GET(self):
-        if self.path.startswith('/datos/'):
+        if '/datos/' in self.path:
             time.sleep(.35)
-        if self.path.split('?')[0] in ('/', '/index.html'):
-            t = (SITIO / 'index.html').read_text(encoding='utf-8').replace('</title>', '</title>' + SONDA, 1).encode()
+        if self.path.split('?')[0] in ('/', '/en/'):
+            t = (SITIO / self.path.split('?')[0].strip('/') / 'index.html').read_text(encoding='utf-8').replace('</title>', '</title>' + SONDA, 1).encode()
             self.send_response(200)
             self.send_header('Content-Type', 'text/html; charset=utf-8')
             self.send_header('Content-Length', str(len(t)))
@@ -111,12 +113,16 @@ def main():
                 fallos.append(f'{q}: {x["sinCabecera"]} cabeceras de tabla vacías')
             if x['contraste'] and x['contraste'][0] < 4.5:
                 fallos.append(f'{q}: «{x["contraste"][2]}» ({x["contraste"][1]}) tiene un contraste de {x["contraste"][0]} y el mínimo es 4,5')
+            if x['fuera'] and n == 'escritorio':
+                fallos.append(f'{q}: en la cúpula, rótulos que no caben en su sector, {", ".join(x["fuera"])}')
+            if x['plurales']:
+                fallos.append(f'{q}: {x["plurales"]} rótulos dicen «1 piezas» o algo parecido')
             if x['espera'] != [False, True, True]:
                 fallos.append(f'{q}: si falta la edición, la portada no lo dice')
             if x.get('contraccion'):
                 fallos.append(f'{q}: falta la contracción en «{x["contraccion"]}»')
             for r, t, h in x['titulos']:
-                if t != (h + '. ASE' if r != 'inicio' else 'ASE. Algoritmos, Sociedad y Evidencia'):
+                if t != (h + '. ASE' if r != 'inicio' else 'ASE. Algorithms, Society and Evidence' if v == 'en/' else 'ASE. Algoritmos, Sociedad y Evidencia'):
                     fallos.append(f'{q}: en #{r} la pestaña dice «{t}»')
     s.shutdown()
     if fallos:
