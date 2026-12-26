@@ -186,6 +186,11 @@ fila = re.search(r"\['Revistas: qué parte trata de la IA, y ficha'.*?\]", (SITE
 if not fila or 'pendiente de la dirección' in fila[0] and all(r.get('revisada') for r in V['revistas']):
     mal('Método dice que las revistas están pendientes de la dirección, y todas llevan su sello')
 
+# 8 quater. Ningún mando se para en un año escrito a mano: el 1 de enero dejaría fuera lo nuevo
+for f in sorted((SITE / 'js').glob('*.js')):
+    for m in re.finditer(r'.{0,30}(?:<|(?<!=)>)=?\s*(?:' + '|'.join(map(str, range(2026, int(I['hoy'][:4]) + 1))) + r')\b.{0,20}', f.read_text(encoding='utf-8')):
+        mal(f'js/{f.name}: año fijo como tope, «{m[0].strip()}»')
+
 # 9. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
 for f in SITE.rglob('*.html'):
     t = f.read_text(encoding='utf-8')
