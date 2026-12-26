@@ -122,6 +122,7 @@ def titulo_clave(t):
 def titular(t):
     """Quita añadidos de la editorial, pone la inicial y baja a tipo oración los títulos escritos enteros en mayúsculas."""
     t = re.sub(r'\s*[(\[](?:online first|early view|in press|ahead of print|accepted manuscript)[)\]]\s*$', '', t, flags=re.I)
+    t = re.sub(r'\s*\[version \d+;[^\]]*\]\s*$|\s*[*†‡§]+\s*$', '', t)  # «[version 1; peer review: 2 approved]» y la llamada a una nota
     t = re.sub(r'\s*\.$', '', t) if t.count('.') == 1 else t
     t = re.sub(r':\s*[–—-]+\s+', ': ', re.sub(r'[\s:]+$', '', t))  # dos puntos sin nada detrás, o seguidos de un guion
     t = t[:1].upper() + t[1:] if re.match(r'[a-záéíóúñ][a-záéíóúñ]', t) else t
@@ -240,6 +241,12 @@ def ruta_dia(dia):
     return ARCHIVO / str(dia)[:4] / f'{dia}.json'
 
 
+def retiradas():
+    """Lo que entró sin cumplir el criterio o estaba repetido, por id. Sigue en el archivo, para que no vuelva a entrar, pero ya no
+    sale en las listas ni en los recuentos: Método lo enseña aparte, con su motivo."""
+    return {x['id']: x for x in leer(RAIZ / 'datos' / 'base' / 'retiradas.json', [])}
+
+
 # ---------- nombres de persona ----------
 GRADO = r'(?:MD|M\.D|PhD|Ph\.D|MBBS|MBChB|MSc|MPH|MBA|BSc|DPhil|EdD|DrPH|FRCP|RN|LLM|JD|Prof|Dr|Mr|Mrs|Ms)'
 SOLO_GRADO = re.compile(rf'^{GRADO}\.?,?$')
@@ -249,11 +256,11 @@ TRAS = re.compile(rf'(?:,\s*{GRADO}\.?)+,?\s*$')
 
 def persona(a):
     """[apellidos, nombre] sin títulos académicos. Devuelve None si no es una persona (por ejemplo, una facultad)."""
-    ape, nom = (str(a[0] or '').strip(), str(a[1] or '').strip() if len(a) > 1 else '')
+    ape, nom = (re.sub(r'\s*[*†‡§¹²³⁴⁵⁶⁷⁸⁹]+', '', str(x or '')).strip() for x in [*a, ''][:2])  # sin las llamadas a la filiación
     if SOLO_GRADO.match(ape) and nom:  # «Mahmud Omar, MD» partido por el último espacio
         ape, nom = nom.rstrip(', '), ''
     ape, nom = TRAS.sub('', ANTE.sub('', ape)).strip(' ,'), TRAS.sub('', ANTE.sub('', nom)).strip(' ,')
-    if re.match(r'(?:Faculty|Department|School|Institute|University|Facultad|Universidad)\b', ape):
+    if re.match(r'(?:Faculty|Department|School|Institute|University|Facultad|Universidad)\b', ape) or re.search(r'\bPublish(?:ing|ers?)\b', f'{nom} {ape}'):
         return None
     era = len(a) > 1 and ape != str(a[0] or '').strip()
     if not nom and ' ' in ape and (era or len(a) > 1):

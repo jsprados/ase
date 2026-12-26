@@ -19,6 +19,7 @@ import re
 import shutil
 import sys
 import unicodedata
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -238,16 +239,25 @@ def hoja(exigir):
 
 
 # ---------- archivo diario ----------
+RETIRADAS = {}  # las llena cargar(): salen en Método con su motivo
+
+
 def cargar():
     dias, por_id = {}, {}
+    sys.path.insert(0, str(RAIZ / 'ingesta'))
+    from comun import retiradas
+    from edicion import comprobar
+    sin = retiradas()
     for f in sorted((RAIZ / 'datos' / 'archivo').glob('*/*.json')):
         d = leer(f)
         dias[d['dia']] = d
         for p in d['piezas']:
             p['dia'] = d['dia']
-            por_id[p['id']] = p
-    sys.path.insert(0, str(RAIZ / 'ingesta'))
-    from edicion import comprobar
+            if p['id'] in sin:
+                RETIRADAS[p['id']] = {**{k: p[k] for k in ('titulo', 'fuente', 'url', 'dia')}, **{k: sin[p['id']][k] for k in ('motivo', 'fecha')}}
+            else:
+                por_id[p['id']] = p
+        d['piezas'] = [p for p in d['piezas'] if p['id'] not in sin]
     ediciones, ficheros = {}, sorted((RAIZ / 'datos' / 'ediciones').glob('*.json'))
     for f in ficheros:
         x = leer(f)
@@ -272,7 +282,7 @@ def cargar():
     return dias, por_id, ediciones
 
 
-PUBLICO = ('id', 'apartado', 'titulo', 'autores', 'n_autores', 'editores', 'fuente', 'fecha', 'url', 'doi', 'isbn', 'vol', 'num', 'pag', 'idioma', 'ambitos', 'escala', 'detalle', 'emisor', 'estatuto', 'abierto', 'ia', 'lista', 'solo_titulo', 'muestra', 'preguntas', 'microdatos', 'serie', 'coleccion', 'catalogo', 'puntos', 'dia', 'resena')
+PUBLICO = ('id', 'apartado', 'titulo', 'autores', 'n_autores', 'editores', 'fuente', 'fecha', 'url', 'doi', 'isbn', 'vol', 'num', 'pag', 'idioma', 'ambitos', 'escala', 'detalle', 'emisor', 'estatuto', 'abierto', 'ia', 'lista', 'solo_titulo', 'muestra', 'preguntas', 'microdatos', 'serie', 'coleccion', 'catalogo', 'puntos', 'publicada', 'dia', 'resena')
 
 
 def compilar(dias, por_id, ediciones):
@@ -317,6 +327,10 @@ def compilar(dias, por_id, ediciones):
     escribir('datos/diario/cielo.json', [corta(p, ('resena',)) for p in cielo])
     escribir('datos/diario/resenas.json', resenas)
     escribir('datos/diario/cifras.json', cifras)
+    # Método lo pide aparte: qué se ha corregido en cada pieza y qué se ha retirado, con su motivo
+    todas = {**por_id, **RETIRADAS}
+    escribir('datos/diario/enmiendas.json', {'cambios': [{**x, **{k: todas[x['id']][k] for k in ('titulo', 'url', 'dia')}} for x in leer(RAIZ / 'datos' / 'base' / 'enmiendas.json', []) if x['id'] in todas],
+                                             'retiradas': sorted(RETIRADAS.values(), key=lambda x: (x['fecha'], x['motivo'], x['titulo']))})
     estado = leer(RAIZ / 'datos' / 'estado' / 'fuentes.json', {})
     hoy = indice[0]['d'] if indice else ''
     ahora = dt.datetime.now(ZoneInfo('Europe/Madrid')).isoformat(timespec='seconds')
@@ -487,6 +501,17 @@ def de_quien(p, **k):
     return '. '.join(x for x in ([q] if q else []) + [p['fuente'], fecha_larga(p.get('fecha'))] if x)
 
 
+def coins(p):
+    """La obra reseñada, dicha para un gestor de referencias (COinS): al abrir la página, Zotero ofrece guardarla con su autoría y su DOI.
+    No van etiquetas «citation_» a propósito: un buscador académico tomaría la reseña por la obra."""
+    clase = {'articulos': ('journal', 'genre', 'article'), 'libros': ('book', 'genre', 'book'), 'informes': ('book', 'genre', 'report'), 'preprints': ('dc', 'type', 'preprint')}.get(p['apartado'], ('dc', 'type', 'document'))
+    doi, art = p.get('doi'), clase[0] == 'journal'
+    k = [('ctx_ver', 'Z39.88-2004'), ('rft_val_fmt', 'info:ofi/fmt:kev:mtx:' + clase[0]), ('rft.' + clase[1], clase[2]), ('rft_id', 'info:doi/' + doi if doi else p['url']),
+         ('rft.atitle' if art else 'rft.btitle' if clase[0] == 'book' else 'rft.title', p['titulo']), ('rft.jtitle' if art else 'rft.publisher', p['fuente']), ('rft.date', p.get('fecha')),
+         ('rft.volume', p.get('vol')), ('rft.issue', p.get('num')), ('rft.pages', p.get('pag')), ('rft.isbn', p.get('isbn')), ('rft.language', p.get('idioma'))] + [('rft.au', ', '.join(a)) for a in p.get('autores') or []]
+    return f'<span class="Z3988" aria-hidden="true" title="{e(urllib.parse.urlencode([(a, b) for a, b in k if b]))}"></span>'
+
+
 def aviso_ia(ed):
     """Lo primero que se lee de un texto de la edición cuando sale de la web: en buscadores, tarjetas al compartir y canales. El Reglamento de
     IA pide decirlo, como muy tarde, en la primera exposición (artículo 50, apartados 4 y 5)."""
@@ -537,7 +562,7 @@ def hueco_grafico(g, tema='albero'):
 
 
 def paginas(dias, por_id, ediciones, portadas):
-    rutas = []
+    rutas, corregidas = [], leer(RAIZ / 'datos' / 'correcciones.json', [])
     for d, X in dias.items():
         ed = ediciones.get(d)
         ap = next((r for r in ed['piezas'] if r.get('lugar') == 'apertura'), ed['piezas'][0]) if ed else None
@@ -558,8 +583,8 @@ def paginas(dias, por_id, ediciones, portadas):
             p = por_id[r['id']]
             ruta = f'resena/{r["id"]}/'
             base = {'resumen': 'del resumen de la obra', 'texto': 'del texto completo', 'pagina': 'de la página oficial de presentación', 'datos': 'de los datos oficiales'}.get(r.get('base'), 'de la fuente enlazada')
-            c = f'''<div class="resena"><div><p class="que"><span>{APARTADOS[p["apartado"]][1]}</span><span>{e(p["fuente"])}</span></p><h1 style="font:700 clamp(32px,4.8vw,56px)/1.04 var(--tit)">{e(r["titular"])}</h1><p class="res__t" style="font-size:19px">{e(r["resena"])}</p><p class="deq"><b{en_su_lengua(p)}>{e(p["titulo"])}</b>. {e(de_quien(p))}.</p><p><a class="boton" href="{e(p["url"])}" rel="noopener">Leer la fuente</a></p>
-<div class="lim"><p><b>De dónde sale esta página.</b> Reseña redactada con IA el {e(fecha_larga(str(ed.get('hecha') or d)[:10]))} a partir {base}. {"Validada por la dirección el " + e(fecha_larga(ed["revisada"])) if ed.get("revisada") else "La dirección no la ha revisado"}.</p></div></div><div>{figura(portadas, p, "../../")}{hueco_grafico(r.get("cifra"))}{"".join(hueco_grafico(g, "claro") for g in r.get("cifras") or [])}</div></div>'''
+            c = f'''<div class="resena"><div><p class="que"><span>{APARTADOS[p["apartado"]][1]}</span><span>{e(p["fuente"])}</span></p><h1 style="font:700 clamp(32px,4.8vw,56px)/1.04 var(--tit)">{e(r["titular"])}</h1><p class="res__t" style="font-size:19px">{e(r["resena"])}</p><p class="deq"><b{en_su_lengua(p)}>{e(p["titulo"])}</b>. {e(de_quien(p))}.</p>{coins(p)}<p><a class="boton" href="{e(p["url"])}" rel="noopener">Leer la fuente</a></p>
+<div class="lim"><p><b>De dónde sale esta página.</b> Reseña redactada con IA el {e(fecha_larga(str(ed.get('hecha') or d)[:10]))} a partir {base}. {"Validada por la dirección el " + e(fecha_larga(ed["revisada"])) if ed.get("revisada") else "La dirección no la ha revisado"}.</p>{"".join(f'<p><b>Corregida el {e(fecha_larga(x["fecha"]))}.</b> {e(x["texto"])}</p>' for x in corregidas if x.get("id") == r["id"])}</div></div><div>{figura(portadas, p, "../../")}{hueco_grafico(r.get("cifra"))}{"".join(hueco_grafico(g, "claro") for g in r.get("cifras") or [])}</div></div>'''
             escribir(ruta + 'index.html', pagina(ruta, r['titular'], r['resena'], c, f'#resena-{r["id"]}', {'datePublished': d, 'isBasedOn': p['url'], **CON_IA}, aviso=aviso_ia(ed)))
             rutas.append((ruta, d))
     return rutas

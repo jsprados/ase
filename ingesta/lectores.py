@@ -243,7 +243,7 @@ def doaj(d1, d2):
                 if k:
                     out[k] = {'titulo': titular(limpiar(b.get('title'))), 'autores': [partir(limpiar(a['name']), j.get('country')) for a in b.get('author', []) if a.get('name')],
                               'fuente': limpiar(j.get('title')), 'editorial': limpiar(j.get('publisher')), 'issn': j.get('issns') or [], 'fecha': str(b.get('year') or '') + mes, 'creado': x.get('created_date', '')[:10], 'resumen': limpiar(b.get('abstract')),
-                              'doi': doi, 'url': 'https://doi.org/' + doi if doi else enl, 'vol': j.get('volume'), 'num': j.get('number'), 'pag': '-'.join(str(b[c]) for c in ('start_page', 'end_page') if b.get(c)), 'abierto': True, 'doaj': True, 'apartado': 'articulos'}
+                              'doi': doi, 'url': 'https://doi.org/' + doi if doi else enl, 'enlace': enl, 'vol': j.get('volume'), 'num': j.get('number'), 'pag': '-'.join(str(b[c]) for c in ('start_page', 'end_page') if b.get(c)), 'abierto': True, 'doaj': True, 'apartado': 'articulos'}
             if pag * tope >= d.get('total', 0):
                 break
             pag += 1
@@ -449,6 +449,10 @@ def _lista(c, d1, d2):
     return out
 
 
+# Un documento de trabajo no ha pasado revisión por pares: va con los preprints, aunque Crossref lo registre como informe
+DOC_TRABAJO = re.compile(r'\bcesifo\b|national bureau of economic research|\bnber\b|institute of labor economics|\biza\b|centre for economic policy research|\bcepr\b|working papers?\b|discussion papers?\b|documentos? de trabajo', re.I)
+
+
 def crossref_informes(d1, d2):
     """Informes con DOI, y todo lo que registra la OCDE."""
     out = {}
@@ -460,7 +464,7 @@ def crossref_informes(d1, d2):
                     continue
                 inst = limpiar(((x.get('institution') or [{}])[0] or {}).get('name'))
                 ocde = p['doi'].startswith('10.1787')
-                out[p['doi']] = {**p, 'fuente': 'OCDE' if ocde else inst or p['editorial'], 'emisor': 'A' if ocde else 'B', 'escala': 'mundial' if ocde else ''}
+                out[p['doi']] = {**p, 'apartado': 'preprints' if not ocde and DOC_TRABAJO.search(f"{inst} {p['editorial']} {p['fuente']}") else 'informes', 'fuente': 'OCDE' if ocde else inst or p['editorial'], 'emisor': 'A' if ocde else 'B', 'escala': 'mundial' if ocde else ''}
     return list(out.values())
 
 
@@ -487,6 +491,10 @@ select distinct ?w ?t ?d ?celex ?tipo where {{
         out.append({'titulo': t, 'autores': [], 'fuente': 'Unión Europea', 'fecha': x['d'], 'creado': x['d'], 'idioma': 'en', 'resumen': t, 'corto': True, 'url': f'https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:{cel}' if cel else f'https://op.europa.eu/es/publication-detail/-/publication/{tid}',
                     'claveurl': (f'celex:{cel}' if cel else f'op:{tid}').lower(), 'apartado': 'normas' if legal or cel.startswith('5') else 'informes', 'escala': 'ue', 'emisor': 'A', 'abierto': True})
     return out
+
+
+# El BOE publica también lo que no regula nada: contratos, nombramientos, planes de estudios o altas de asociaciones
+NO_NORMA = re.compile(r'^\s*(?:anuncio|extracto)\b|plan(?:es)? de estudios|constituci[oó]n de (?:la|una) (?:asociaci|federaci|confederaci)|\bse nombran?\b|\bcuerpos? docentes?\b|\bpruebas selectivas\b|\bconcursos? de acceso\b|\bplazas? de (?:profesorado|catedr)|\blibre designaci[oó]n\b', re.I)
 
 
 def boe(d1, d2):
@@ -517,7 +525,9 @@ def boe(d1, d2):
                         rec(v, dep, sec)
             rec(d.get('data', {}))
         dia += dt.timedelta(1)
-    return [p for p in out if K.cuenta_ia(p['titulo']) or re.search(r'actuaci[oó]n administrativa automatizada|decisiones automatizadas', p['titulo'], re.I)]
+    # los identificadores BOE-B son anuncios: licitaciones, contratos y avisos
+    return [p for p in out if not p['claveurl'].startswith('boe-b') and not NO_NORMA.search(p['titulo'])
+            and (K.cuenta_ia(p['titulo']) or re.search(r'actuaci[oó]n administrativa automatizada|decisiones automatizadas', p['titulo'], re.I))]
 
 
 def govuk(d1, d2):

@@ -79,11 +79,12 @@ def licencia_del_documento(texto):
 # ---------- obras ----------
 def obras():
     """Todo lo que la web enseña con portada: (id, datos). Primero lo reseñado, de lo más nuevo a lo más viejo."""
-    piezas, l, vistos = {}, [], set()
+    piezas, l, vistos, sin = {}, [], set(), {x['id'] for x in json.loads((RAIZ / 'datos' / 'base' / 'retiradas.json').read_text(encoding='utf-8'))}
     for f in sorted((RAIZ / 'datos' / 'archivo').glob('*/*.json')):
         d = json.loads(f.read_text(encoding='utf-8'))
         for p in d['piezas']:
-            piezas[p['id']] = {**p, 'dia': d['dia']}
+            if p['id'] not in sin:
+                piezas[p['id']] = {**p, 'dia': d['dia']}
 
     def suma(i, o):
         if i not in vistos:

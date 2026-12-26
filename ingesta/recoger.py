@@ -11,6 +11,7 @@ import argparse
 import collections
 import concurrent.futures as cf
 import datetime as dt
+import html
 import os
 import re
 import time
@@ -23,7 +24,7 @@ import colecciones
 import revistas as vigia
 import series
 from comun import (APARTADOS, ARCHIVO, CACHE, RAIZ, ahora_iso, clave_de, consulta, dias, guardar, hoy, huella, isbn13, leer, limpiar,
-                   pedir, pedir_json, persona, ruta_dia, sin_version, titulo_clave, tope)
+                   pedir, pedir_json, persona, ruta_dia, sin_version, titular, titulo_clave, tope)
 from lectores import DE_LISTA, EDIT, LECTORES
 
 VENTANA = 4          # días hacia atrás que se releen en cada pase diario
@@ -54,7 +55,7 @@ def conocidas():
     claves, titulos, isbn = set(), set(), set()
     for f in ARCHIVO.glob('*/*.json'):
         for p in leer(f)['piezas']:
-            claves |= {p['clave'], sin_version(p['clave'])}
+            claves |= {p['clave'], sin_version(p['clave'])} | ({p['doi'].lower()} if p.get('doi') else set())
             titulos.add(titulo_clave(p['titulo']))
             isbn.add(isbn13(p.get('isbn')))
     for o in leer(RAIZ / 'datos' / 'base' / 'biblioteca.json', {'obras': []})['obras'] + colecciones.CATALOGO['obras']:
@@ -96,6 +97,53 @@ def doi_vivo(doi):
         return pedir_json('https://doi.org/api/handles/' + quote(doi, safe='/'), espera=25, intentos=2).get('responseCode') == 1
     except (RuntimeError, ValueError):
         return False
+
+
+def enlazar(p):
+    """DOAJ y las webs de las revistas dan el DOI antes de que exista. Hasta que doi.org lo conozca, la pieza enlaza la página de la revista.
+    La clave conserva el DOI: así no entra otra vez, y repasar_doi() lo pone en cuanto se registra."""
+    if p.get('doi') and (p.get('oai') or p.get('enlace')):
+        if doi_vivo(p['doi']):
+            p['url'] = 'https://doi.org/' + p['doi']
+        else:
+            p['url'], p['doi'] = re.sub(r'^http://', 'https://', p.get('enlace') or p['url']), ''
+    return p
+
+
+def repasar_versiones(d2, dias_atras=240, tanda=40):
+    """Un preprint que ya ha salido en una revista lo dice y enlaza esa versión. Lo declara su depósito en Crossref, no se deduce del título."""
+    dias_ = {f: leer(f) for f in sorted(ARCHIVO.glob('*/*.json'), reverse=True) if f.stem >= str(d2 - dt.timedelta(dias_atras))}
+    P = {p['doi'].lower(): (f, p) for f, d in dias_.items() for p in d['piezas'] if p['apartado'] == 'preprints' and p.get('doi') and not p.get('publicada')}
+    dois, tocados = sorted(P), set()
+    for i in range(0, len(dois), tanda):
+        j = pedir_json(f'https://api.crossref.org/works?rows={tanda * 2}&select=DOI,relation&filter=' + ','.join('doi:' + quote(d, safe='/().-_;:') for d in dois[i:i + tanda]))
+        for x in j['message']['items']:
+            for v in (x.get('relation') or {}).get('is-preprint-of') or []:
+                try:
+                    m = pedir_json('https://api.crossref.org/works/' + quote(v['id'], safe='/().-_;:'))['message']
+                except Exception:  # noqa: BLE001  otro depósito, que no está en Crossref
+                    continue
+                if m.get('type') in ('journal-article', 'proceedings-article', 'book-chapter') and m.get('container-title') and x['DOI'].lower() in P:
+                    f, p = P[x['DOI'].lower()]
+                    p['publicada'] = {'doi': m['DOI'], 'en': html.unescape(m['container-title'][0])}
+                    tocados.add(f)
+                    print(f'{p["id"]}: ya publicado en {p["publicada"]["en"]}')
+    for f in tocados:
+        guardar(f, dias_[f], compacto=True)
+
+
+def repasar_doi(d2, dias_atras=150, tope_consultas=60):
+    """Lo que entró con la dirección de la revista porque su DOI aún no existía: si ya existe, pasa a enlazarlo. La clave guarda el DOI."""
+    dias_ = {f: leer(f) for f in sorted(ARCHIVO.glob('*/*.json'), reverse=True) if f.stem >= str(d2 - dt.timedelta(dias_atras))}
+    esperan = [(f, p) for f, d in dias_.items() for p in d['piezas'] if not p.get('doi') and re.match(r'10\.\d{4,}/', p['clave'])][:tope_consultas]
+    with cf.ThreadPoolExecutor(6) as ex:
+        vivos = [x for x, vive in zip(esperan, ex.map(lambda x: doi_vivo(x[1]['clave']), esperan)) if vive]
+    for f, p in vivos:
+        p['doi'], p['url'] = p['clave'], 'https://doi.org/' + p['clave']
+    for f in {f for f, _ in vivos}:
+        guardar(f, dias_[f], compacto=True)
+    if esperan:
+        print(f'DOI por registrar: {len(esperan)} consultados, {len(vivos)} ya existen')
 
 
 def completar(piezas):
@@ -150,6 +198,9 @@ def leer_pagina(p):
         t = pedir(p['url'], espera=25, intentos=1).decode('utf-8', 'replace')
     except RuntimeError:
         return
+    canonica = (re.search(r'<link[^>]+rel="canonical"[^>]+href="([^"]+)"', t) or re.search(r'<link[^>]+href="([^"]+)"[^>]+rel="canonical"', t) or [None, ''])[1]
+    if NO_INFORME.search(canonica):
+        p['otra_cosa'] = True
     m = [limpiar(x) for x in re.findall(r'<meta[^>]+(?:name|property)="(?:og:|dc\.)?description"[^>]+content="([^"]+)"', t, re.I)]
     cuerpo = re.sub(r'<(script|style|nav|header|footer|aside|form)\b.*?</\1>', ' ', t, flags=re.S | re.I)
     par = [limpiar(x) for x in re.findall(r'<p\b[^>]*>(.*?)</p>', cuerpo, re.S | re.I)]
@@ -207,6 +258,11 @@ def valorar(p, rev):
 PARATEXTO = re.compile(r'^(?:correction|corrigendum|erratum|editorial board|front matter|back matter|index|contents|retraction|book review|call for papers|table of contents|introduction$|editorial$|pr[oó]logo$|presentaci[oó]n$|reviewers?|issue information|author index|cover)\b|^(?:correction|retraction) (?:to|note)\b|\beditorial$|\bpress, \d{4}\b|\bISBN\b|\b\d{2,4} ?pp\b', re.I)
 
 
+# Crossref da por informe todo lo que una institución registra como tal, y algunas registran ahí sus columnas, su blog o su boletín
+NO_INFORME = re.compile(r'/(?:opinions?|blogs?|newsletters?)/', re.I)
+TITULO_NO_INFORME = re.compile(r'\bnewsletter\b|^reuni[oó]n (?:de|del)\b|^cr[oó]nica\b', re.I)
+
+
 def cribar(p):
     """Devuelve el motivo por el que una pieza no entra, o una cadena vacía si entra."""
     a, r = p['apartado'], p.get('resumen') or ''
@@ -223,6 +279,8 @@ def cribar(p):
         return 'publicada hace meses'
     if a == 'encuestas' and SUPLEMENTO.search(p['titulo']):
         return 'material suplementario'
+    if a == 'informes' and p.get('doi') and (p.get('otra_cosa') or TITULO_NO_INFORME.search(p['titulo'])):
+        return 'no es un informe'
     if a == 'articulos' and not (p.get('lista') or p['nucleo'] or p['doaj']):
         return 'revista'
     if a in ('articulos', 'preprints'):
@@ -256,7 +314,7 @@ def publicable(p):
     """Lo que se guarda: metadatos y clasificación propuesta. Nunca el resumen."""
     au = [x for x in (persona(a) for a in p.get('autores') or [] if a and a[0]) if x]
     corto = au if len(au) <= 20 else au[:19] + au[-1:]
-    x = {'id': huella(p['clave']), 'clave': p['clave'], 'apartado': p['apartado'], 'titulo': p['titulo'], 'autores': corto, 'n_autores': len(au) if len(au) > 20 else None, 'editores': (p.get('editores') or [])[:8] if not au else None,
+    x = {'id': huella(p['clave']), 'clave': p['clave'], 'apartado': p['apartado'], 'titulo': titular(p['titulo']), 'autores': corto, 'n_autores': len(au) if len(au) > 20 else None, 'editores': (p.get('editores') or [])[:8] if not au else None,
          'fuente': p.get('fuente') or p.get('editorial') or '', 'editorial': p.get('editorial') if p.get('editorial') != p.get('fuente') and p['apartado'] in ('libros', 'normas') else None, 'fecha': p.get('fecha') or '', 'url': p['url'], 'doi': p.get('doi') or None, 'isbn': p.get('isbn') or None,
          'vol': p.get('vol'), 'num': p.get('num'), 'pag': p.get('pag'), 'idioma': p['idioma'], 'ambitos': [n for n, _ in p['peso']], 'escala': p.get('escala') or None, 'detalle': p.get('detalle') or None,
          'emisor': p.get('emisor') or ('B' if p['apartado'] in ('articulos', 'preprints') else None), 'estatuto': p.get('estatuto') or None, 'abierto': True if p.get('abierto') else None, 'ia': p['ia'], 'lista': True if p.get('lista') else None, 'revista': p.get('revista'),
@@ -389,9 +447,7 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
             nuevas += fijas + l[:hueco]
         for p in nuevas:
             fuentes[p['via']]['nuevas'] += 1
-            if p.get('oai') and p.get('doi'):  # la clave conserva el DOI: cuando se registre, no entrará otra vez
-                vivo = doi_vivo(p['doi'])
-                p['url'], p['doi'] = ('https://doi.org/' + p['doi'], p['doi']) if vivo else (p['url'], '')
+            enlazar(p)
         previo['piezas'] = sorted(previo['piezas'] + [publicable(p) for p in nuevas], key=lambda x: (APARTADOS.index(x['apartado']), -x['puntos']))
         previo['pases'] = previo.get('pases', []) + [{'hora': ahora_iso(), 'nuevas': len(nuevas), **({'cribado': {k: v for k, v in motivos.items() if v and k != 'entra'}} if not retro else {}), 'sin_respuesta': sorted(n for n, f in fuentes.items() if f.get('error'))}]
         previo['pases'] = previo['pases'][-6:]
@@ -429,6 +485,12 @@ def recoger(d1, d2, retro=False, solo=None, apartados=None):
         catalogos.anotar_dudas(colecciones.DUDAS + catalogos.DUDAS)
         if not solo and not apartados:
             vigia.repasar(d2)
+            repasar_doi(d2)
+            if d2.weekday() == 0:  # basta una vez por semana
+                try:
+                    repasar_versiones(d2)
+                except Exception as x:  # noqa: BLE001  si Crossref no contesta, el lunes que viene
+                    print('AVISO, versiones publicadas:', str(x)[:120])
         vigia.guardar_estado()
     guardar(CACHE / f'cribado-{d2}.json', [{k: p.get(k) for k in ('apartado', 'motivo', 'puntos', 'titulo', 'fuente', 'idioma', 'ia', 'peso', 'via', 'url')} for p in sorted(piezas, key=lambda p: -p['puntos'])])
     print('Cribado:', dict(motivos.most_common()))

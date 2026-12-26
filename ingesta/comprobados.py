@@ -22,7 +22,7 @@ import sys
 import urllib.parse
 
 import catalogos as G
-from comun import ARCHIVO, RAIZ, consulta, doi_limpio, guardar, hoy, isbn13, leer, norm, pedir, pedir_json, titulo_clave
+from comun import ARCHIVO, RAIZ, consulta, doi_limpio, guardar, hoy, isbn13, leer, norm, pedir, pedir_json, retiradas, titulo_clave
 from lectores import AUTOED, FUENTES
 
 RUTA = RAIZ / 'datos' / 'base' / 'colecciones.json'
@@ -210,8 +210,8 @@ def fila(o):
 def pendientes(dias, n):
     """Lo que ha entrado solo y espera a que alguien lo abra. Primero, lo que llena las casillas más vacías."""
     desde, R = str(hoy() - dt.timedelta(dias)), recuento()
-    ya = sum(fondo(), [])
-    P = [{**p, 'dia': f.stem} for f in ARCHIVO.glob('*/*.json') if f.stem >= desde for p in leer(f)['piezas'] if p['apartado'] == 'libros']
+    ya, sin = sum(fondo(), []), retiradas()
+    P = [{**p, 'dia': f.stem} for f in ARCHIVO.glob('*/*.json') if f.stem >= desde for p in leer(f)['piezas'] if p['apartado'] == 'libros' and p['id'] not in sin]
     P = [p for p in P if not repetida({**p, 'isbn': [i for i in [isbn13(p.get('isbn'))] if i]}, ya)]
     hueco = lambda p: min((R[a, p['idioma']] for a in p.get('ambitos') or []), default=5)
     P.sort(key=lambda p: (hueco(p), -p['puntos']))

@@ -261,7 +261,7 @@ def de_las_fichas():
     for n, cols in HOJA.items():
         for f in (tabs.get(n) or [[]])[1:]:
             l += [f[i] for i, c in enumerate(tabs[n][0]) if c in cols and i < len(f)]
-    return con_letras(l + [x['texto'] for x in leer(RAIZ / 'datos' / 'correcciones.json', [])])
+    return con_letras(l + [x['texto'] for x in leer(RAIZ / 'datos' / 'correcciones.json', [])] + [x['motivo'] for x in leer(RAIZ / 'datos' / 'base' / 'retiradas.json', [])] + [x['que'] for x in leer(RAIZ / 'datos' / 'base' / 'enmiendas.json', [])])
 
 
 def de_un_grafico(g):
@@ -404,6 +404,8 @@ def _json(ruta, d, m):
         return {**d, 'pases': [{**x, 'sin_respuesta': [fuente(n, m) for n in x.get('sin_respuesta') or []]} for x in d.get('pases') or []], 'piezas': [pieza(p, m) for p in d['piezas']], 'dato': grafico(d.get('dato'), m), 'edicion': d['edicion'] and {**d['edicion'], 'piezas': [{**resena(r, m), **({'pieza': pieza(r['pieza'], m)} if r.get('pieza') else {})} for r in d['edicion']['piezas']]}}
     if ruta.startswith('diario/apartados/') or ruta in ('diario/cielo.json', 'diario/resenas.json'):
         return [pieza(p, m) for p in d]
+    if ruta == 'diario/enmiendas.json':  # lo que decía y lo que dice son datos de la obra: no se traducen
+        return {'cambios': [{**x, 'que': m(x['que'])} for x in d['cambios']], 'retiradas': [{**x, 'motivo': m(x['motivo'])} for x in d['retiradas']]}
     if ruta == 'diario/cifras.json':
         return [{**x, 'g': grafico(x['g'], m)} for x in d]
     if ruta == 'diario/indice.json':

@@ -607,7 +607,7 @@
    "ed": "Paraguay",
    "m": "B",
    "si": "informe|investigaci[oó]n|lanzamiento|reporte|estudio",
-   "no": ""
+   "no": "cierre de a[nñ]o|campa[nñ]a"
   },
   {
    "n": "CIPESA",
@@ -617,7 +617,7 @@
    "ed": "África",
    "m": "B",
    "si": "\\breport\\b|brief|\\bstudy\\b|research",
-   "no": ""
+   "no": "\\blaunched at\\b|newsletter"
   },
   {
    "n": "Institute for Government",
