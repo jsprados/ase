@@ -32,6 +32,8 @@ jobs:
     timeout-minutes: 45
     outputs:
       correo: ${{ steps.correo.outputs.activo }}
+      # Estos cinco pasos no paran la publicación si fallan: se anotan aquí y los cuenta el trabajo «avisar».
+      fallos: "${{ steps.recoger.outcome == 'failure' && 'la recogida;' || '' }}${{ steps.portadas.outcome == 'failure' && 'la búsqueda de portadas;' || '' }}${{ steps.guardar.outcome == 'failure' && 'el guardado de lo recogido;' || '' }}${{ steps.pdf.outcome == 'failure' && 'el paso de los PDF;' || '' }}${{ steps.audio.outcome == 'failure' && 'el paso del podcast;' || '' }}"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,12 +43,14 @@ jobs:
         with:
           python-version: '3.12'
       - name: Recoger lo nuevo
+        id: recoger
         if: github.event_name != 'push' && !inputs.solo_publicar
         continue-on-error: true
         run: |
           python ingesta/recoger.py
           python ingesta/eurostat.py
       - name: Buscar portadas con licencia
+        id: portadas
         # Solo si hay obras nuevas que mirar. Lo que no tenga licencia abierta se queda con la portada que compone la web.
         continue-on-error: true
         timeout-minutes: 6
@@ -57,6 +61,7 @@ jobs:
             python ingesta/portadas.py --segundos 150
           fi
       - name: Guardar lo recogido en el repositorio
+        id: guardar
         continue-on-error: true
         run: |
           git config user.name "ASE, recogida diaria"
@@ -75,11 +80,13 @@ jobs:
       - name: Comprobar antes de publicar
         run: python pruebas/comprobar.py
       - name: Boletines en PDF
+        id: pdf
         # Los hechos se guardan en la rama «boletines». Si algo falla, la web se publica igual con los que haya.
         continue-on-error: true
         timeout-minutes: 12
         run: python prensa/boletin.py --web --guardar
       - name: Episodios del podcast
+        id: audio
         # Los graba podcast.yml. Aquí solo se traen los que ya están; si algo falla, la web se publica sin ellos.
         continue-on-error: true
         timeout-minutes: 8
@@ -100,6 +107,24 @@ jobs:
     steps:
       - id: despliegue
         uses: actions/deploy-pages@v4
+
+  avisar:
+    # No toca la web. En las pasadas de media mañana y de la tarde sale en rojo si falta la edición, el PDF o el audio del día,
+    # o si ha fallado un paso de los que no paran la publicación. GitHub avisa por correo de los flujos programados que fallan.
+    needs: [construir, publicar]
+    if: ${{ !cancelled() && (github.event.schedule == '41 10 * * *' || github.event.schedule == '17 17 * * *') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Está en la web todo lo de hoy
+        env:
+          FALLOS: ${{ needs.construir.outputs.fallos }}
+        run: python3 pruebas/viva.py
 
   correo:
     # Apagado mientras datos/base/correo.json diga «activo: false». No repite envíos.
