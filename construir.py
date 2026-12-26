@@ -533,7 +533,7 @@ def pagina(ruta, titulo, resumen, cuerpo, spa, datos=None, tipo='article', migas
 <body><header class="cab"><a class="cab__marca" href="{base}" aria-label="ASE, ir a la portada"><svg viewBox="0 0 32 32" style="width:34px" aria-hidden="true"><path d="M4 23a12 12 0 0 1 24 0h-6.5a5.5 5.5 0 0 0-11 0z" fill="currentColor"/></svg><b>ASE</b></a><nav class="cab__nav cab__nav--fija" aria-label="Secciones"><a href="{base}#inicio">Hoy</a><a href="{base}#hemeroteca">Hemeroteca</a><a href="{base}#metodo">Método</a><a href="{base}en/{ruta}" hreflang="en" lang="en">English</a></nav></header>
 <main class="cont cuerpo" id="contenido">{cuerpo}<p><a class="boton boton--lleno" href="{base}{spa}">Abrir en la web del observatorio</a></p></main>
 <footer class="pie"><div class="cont pie__c"><p class="pie__n">Observatorio ASE</p><p>Dirección: Juan Sebastián Fernández-Prados, Universidad de Almería. Selección automática y reseñas redactadas con IA, sin revisar por la dirección salvo aviso.</p></div></footer>
-<script src="{base}js/infografia.js"></script><script>document.querySelectorAll('[data-if]').forEach(function(x){{var f=infografia(JSON.parse(x.dataset.if),{{tema:x.dataset.tema||'claro'}});if(f)x.replaceChildren(f)}})</script></body></html>
+<script src="{base}js/infografia.js"></script><script>document.querySelectorAll('[data-if]').forEach(function(x){{var f=infografia(JSON.parse(x.dataset.if),{{tema:x.dataset.tema||'claro',titulo:'h2'}});if(f)x.replaceChildren(f)}})</script></body></html>
 '''
 
 
@@ -557,7 +557,7 @@ def figura(P, p, base):
 
 
 def hueco_grafico(g, tema='albero'):
-    """El dibujo lo hace infografia.js; sin JavaScript queda la frase con su fuente."""
+    """El dibujo lo hace infografia.js, con un título de segundo nivel, el que sigue al de la página. Sin JavaScript queda la frase con su fuente."""
     return f'<div data-tema="{tema}" data-if="{e(json.dumps(g, ensure_ascii=False))}"><p class="lim"><b>{e(g["titulo"])}</b> Fuente: {e(g["fuente"])}.</p></div>' if g else ''
 
 

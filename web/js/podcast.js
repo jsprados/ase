@@ -15,7 +15,7 @@
   /* ---------- botones: portada, día y hemeroteca ---------- */
   P.boton = (d, clase, texto, conTiempo) => {
     const x = P.de(d); if (!x) return null;
-    const dentro = [SONAR(), h('span', {text: texto}), conTiempo ? h('small', {text: Math.max(1, Math.round(x.s / 60)) + ' min'}) : null], rotulo = 'Escuchar el boletín, ' + diaLargo(d);
+    const dentro = [SONAR(), h('span', {text: texto}), conTiempo ? h('small', {text: Math.max(1, Math.round(x.s / 60)) + ' min'}) : null], rotulo = [texto === 'Audio' ? 'Audio del boletín' : texto, conTiempo ? Math.max(1, Math.round(x.s / 60)) + ' min' : '', diaLargo(d)].filter(Boolean).join(', '); // el nombre empieza por lo que se ve
     if (!ASE.sitioPublico) return h('a', {class: clase, href: WEB + '#dia-' + d, rel: 'noopener', 'aria-label': rotulo, 'data-t': 'Se escucha en la web pública'}, dentro);
     return h('button', {class: clase, type: 'button', 'data-oir': d, 'aria-pressed': String(suena(d)), 'aria-label': rotulo, 'data-t': 'Boletín en audio\n' + hablado(x.s), onclick: () => P.alternar(d)}, dentro);
   };

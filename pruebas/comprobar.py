@@ -98,6 +98,12 @@ for r in RS:
         mal(f'{r["id"]}: la página de la reseña no dice bien si se ha corregido')
 if CO - {r['id'] for r in RS}:
     mal(f'Correcciones de reseñas que no existen: {sorted(CO - {r["id"] for r in RS})}')
+# Las páginas propias bajan de nivel de encabezado sin saltarse ninguno. El título de una infografía lo escribe infografia.js
+for f in (f for c in ('dia', 'resena', 'serie', 'coleccion', 'revistas') for f in (SITE / c).rglob('index.html')):
+    h = f.read_text(encoding='utf-8')
+    n = [int(a) if a else 2 if "titulo:'h2'" in h else 3 for a, _ in re.findall(r'<h([1-6])\b|( data-if=)', h)]
+    if n[:1] != [1] or any(b > a + 1 for a, b in zip(n, n[1:])):
+        mal(f'{f.parent.relative_to(SITE)}: los encabezados se saltan un nivel, {n[:12]}')
 
 # 4. Series y registros: fichas completas, con su página, sin datos de contacto y con la vigilancia probada
 S = leer('datos/series.json')
