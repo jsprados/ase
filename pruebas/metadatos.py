@@ -36,7 +36,22 @@ igual('subtítulo que empieza por guion (10.54097/m8g9v186)', titulo(['How AI Fi
 igual('dos puntos al final', C.titular('La docencia universitaria ante la Inteligencia Artificial Generativa:'), 'La docencia universitaria ante la Inteligencia Artificial Generativa')
 igual('carácter invisible', C.limpiar('Tourist\u2019s\u200b buying intentions'), 'Tourist\u2019s buying intentions')
 
+# 2. Los dos apellidos. DOAJ da el nombre entero; Crossref, si tiene la ficha, dice dónde empiezan los apellidos
+CASOS = [('Judith Josefina Hernández García', 'CO', ['Hernández García', 'Judith Josefina']), ('Tania del Socorro Rodríguez Palacios', 'CO', ['Rodríguez Palacios', 'Tania del Socorro']),
+         ('Juan Diego Restrepo', 'CO', ['Restrepo', 'Juan Diego']), ('Vianey Guadalupe Argüelles-Nava', 'ES', ['Argüelles-Nava', 'Vianey Guadalupe']), ('Daniele dos Santos Rosa', 'BR', ['Rosa', 'Daniele dos Santos']),
+         ('Sahar Al Khalid Rahman', 'GB', ['Rahman', 'Sahar Al Khalid']), ('UNESCO', 'FR', ['UNESCO'])]
+una = lambda doi, pais, *n: {'bibjson': {'title': 'Inteligencia artificial y sociedad', 'identifier': [{'type': 'doi', 'id': doi}], 'journal': {'country': pais}, 'author': [{'name': x} for x in n]}}
+DOAJ = {'total': 9, 'results': [una('10.1000/a', 'ES', 'Elisa Vázquez Trejo', 'Isabel Dans Álvarez de Sotomayor'), una('10.1000/b', 'IN', 'Geetha Manoharan')] + [una(f'10.1000/c{i}', p, n) for i, (n, p, _) in enumerate(CASOS)]}
+CROSSREF = {'message': {'items': [{'DOI': '10.1000/A', 'author': [{'family': 'Vázquez Trejo', 'given': 'Elisa'}, {'family': 'Dans Álvarez de Sotomayor', 'given': 'Isabel'}]},
+                                  {'DOI': '10.1000/B', 'author': [{'family': 'Geetha Manoharan'}]}]}}  # nombre entero metido en el apellido: no se copia
+L.pedir_json = lambda u, **k: CROSSREF if 'crossref' in u else DOAJ
+r = {p['doi']: p['autores'] for p in L.doaj('2026-12-01', '2026-12-02')}
+igual('apellidos que separa Crossref', r.get('10.1000/a'), [['Vázquez Trejo', 'Elisa'], ['Dans Álvarez de Sotomayor', 'Isabel']])
+igual('nombre mal depositado en Crossref', r.get('10.1000/b'), [['Manoharan', 'Geetha']])
+for i, (n, p, espera) in enumerate(CASOS):
+    igual(f'«{n}» en una revista de {p}', r.get(f'10.1000/c{i}'), [espera])
+
 if fallos:
     print('\n'.join('FALLO ' + x for x in fallos))
     sys.exit(1)
-print('Metadatos: los títulos no mezclan lenguas.')
+print('Metadatos: los títulos no mezclan lenguas y los apellidos no se parten.')
