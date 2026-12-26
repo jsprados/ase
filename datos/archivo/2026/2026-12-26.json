@@ -93,6 +93,28 @@
     "Encuesta de hábitos culturales de Dinamarca (serie)",
     "Real Instituto Elcano"
    ]
+  },
+  {
+   "hora": "2026-12-26T21:58:08+01:00",
+   "nuevas": 0,
+   "cribado": {
+    "ya archivada": 191,
+    "puntuación baja": 270,
+    "la IA no es central": 189,
+    "paratexto": 9,
+    "sin dimensión social": 201,
+    "sin resumen": 120,
+    "revista": 409,
+    "publicada hace meses": 93,
+    "lengua": 14,
+    "editorial fuera de la lista": 28,
+    "por encima del tope diario": 157
+   },
+   "sin_respuesta": [
+    "ACE, escritores",
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Real Instituto Elcano"
+   ]
   }
  ],
  "dato": {

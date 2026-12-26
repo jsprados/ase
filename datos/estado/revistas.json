@@ -1728,6 +1728,13 @@
   "US",
   0.1
  ],
+ "0094-730X": [
+  "Journal of Fluency Disorders",
+  1,
+  0,
+  "NL",
+  0.8
+ ],
  "0097-8418": [
   "ACM SIGCSE Bulletin",
   1,
@@ -5949,6 +5956,13 @@
   "GB",
   0.0
  ],
+ "0959-9436": [
+  "Mendeleev Communications",
+  1,
+  0,
+  "GB",
+  0.0
+ ],
  "0960-0833": [
   "Software Testing Verification and Reliability",
   1,
@@ -6074,6 +6088,13 @@
   0,
   "GB",
   0.3
+ ],
+ "0966-9582": [
+  "Journal of Sustainable Tourism",
+  1,
+  0,
+  "GB",
+  0.8
  ],
  "0967-070X": [
   "Transport Policy",
@@ -6651,6 +6672,13 @@
  ],
  "1007-3205": [
   "Hebei Yike Daxue xuebao",
+  0,
+  1,
+  "CN",
+  0.0
+ ],
+ "1007-3639": [
+  "Zhongguo aizheng zazhi",
   0,
   1,
   "CN",
@@ -9670,6 +9698,13 @@
   "Proceedings of the Royal Society A Mathematical Physical and Engineering Sciences",
   1,
   1,
+  "GB",
+  0.0
+ ],
+ "1364-551X": [
+  "Mendeleev Communications",
+  1,
+  0,
   "GB",
   0.0
  ],
@@ -15161,6 +15196,13 @@
   "NL",
   1.0
  ],
+ "1573-062X": [
+  "Urban Water Journal",
+  1,
+  0,
+  "GB",
+  0.1
+ ],
  "1573-0697": [
   "Journal of Business Ethics",
   1,
@@ -17016,6 +17058,13 @@
   "ES",
   0.9
  ],
+ "1699-8855": [
+  "Revista Española de Patología",
+  1,
+  0,
+  "ES",
+  0.1
+ ],
  "1708-6892": [
   "Journal of the Canadian Health Libraries Association / Journal de l Association de bilbiothèques de la santé du Canada",
   1,
@@ -17842,6 +17891,13 @@
   "GB",
   0.0
  ],
+ "1744-9006": [
+  "Urban Water Journal",
+  1,
+  0,
+  "GB",
+  0.1
+ ],
  "1744-9642": [
   "Ethics and Education",
   1,
@@ -18093,6 +18149,13 @@
   1,
   "GB",
   0.3
+ ],
+ "1747-7646": [
+  "Journal of Sustainable Tourism",
+  1,
+  0,
+  "GB",
+  0.8
  ],
  "1747-9541": [
   "International Journal of Sports Science & Coaching",
@@ -19326,12 +19389,26 @@
   "ME",
   1.0
  ],
+ "1800-6450": [
+  "International Journal for Quality Research",
+  1,
+  0,
+  "ME",
+  0.7
+ ],
  "1800-6698": [
   "Montenegrin Journal of Economics",
   0,
   1,
   "ME",
   1.0
+ ],
+ "1800-7473": [
+  "International Journal for Quality Research",
+  1,
+  0,
+  "ME",
+  0.7
  ],
  "1802-1115": [
   "GeoScape",
@@ -27081,6 +27158,20 @@
   0,
   "US",
   1.0
+ ],
+ "2157-6904": [
+  "ACM Transactions on Intelligent Systems and Technology",
+  1,
+  0,
+  "US",
+  0.2
+ ],
+ "2157-6912": [
+  "ACM Transactions on Intelligent Systems and Technology",
+  1,
+  0,
+  "US",
+  0.2
  ],
  "2157-846X": [
   "Nature Biomedical Engineering",
@@ -42860,6 +42951,13 @@
   "RS",
   1.0
  ],
+ "2620-2832": [
+  "Proceedings on Engineering Sciences",
+  1,
+  1,
+  "RS",
+  0.4
+ ],
  "2620-3073": [
   "Jurnal Evaluasi Pendidikan",
   0,
@@ -46374,6 +46472,13 @@
   "RS",
   0.5
  ],
+ "2683-4111": [
+  "Proceedings on Engineering Sciences",
+  1,
+  1,
+  "RS",
+  0.4
+ ],
  "2683-4162": [
   "Anali Ekonomskog fakulteta u Subotici",
   0,
@@ -46738,6 +46843,20 @@
   "CN",
   0.0
  ],
+ "2688-299X": [
+  "ACM Transactions on Evolutionary Learning and Optimization",
+  1,
+  0,
+  "US",
+  0.1
+ ],
+ "2688-3007": [
+  "ACM Transactions on Evolutionary Learning and Optimization",
+  1,
+  0,
+  "US",
+  0.1
+ ],
  "2688-5107": [
   "Journal of Bioinformatics and Systems Biology",
   1,
@@ -46975,6 +47094,13 @@
   1,
   "US",
   0.0
+ ],
+ "2693-9452": [
+  "Human Capital Leadership Review",
+  0,
+  0,
+  "US",
+  0.9
  ],
  "2694-2003": [
   "European Journal of Mathematics and Science Education",
@@ -54949,6 +55075,13 @@
   "ID",
   1.0
  ],
+ "2963-1130": [
+  "SENTRI: Jurnal Riset Ilmiah",
+  0,
+  0,
+  "ID",
+  0.9
+ ],
  "2963-1742": [
   "Jurnal Penelitian Ilmu Pendidikan Indonesia",
   0,
@@ -58385,6 +58518,13 @@
   0,
   "",
   0.9
+ ],
+ "3033-8476": [
+  "",
+  0,
+  0,
+  "",
+  0
  ],
  "3033-9677": [
   "Nizhny Novgorod Psychological Journal",
@@ -62193,6 +62333,13 @@
   0,
   "IN",
   1.0
+ ],
+ "3107-7226": [
+  "Indian Journal of Arthroplasty",
+  0,
+  1,
+  "IN",
+  0.0
  ],
  "3107-7528": [
   "The Global Journal of Contextual Thought",
