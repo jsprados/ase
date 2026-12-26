@@ -125,7 +125,7 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringI
         for f, x in {'index.html': cab, 'datos/x': '', **{f'dia/{d}/index.html': '<p>PDF</p><!--podcast--><p>fin</p>' for d in ('2026-12-23', '2026-12-22', '2026-12-21')}}.items():
             (P.SITIO / r / f).parent.mkdir(parents=True, exist_ok=True)
             (P.SITIO / r / f).write_text(x, encoding='utf-8')
-    J = lambda ep: {'s': 430, 'b': 1000, 'capitulos': [[0, 'Entrada', None], [9.5, 'Un titular & otro', '055d6f9fef']], 'turnos': [[.3, 5, 1, ep[0]['turnos'][0][1]], [10, 14.25, 2, 'Una frase. Y <otra>.']]}
+    J = lambda ep: {'s': 430, 'b': 1000, 'capitulos': [[0, 'Entrada & más', None], [9.5, 'Un titular que después se corrigió', '055d6f9fef']], 'turnos': [[.3, 5, 1, ep[0]['turnos'][0][1]], [10, 14.25, 2, 'Una frase. Y <otra>.']]}
     datos = {(d, l): J(G.episodio(d, l) or G.episodio(d, l, auto=True)) for d in ('2026-12-23', '2026-12-22') for l in P.LENGUAS}
     P.colocar(datos, lambda u, f: f.write_bytes(b'x' * (1000 if '_en' not in u else 900)))
     leer = lambda r: (P.SITIO / r).read_text(encoding='utf-8')
@@ -133,7 +133,7 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringI
     es('el más reciente está en la web', E['2026-12-23'].get('es'), {'s': 430, 'kb': 1})
     es('el que llega incompleto no sale', 'en' in E['2026-12-23'], False)
     es('el que no cabe se enlaza en su entrega', E['2026-12-22']['es'].get('u'), 'https://github.com/jsprados/ase/releases/download/podcast-2026-12/ASE_2026-12-22.mp3')
-    es('la página del día lleva el audio y el texto', all(x in leer('dia/2026-12-23/index.html') for x in ('src="../../podcast/ASE_2026-12-23.mp3"', 'Un titular &amp; otro', 'Y &lt;otra&gt;.', '7:10')))
+    es('la página del día lleva el audio y el texto', all(x in leer('dia/2026-12-23/index.html') for x in ('src="../../podcast/ASE_2026-12-23.mp3"', 'Entrada &amp; más', 'Y &lt;otra&gt;.', '7:10')))
     es('no quedan huecos sin rellenar', [f.name for f in P.SITIO.rglob('*.html') if '<!--podcast' in f.read_text(encoding='utf-8')], [])
     es('un día sin audio no dice nada', leer('dia/2026-12-21/index.html'), '<p>PDF</p><p>fin</p>')
     c = ET.fromstring(leer('canales/podcast.xml').encode())
@@ -145,7 +145,7 @@ with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringI
     es('sin episodios no hay canal inglés', (P.SITIO / 'en/canales/podcast.xml').exists(), False)
     v = leer('podcast/ASE_2026-12-23.vtt')
     es('la transcripción lleva tiempos y voces', v.startswith('WEBVTT') and '00:00:10.000 --> ' in v and '<v Voz 2>Una frase.' in v)
-    es('los capítulos enlazan con su reseña', json.loads(leer('podcast/ASE_2026-12-23.capitulos.json'))['chapters'][1], {'startTime': 9.5, 'title': 'Un titular & otro', 'url': 'https://www.ase.es/resena/055d6f9fef/'})
+    es('los capítulos enlazan con su reseña y llevan el titular de hoy', json.loads(leer('podcast/ASE_2026-12-23.capitulos.json'))['chapters'][1], {'startTime': 9.5, 'title': next(r['titular'] for r in G.cargar()[2]['2026-12-23']['piezas'] if r['id'] == '055d6f9fef'), 'url': 'https://www.ase.es/resena/055d6f9fef/'})
 
 if fallos:
     sys.exit('Fallan:\n- ' + '\n- '.join(fallos))

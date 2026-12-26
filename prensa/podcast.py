@@ -403,6 +403,13 @@ def fuentes(dia, lengua):
     return [(m(r['titular']), por_id[r['id']]['titulo'], m(C.de_quien(por_id[r['id']])), por_id[r['id']]['url']) for r in orden]
 
 
+def con_su_titular(dia, lengua, caps):
+    """Los capítulos con el titular que tiene hoy cada pieza: si se corrige uno, la web lo dice bien sin grabar el episodio otra vez."""
+    m = G._motor() if lengua == 'en' else lambda t: t
+    hoy = {r['id']: m(r['titular']) for r in G.cargar()[2][dia]['piezas']}
+    return [[a, hoy.get(i, t), i] for a, t, i in caps]
+
+
 def reproductor(dia, lengua, j, src):
     """El bloque de la página del día: audio, descarga y lo que se oye, por capítulos."""
     D, caps, tr = DICHO[lengua], list(j['capitulos']), ''
@@ -465,6 +472,7 @@ def colocar(datos, traer=bajar):
     destino, peso, lejos = SITIO / 'podcast', 0, {}
     destino.mkdir(exist_ok=True)
     for k, j in datos.items():
+        j['capitulos'] = con_su_titular(*k, j['capitulos'])
         peso += j['b']
         lejos[k] = peso > TOPE_MB * 1e6
 
