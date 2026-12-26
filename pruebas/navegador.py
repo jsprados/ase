@@ -41,6 +41,7 @@ addEventListener('load', async () => {
   sale.sinTeclado = [...vista.querySelectorAll('*')].filter(e => seVe(e) && /auto|scroll/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 1 && e.tabIndex < 0 && !e.querySelector('a[href],button,input,select,[tabindex]')).map(e => e.className || e.tagName);
   sale.sinCabecera = [...vista.querySelectorAll('th')].filter(t => !t.textContent.trim() && !t.getAttribute('aria-label')).length;
   sale.espera = ASE.diario.queEspera ? [['2026-12-26', '2026-12-26T05:30:00Z'], ['2026-12-26', '2026-12-26T22:00:00Z'], ['2026-12-25', '2026-12-26T05:30:00Z']].map(([d, t]) => ASE.diario.queEspera(d, new Date(t)).includes('no ha salido')) : null;
+  const men = document.getElementById('b-menu'); if (seVe(men)) { men.click(); const antes = men.getAttribute('aria-expanded'); document.body.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true})); sale.menu = antes === 'true' && men.getAttribute('aria-expanded') === 'false'; if (!sale.menu) men.click(); }
   const cup = document.getElementById('cielo-cupula'); sale.fuera = !cup.dataset.tecla ? ['sin medir'] : [...cup.querySelectorAll('.cup__t[transform]')].filter(x => x.getComputedTextLength() > cup.dataset.tecla - 10).map(x => x.textContent);
   sale.plurales = [...document.querySelectorAll('[aria-label]')].map(x => x.getAttribute('aria-label')).filter(x => /(?:^|[^\\d.,])1 (?:piezas|encuestas|reseñas|items|surveys|reviews)\\b/.test(x)).length;
   sale.titulos = []; if (!location.hash) for (const r of ['lecturas', 'encuestas', 'metodo', 'suscripcion', 'inicio']) { location.hash = 'archivo-libros'; await espera(700); location.hash = r; await espera(900); const h = document.querySelector('.vista:not([hidden]) h1'); sale.titulos.push([r, document.title, h ? h.textContent : '']); }
@@ -113,6 +114,8 @@ def main():
                 fallos.append(f'{q}: {x["sinCabecera"]} cabeceras de tabla vacías')
             if x['contraste'] and x['contraste'][0] < 4.5:
                 fallos.append(f'{q}: «{x["contraste"][2]}» ({x["contraste"][1]}) tiene un contraste de {x["contraste"][0]} y el mínimo es 4,5')
+            if x.get('menu') is False:
+                fallos.append(f'{q}: el menú no se cierra con Escape')
             if x['fuera'] and n == 'escritorio':
                 fallos.append(f'{q}: en la cúpula, rótulos que no caben en su sector, {", ".join(x["fuera"])}')
             if x['plurales']:
