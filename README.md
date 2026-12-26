@@ -54,7 +54,7 @@ GitHub retrasa a menudo sus tareas programadas, a veces varias horas. Por eso la
 | `ingesta/` | Lectores de fuentes, cribado, edición y subida. La lista de fuentes está en `ingesta/fuentes.json` |
 | `datos/portadas/` | Portadas y primeras páginas originales con licencia para enseñarlas, y `indice.json` con su procedencia |
 | `datos/en/` | Traducciones al inglés: `interfaz.json`, `fichas.json` y una por edición |
-| `prensa/` | El boletín en PDF: composición, estilos para papel y tipografías. Y el podcast: `podcast.py` graba, escucha y monta; `decir.py` pasa cifras y siglas a palabras, y `sintonia.py` hace la música |
+| `prensa/` | El boletín en PDF: composición, estilos para papel y tipografías; `accesible.py` lo deja listo para los lectores de pantalla. Y el podcast: `podcast.py` graba, escucha y monta; `decir.py` pasa cifras y siglas a palabras, y `sintonia.py` hace la música |
 | `construir.py` | Hace `_site/`: compila el archivo, crea una página por día y por reseña, los canales RSS y el mapa del sitio |
 | `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado y lo que pasa el cotejo, cada cosa con su etiqueta. `cotejo.py`, qué se da por encontrado al cotejar una ficha. `copia.py`, que la copia privada recibe lo nuevo y conserva lo suyo. `correo.py`, los envíos, con un servicio simulado. `podcast.py`, que la comprobación de los guiones ve lo que tiene que ver, y el canal. `metadatos.py`, que los títulos no mezclen lenguas, los apellidos no se partan y dos versiones de un depósito no entren dos veces. `edicion.py`, que una edición no se ponga el sello de la dirección ni lleve direcciones web, y que se vea el resumen que trae órdenes para quien redacta. `entrada.py`, que no vuelva a entrar lo que se retiró y que ninguna pieza conserve un dato ya enmendado. `boletin.py`, cuándo se rehace un PDF. `viva.py` mira la web publicada y dice si falta la edición, el PDF o el audio del día. `ingles.py` busca los menús sin traducir. `navegador.py` mide en Chrome si la página salta al cargar, el título de cada pestaña, los nombres de los botones, el contraste y el teclado; se pasa a mano cuando cambia algo en `web/` |
 | `apps-script/` | Servidor opcional que entrega solo las filas validadas de la hoja de trabajo |
@@ -88,7 +88,7 @@ python3 ingesta/subir.py "Edición del día"     # comprueba, construye, prueba 
 python3 construir.py && python3 pruebas/comprobar.py && python3 -m http.server -d _site 8000
 ```
 
-Solo hace falta Python 3.10 o posterior; no hay que instalar nada. Las portadas piden además `pillow` y `pdftoppm`; el boletín, Google Chrome, y grabar el podcast, `ffmpeg` y lo que dice `prensa/requisitos-podcast.txt`.
+Solo hace falta Python 3.10 o posterior; no hay que instalar nada. Las portadas piden además `pillow` y `pdftoppm`; el boletín, Google Chrome y, para que lo lea bien un lector de pantalla, lo que dice `prensa/requisitos-boletin.txt`; grabar el podcast, `ffmpeg` y lo que dice `prensa/requisitos-podcast.txt`.
 
 ## Para corregir
 

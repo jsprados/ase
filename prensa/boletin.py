@@ -15,6 +15,7 @@ import collections
 import contextlib
 import datetime as dt
 import hashlib
+import html
 import io
 import json
 import math
@@ -32,6 +33,10 @@ RAIZ = AQUI.parent
 sys.path[:0] = [str(RAIZ), str(RAIZ / 'ingesta')]
 import construir as C  # noqa: E402
 import idioma  # noqa: E402
+try:
+    import accesible  # noqa: E402
+except ImportError:  # sin pikepdf, el PDF sale como lo hace Chrome y se rehace cuando lo haya
+    accesible = None
 
 CHROME = os.environ.get('CHROME', 'google-chrome')
 SITIO, PORTADAS = RAIZ / '_site', RAIZ / 'datos' / 'portadas'
@@ -110,7 +115,7 @@ class Numero:
         if not x or not (PORTADAS / x['f']).exists():
             return ''
         que = 'Portada' if x['k'] == 'cubierta' else 'Primera página del original'
-        return f'<figure class="cap{cl}"><a href="{e(p["url"])}"><img src="{(PORTADAS / x["f"]).as_uri()}" alt="{que} de «{e(p["titulo"])}»"></a><figcaption>{que}. <span>{e(x["l"])}</span>.</figcaption></figure>'
+        return f'<figure class="cap{cl}" role="group"><a href="{e(p["url"])}"><img src="{(PORTADAS / x["f"]).as_uri()}" alt="{que} de «{e(p["titulo"])}»"></a><figcaption>{que}. <span>{e(x["l"])}</span>.</figcaption></figure>'
 
     def pagina(self):
         dia, X, ed, num = self.dia, self.X, self.ed, self.num
@@ -171,7 +176,8 @@ class Numero:
 {p1}<main class="dentro"><h2 class="seccion">A fondo</h2>{extra}{prin}<h2 class="seccion">En breve</h2><div class="breves">{breves}</div>{oficial}{agenda}
 <h2 class="seccion">Todo lo que ha entrado</h2><div class="todo">{sigue(todo)}</div>{colofon}</main>
 <script src="{(RAIZ / "web/js/infografia.js").as_uri()}"></script><script>
-document.querySelectorAll('.graf').forEach(x => {{ const g = JSON.parse(x.dataset.g), f = infografia(g, {{tema: x.dataset.tema, ancha: 'ancha' in x.dataset}}); if (!f) return x.remove();
+document.querySelectorAll('.graf').forEach(x => {{ const g = JSON.parse(x.dataset.g), f = infografia(g, {{tema: x.dataset.tema, ancha: 'ancha' in x.dataset, titulo: x.closest('#p1') ? 'h2' : 'h3'}}); if (!f) return x.remove();
+  f.setAttribute('role', 'group'); // la alternativa la lleva el dibujo, y el título y la nota se leen aparte
   const d = f.querySelector('details'); if (d) {{ const p = document.createElement('p'); p.className = 'leer'; p.textContent = g.leer || ''; d.replaceWith(p); }} x.replaceWith(f); }});
 const h = document.getElementById('p1'), t = h.querySelector('h1'); let k = 100;
 while (h.scrollHeight > h.clientHeight + 1 && k > 62) {{ k -= 2; h.style.setProperty('--k', k / 100); }}
@@ -199,7 +205,16 @@ def imprimir(h, destino):
     except RuntimeError as x:
         print('AVISO', x)
     corto.unlink(missing_ok=True)
-    return a
+    arreglado = False
+    if accesible:
+        titulo, lengua = html.unescape(re.search(r'<title>(.*?)</title>', h)[1]), re.search(r'<html lang="(\w+)"', h)[1]
+        try:
+            accesible.arreglar(destino, h, titulo, lengua)
+            arreglado = True
+        except Exception as x:  # noqa: BLE001
+            print(f'AVISO {destino.name}: sale sin el arreglo de accesibilidad ({type(x).__name__}: {x})')
+            destino.with_suffix('.ua').unlink(missing_ok=True)
+    return a[0], destino.stat().st_size, arreglado
 
 
 def _imprimir(h, destino):
@@ -293,15 +308,16 @@ def web(guardar, segundos):
                 if not h:
                     continue
                 x = ind.get(f.name) or {}
-                if f.exists() and x.get('h') == huella(h):
+                if f.exists() and x.get('h') == huella(h) and (x.get('a') or not accesible):
                     continue
                 if time.monotonic() > fin:
                     print(f'AVISO {f.name}: se acabó el tiempo, queda para la próxima')
                     continue
                 try:
-                    pag, b = imprimir(h, f)
-                    ind[f.name] = {'h': huella(h), 'p': pag, 'b': b}
+                    pag, b, a = imprimir(h, f)
+                    ind[f.name] = {'h': huella(h), 'p': pag, 'b': b, **({'a': 1} if a else {})}
                     hechos += 1
+                    fallos += bool(accesible) and not a  # el PDF sale, pero se cuenta como fallo para que alguien lo mire
                 except Exception as x:  # noqa: BLE001
                     fallos += 1
                     print('AVISO', x)
@@ -351,5 +367,5 @@ if __name__ == '__main__':
             for l in LENGUAS:
                 if h := composicion(N[d], l):
                     f = RAIZ / '_boletin' / nombre(d, l)
-                    pag, b = imprimir(h, f)
+                    pag, b, _ = imprimir(h, f)
                     print(f'{f.relative_to(RAIZ)}: número {N[d].num}, {pag} páginas, {b / 1024:.0f} KB')

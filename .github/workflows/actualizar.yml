@@ -57,7 +57,7 @@ jobs:
         run: |
           if python ingesta/portadas.py --quedan; then
             sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils > /dev/null
-            pip install -q pillow
+            pip install -q -r prensa/requisitos-boletin.txt
             python ingesta/portadas.py --segundos 150
           fi
       - name: Guardar lo recogido en el repositorio
@@ -84,7 +84,9 @@ jobs:
         # Los hechos se guardan en la rama «boletines». Si algo falla, la web se publica igual con los que haya.
         continue-on-error: true
         timeout-minutes: 12
-        run: python prensa/boletin.py --web --guardar
+        run: |
+          pip install -q -r prensa/requisitos-boletin.txt || echo "Sin pikepdf: los PDF salen sin el arreglo de accesibilidad"
+          python prensa/boletin.py --web --guardar
       - name: Episodios del podcast
         id: audio
         # Los graba podcast.yml. Aquí solo se traen los que ya están; si algo falla, la web se publica sin ellos.
