@@ -27,6 +27,50 @@
     "Revue des Plateformes Numériques (RPN) (revista)",
     "arXiv"
    ]
+  },
+  {
+   "hora": "2026-12-26T09:54:40+01:00",
+   "nuevas": 3,
+   "cribado": {
+    "ya archivada": 189,
+    "la IA no es central": 188,
+    "paratexto": 11,
+    "sin dimensión social": 201,
+    "sin resumen": 97,
+    "revista": 391,
+    "publicada hace meses": 90,
+    "puntuación baja": 270,
+    "lengua": 15,
+    "editorial fuera de la lista": 26,
+    "por encima del tope diario": 147
+   },
+   "sin_respuesta": [
+    "ACE, escritores",
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Real Instituto Elcano"
+   ]
+  },
+  {
+   "hora": "2026-12-26T12:50:48+01:00",
+   "nuevas": 1,
+   "cribado": {
+    "ya archivada": 190,
+    "la IA no es central": 186,
+    "paratexto": 10,
+    "sin dimensión social": 204,
+    "sin resumen": 98,
+    "revista": 405,
+    "publicada hace meses": 91,
+    "puntuación baja": 272,
+    "lengua": 14,
+    "editorial fuera de la lista": 26,
+    "por encima del tope diario": 151
+   },
+   "sin_respuesta": [
+    "ACE, escritores",
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Real Instituto Elcano"
+   ]
   }
  ],
  "dato": {
@@ -74,6 +118,7 @@
   {"id":"9264b13638","clave":"10.3389/frsc.2026.1938110","apartado":"articulos","titulo":"Municipal readiness for small language models in the global south","autores":[["Tiwari","Alok"],["Qaffas","Yasser"]],"fuente":"Frontiers in Sustainable Cities","fecha":"2026-12-24","url":"https://doi.org/10.3389/frsc.2026.1938110","doi":"10.3389/frsc.2026.1938110","vol":"8","pag":"1938110","idioma":"en","ambitos":[10,2],"escala":"mundial","emisor":"B","abierto":true,"ia":[1,2],"puntos":10.4},
   {"id":"d06683f20c","clave":"10.5281/zenodo.25578924","apartado":"articulos","titulo":"Desarrollo de competencias cognitivas mediante aprendizaje colaborativo mediado por inteligencia artificial en formación docente","autores":[["Dávila","Luis Alberto Orbegoso"],["Cóndor","José Leoncio Bautista"],["Alburqueque","Iris Liliana Vásquez"],["Lucar","Isabel Deycy Capillo"]],"fuente":"Universidad y Sociedad","fecha":"2026","url":"https://doi.org/10.5281/zenodo.25578924","doi":"10.5281/zenodo.25578924","vol":"18","num":"6","pag":"e6346-e6346","idioma":"es","ambitos":[5],"emisor":"B","abierto":true,"ia":[1,2],"puntos":10.2},
   {"id":"b48512799d","clave":"10.2478/ijcm-2026-0028","apartado":"articulos","titulo":"AI-Enabled Digital Agility in Creative Industries: Rethinking Project Management in the Age of AI","autores":[["Kotlinska","Malgorzata"]],"fuente":"International Journal of Contemporary Management","fecha":"2026-12-24","url":"https://doi.org/10.2478/ijcm-2026-0028","doi":"10.2478/ijcm-2026-0028","vol":"62","num":"1","pag":"331-345","idioma":"en","ambitos":[9],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[2,8],"puntos":10.2},
+  {"id":"4945c942ba","clave":"10.56028/aemr.18.1.1013-1020.2026","apartado":"articulos","titulo":"From State Borders to Algorithmic Borders: The “TikTok Refugee” Digital Migration on RedNote","autores":[["Liu","Jiayi"]],"fuente":"Advances in Economics and Management Research","fecha":"2026-11-27","url":"https://doi.org/10.56028/aemr.18.1.1013-1020.2026","doi":"10.56028/aemr.18.1.1013-1020.2026","vol":"18","num":"1","pag":"1013-1020","idioma":"en","ambitos":[4],"escala":"otro","detalle":"China","emisor":"B","abierto":true,"ia":[1,2],"puntos":10.2},
   {"id":"ac5b0760ce","clave":"10.1002/pra2.70184","apartado":"articulos","titulo":"Does AI Really Enhance Human Creativity? User Creativity Evaluation in Human– AI Interaction","autores":[["Deng","Shengli"],["Zhu","Qiuyu"],["Wan","Jiali"],["Liu","Chunbao"]],"fuente":"Proceedings of the Association for Information Science and Technology","fecha":"2026-12-24","url":"https://doi.org/10.1002/pra2.70184","doi":"10.1002/pra2.70184","vol":"63","num":"1","pag":"1374-1376","idioma":"en","ambitos":[9],"emisor":"B","estatuto":["c","a"],"ia":[2,10],"puntos":10.1},
   {"id":"caed0e1467","clave":"10.56028/aemr.18.1.414-426.2026","apartado":"articulos","titulo":"Criminal Law Regulation of Financial Information Risks Associated with Generative Artificial Intelligence","autores":[["Song","Yang"]],"fuente":"Advances in Economics and Management Research","fecha":"2026-11-26","url":"https://doi.org/10.56028/aemr.18.1.414-426.2026","doi":"10.56028/aemr.18.1.414-426.2026","vol":"18","num":"1","pag":"414-426","idioma":"en","ambitos":[4,12],"emisor":"B","ia":[1,11],"puntos":10.0},
   {"id":"181e599caf","clave":"10.47363/jaicc/ai-datax2026(5)2","apartado":"articulos","titulo":"The Generative AI Development Paradox: Democratizing Enterprise System Development WhileDeepening Corporate Governance Risks","autores":[["Nakajima","Ryosuke"]],"fuente":"Journal of Artificial Intelligence & Cloud Computing","fecha":"2026-11-19","url":"https://doi.org/10.47363/jaicc/ai-datax2026(5)2","doi":"10.47363/jaicc/ai-datax2026(5)2","vol":"5","num":"6","idioma":"en","ambitos":[12,3],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[2,15],"puntos":9.9},
@@ -85,10 +130,13 @@
   {"id":"4a6aff0934","clave":"10.26858/dh837v33","apartado":"articulos","titulo":"Determinants of AI Governance Readiness: An Indonesian Civil Servant Survey","autores":[["Ilyasi","Ach."],["Jali","Hasan"],["Pamungkas","Teguh Karya"],["Khotimah","Khusnul"]],"fuente":"Jurnal Ilmiah Ilmu Administrasi Publik","fecha":"2026-12-21","url":"https://doi.org/10.26858/dh837v33","doi":"10.26858/dh837v33","vol":"16","num":"4","pag":"389-398","idioma":"en","ambitos":[12,10],"escala":"otro","detalle":"Indonesia","emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[1,6],"puntos":9.8},
   {"id":"e53b6e8b4a","clave":"10.3390/journalmedia7040197","apartado":"articulos","titulo":"The Algorithmic Homeland: AI, Streaming, and Affective Mobilization in Colombia’s 2026 Far-Right Presidential Digital Campaign","autores":[["Acevedo-Merlano","Álvaro"]],"fuente":"Journalism and Media","fecha":"2026-09","url":"https://doi.org/10.3390/journalmedia7040197","doi":"10.3390/journalmedia7040197","vol":"7","num":"4","pag":"197","idioma":"en","ambitos":[3],"escala":"latam","emisor":"B","estatuto":["d","a"],"abierto":true,"ia":[2,6],"puntos":9.8},
   {"id":"31362462d5","clave":"10.2196/106167","apartado":"articulos","titulo":"Regulating Generative AI in Healthcare: Protocol for a Scoping Review (Preprint)","autores":[["Ashraf","Mariha"],["Corso","Maëlle-Marie"],["Fleetcroft","Camilla"],["Menon","Vaishnavi"],["Mateen","Bilal"],["Denniston","Alastair"],["Hogg","Jeffry"]],"fuente":"JMIR Research Protocols","fecha":"2026-07-03","url":"https://doi.org/10.2196/106167","doi":"10.2196/106167","idioma":"en","ambitos":[6,12],"emisor":"B","abierto":true,"ia":[2,7],"puntos":9.7},
+  {"id":"743f90c052","clave":"10.20511/pyr2026.v14.2266","apartado":"articulos","titulo":"Revisión sistemática sobre el impacto de la Inteligencia Artificial en el rendimiento académico en matemáticas","autores":[["Cardona","Luis F."],["De Armas","William E."]],"fuente":"Propósitos y Representaciones","fecha":"2026-12-17","url":"https://doi.org/10.20511/pyr2026.v14.2266","doi":"10.20511/pyr2026.v14.2266","vol":"14","pag":"e2266","idioma":"es","ambitos":[5],"emisor":"B","ia":[1,6],"puntos":7.5},
   {"id":"009f86926c","clave":"10.24054/rcta.v2i48.4644","apartado":"articulos","titulo":"Exposición sin uso: brechas de adopción de la inteligencia artificial generativa y empleo entre ocupaciones de Estados Unidos y Europa","autores":[["Montilla","Rómulo Esteban"],["Polanía","Libardo Ramón"],["Abdullayev","Vugar"]],"fuente":"Revista Colombiana de Tecnologias de Avanzada","fecha":"2026-12-24","url":"https://doi.org/10.24054/rcta.v2i48.4644","doi":"10.24054/rcta.v2i48.4644","vol":"2","num":"48","pag":"4644","idioma":"es","ambitos":[1],"escala":"ue","emisor":"B","ia":[1,3],"puntos":7.2},
   {"id":"8fac7ec0da","clave":"10.2139/ssrn.7822598","apartado":"preprints","titulo":"Control Migration in AI Infrastructure: A Conceptual Study on Runtime Standardization and Runtime Abstraction (Subtitle: A Case Analysis of NVIDIA NIM and Accelerator-Agnostic Server Architecture)","autores":[["Lee","Sungduck"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7822598","doi":"10.2139/ssrn.7822598","idioma":"en","ambitos":[12,4],"escala":"otro","detalle":"Corea del Sur","emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,5],"puntos":7.3},
+  {"id":"7d4ebd6926","clave":"10.2139/ssrn.7825740","apartado":"preprints","titulo":"Promotion or Control of Artificial Intelligence and Machine Learning Adoption in Public Sector Decision-making: Insights from the Central Bank of Nigeria","autores":[["Atoi","Ngozi Victor"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7825740","doi":"10.2139/ssrn.7825740","idioma":"en","ambitos":[12,10,4],"escala":"otro","detalle":"Nigeria","emisor":"B","estatuto":["c"],"abierto":true,"ia":[2,6],"puntos":7.3},
   {"id":"7d3d8296b2","clave":"10.2139/ssrn.7822639","apartado":"preprints","titulo":"First Exposure to Educational Pathways and Rehearsed Self-Advocacy: Pathway Clarity, Self-Efficacy and Family Negotiation Among Girls Aged 9–14 in a Low-Income Mumbai Community, with Implications for Unequal Access to AI","autores":[["Iyer","Sreeya Srikesh"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7822639","doi":"10.2139/ssrn.7822639","idioma":"en","ambitos":[7,2,5],"escala":"otro","detalle":"India","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,2],"puntos":7.2},
   {"id":"48d17ea5cf","clave":"10.2139/ssrn.7825039","apartado":"preprints","titulo":"Artificial Intelligence in Wealth Management: Vision, Challenges and Opportunities","autores":[["Lee","Joash"],["Loh","Roy"],["Niyato","Dusit"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7825039","doi":"10.2139/ssrn.7825039","idioma":"en","ambitos":[2,12],"emisor":"B","abierto":true,"ia":[1,10],"puntos":6.6},
+  {"id":"597ea73db7","clave":"10.2139/ssrn.7825983","apartado":"preprints","titulo":"Artificial Intelligence and Islamic Jurisprudence (Fiqh): Challenges, Fatwa, and Accountability","autores":[["Begum","Shamshunnisa"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7825983","doi":"10.2139/ssrn.7825983","idioma":"en","ambitos":[4,12],"escala":"otro","detalle":"India","emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,6],"puntos":6.6},
   {"id":"f26e64c412","clave":"10.5281/zenodo.25645753","apartado":"encuestas","titulo":"Data and code for \"Security and Reliability of Generative AI Agents: A Systematic Survey\"","autores":[["Rajeswari","P"],["Purushothaman","S"],["Shwetha","P"]],"fuente":"Zenodo","fecha":"2026-12-26","url":"https://doi.org/10.5281/zenodo.25645753","doi":"10.5281/zenodo.25645753","idioma":"en","ambitos":[4],"emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[2,4],"microdatos":true,"puntos":6.5}
  ]
 }

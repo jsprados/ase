@@ -854,6 +854,36 @@
    }
   ]
  },
+ "convenios-espana": {
+  "marca": "2025",
+  "edicion": "2025",
+  "url": "https://www.mites.gob.es/es/estadisticas/condiciones_trabajo_relac_laborales/CCT/welcome.htm",
+  "cambios": [
+   {
+    "d": "2026-12-26",
+    "marca": "2025",
+    "edicion": "2025",
+    "url": "https://www.mites.gob.es/es/estadisticas/condiciones_trabajo_relac_laborales/CCT/welcome.htm"
+   }
+  ]
+ },
+ "sgae-musica": {
+  "marca": "en línea",
+  "edicion": "2025",
+  "fecha": "2025-09-10",
+  "url": "https://www.sgae.es/noticia/estudio-de-sgae-sobre-la-ia-en-la-musica/",
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2026-12-26",
+    "marca": "en línea",
+    "edicion": "2025",
+    "fecha": "2025-09-10",
+    "url": "https://www.sgae.es/noticia/estudio-de-sgae-sobre-la-ia-en-la-musica/",
+    "ia": true
+   }
+  ]
+ },
  "eurostat-centros": {
   "marca": "2024: 716.263",
   "edicion": "2024",

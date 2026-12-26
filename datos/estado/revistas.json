@@ -1329,6 +1329,13 @@
   "BR",
   0.0
  ],
+ "0035-9009": [
+  "Quarterly Journal of the Royal Meteorological Society",
+  1,
+  0,
+  "GB",
+  0.0
+ ],
  "0036-0368": [
   "",
   0,
@@ -2721,6 +2728,13 @@
   1,
   "MX",
   0.4
+ ],
+ "0189-8884": [
+  "University of Jos Law Journal",
+  0,
+  0,
+  "",
+  1.0
  ],
  "0190-0528": [
   "Rangelands",
@@ -4471,6 +4485,13 @@
   0,
   "NL",
   1.0
+ ],
+ "0738-0569": [
+  "Computers in the Schools",
+  1,
+  0,
+  "GB",
+  0.8
  ],
  "0738-3991": [
   "Patient Education and Counseling",
@@ -6544,6 +6565,13 @@
   "CN",
   0.3
  ],
+ "1000-3282": [
+  "PROGRESS IN BIOCHEMISTRY AND BIOPHYSICS",
+  1,
+  1,
+  "CN",
+  0.0
+ ],
  "1000-3665": [
   "Shuiwen dizhi gongcheng dizhi",
   0,
@@ -7475,6 +7503,13 @@
   "",
   0.0
  ],
+ "1076-9307": [
+  "International Journal of Finance & Economics",
+  1,
+  0,
+  "GB",
+  1.0
+ ],
  "1077-2626": [
   "IEEE Transactions on Visualization and Computer Graphics",
   1,
@@ -7999,6 +8034,13 @@
   1,
   "GB",
   0.0
+ ],
+ "1099-1158": [
+  "International Journal of Finance & Economics",
+  1,
+  0,
+  "GB",
+  1.0
  ],
  "1099-1468": [
   "Managerial and Decision Economics",
@@ -9371,6 +9413,13 @@
   1,
   "GB",
   0.0
+ ],
+ "1352-4585": [
+  "Multiple Sclerosis Journal",
+  1,
+  0,
+  "GB",
+  0.2
  ],
  "1355-1841": [
   "Journal of Neonatal Nursing",
@@ -12109,6 +12158,13 @@
   "GB",
   0.7
  ],
+ "1477-0970": [
+  "Multiple Sclerosis Journal",
+  1,
+  0,
+  "GB",
+  0.2
+ ],
  "1477-0989": [
   "Nursing Ethics",
   1,
@@ -12192,6 +12248,13 @@
   0,
   "GB",
   1.0
+ ],
+ "1477-870X": [
+  "Quarterly Journal of the Royal Meteorological Society",
+  1,
+  0,
+  "GB",
+  0.0
  ],
  "1477-996X": [
   "Journal of Information Communication and Ethics in Society",
@@ -12920,6 +12983,13 @@
   1,
   "US",
   0.0
+ ],
+ "1528-7033": [
+  "Computers in the Schools",
+  1,
+  0,
+  "GB",
+  0.8
  ],
  "1529-1898": [
   "Philosophy East and West",
@@ -31394,6 +31464,13 @@
   "",
   0.0
  ],
+ "2307-7999": [
+  "Propósitos y Representaciones",
+  0,
+  1,
+  "PE",
+  0.9
+ ],
  "2308-0191": [
   "Construction and Architecture",
   0,
@@ -31491,6 +31568,13 @@
   0,
   "PY",
   1.0
+ ],
+ "2310-4635": [
+  "Propósitos y Representaciones",
+  0,
+  1,
+  "PE",
+  0.9
  ],
  "2310-4864": [
   "INNOVATIVE ECONOMY",
@@ -32346,6 +32430,20 @@
   "US",
   0.1
  ],
+ "2326-9553": [
+  "International Journal of Economics, Finance and Management Sciences",
+  1,
+  0,
+  "US",
+  1.0
+ ],
+ "2326-9561": [
+  "International Journal of Economics, Finance and Management Sciences",
+  1,
+  0,
+  "US",
+  1.0
+ ],
  "2327-2163": [
   "The International Journal of Diversity in Education",
   0,
@@ -32450,6 +32548,20 @@
   0,
   "US",
   0.8
+ ],
+ "2328-7675": [
+  "International Journal of Intelligent Information Systems",
+  1,
+  0,
+  "US",
+  0.2
+ ],
+ "2328-7683": [
+  "International Journal of Intelligent Information Systems",
+  1,
+  0,
+  "US",
+  0.2
  ],
  "2328-7861": [
   "Science Innovation",
@@ -34198,6 +34310,20 @@
   "PeerJ Computer Science",
   1,
   1,
+  "US",
+  0.0
+ ],
+ "2376-7715": [
+  "Internet of Things and Cloud Computing",
+  1,
+  0,
+  "US",
+  0.0
+ ],
+ "2376-7731": [
+  "Internet of Things and Cloud Computing",
+  1,
+  0,
   "US",
   0.0
  ],
@@ -37092,6 +37218,20 @@
   "US",
   0.0
  ],
+ "2471-9722": [
+  "American Journal of Applied Scientific Research",
+  0,
+  0,
+  "US",
+  0.0
+ ],
+ "2471-9730": [
+  "American Journal of Applied Scientific Research",
+  0,
+  0,
+  "US",
+  0.0
+ ],
  "2472-5390": [
   "AEM Education and Training",
   1,
@@ -39479,6 +39619,20 @@
   "ID",
   1.0
  ],
+ "2548-6616": [
+  "Arabi: Journal of Arabic Studies",
+  0,
+  1,
+  "ID",
+  0.9
+ ],
+ "2548-6624": [
+  "Arabi: Journal of Arabic Studies",
+  0,
+  1,
+  "ID",
+  0.9
+ ],
  "2548-6861": [
   "Journal of Applied Informatics and Computing",
   0,
@@ -40641,6 +40795,13 @@
   "IN",
   1.0
  ],
+ "2582-5542": [
+  "World Journal of Biology Pharmacy and Health Sciences",
+  1,
+  0,
+  "IN",
+  0.0
+ ],
  "2582-6751": [
   "Journal of Clinical Medical Research",
   1,
@@ -40741,6 +40902,13 @@
  ],
  "2583-0643": [
   "Indian Journal of Social Science and Literature",
+  0,
+  0,
+  "IN",
+  1.0
+ ],
+ "2583-0651": [
+  "Indian Journal of Mass Communication and Journalism",
   0,
   0,
   "IN",
@@ -41872,6 +42040,13 @@
   0,
   "TR",
   0.0
+ ],
+ "2602-3563": [
+  "Acta Infologica",
+  0,
+  1,
+  "TR",
+  0.2
  ],
  "2602-3733": [
   "Research on Education and Psychology",
@@ -43763,6 +43938,13 @@
   "ID",
   1.0
  ],
+ "2655-920X": [
+  "Indonesian Journal on Learning and Advanced Education (IJOLAE)",
+  0,
+  1,
+  "ID",
+  0.9
+ ],
  "2655-948X": [
   "Andragogi: Jurnal Ilmiah Pendidikan Agama Islam",
   0,
@@ -43818,6 +44000,13 @@
   0,
   "ID",
   1.0
+ ],
+ "2656-2804": [
+  "Indonesian Journal on Learning and Advanced Education (IJOLAE)",
+  0,
+  1,
+  "ID",
+  0.9
  ],
  "2656-2871": [
   "Al-Kharaj: Jurnal Ekonomi, Keuangan & Bisnis Syariah",
@@ -45751,6 +45940,13 @@
   "BR",
   0.2
  ],
+ "2675-5157": [
+  "Open Minds International Journal",
+  0,
+  0,
+  "BR",
+  0.9
+ ],
  "2675-5211": [
   "Revista Sistemática",
   0,
@@ -46990,6 +47186,13 @@
   "BD",
   1.0
  ],
+ "2706-9001": [
+  "Global Academic Journal of Economics and Business",
+  0,
+  0,
+  "AE",
+  0.4
+ ],
  "2706-9109": [
   "International Journal of History",
   0,
@@ -47087,6 +47290,13 @@
   0,
   "PY",
   0.9
+ ],
+ "2707-2584": [
+  "Global Academic Journal of Economics and Business",
+  0,
+  0,
+  "AE",
+  0.4
  ],
  "2707-3378": [
   "Ciencia y Educación",
@@ -51232,6 +51442,13 @@
   "BD",
   0.8
  ],
+ "2789-9861": [
+  "Asian Microeconomic Review",
+  0,
+  0,
+  "",
+  0.8
+ ],
  "2790-0029": [
   "History of science",
   0,
@@ -51701,6 +51918,13 @@
   "ID",
   1.0
  ],
+ "2798-2351": [
+  "Online Learning In Educational Research (OLER)",
+  0,
+  1,
+  "ID",
+  0.8
+ ],
  "2798-3293": [
   "Jurnal Bisnis dan Pemasaran Digital",
   0,
@@ -51756,6 +51980,13 @@
   0,
   "",
   1.0
+ ],
+ "2798-9763": [
+  "Online Learning In Educational Research (OLER)",
+  0,
+  1,
+  "ID",
+  0.8
  ],
  "2798-9771": [
   "ELEOS: Jurnal Teologi dan Pendidikan Agama Kristen",
@@ -51899,6 +52130,20 @@
  ],
  "2807-1808": [
   "ACADEMIA: Jurnal Inovasi Riset Akademik",
+  0,
+  0,
+  "ID",
+  1.0
+ ],
+ "2807-2049": [
+  "International Journal of Emerging Issues in Islamic Studies",
+  0,
+  0,
+  "ID",
+  1.0
+ ],
+ "2807-2057": [
+  "International Journal of Emerging Issues in Islamic Studies",
   0,
   0,
   "ID",
@@ -54312,6 +54557,13 @@
   "US",
   0.2
  ],
+ "2960-1959": [
+  "Barw Medical Journal",
+  0,
+  0,
+  "IQ",
+  0.3
+ ],
  "2960-3722": [
   "Universal Journal of Educational Research",
   0,
@@ -54345,6 +54597,13 @@
   0,
   0,
   "US",
+  1.0
+ ],
+ "2961-3094": [
+  "Journal of English and Applied Linguistics",
+  0,
+  0,
+  "PH",
   1.0
  ],
  "2961-4368": [
@@ -56440,6 +56699,20 @@
   "MH",
   0.1
  ],
+ "3005-7787": [
+  "Journal of Organizations Technology and Entrepreneurship",
+  1,
+  0,
+  "",
+  0.7
+ ],
+ "3005-7795": [
+  "Journal of Organizations Technology and Entrepreneurship",
+  1,
+  0,
+  "",
+  0.7
+ ],
  "3005-8066": [
   "Intelligent and sustainable manufacturing",
   1,
@@ -57636,6 +57909,13 @@
   0,
   "LT",
   1.0
+ ],
+ "3030-0819": [
+  "The Proceedings of the World Conference on Social Sciences and Humanities",
+  0,
+  0,
+  "LT",
+  0.9
  ],
  "3030-1394": [
   "EuroGlobal Journal of Linguistics and Language Education",
@@ -64111,6 +64391,13 @@
   0,
   "",
   0.8
+ ],
+ "3164-9939": [
+  "LINGUAVERSE Journal of English Studies",
+  0,
+  0,
+  "",
+  0
  ],
  "3165-0430": [
   "Widya Social Nexus",
