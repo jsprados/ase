@@ -2070,7 +2070,11 @@
 "# fichas validadas de #.": "# validated entries out of #.",
 "Repositorio de preprints": "Preprint repository",
 "Naciones Unidas, Panel Científico Internacional Independiente sobre IA (40 expertos de las 5 regiones ONU)": "United Nations, Independent International Scientific Panel on AI (40 experts from the 5 UN regions)",
-"Datos del gráfico": "Chart data"
+"Datos del gráfico": "Chart data",
+"Texto redactado con IA, sin revisar por la dirección.": "Text written with AI, not reviewed by the director.",
+"Texto redactado con IA y validado por la dirección.": "Text written with AI and approved by the director.",
+"Lo nuevo sobre inteligencia artificial y sociedad. Selección automática y textos redactados con IA, sin revisar por la dirección.": "What is new on artificial intelligence and society. Automatic selection and texts written with AI, not reviewed by the director.",
+"Selección automática y reseñas redactadas con IA a partir de cada fuente, revisadas por la dirección.": "Automatic selection, with reviews written and translated by AI from each source, reviewed by the director."
 },
 "patrones": [
 [

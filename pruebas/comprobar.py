@@ -164,6 +164,23 @@ if (SITE / 'en').exists():
     if de(hoja) != de(leer('en/datos/hoja.json')):
         mal('La versión inglesa cambia los nombres de las columnas o los estados de la hoja, y sus fichas no se verían')
 
+# 8 bis. El aviso de que un texto lo ha escrito una IA va con él adonde vaya: buscadores, tarjetas al compartir, canales y datos para máquinas
+for en, frases in (('', ('Texto redactado con IA', 'redactadas con IA')), ('en/', ('Text written with AI', 'written and translated by AI'))):
+    for f in sorted([*(SITE / en / 'resena').glob('*/index.html'), *(SITE / en / 'dia').glob('*/index.html')]):
+        t = f.read_text(encoding='utf-8')
+        if '/dia/' in f.as_posix() and '<article' not in t:
+            continue  # día sin reseñas
+        cab, cuerpo = t.split('<body', 1)
+        if len(re.findall(r'(?:name="description"|property="og:description") content="' + frases[0], cab)) != 2 or f'"description": "{frases[0]}' not in cab or 'TrainedAlgorithmicMedia' not in cab or 'name="twitter:card"' not in cab:
+            mal(f'{f.relative_to(SITE)}: falta el aviso de texto hecho con IA en la descripción o en los datos de la página')
+        if '/dia/' in f.as_posix() and frases[1] not in cuerpo.split('<article', 1)[0]:
+            mal(f'{f.relative_to(SITE)}: falta el aviso de texto hecho con IA antes de la primera reseña')
+    for c in ('resenas', 'diario'):
+        items = re.findall(r'<item>.*?</item>', (SITE / en / 'canales' / f'{c}.xml').read_text(encoding='utf-8'), re.S)
+        sin = [x for x in items if f'<description>{frases[0]}' not in x and (c == 'resenas' or 'boletin' in x or 'piezas nuevas' not in x and 'new items' not in x)]
+        if sin:
+            mal(f'{en}canales/{c}.xml: {len(sin)} de {len(items)} entradas sin el aviso de texto hecho con IA')
+
 # 9. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
 for f in SITE.rglob('*.html'):
     t = f.read_text(encoding='utf-8')
