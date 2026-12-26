@@ -60,6 +60,10 @@ def nombre(dia, lengua='es'):
     return f'ASE_{dia}{"" if lengua == "es" else "_" + lengua}.pdf'
 
 
+def fecha_de_hoy():
+    return dt.datetime.now(C.ZoneInfo('Europe/Madrid')).date().isoformat()
+
+
 def numero(dia, ediciones):
     return sorted(d for d in ediciones if d >= PRIMERO).index(dia) + 1
 
@@ -120,6 +124,12 @@ class Numero:
         cuenta = lista([una(n[a], u.lower(), t.lower()) for a, (t, u) in C.APARTADOS.items() if n[a]])
         lenguas = lista([f'{v} en {LENG.get(k, k)}' for k, v in leng.most_common()])
         fecha = C.dia_largo(dia).capitalize()
+        # Mientras el día sigue abierto entran piezas en cada recogida: el recuento y la lista van entre marcas, dicen su hora
+        # y no obligan a rehacer el PDF. Al día siguiente ya no hay marcas y se rehace una vez, con todo lo que entró.
+        abierto = dia >= fecha_de_hoy()
+        sigue = (lambda h: f'<!--sigue-->{h}<!--/sigue-->') if abierto else (lambda h: h)
+        hora = f' <span>Recuento de las {int(X["pases"][-1]["hora"][11:13])}:{X["pases"][-1]["hora"][14:16]}.</span>' if abierto and X.get('pases') else ''
+        franja = f'''<p><b>{"Hoy ha" if len(X["piezas"]) == 1 else "Hoy han"} entrado {una(len(X["piezas"]), "pieza", "piezas")}.</b> <span>{cuenta[0].upper() + cuenta[1:]}.</span> <span>Por lenguas, {lenguas}.</span>{hora} <span>La lista completa, al final.</span></p>'''
 
         p1 = f'''<section class="hoja portada" id="p1">
 <div class="tira"><span>{e(fecha)}</span><span>Número {num}</span><a href="{C.DIR}">www.ase.es</a></div>
@@ -128,7 +138,7 @@ class Numero:
 <article class="apertura">{self.antetitulo(P(ap), ap)}<h1>{enl(ap, ap["titular"])}</h1>
 <div class="dos"><div class="texto capitular"><p>{e(ap["resena"])}</p>{self.firma(P(ap), ap)}{self.imagen(P(ap), " cap--ap")}</div>{self.grafico(ap.get("cifra"), "albero")}</div></article>
 <div class="llamadas">{"".join(f'<article>{self.antetitulo(P(r), r)}<h3>{enl(r, r["titular"])}</h3><p class="ver">Sigue en páginas interiores</p></article>' for r in pr[:4])}</div>
-<div class="franja"><div class="franja__h">{hemi("#e9ad3c")}</div><p><b>{"Hoy ha" if len(X["piezas"]) == 1 else "Hoy han"} entrado {una(len(X["piezas"]), "pieza", "piezas")}.</b> <span>{cuenta[0].upper() + cuenta[1:]}.</span> <span>Por lenguas, {lenguas}.</span> <span>La lista completa, al final.</span></p></div>
+<div class="franja"><div class="franja__h">{hemi("#e9ad3c")}</div>{sigue(franja)}</div>
 </section>'''
 
         extra = ''.join(f'<div class="ampl">{self.grafico(g, "noche", True)}</div>' for g in ap.get('cifras') or [])
@@ -159,7 +169,7 @@ class Numero:
         return f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>ASE, número {num}, {e(C.fecha_larga(dia))}</title><meta name="author" content="Observatorio ASE. Dirección: Juan Sebastián Fernández-Prados"><meta name="description" content="{e(ap["titular"])}">
 <link rel="stylesheet" href="{(RAIZ / "web/css/base.css").as_uri()}"><link rel="stylesheet" href="{(RAIZ / "web/css/diario.css").as_uri()}"><style>{self.estilo(fecha)}</style></head><body>
 {p1}<main class="dentro"><h2 class="seccion">A fondo</h2>{extra}{prin}<h2 class="seccion">En breve</h2><div class="breves">{breves}</div>{oficial}{agenda}
-<h2 class="seccion">Todo lo que ha entrado</h2><div class="todo">{todo}</div>{colofon}</main>
+<h2 class="seccion">Todo lo que ha entrado</h2><div class="todo">{sigue(todo)}</div>{colofon}</main>
 <script src="{(RAIZ / "web/js/infografia.js").as_uri()}"></script><script>
 document.querySelectorAll('.graf').forEach(x => {{ const g = JSON.parse(x.dataset.g), f = infografia(g, {{tema: x.dataset.tema, ancha: 'ancha' in x.dataset}}); if (!f) return x.remove();
   const d = f.querySelector('details'); if (d) {{ const p = document.createElement('p'); p.className = 'leer'; p.textContent = g.leer || ''; d.replaceWith(p); }} x.replaceWith(f); }});
@@ -172,7 +182,8 @@ while (h.scrollHeight > h.clientHeight + 1 && k > 62) {{ k -= 2; h.style.setProp
 
 
 def huella(h):
-    """Cambia cuando cambia lo que se lee en el PDF, no cuando cambia la carpeta donde se hace."""
+    """Cambia cuando cambia lo que se lee en el PDF, no cuando cambia la carpeta donde se hace ni con lo que sigue entrando ese día."""
+    h = re.sub(r'<!--sigue-->.*?<!--/sigue-->', '', h, flags=re.S)
     return hashlib.sha1(f'{VERSION}\n{re.sub(r"file://[^)" + chr(34) + r"]*/", "", h)}'.encode()).hexdigest()[:12]
 
 
