@@ -14,7 +14,7 @@ import re
 import sys
 
 import clasificar as K
-from comun import APARTADOS, ARCHIVO, CACHE, EDICIONES, clave_de, consulta, guardar, hoy, huella, leer, limpiar, norm, pedir_json, ruta_dia, titulo_clave
+from comun import APARTADOS, ARCHIVO, CACHE, EDICIONES, RAIZ, clave_de, consulta, guardar, hoy, huella, leer, limpiar, norm, pedir_json, ruta_dia, titulo_clave
 
 FORMAS = {'barras', 'cien', 'pares', 'apilada', 'linea', 'columnas', 'rango', 'numero'}
 PALABRAS = {'apertura': (55, 135), 'principal': (35, 105), 'breve': (12, 50)}
@@ -160,6 +160,8 @@ def comprobar(dia, piezas=None):
     l = x.get('piezas') or []
     if x.get('dia') != str(dia):
         fallos.append('la fecha de dentro no coincide con la del fichero')
+    if x.get('revisada') and (leer(RAIZ / 'datos' / 'hoja' / 'validado.json', {}).get('ediciones') or {}).get(str(dia)) != x['revisada']:
+        fallos.append('lleva «revisada» y en la hoja de trabajo no consta que la dirección la haya validado. Esa marca solo la pone hoja.py: quítala')
     lug = [r.get('lugar') for r in l]
     if lug.count('apertura') != 1:
         fallos.append('tiene que haber una apertura, y solo una')

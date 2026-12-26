@@ -67,8 +67,12 @@ I = leer('datos/diario/indice.json')
 if not I['dias']:
     mal('El archivo diario está vacío')
 ids = set()
+SELLOS = json.loads((RAIZ / 'datos' / 'hoja' / 'validado.json').read_text(encoding='utf-8')).get('ediciones') or {}
 for x in I['dias']:
     X = leer(f'datos/diario/dias/{x["d"]}.json')
+    sello = (X.get('edicion') or {}).get('revisada')
+    if sello and SELLOS.get(x['d']) != sello:
+        mal(f'{x["d"]}: la edición sale como validada por la dirección y en la hoja de trabajo no consta')
     if len(X['piezas']) != x['total']:
         mal(f'{x["d"]}: el índice no cuadra con el día')
     for p in X['piezas']:
@@ -96,7 +100,7 @@ for s in S['series'] + S['contexto']:
         mal(f'Falta la página de la serie {s["id"]}')
     if not str(s['ahora'].get('url') or s['url']).startswith('https://'):
         mal(f'{s["id"]}: enlace no seguro')
-for n in ('series', 'libros', 'revistas', 'cotejo', 'hoja', 'copia', 'correo', 'podcast', 'metadatos'):
+for n in ('series', 'libros', 'revistas', 'cotejo', 'hoja', 'copia', 'correo', 'podcast', 'metadatos', 'edicion'):
     prueba = subprocess.run([sys.executable, str(RAIZ / 'pruebas' / f'{n}.py')], capture_output=True, text=True)
     if prueba.returncode:
         mal(f'Pruebas de {n}: ' + (prueba.stdout.strip() or prueba.stderr.strip())[-600:])

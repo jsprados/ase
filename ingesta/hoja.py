@@ -233,6 +233,21 @@ def fichas(A, tipo, clave, lista, dia=''):
     return out + [aprobada(i, fecha, datos, {}) for i, (ok, fecha, datos, _) in A[tipo].items() if ok and i not in vistas]
 
 
+def sellar(A, ediciones, dia):
+    """Las ediciones validadas, según la hoja, y las que hay que volver a escribir. Un sello que la hoja no respalda se quita: puede haberlo
+    puesto por error quien redacta la edición. pruebas/comprobar.py no publica una edición con un sello que no conste aquí."""
+    consta, cambian, avisos = {}, {}, [f'no hay edición del «{i}»' for i in A if not ediciones.get(i)]
+    for i, x in ediciones.items():
+        ok, fecha, *_ = A.get(i) or (False, '')
+        if x.get('revisada') and i not in A:
+            avisos.append(f'la edición del {i} llevaba el sello de la dirección y en la hoja no consta: se quita')
+        if marcar(x, ok, fecha, dia):
+            cambian[i] = {k: x[k] for k in ['dia', 'hecha', 'revisada'] if k in x} | {k: v for k, v in x.items() if k not in ('dia', 'hecha', 'revisada')}
+        if ok:
+            consta[i] = x['revisada']
+    return consta, cambian, avisos
+
+
 def aplicar(tabs, dia):
     """Calcula todo antes de escribir nada. Devuelve [(ruta, datos), …] y el resumen."""
     cambios, avisos = [], []
@@ -246,7 +261,8 @@ def aplicar(tabs, dia):
     for n, k in (antes.get('filas') or {}).items():
         if filas.get(n, 0) < .9 * k:
             raise Alto(f'{n}: llegan {filas.get(n, 0)} filas y antes había {k}. Parece una lectura incompleta')
-    cambios.append((SALIDA, {'leida': dia, 'filas': filas, 'tabs': publico}))
+    salida = {'leida': dia, 'filas': filas, 'ediciones': antes.get('ediciones') or {}, 'tabs': publico}
+    cambios.append((SALIDA, salida))
     ayer = leer(SIN_REVISAR, {})
     if COTEJO in tabs and len(tabs[COTEJO]) < .9 * ayer.get('cotejadas', 0):
         raise Alto(f'{COTEJO}: llegan {len(tabs[COTEJO])} filas y antes había {ayer["cotejadas"]}. Parece una lectura incompleta')
@@ -289,13 +305,10 @@ def aplicar(tabs, dia):
             avisos.append(f'la ficha de la revista «{i}» ha cambiado después de validarla: vuelve a salir sin revisar')
     if toca:
         cambios.append((BASE / 'revistas.json', V))
-    for i, (ok, fecha, *_) in A['edicion'].items():
-        ruta = EDICIONES / f'{i}.json'
-        x = leer(ruta) if re.fullmatch(r'20\d\d-\d\d-\d\d', i) else None
-        if not x:
-            avisos.append(f'no hay edición del «{i}»')
-        elif marcar(x, ok, fecha, dia):
-            cambios.append((ruta, {k: x[k] for k in ['dia', 'hecha', 'revisada'] if k in x} | {k: v for k, v in x.items() if k not in ('dia', 'hecha', 'revisada')}))
+    if WEB in tabs:
+        salida['ediciones'], nuevas, mas = sellar(A['edicion'], {f.stem: leer(f) for f in sorted(EDICIONES.glob('*.json'))}, dia)
+        cambios += [(EDICIONES / f'{i}.json', x) for i, x in nuevas.items()]
+        avisos += mas
     E, B = leer(BASE / 'encuestas.json'), leer(BASE / 'biblioteca.json')
     e = {**E, 'encuestas': fichas(A, 'encuesta', 'id', E['encuestas'], dia), 'archivos': fichas(A, 'archivo', 'id', E['archivos'], dia)}
     b = {**B, 'obras': fichas(A, 'obra', 'clave', B['obras'])}
