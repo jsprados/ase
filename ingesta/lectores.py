@@ -48,10 +48,20 @@ def nombres(l):
     return out
 
 
+def _subtitulo(x, t):
+    """El subtítulo, si de verdad sigue al título. Hay revistas que depositan ahí el título traducido, y alguna, el de otro artículo:
+    si ya figura entre los títulos, o si los dos son largos y están en lenguas distintas sin que la ficha lo declare, no se une."""
+    sub = titular(re.sub(r'^[\s:–—-]+', '', limpiar((x.get('subtitle') or [''])[0])))
+    if not sub or norm(sub) in norm(t) or norm(sub) in [norm(titular(limpiar(y))) for y in (x.get('title') or [])[1:]]:
+        return ''
+    a, b = K.lengua(t), K.lengua(sub)  # con menos de ocho palabras la lengua no se reconoce bien
+    return '' if min(len(t.split()), len(sub.split())) > 7 and a and b and a != b and b != (x.get('language') or '')[:2].lower() else sub
+
+
 def _crossref(x, apartado):
     t = titular(limpiar((x.get('title') or [''])[0]))
-    sub = titular(limpiar((x.get('subtitle') or [''])[0]))
-    if sub and norm(sub) not in norm(t):
+    sub = _subtitulo(x, t)
+    if sub:
         t = t.rstrip(' .:') + (' ' if t[-1:] in '?!' else ': ') + sub
     return {'titulo': t, 'autores': nombres(x.get('author')), 'editores': nombres(x.get('editor')), 'fuente': limpiar((x.get('container-title') or [''])[0]),
             'editorial': limpiar(x.get('publisher')), 'issn': x.get('ISSN') or [], 'isbn': (x.get('ISBN') or [''])[0], 'fecha': fecha_partes(x.get('published-online') or x.get('published') or x.get('issued')),  # «published» trae a veces la del volumen anual

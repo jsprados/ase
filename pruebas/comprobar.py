@@ -96,7 +96,7 @@ for s in S['series'] + S['contexto']:
         mal(f'Falta la página de la serie {s["id"]}')
     if not str(s['ahora'].get('url') or s['url']).startswith('https://'):
         mal(f'{s["id"]}: enlace no seguro')
-for n in ('series', 'libros', 'revistas', 'cotejo', 'hoja', 'copia', 'correo', 'podcast'):
+for n in ('series', 'libros', 'revistas', 'cotejo', 'hoja', 'copia', 'correo', 'podcast', 'metadatos'):
     prueba = subprocess.run([sys.executable, str(RAIZ / 'pruebas' / f'{n}.py')], capture_output=True, text=True)
     if prueba.returncode:
         mal(f'Pruebas de {n}: ' + (prueba.stdout.strip() or prueba.stderr.strip())[-600:])

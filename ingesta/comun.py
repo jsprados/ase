@@ -105,7 +105,7 @@ def limpiar(x):
     x = re.sub(r'<!\[CDATA\[(.*?)\]\]>', r'\1', str(x or ''), flags=re.S)
     x = html.unescape(html.unescape(x))
     x = re.sub(r'<(?:br|/p|/div|/li|/jats:p|/jats:title)[^>]*>', ' ', x, flags=re.I)
-    x = re.sub(r'<[^<>]{1,300}>', '', x)
+    x = re.sub(r'<[^<>]{1,300}>|[\u00ad\u200b\u2060\ufeff]', '', x)  # y sin caracteres invisibles
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFC', x)).strip()
 
 
@@ -123,6 +123,7 @@ def titular(t):
     """Quita añadidos de la editorial, pone la inicial y baja a tipo oración los títulos escritos enteros en mayúsculas."""
     t = re.sub(r'\s*[(\[](?:online first|early view|in press|ahead of print|accepted manuscript)[)\]]\s*$', '', t, flags=re.I)
     t = re.sub(r'\s*\.$', '', t) if t.count('.') == 1 else t
+    t = re.sub(r':\s*[–—-]+\s+', ': ', re.sub(r'[\s:]+$', '', t))  # dos puntos sin nada detrás, o seguidos de un guion
     t = t[:1].upper() + t[1:] if re.match(r'[a-záéíóúñ][a-záéíóúñ]', t) else t
     letras = [c for c in t if c.isalpha()]
     if len(letras) > 12 and sum(c.isupper() for c in letras) / len(letras) > .7:
