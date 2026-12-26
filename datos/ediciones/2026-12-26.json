@@ -1,0 +1,251 @@
+{
+ "dia": "2026-12-26",
+ "hecha": "2026-12-26T06:17:58+01:00",
+ "piezas": [
+  {
+   "id": "322e88b78c",
+   "lugar": "apertura",
+   "base": "texto",
+   "ambitos": [
+    1,
+    8
+   ],
+   "escala": "otro",
+   "detalle": "Arabia Saudí",
+   "emisor": "B",
+   "estatuto": [
+    "b",
+    "c"
+   ],
+   "titular": "En la construcción saudí baja en carbono, lo que más preocupa de la IA son los datos técnicos inventados",
+   "resena": "Mustafa Al-Saffar y su equipo pidieron a 210 profesionales e investigadores de la construcción en Arabia Saudí que puntuaran 30 riesgos de la IA generativa, del 1 al 5. El primero es que invente datos técnicos, con 3,90. Le siguen los datos de entrada inexactos, con 3,86, y el incumplimiento de las normas del país, con 3,81. Las distancias son cortas. La cultura de riesgo y la formación salen entre lo peor valorado de las defensas actuales. Son opiniones, no fallos contados en obras. Solo el 11% se declara experto en esta IA. El artículo no da las fechas de la encuesta ni explica cómo se contactó con los participantes.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "puntos",
+    "dec": 2,
+    "titulo": "Los datos inventados encabezan la lista, pero por poco",
+    "sub": "Los siete riesgos de la IA generativa mejor situados en la lista, de 1 (muy bajo) a 5 (muy alto). 210 profesionales e investigadores de la construcción, Arabia Saudí",
+    "datos": [
+     {
+      "n": "Datos técnicos inventados",
+      "v": 3.9,
+      "d": 1
+     },
+     {
+      "n": "Datos de entrada inexactos",
+      "v": 3.86
+     },
+     {
+      "n": "Incumplir las normas del país",
+      "v": 3.81
+     },
+     {
+      "n": "Depender de lo que dice la IA",
+      "v": 3.77
+     },
+     {
+      "n": "Fugas de datos confidenciales",
+      "v": 3.75
+     },
+     {
+      "n": "Perder juicio crítico propio",
+      "v": 3.72
+     },
+     {
+      "n": "Ciberataques y manipulación",
+      "v": 3.7
+     }
+    ],
+    "leer": "Puntuación media de la importancia que se da a cada riesgo, en una escala de 1 a 5. No es un porcentaje ni una frecuencia de fallos. Entre el primero y el séptimo hay solo dos décimas. No se debe comparar con encuestas de otros países o que usen otra escala.",
+    "fuente": "Al-Saffar y su equipo, Frontiers in Built Environment",
+    "url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2026.2055394/full",
+    "donde": "tabla 6"
+   },
+   "cifras": [
+    {
+     "forma": "barras",
+     "unidad": "%",
+     "titulo": "Pocos de los que puntúan se consideran expertos en IA generativa",
+     "sub": "Familiaridad declarada con la IA generativa. 210 profesionales e investigadores de la construcción, Arabia Saudí",
+     "datos": [
+      {
+       "n": "Intermedia",
+       "v": 57
+      },
+      {
+       "n": "Principiante",
+       "v": 32
+      },
+      {
+       "n": "Experta",
+       "v": 11,
+       "d": 1
+      }
+     ],
+     "leer": "Porcentaje sobre las 210 respuestas válidas, de 270 cuestionarios enviados. Es lo que cada persona dice de sí misma, sin prueba de conocimientos. El estudio pedía tener algún conocimiento de esta IA, así que no describe a todo el sector.",
+     "fuente": "Al-Saffar y su equipo, Frontiers in Built Environment",
+     "url": "https://www.frontiersin.org/journals/built-environment/articles/10.3389/fbuil.2026.2055394/full",
+     "donde": "apartado 4.3"
+    }
+   ]
+  },
+  {
+   "id": "f6ca2089f8",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    5,
+    8
+   ],
+   "escala": "otro",
+   "detalle": "Corea del Sur",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "En Corea, seis de nueve alumnos entregaron opiniones sobre el clima escritas en gran parte por la IA",
+   "resena": "Jong-Keun Choi siguió a nueve estudiantes de un instituto para alumnado con talento científico mientras escribían un informe sobre el cambio climático con IA generativa. Revisó sus conversaciones con la máquina, vídeos, textos y entrevistas. Siete informes eran sobre todo texto de la IA, y en seis lo era también el apartado de opinión personal. Ninguno habló de la incertidumbre científica sobre los impactos. Algunos lo explicaron por la falta de tiempo. Son nueve alumnos de un centro muy particular y no representan a los demás. Solo hemos leído el resumen.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "informes",
+    "titulo": "En siete de los nueve informes, el texto es sobre todo de la IA",
+    "sub": "Informes sobre el cambio climático hechos con IA generativa por nueve estudiantes de un instituto de ciencias de Corea del Sur",
+    "datos": [
+     {
+      "n": "Son sobre todo texto de la IA",
+      "v": 7
+     },
+     {
+      "n": "También en la opinión personal",
+      "v": 6,
+      "d": 1
+     },
+     {
+      "n": "Hablan de la incertidumbre científica",
+      "v": 0
+     }
+    ],
+    "leer": "Cada barra cuenta informes, sobre un total de nueve. Un mismo informe puede estar en varias barras. Con tan pocos casos no se deben sacar porcentajes ni aplicar el resultado a otros centros.",
+    "fuente": "Choi, Asia-Pacific Science Education",
+    "url": "https://doi.org/10.1163/23641177-bja10113",
+    "donde": "resumen"
+   }
+  },
+  {
+   "id": "9ef00534ec",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    5
+   ],
+   "escala": "autonomica",
+   "detalle": "Andalucía",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "El profesorado andaluz encuestado ve útil la IA, pero muchos no se sienten preparados para llevarla al aula",
+   "resena": "Manuel Reina-Parrado y Pedro Román-Graván preguntan a 360 docentes no universitarios. Quienes tienen formación en IA y más competencia digital la ven mejor. Van juntas, sin que se sepa cuál causa cuál. Solo hemos leído el resumen, que no dice cómo se eligió la muestra."
+  },
+  {
+   "id": "609fb079ab",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    12,
+    4
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "En comités de ética de la investigación españoles quieren IA para el papeleo, no para decidir",
+   "resena": "Contestaron 63 de las 202 personas a las que se envió la encuesta. Hay mucho interés en usarla para tareas administrativas y rechazo a que decida sola. Los comités con más carga de trabajo son más favorables. Es una muestra pequeña."
+  },
+  {
+   "id": "009f86926c",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    1
+   ],
+   "escala": "mundial",
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "c"
+   ],
+   "titular": "Que un empleo esté expuesto a la IA no significa que la use, según un estudio de Estados Unidos y Europa",
+   "resena": "Bibliotecarios y editores la usan más de lo que apunta su exposición; analistas de seguridad y secretarias médicas, menos. En Europa, los empleos más expuestos crecieron más tras llegar esta IA, pero también antes. El uso sale de registros de proveedores, no de toda la economía."
+  },
+  {
+   "id": "1823224d0a",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    1,
+    4,
+    12
+   ],
+   "escala": "mundial",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Auditar los algoritmos de contratación no basta si cada empresa decide a quién obliga la norma, según un artículo",
+   "resena": "A T M Haidar Khan compara la ley de Nueva York con las reglas europeas para plataformas aplicadas en Italia. La primera depende de quejas individuales. Las segundas prohíben más, pero su parte más dura no llega a las empresas corrientes. Es un análisis jurídico."
+  },
+  {
+   "id": "41a2371c7c",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    7,
+    4,
+    11
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Con Grok en X, manipular fotos para sexualizarlas se vuelve una práctica pública, según un estudio",
+   "resena": "Cecilia Barba Arteaga analiza 274 intervenciones de tres hilos con mucha participación. Se pide a la IA que retoque la misma imagen una y otra vez, y las críticas no siempre hablan de consentimiento. Tres hilos no miden cuánto ocurre en toda la red."
+  },
+  {
+   "id": "9264b13638",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    10,
+    2
+   ],
+   "escala": "mundial",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "titular": "Un modelo de lenguaje pequeño no garantiza a un ayuntamiento ni ahorro ni control público, advierte una revisión",
+   "resena": "Alok Tiwari y Yasser Qaffas revisan qué necesita un municipio del Sur Global, con India como ejemplo. Piden comparar antes con modelos grandes y con el servicio de siempre, y poder dar marcha atrás. Es una guía de diagnóstico sin validar."
+  },
+  {
+   "id": "3f2c621528",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    2,
+    9,
+    4
+   ],
+   "escala": "mundial",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "e"
+   ],
+   "titular": "Reconocer por ley el saber indígena no lo protege del entrenamiento de la IA, sostiene un preprint",
+   "resena": "Priyanka Loice Chepkwony mira a comunidades de África, Asia y Australia. Pide que ellas decidan cómo se digitalizan y se usan sus lenguas y relatos, y que se repartan los beneficios. Es un análisis jurídico sin revisión por pares."
+  }
+ ]
+}

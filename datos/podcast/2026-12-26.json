@@ -1,0 +1,222 @@
+{
+ "dia": "2026-12-26",
+ "hecho": "2026-12-26T06:17:58+01:00",
+ "gancho": "Un edificio se calcula con datos. ¿Y si la IA se los inventa? Es lo que más preocupa a quienes construyen en Arabia Saudí. Queda por saber si de verdad ocurre.",
+ "bloques": [
+  {
+   "tipo": "fondo",
+   "id": "322e88b78c",
+   "turnos": [
+    [
+     "A",
+     "Obras que quieren gastar menos carbono, en Arabia Saudí, y una IA generativa que ayuda. ¿Qué puede salir mal? Mustafa Al-Saffar y su equipo hicieron una lista de 30 riesgos."
+    ],
+    [
+     "B",
+     "¿Y quién les puso nota?"
+    ],
+    [
+     "A",
+     "210 profesionales e investigadores de la construcción. La escala va del 1 al 5. En cabeza queda que la máquina invente datos técnicos, con 3,90."
+    ],
+    [
+     "B",
+     "¿Qué viene detrás?"
+    ],
+    [
+     "A",
+     "Los datos de entrada inexactos, con 3,86. Después, incumplir las normas del país, con 3,81."
+    ],
+    [
+     "B",
+     "Eso es casi un empate."
+    ],
+    [
+     "A",
+     "Lo es. Entre el primer riesgo y el séptimo, que son los ciberataques y la manipulación, hay solo dos décimas."
+    ],
+    [
+     "B",
+     "¿Saben de IA quienes puntúan?"
+    ],
+    [
+     "A",
+     "El 57% dice tener una familiaridad intermedia. Se declara experto el 11%. Lo dice cada uno de sí mismo, sin ninguna prueba."
+    ],
+    [
+     "B",
+     "Entonces tenemos opiniones, no fallos contados en obras. Y el artículo no da las fechas de la encuesta ni explica cómo se contactó con la gente."
+    ],
+    [
+     "A",
+     "Queda una pista sobre las defensas. La cultura de riesgo y la formación salen entre lo peor valorado."
+    ]
+   ]
+  },
+  {
+   "tipo": "fondo",
+   "id": "f6ca2089f8",
+   "turnos": [
+    [
+     "B",
+     "Ahora, un aula de Corea del Sur. ¿Qué pasa cuando se pide escribir sobre el cambio climático con la IA al lado?"
+    ],
+    [
+     "A",
+     "Jong-Keun Choi siguió a nueve estudiantes de un instituto para alumnado con talento científico. Revisó sus conversaciones con la máquina, los vídeos, los textos y las entrevistas."
+    ],
+    [
+     "B",
+     "¿Cuánto escribieron ellos?"
+    ],
+    [
+     "A",
+     "Poco. Siete informes eran sobre todo texto de la IA. En seis, lo era también el apartado de opinión personal."
+    ],
+    [
+     "B",
+     "Es decir, la opinión propia tampoco era del todo propia. ¿Y la ciencia?"
+    ],
+    [
+     "A",
+     "Ninguno habló de la incertidumbre científica sobre los impactos. Algunos se justificaron con la falta de tiempo."
+    ],
+    [
+     "B",
+     "Son nueve alumnos de un centro muy particular. No representan a los demás, y del estudio solo hemos leído el resumen."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "9ef00534ec",
+   "turnos": [
+    [
+     "A",
+     "En Andalucía, el profesorado encuestado ve útil la IA, pero muchos no se sienten preparados para llevarla al aula. Manuel Reina-Parrado y Pedro Román-Graván preguntaron a 360 docentes no universitarios."
+    ],
+    [
+     "B",
+     "Quienes tienen formación la ven mejor. No se sabe qué causa qué. El resumen, que es lo que hemos leído, tampoco dice cómo se eligió la muestra."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "609fb079ab",
+   "turnos": [
+    [
+     "A",
+     "Los comités de ética de la investigación, en España. Daniel Wang y su equipo ven mucho interés en usar la IA para el papeleo, y rechazo a que decida sola."
+    ],
+    [
+     "B",
+     "La encuesta se envió a 202 personas y contestaron 63. Es una muestra pequeña."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "009f86926c",
+   "turnos": [
+    [
+     "A",
+     "¿Un empleo expuesto a la IA es un empleo que la usa? No por fuerza, según Rómulo Esteban Montilla, Libardo Ramón Polanía y Vugar Abdullayev. Bibliotecarios y editores la usan más de lo que apunta su exposición. Las secretarias médicas, menos."
+    ],
+    [
+     "B",
+     "En Europa, los empleos más expuestos crecieron más tras llegar esta IA, pero también antes. Y el uso sale de registros de proveedores, no de toda la economía."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "1823224d0a",
+   "turnos": [
+    [
+     "A",
+     "Nueva York obliga a auditar los algoritmos de contratación. A T M Haidar Khan sostiene que no basta si cada empresa decide a quién obliga la norma. Y la compara con las reglas europeas para plataformas, aplicadas en Italia."
+    ],
+    [
+     "B",
+     "Esas prohíben más, pero su parte más dura no llega a las empresas corrientes. Es un análisis jurídico."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "41a2371c7c",
+   "turnos": [
+    [
+     "A",
+     "En la red X, pedir a Grok que sexualice una foto se vuelve una práctica pública. Cecilia Barba Arteaga analizó 274 intervenciones. Las críticas no siempre hablan de consentimiento."
+    ],
+    [
+     "B",
+     "Salen de tres hilos con mucha participación. Con eso no se mide cuánto ocurre en toda la red."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "9264b13638",
+   "turnos": [
+    [
+     "A",
+     "¿Le sale a cuenta a un ayuntamiento un modelo de lenguaje pequeño? Ni el ahorro ni el control público están garantizados, advierten Alok Tiwari y Yasser Qaffas."
+    ],
+    [
+     "B",
+     "Piden compararlo antes con modelos grandes y con el servicio de siempre. Su guía de diagnóstico está sin validar."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "3f2c621528",
+   "turnos": [
+    [
+     "A",
+     "Y un preprint sobre el saber indígena. Priyanka Loice Chepkwony sostiene que reconocerlo por ley no lo protege del entrenamiento de la IA. Pide que decidan las propias comunidades."
+    ],
+    [
+     "B",
+     "Mira a África, Asia y Australia. Es un análisis jurídico y no ha pasado revisión por pares."
+    ]
+   ]
+  },
+  {
+   "tipo": "dato",
+   "turnos": [
+    [
+     "A",
+     "En Rumanía usa IA el 12% de las empresas. Un año antes era el 5%. En España la usa el 33%."
+    ],
+    [
+     "B",
+     "Lo publica Eurostat, sobre empresas de 10 o más empleados. No mide cuánta IA usan ni si la usa toda la plantilla."
+    ]
+   ]
+  },
+  {
+   "tipo": "metodo",
+   "ids": [
+    "322e88b78c"
+   ],
+   "turnos": [
+    [
+     "A",
+     "Una lista ordenada tiene un primero, aunque casi no le saque ventaja al segundo."
+    ],
+    [
+     "B",
+     "En la encuesta saudí, entre 3,90 y 3,86 hay muy poco. Con distancias así, el orden podría cambiar si contestaran otras personas."
+    ],
+    [
+     "A",
+     "Por eso, antes de mirar quién gana, conviene mirar por cuánto."
+    ]
+   ]
+  }
+ ]
+}
