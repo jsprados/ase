@@ -51,7 +51,7 @@
       ]
      }
     ],
-    "leer": "Cuenta empresas de 10 o más empleados, sin el sector financiero ni el agrario, que usan al menos una de ocho tecnologías de IA. Una empresa grande y una pequeña pesan lo mismo. No mide cuánta IA usan ni si la usa toda la plantilla.",
+    "leer": "Cuenta empresas de 10 o más empleados, sin el sector financiero, el agrario ni el minero, que usan al menos una de ocho tecnologías de IA. Una empresa grande y una pequeña pesan lo mismo. No mide cuánta IA usan ni si la usa toda la plantilla. Hasta 2024 la encuesta preguntaba por siete: la de crear imágenes, vídeo o audio se añadió en 2025.",
     "url": "https://ec.europa.eu/eurostat/databrowser/product/view/isoc_e_aits",
     "unidad": "%",
     "fuente": "Eurostat, tabla isoc_e_aits",
@@ -60,7 +60,7 @@
    "cifras": [
     {
      "forma": "pares",
-     "titulo": "El 74% de las empresas grandes usa IA; de las pequeñas, el 29%",
+     "titulo": "El 74% de las empresas grandes de España usa IA; de las pequeñas, el 29%",
      "sub": "Por número de empleados, 2026",
      "series": [
       "España",
@@ -83,7 +83,7 @@
        "b": 70.8
       }
      ],
-     "leer": "Cuenta empresas de 10 o más empleados, sin el sector financiero ni el agrario, que usan al menos una de ocho tecnologías de IA. Una empresa grande y una pequeña pesan lo mismo. No mide cuánta IA usan ni si la usa toda la plantilla.",
+     "leer": "Cuenta empresas de 10 o más empleados, sin el sector financiero, el agrario ni el minero, que usan al menos una de ocho tecnologías de IA. Una empresa grande y una pequeña pesan lo mismo. No mide cuánta IA usan ni si la usa toda la plantilla.",
      "url": "https://ec.europa.eu/eurostat/databrowser/product/view/isoc_e_aits",
      "unidad": "%",
      "fuente": "Eurostat, tabla isoc_e_aits",
@@ -91,7 +91,7 @@
     },
     {
      "forma": "pares",
-     "titulo": "La falta de conocimientos frena al 80% de las empresas que pensaron en usar IA",
+     "titulo": "En España, la falta de conocimientos frena al 80% de las empresas que pensaron en usar IA",
      "sub": "Porcentaje sobre las empresas que lo consideraron y no la usan, 2026",
      "series": [
       "España",
@@ -191,7 +191,7 @@
   {
    "id": "3f94053764",
    "lugar": "principal",
-   "base": "resumen",
+   "base": "texto",
    "ambitos": [
     10,
     12,
@@ -204,8 +204,8 @@
     "d",
     "a"
    ],
-   "titular": "Solo la mitad de los asistentes municipales italianos avisa de que es una IA",
-   "resena": "Dos meses después de que se aplicara la obligación europea de avisar, el estudio abrió las webs de los 119 ayuntamientos italianos que son capital de provincia. Encontró 22 asistentes conversacionales. No juzga si cumplen la norma, y los 22 son un mínimo, porque solo se miró la portada. Un asistente que no usa IA no tendría que decirlo, así que el silencio no equivale a una infracción. Los datos de cada municipio están abiertos. Preprint.",
+   "titular": "Solo la mitad de los asistentes de las capitales italianas avisa de que es una IA",
+   "resena": "Dos meses después de que se aplicara la obligación europea de avisar, el estudio abrió las webs de los 119 ayuntamientos italianos que son capital de provincia. Encontró 22 asistentes conversacionales. No juzga si cumplen la norma, y los 22 son un mínimo, porque la búsqueda fuera de la portada quedó incompleta. Un asistente que no usa IA no tendría que decirlo, así que el silencio no equivale a una infracción. Los datos de cada municipio están abiertos. Preprint.",
    "cifra": {
     "forma": "barras",
     "unidad": "",

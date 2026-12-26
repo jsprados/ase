@@ -5,7 +5,7 @@
   {
    "id": "de92cc083b",
    "lugar": "apertura",
-   "base": "resumen",
+   "base": "texto",
    "ambitos": [
     1,
     2
@@ -18,7 +18,7 @@
     "c"
    ],
    "titular": "En Suiza, el paro sube un 44% más en las ocupaciones más expuestas a la IA generativa",
-   "resena": "Un equipo del instituto KOF y de la Universidad de Zúrich compara ocupaciones de un mismo sector con los registros del seguro de desempleo. De noviembre de 2022 a octubre de 2026, el paro creció un 44% más en las muy expuestas que en las poco expuestas. El efecto es mayor entre titulados universitarios y en los sectores que más usan IA. Dos tercios se deben a que más gente pierde su empleo. Si se supone que no hubo efecto donde no se adoptó, la IA habría sumado 0,8 puntos a la tasa de paro. Todo depende de ese supuesto. Es un documento de trabajo, sin revisión por pares.",
+   "resena": "Un equipo del instituto KOF y de la Universidad de Zúrich compara ocupaciones de un mismo sector con los registros del seguro de desempleo. De noviembre de 2022 a octubre de 2026, el paro creció un 44% más en las muy expuestas que en las poco expuestas. El efecto es mayor entre titulados universitarios y en los sectores que más usan IA. Dos tercios se deben a que más gente pierde su empleo. Si se supone que no hubo efecto donde no se adoptó, la IA habría sumado 0,8 puntos a la tasa de paro de los once sectores privados con datos de uso. Esa cuenta depende del supuesto; el 44%, no. Es un documento de trabajo, sin revisión por pares.",
    "cifra": {
     "forma": "pares",
     "unidad": "",
@@ -41,7 +41,7 @@
       "b": 118
      }
     ],
-    "leer": "Son subidas sin ajustar, del 72% y del 18%, según el resumen del estudio que publicó Netzwoche. El 44% del titular es otra cosa: la estimación del modelo, que descuenta la evolución de cada sector. Cuenta personas inscritas en el paro en los sectores privados analizados, no en todo el país.",
+    "leer": "Son subidas sin ajustar, del 72% y del 18%, según el resumen del estudio que publicó Netzwoche. El 44% del titular es otra cosa: la estimación del modelo, que descuenta la evolución de cada sector. Cuenta a las personas inscritas en el paro en toda Suiza.",
     "fuente": "KOF y Universidad de Zúrich, en Netzwoche",
     "url": "https://www.netzwoche.ch/news/2026-12-17/generative-ki-treibt-die-arbeitslosigkeit-in-der-schweiz-weiter-in-die-hoehe"
    }
@@ -59,7 +59,7 @@
     "a"
    ],
    "titular": "En EE. UU. no está claro que la IA dificulte volver a trabajar después de un despido",
-   "resena": "Con cinco encuestas oficiales a personas despedidas, 5.961 casos en 398 ocupaciones, el estudio compara lo ocurrido antes y después de ChatGPT. En las ocupaciones más expuestas la recolocación baja 1,5 puntos, pero el margen va de 5 puntos menos a 1,9 más. Es compatible con que no pase nada y también con un daño importante. El propio trabajo lo presenta como no concluyente. Preprint sin revisar, útil para leer junto al caso suizo."
+   "resena": "Con cinco encuestas oficiales a personas despedidas, 5.961 casos en 398 ocupaciones, el estudio compara lo ocurrido antes y después de ChatGPT. Por cada desviación típica más de exposición, la recolocación baja 1,5 puntos, pero el margen va de 5 puntos menos a 1,9 más. Es compatible con que no pase nada y también con un daño importante. El propio trabajo lo presenta como no concluyente. Preprint sin revisar, útil para leer junto al caso suizo."
   },
   {
    "id": "40895f1e09",
@@ -73,7 +73,7 @@
    "estatuto": [
     "d"
    ],
-   "titular": "Quienes programan la IA policial responden de la técnica, no de su uso en la calle",
+   "titular": "Un equipo que programa IA policial se siente responsable de la técnica, no de su uso en la calle",
    "resena": "Con entrevistas, observación y grupos de discusión, el estudio acompaña a un equipo que desarrolla visión artificial en tiempo real para la policía. Su sentido de la responsabilidad se reduce a que el sistema funcione. Quedan en segundo plano qué datos se eligen, cómo se usará y quién lo supervisará. Los autores recuerdan que estos equipos suelen quedar fuera de los controles policiales habituales. Es un solo caso: explica cómo ocurre, no con qué frecuencia."
   },
   {
@@ -111,7 +111,7 @@
   {
    "id": "8617144b1e",
    "lugar": "breve",
-   "base": "resumen",
+   "base": "texto",
    "ambitos": [
     5
    ],
@@ -120,7 +120,7 @@
     "b"
    ],
    "titular": "Datos abiertos de 480 docentes de primaria de España sobre IA e inclusión",
-   "resena": "Cuestionario de 24 preguntas: qué herramientas conocen, para qué las usan y cómo las aplican con alumnado que necesita apoyo. Cualquiera puede descargarlo y repetir el análisis."
+   "resena": "Cuestionario de 24 preguntas: si han usado IA generativa, con qué frecuencia, para qué y si la aplican con alumnado que necesita apoyo. Contestó quien quiso. Cualquiera puede descargarlo y repetir el análisis."
   },
   {
    "id": "66c841b8ec",

@@ -30,7 +30,7 @@
     "a"
    ],
    "titular": "Una aplicación de enfermería ofrece pagas distintas por el mismo turno y a la misma hora",
-   "resena": "El AI Now Institute reunió a 103 personas para consultar a la vez turnos en Clipboard Health, una plataforma de trabajo por encargo de Estados Unidos. En 88 de 100 turnos de enfermería vieron salarios distintos para el mismo puesto, el mismo centro y el mismo momento; en uno aparecieron 48 cifras. Algunas diferencias son pequeñas, de un 3,93%. En una subasta, la oferta más baja quedaba un 27,59% por debajo de la más alta. En los turnos de otros oficios no lo observaron. Casi nadie en la prueba era enfermero, y el instituto describe lo que muestra la aplicación, no cómo funciona por dentro.",
+   "resena": "El AI Now Institute reunió a 103 personas para consultar a la vez turnos en Clipboard Health, una plataforma de trabajo por encargo de Estados Unidos. En 88 de 100 turnos de enfermería vieron salarios distintos para el mismo puesto, el mismo centro y el mismo momento; en uno aparecieron 48 cifras. Las diferencias eran pequeñas: la mayor, de un 3,93%. En otro turno, con subasta y fuera de esos 100, la aplicación enseñó a una sola persona una horquilla de 26,25 a 36,25 dólares. En otros oficios dicen que no lo observaron, aunque describen un turno de higienista dental con diez pagas. La empresa habla de variaciones al azar muy pequeñas. Casi nadie en la prueba era enfermero, y el instituto describe lo que muestra la aplicación, no cómo funciona por dentro.",
    "cifra": {
     "forma": "cien",
     "unidad": "%",
@@ -43,7 +43,7 @@
      }
     ],
     "resto": "con la misma paga",
-    "leer": "Cada figura es uno de los 100 turnos observados, en 22 centros de nueve estados y el Distrito de Columbia. No son una muestra al azar de todos los turnos de la plataforma. Que la paga cambie no indica cuánto cambia: en algunos casos era menos de un 4%.",
+    "leer": "Cada figura es uno de los 100 turnos observados, en 22 centros de nueve estados y el Distrito de Columbia. No son una muestra al azar de todos los turnos de la plataforma. Que la paga cambie no indica cuánto cambia: en todos era menos de un 4%.",
     "fuente": "AI Now Institute, 2026",
     "url": "https://ainowinstitute.org/publications/research/same-gig-different-pay"
    }
@@ -145,7 +145,7 @@
     "c"
    ],
    "titular": "Un gran centro de datos para IA tarda unos dos años y medio en llegar a cien megavatios",
-   "resena": "Epoch AI sigue 65 emplazamientos con imágenes de satélite, permisos y anuncios públicos. La mediana es de 31 meses desde que empieza la obra, con mucha dispersión: cuatro de cada diez se apartan un año o más. El más rápido, en Tennessee, tardó unos cuatro meses porque aprovechó una fábrica. El de Sines, en Portugal, no lo ha logrado tras casi cinco años. Son estimaciones de la potencia para los equipos informáticos, sin la refrigeración. Los datos están abiertos."
+   "resena": "Epoch AI sigue 65 emplazamientos, 54 de ellos en Estados Unidos, con imágenes de satélite, permisos y anuncios públicos. La mediana es de 31 meses desde que empieza la obra, con mucha dispersión: cuatro de cada diez se apartan un año o más. El más rápido, en Tennessee, tardó unos cuatro meses porque aprovechó una fábrica. El de Sines, en Portugal, no lo ha logrado tras casi cinco años. Son estimaciones de la potencia para los equipos informáticos, sin la refrigeración, y pueden no valer para otros países. Los datos están abiertos."
   },
   {
    "id": "abf56cbdb1",

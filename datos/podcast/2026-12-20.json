@@ -30,12 +30,12 @@
     ["B", "Son estudiantes que respondieron a una encuesta en línea, no un retrato de la población."]]},
   {"tipo": "breve", "id": "9c85bc8518", "turnos": [
     ["A", "Cinco organizaciones europeas evalúan sus debates ciudadanos hechos con ayuda de la IA. Son seis pruebas piloto del proyecto ORBIS, y lo cuentan Sabrina Sacco, Ilaria Mariani y Francesca Rizzo."],
-    ["B", "Revisar su propio trabajo les sirvió para ver tensiones: a quién se incluye, quién interpreta lo que dice la gente y ante quién se responde."]]},
+    ["B", "Revisar su propio trabajo les sirvió para ver tensiones: a quién se incluye, quién interpreta lo que dice la gente y ante quién se responde. La evaluación la hizo el equipo que coordina el proyecto, y solo opinan los organizadores."]]},
   {"tipo": "breve", "id": "f600ca62e4", "turnos": [
-    ["A", "En la prensa local griega, la IA entra por iniciativa personal, no de la empresa. La ven útil para tareas repetitivas y temen los sesgos y la pérdida de oficio."],
-    ["B", "El estudio, de Reda Fooly Osman, se basa en 18 profesionales. Orienta, pero no permite generalizar."]]},
+    ["A", "Dieciocho profesionales de la prensa local griega cuentan que la IA entra por iniciativa personal. La ven útil para tareas repetitivas y temen los sesgos y la pérdida de oficio."],
+    ["B", "El estudio, de Reda Fooly Osman, se basa en entrevistas de 2023 a gente que ya usaba estas herramientas. Orienta, pero no permite generalizar."]]},
   {"tipo": "breve", "id": "4e56533a6a", "turnos": [
-    ["A", "Y en una facultad de Medicina de Sri Lanka, el 99,2% del alumnado encuestado usa IA, sobre todo ChatGPT."],
+    ["A", "Y en una facultad de Medicina de Sri Lanka, el 99,2% del alumnado encuestado ha usado IA alguna vez para estudiar, sobre todo ChatGPT."],
     ["B", "Sale en BMC Medical Education. Contestaron 369 estudiantes de una sola facultad: no es un dato del país."]]},
   {"tipo": "dato", "turnos": [
     ["A", "Si una empresa pone una IA donde antes atendía una persona, ¿debería avisarlo? En España dice que sí el 90% de quienes tienen hasta secundaria obligatoria y el 94% de quienes tienen bachillerato o formación profesional."],

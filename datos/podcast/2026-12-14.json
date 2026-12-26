@@ -4,9 +4,9 @@
   {"tipo": "fondo", "id": "33c5861ac6", "turnos": [
     ["A", "El AI Now Institute reunió a 103 personas para consultar a la vez turnos en Clipboard Health, una plataforma de trabajo por encargo. En 88 de 100 turnos de enfermería vieron salarios distintos para el mismo puesto y el mismo momento."],
     ["B", "¿Eran muy distintos?"],
-    ["A", "Depende. Algunas diferencias son pequeñas, de un 3,93%. En una subasta, la oferta más baja quedaba un 27,59% por debajo de la más alta. Y en un turno aparecieron 48 cifras."],
+    ["A", "No mucho. La mayor diferencia fue de un 3,93%. Eso sí, en un turno aparecieron 48 cifras. Y en otro, con subasta y fuera de esos 100, la aplicación enseñó a una sola persona una horquilla de 26,25 a 36,25 dólares."],
     ["B", "¿Pasa también en otros oficios?"],
-    ["A", "En los turnos de otros oficios no lo observaron."],
+    ["A", "En otros oficios dicen que no lo observaron, aunque describen un turno de higienista dental con diez pagas."],
     ["B", "Casi nadie en la prueba era enfermero, y los turnos no son una muestra al azar de la plataforma. El instituto describe lo que muestra la aplicación, no cómo funciona por dentro."]]},
   {"tipo": "fondo", "id": "ff0d8e4b95", "turnos": [
     ["A", "¿En qué esperan trabajar los adolescentes desde que existe ChatGPT? Jason Hung usa las respuestas de 1.094.208 estudiantes de 15 años en las pruebas PISA de 2018, 2022 y 2025."],
@@ -24,7 +24,7 @@
     ["A", "Vamos con las obras. Un gran centro de datos para IA tarda unos dos años y medio en llegar a cien megavatios. Lo calcula Epoch AI con 65 emplazamientos."],
     ["B", "¿Todos tardan lo mismo?"],
     ["A", "Qué va. Cuatro de cada diez se apartan un año o más. El más rápido, en Tennessee, tardó unos cuatro meses porque aprovechó una fábrica. El de Sines, en Portugal, no lo ha logrado tras casi cinco años."],
-    ["B", "Son estimaciones hechas con imágenes de satélite, permisos y anuncios públicos. Y cuentan la potencia para los equipos informáticos, sin la refrigeración."]]},
+    ["B", "Son estimaciones hechas con imágenes de satélite, permisos y anuncios públicos. Son 65 emplazamientos, 54 de ellos en Estados Unidos, así que pueden no valer para otros países. Y cuentan la potencia para los equipos informáticos, sin la refrigeración."]]},
   {"tipo": "fondo", "id": "abf56cbdb1", "turnos": [
     ["A", "Y en las empresas, Dmytro Zherlitsyn y Nataliia Rekova comparan 17 sectores en los 27 países de la Unión Europea. Los que se digitalizan más deprisa pierden peso en el empleo: el equivalente a 406.600 personas hasta 2023."],
     ["B", "¿Eso es la IA?"],

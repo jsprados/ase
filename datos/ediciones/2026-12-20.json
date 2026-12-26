@@ -35,7 +35,7 @@
       "d": 1
      }
     ],
-    "leer": "Cuenta respuestas de modelos de lenguaje en un experimento, unas 74.800 en cada condición. El anuncio era siempre de una de dos opciones fijadas de antemano. No mide lo que hace una persona al leer la respuesta ni si las aplicaciones comerciales muestran hoy anuncios así.",
+    "leer": "Cuenta respuestas de modelos de lenguaje en un experimento: unas 74.800 comparaciones en cada condición. Sin anuncio, cada respuesta cuenta dos veces, una por cada uno de los dos fármacos fijados. El anuncio era siempre de uno de esos dos. No mide lo que hace una persona al leer la respuesta ni si las aplicaciones comerciales muestran hoy anuncios así.",
     "fuente": "The Lancet Digital Health, 2026",
     "url": "https://doi.org/10.1016/j.landig.2026.101114"
    }
@@ -135,7 +135,7 @@
   {
    "id": "9c85bc8518",
    "lugar": "breve",
-   "base": "resumen",
+   "base": "texto",
    "ambitos": [
     3,
     12
@@ -145,12 +145,12 @@
     "d"
    ],
    "titular": "Cinco organizaciones europeas evalúan sus debates ciudadanos hechos con ayuda de la IA",
-   "resena": "Son seis pruebas piloto del proyecto europeo ORBIS. Revisar su propio trabajo les sirvió para ver tensiones: a quién se incluye, quién interpreta lo que dice la gente y ante quién se responde."
+   "resena": "Son seis pruebas piloto del proyecto europeo ORBIS. Revisar su trabajo les sirvió para ver tensiones: a quién se incluye, quién interpreta lo dicho y ante quién se responde. La evaluación la hizo el equipo que coordina el proyecto, y solo opinan los organizadores."
   },
   {
    "id": "f600ca62e4",
    "lugar": "breve",
-   "base": "resumen",
+   "base": "texto",
    "ambitos": [
     3,
     1
@@ -161,13 +161,13 @@
     "b",
     "d"
    ],
-   "titular": "En la prensa local griega la IA entra por iniciativa personal, no de la empresa",
-   "resena": "Entrevistas y cuestionario a 18 profesionales. La ven útil para tareas repetitivas y temen los sesgos y la pérdida de oficio. Con tan pocos casos orienta, pero no permite generalizar."
+   "titular": "Dieciocho profesionales de la prensa local griega cuentan que la IA entra por iniciativa personal",
+   "resena": "Entrevistas de 2023 y un cuestionario a 18 profesionales que ya usaban estas herramientas. La ven útil para tareas repetitivas y temen los sesgos y la pérdida de oficio. Con tan pocos casos orienta, pero no permite generalizar."
   },
   {
    "id": "4e56533a6a",
    "lugar": "breve",
-   "base": "resumen",
+   "base": "texto",
    "ambitos": [
     5,
     6
@@ -177,8 +177,8 @@
    "estatuto": [
     "b"
    ],
-   "titular": "En una facultad de Medicina de Sri Lanka, casi todo el alumnado encuestado usa IA",
-   "resena": "Contestaron 369 estudiantes en mayo de 2025: el 99,2% la usa, sobre todo ChatGPT y para consultar la materia. Es una sola facultad y una encuesta en línea, no un dato del país."
+   "titular": "En una facultad de Medicina de Sri Lanka, casi todo el alumnado encuestado ha usado IA alguna vez",
+   "resena": "Contestaron 369 estudiantes en mayo de 2025: el 99,2% la ha usado alguna vez para estudiar, sobre todo ChatGPT y para consultar la materia. Es una sola facultad y una encuesta en línea, no un dato del país."
   }
  ]
 }

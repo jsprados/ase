@@ -7,11 +7,11 @@
     ["A", "Que en las ocupaciones muy expuestas el paro creció un 44% más que en las poco expuestas. El efecto es mayor entre titulados universitarios y en los sectores que más usan IA."],
     ["B", "¿Es que cuesta más encontrar trabajo o que se pierde más?"],
     ["A", "Dos tercios se deben a que más gente pierde su empleo."],
-    ["B", "Ahora, el supuesto. Si se da por hecho que no hubo efecto donde no se adoptó, la IA habría sumado 0,8 puntos a la tasa de paro. Todo depende de eso. Y es un documento de trabajo del CEPR, sin revisión por pares."]]},
+    ["B", "Ahora, el supuesto. Si se da por hecho que no hubo efecto donde no se adoptó, la IA habría sumado 0,8 puntos a la tasa de paro de los once sectores privados con datos de uso. Esa cuenta depende del supuesto. Y es un documento de trabajo del CEPR, sin revisión por pares."]]},
   {"tipo": "fondo", "id": "c9b1644ce8", "turnos": [
     ["A", "Para leer al lado del caso suizo: Marek Kolodziej mira qué pasa en Estados Unidos después de un despido. Usa cinco encuestas oficiales, con 5.961 casos en 398 ocupaciones, y compara antes y después de ChatGPT."],
     ["B", "¿Cuesta más volver a trabajar en las ocupaciones expuestas?"],
-    ["A", "La recolocación baja 1,5 puntos. Pero el margen va de 5 puntos menos a 1,9 más."],
+    ["A", "No está claro. Por cada desviación típica más de exposición, la recolocación baja 1,5 puntos. Pero el margen va de 5 puntos menos a 1,9 más."],
     ["B", "Es decir, que es compatible con que no pase nada y también con un daño importante. El propio trabajo, un preprint, se presenta como no concluyente."]]},
   {"tipo": "fondo", "id": "40895f1e09", "turnos": [
     ["A", "¿De qué responde quien programa la IA de la policía? Martijn Wessels, Marc Schuilenburg y René van Swaaningen acompañaron a un equipo que desarrolla visión artificial en tiempo real."],
@@ -27,8 +27,8 @@
     ["A", "ChatGPT, Claude y Gemini cuentan el feminismo como un asunto familiar, no colectivo. Tiffany Tsz-Yin Pang analiza relatos generados con una misma instrucción: pasa de madres a hijas y pierde la acción colectiva."],
     ["B", "Una sola petición no los retrata por completo. Y un aviso: Claude escribe también este guion."]]},
   {"tipo": "breve", "id": "8617144b1e", "turnos": [
-    ["A", "Datos abiertos de 480 docentes de primaria de España sobre IA e inclusión. Son 24 preguntas: qué herramientas conocen, para qué las usan y cómo las aplican con alumnado que necesita apoyo."],
-    ["B", "Los publican Oliver Gómez Raya y otros. Cualquiera puede descargarlos y repetir el análisis."]]},
+    ["A", "Datos abiertos de 480 docentes de primaria de España sobre IA e inclusión. Son 24 preguntas: si han usado IA generativa, con qué frecuencia, para qué y si la aplican con alumnado que necesita apoyo."],
+    ["B", "Los publican Oliver Gómez Raya y otros. Contestó quien quiso. Cualquiera puede descargarlos y repetir el análisis."]]},
   {"tipo": "breve", "id": "66c841b8ec", "turnos": [
     ["A", "¿Qué herramientas de IA pueden ayudar al periodismo ambiental? Beatriz Catalina-García, Carlos Lozano Ascencio y María del Carmen García Galera ordenan programas para verificar, resumir y dar contexto."],
     ["B", "Es una revisión documental. No comprueba si con ellos mejoran las noticias."]]},

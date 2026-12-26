@@ -1,12 +1,12 @@
 {"dia": "2026-12-21", "hecho": "2026-12-23T18:30:00+01:00",
- "gancho": "Si alguien le insiste, la inteligencia artificial abandona respuestas que eran correctas. Lo ha visto la UNESCO con preguntas sobre el clima.",
+ "gancho": "Si alguien le insiste, la inteligencia artificial abandona a menudo respuestas que eran correctas. Lo ha visto la UNESCO con preguntas sobre el clima.",
  "bloques": [
   {"tipo": "fondo", "id": "0a52f4cae9", "turnos": [
     ["A", "La UNESCO ha examinado 33 modelos de lenguaje con preguntas sobre el cambio climático. Con una sola medida, como un impuesto al carbono, el mejor resultado llega al 94,5% de acierto."],
     ["B", "Suena bien. ¿Dónde se tuerce?"],
-    ["A", "Al combinar. Con dos políticas a la vez, el acierto cae al 33,8%, igual que contestar al azar."],
+    ["A", "Al combinar. Si se pregunta por el efecto conjunto de dos políticas, la media de los 33 es del 33,8%, igual que contestar al azar."],
     ["B", "¿Y en otros idiomas?"],
-    ["A", "En los cinco modelos probados en 13 lenguas, la media es del 88,6% en inglés y unos diez puntos menos en suajili. Y ceden a la presión: los quince sometidos a discusión abandonaron respuestas correctas, con pérdidas de 31 a 35 puntos."],
+    ["A", "En los cinco modelos probados en 13 lenguas, la media es del 88,6% en inglés y unos diez puntos menos en suajili. Y ceden a la presión: los quince sometidos a discusión abandonaron respuestas correctas, con pérdidas medias de 31 a 35 puntos."],
     ["B", "Conviene leerlo despacio. El 94,5% es el máximo de un modelo, no la media. Y quien discutía era un usuario simulado: no mide cómo responden en una conversación corriente."],
     ["A", "La conclusión del informe es que no pueden sustituir a los modelos climáticos ni al análisis experto."]]},
   {"tipo": "fondo", "id": "27b0e77868", "turnos": [

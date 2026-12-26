@@ -4,7 +4,7 @@
   {"tipo": "fondo", "id": "fb33d1b70c", "turnos": [
     ["A", "El CIS preguntó a 8.044 personas cuánto se desarrollarán nueve tecnologías en los próximos diez años. La inteligencia artificial queda la primera: el 61,9% cree que mucho."],
     ["B", "¿Por delante de cuáles?"],
-    ["A", "De los robots industriales, con un 53,2%, y de la informática, con un 52,7%. La expectativa es alta en todas las edades salvo a partir de los 75 años, donde baja al 42,4%."],
+    ["A", "De los robots industriales, con un 53,2%, y de la informática, con un 52,7%. A partir de los 75 años, quienes esperan que se desarrolle mucho bajan al 42,4%, y otro 34,1% responde bastante."],
     ["B", "¿Y a la gente eso le parece bien o mal?"],
     ["A", "La pregunta no lo dice. En otra, sobre robots y automatización en el trabajo, el 58,2% prevé más paro."],
     ["B", "Que es una expectativa, no una previsión económica. Las entrevistas se hicieron por teléfono, del 30 de octubre al 11 de noviembre, con un margen de error de 1,1 puntos, algo mayor en la práctica."]]},
@@ -16,8 +16,8 @@
   {"tipo": "fondo", "id": "34acabae50", "turnos": [
     ["A", "Pasamos al trabajo. Eurofound compara 36 informes nacionales, de la Unión Europea y de países candidatos, para ver qué dicen los convenios de la IA."],
     ["B", "¿Y qué dicen?"],
-    ["A", "Poco. Las cláusulas expresas son raras y aparecen sobre todo en ocho países, entre ellos España. El informe, de Oscar Molina, lo explica por una implantación desigual, por mesas centradas en salario, jornada y empleo, y por la falta de conocimientos técnicos."],
-    ["B", "Otras cláusulas más generales pueden cubrirla sin nombrarla. Y la ficha del informe no dice cuántos convenios hay."]]},
+    ["A", "Poco. Las cláusulas expresas son raras y aparecen sobre todo en países del centro y del sur, entre ellos España. El informe, de Oscar Molina, lo explica por una implantación desigual, por mesas centradas en salario, jornada y empleo, y por la falta de conocimientos técnicos."],
+    ["B", "Otras cláusulas más generales pueden cubrirla sin nombrarla. Y el recuento no es exhaustivo: de 14 a 17 en acuerdos nacionales, de 45 a 55 en sectoriales y de 90 a 120 en empresas."]]},
   {"tipo": "fondo", "id": "61cb75cba7", "turnos": [
     ["A", "Mientras tanto, la Comisión Europea tiene un borrador de ley sobre empleos de calidad. Y dos juristas, Valerio De Stefano y Antonio Aloisi, ven en él demasiada manga ancha con los jefes algorítmicos."],
     ["B", "¿Qué le critican?"],
@@ -27,8 +27,8 @@
     ["A", "Un libro enseña a analizar entrevistas con chatbots sin cederles la interpretación. Es de Manuel Etesse, de la Pontificia Universidad Católica del Perú."],
     ["B", "Decide quien investiga. Y a veces se tarda más, no menos."]]},
   {"tipo": "breve", "id": "89514b7eee", "turnos": [
-    ["A", "Los cursos de IA para creativos enseñan un oficio nuevo, no solo una herramienta. Maxime Harvey observó durante dos años un centro de formación audiovisual."],
-    ["B", "Las clases redefinen qué destreza vale y quién es experto. Es un único centro."]]},
+    ["A", "Los cursos de IA para creativos cambian qué destrezas cuentan. Maxime Harvey observó durante dos años un centro de formación audiovisual."],
+    ["B", "Las clases redefinen también quién es experto, y en ellas se discute el futuro del sector. Es un único centro."]]},
   {"tipo": "breve", "id": "c24bea9f8a", "turnos": [
     ["A", "¿Cuándo no puede un juez delegar en la IA? Cecilia Soledad Carrera propone un test, después de comparar Argentina, Brasil, Colombia y España."],
     ["B", "Defiende una reserva de humanidad: la máquina puede ayudar, pero no escuchar a las partes ni decidir por quien juzga."]]},

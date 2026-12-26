@@ -16,7 +16,7 @@
     "b"
    ],
    "titular": "La IA es la tecnología que más gente en España espera ver crecer en los próximos diez años",
-   "resena": "El CIS preguntó a 8.044 personas cuánto se desarrollarán nueve tecnologías en la próxima década. La IA queda la primera: el 61,9% cree que mucho, por delante de los robots industriales (53,2%) y de la informática (52,7%). La expectativa es alta en todas las edades salvo a partir de los 75 años, donde baja al 42,4%. Esperar que crezca no es celebrarlo: la pregunta no pide decir si será bueno o malo. En otra, sobre robots y automatización en el trabajo, el 58,2% prevé más paro. Las entrevistas se hicieron por teléfono, del 30 de octubre al 11 de noviembre.",
+   "resena": "El CIS preguntó a 8.044 personas cuánto se desarrollarán nueve tecnologías en la próxima década. La IA queda la primera: el 61,9% cree que mucho, por delante de los robots industriales (53,2%) y de la informática (52,7%). A partir de los 75 años, quienes esperan que se desarrolle mucho bajan al 42,4%, y otro 34,1% responde bastante. Esperar que crezca no es celebrarlo: la pregunta no pide decir si será bueno o malo. En otra, sobre robots y automatización en el trabajo, el 58,2% prevé más paro. Las entrevistas se hicieron por teléfono, del 30 de octubre al 11 de noviembre.",
    "cifra": {
     "forma": "barras",
     "unidad": "%",
@@ -242,7 +242,7 @@
   {
    "id": "34acabae50",
    "lugar": "principal",
-   "base": "pagina",
+   "base": "texto",
    "corrige": {
     "fuente": "Eurofound",
     "autores": [
@@ -261,8 +261,8 @@
    "estatuto": [
     "d"
    ],
-   "titular": "Los convenios europeos que nombran la IA son pocos y se concentran en ocho países",
-   "resena": "Eurofound compara 36 informes nacionales de la UE y de países candidatos. Las cláusulas expresas sobre IA o gestión algorítmica son raras y aparecen sobre todo en Alemania, Bélgica, Dinamarca, España, Finlandia, Francia, Irlanda e Italia. Lo explica por una implantación desigual, por mesas centradas en salario, jornada y empleo, y por la falta de conocimientos técnicos, más marcada en los sindicatos. Otras cláusulas más generales pueden cubrirla sin nombrarla. Se basa en documentos y entrevistas, y su ficha no dice cuántos convenios hay."
+   "titular": "Los convenios europeos que nombran la IA son pocos y se concentran en unos cuantos países",
+   "resena": "Eurofound compara 36 informes nacionales de la UE y de países candidatos. Las cláusulas expresas sobre IA o gestión algorítmica son raras y aparecen sobre todo en países del centro y del sur, como Bélgica, Francia, Italia, Portugal y España. Lo explica por una implantación desigual, por mesas centradas en salario, jornada y empleo, y por la falta de conocimientos técnicos, más marcada en los sindicatos. Otras cláusulas más generales pueden cubrirla sin nombrarla. El recuento es aproximado y puede quedarse corto: de 14 a 17 en acuerdos nacionales, de 45 a 55 en sectoriales y de 90 a 120 en empresas."
   },
   {
    "id": "61cb75cba7",
@@ -308,7 +308,7 @@
    "estatuto": [
     "d"
    ],
-   "titular": "Los cursos de IA para creativos enseñan un oficio nuevo, no solo una herramienta",
+   "titular": "Los cursos de IA para creativos cambian qué destrezas cuentan, según un estudio",
    "resena": "Dos años de observación en un centro de formación audiovisual. Las clases redefinen qué destreza vale y quién es experto, y en ellas se discute el futuro del sector. Es un único centro."
   },
   {

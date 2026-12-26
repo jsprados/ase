@@ -47,7 +47,7 @@
     ["A", "Facilitar la IA a candidatos con menos recursos puede no reducir la desigualdad. Si todo el mundo presenta mejores textos, esos textos dejan de servir como señal."],
     ["B", "Es un preprint con un modelo matemático, de Cheng Li, Huangxing Mao y Wenke Wu. No usa datos de empresas reales."]]},
   {"tipo": "breve", "id": "01f512cec4", "turnos": [
-    ["A", "Y una lectura feminista de la IA en la empresa, de Olivia Kyriakidou, Joana Vassilopoulou y Dimitria Groutsis. Señala el trabajo feminizado que no se ve y el mando reforzado por los algoritmos."],
+    ["A", "Y una lectura feminista de la IA en la empresa, de Olivia Kyriakidou, Joana Vassilopoulou y Dimitria Groutsis. Señala el trabajo feminizado que no se ve y el mando que los algoritmos reconfiguran."],
     ["B", "Es un artículo teórico. Propone reconocer, redistribuir, representar y asumir responsabilidades."]]},
   {"tipo": "dato", "turnos": [
     ["A", "En Luxemburgo usa IA generativa el 58% de la población. En España, el 55%, y en la Unión Europea, el 48%."],
