@@ -41,6 +41,7 @@ addEventListener('load', async () => {
   sale.sinTeclado = [...vista.querySelectorAll('*')].filter(e => seVe(e) && /auto|scroll/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 1 && e.tabIndex < 0 && !e.querySelector('a[href],button,input,select,[tabindex]')).map(e => e.className || e.tagName);
   sale.sinCabecera = [...vista.querySelectorAll('th')].filter(t => !t.textContent.trim() && !t.getAttribute('aria-label')).length;
   sale.titulos = []; if (!location.hash) for (const r of ['lecturas', 'encuestas', 'metodo', 'suscripcion', 'inicio']) { location.hash = 'archivo-libros'; await espera(700); location.hash = r; await espera(900); const h = document.querySelector('.vista:not([hidden]) h1'); sale.titulos.push([r, document.title, h ? h.textContent : '']); }
+  if (sale.titulos.length) { location.hash = 'resena-' + (await fetch('datos/diario/resenas.json').then(r => r.json()))[0].id; await espera(1500); const m = /[^.]*\\b(?:de|a) el [a-záéíóúñ][^.]*/.exec(document.querySelector('.vista:not([hidden])').innerText); sale.contraccion = m && m[0].trim(); }
   fetch('/__sale', {method: 'POST', body: JSON.stringify(sale)});
 });
 </script>'''
@@ -109,6 +110,8 @@ def main():
                 fallos.append(f'{q}: {x["sinCabecera"]} cabeceras de tabla vacías')
             if x['contraste'] and x['contraste'][0] < 4.5:
                 fallos.append(f'{q}: «{x["contraste"][2]}» ({x["contraste"][1]}) tiene un contraste de {x["contraste"][0]} y el mínimo es 4,5')
+            if x.get('contraccion'):
+                fallos.append(f'{q}: falta la contracción en «{x["contraccion"]}»')
             for r, t, h in x['titulos']:
                 if t != (h + '. ASE' if r != 'inicio' else 'ASE. Algoritmos, Sociedad y Evidencia'):
                     fallos.append(f'{q}: en #{r} la pestaña dice «{t}»')
