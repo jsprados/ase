@@ -267,7 +267,7 @@
    "estatuto": [
     "b"
    ],
-   "titular": "Centros de datos sí, pero no al lado de casa: el apoyo cae cuando se acercan",
+   "titular": "En EE. UU., el apoyo a los centros de datos cae si van a estar cerca de casa",
    "resena": "Encuesta a 1.012 personas adultas de Estados Unidos sobre centros de datos y pequeños reactores nucleares. Los dos gustan bastante más como idea para el país que a menos de cinco millas de casa, unos ocho kilómetros. La opinión sobre la IA pesa mucho en el apoyo nacional a los centros de datos. Cerca de casa manda otra cosa: los riesgos que cada cual percibe. Es un preprint, y el resumen no dice cómo se eligió la muestra.",
    "cifra": {
     "forma": "pares",
@@ -363,7 +363,7 @@
   {
    "id": "aa0b5bea41",
    "lugar": "breve",
-   "base": "resumen",
+   "base": "pagina",
    "ambitos": [
     3,
     2,
@@ -374,7 +374,7 @@
     "e"
    ],
    "titular": "El peligro no es que la IA tome el poder, sino quien la use para tomarlo, escribe Philip Torr",
-   "resena": "Ensayo publicado por la Royal Society. Teme empresas que financien partidos con lo ganado en IA y una vigilancia sin contrapesos, y pide capacidad pública propia. Es una opinión, no un estudio."
+   "resena": "Ensayo publicado por la Royal Society. Teme que las fortunas de la IA compren influencia política y una vigilancia sin contrapesos. Pide infraestructura nacional propia y, si la economía se automatiza, que las empresas de IA pasen a propiedad colectiva. Es una opinión, no un estudio."
   },
   {
    "id": "7ec5c03851",

@@ -16,7 +16,7 @@
     ["A", "Con un detector, sobre las resoluciones de 2026 disponibles en CourtListener. Encuentra rastros en todos los niveles menos en el Tribunal Supremo. Un tercio de esos fragmentos aplica la ley a los hechos del caso."],
     ["B", "Todo depende del detector, que puede equivocarse. Y que haya IA en el texto no significa que decidiera ella."]]},
   {"tipo": "fondo", "id": "86eb129bb3", "turnos": [
-    ["A", "Centros de datos sí, pero no al lado de casa. Es lo que sale de una encuesta de Kuular y otros a 1.012 personas adultas de Estados Unidos, que pregunta también por pequeños reactores nucleares."],
+    ["A", "En Estados Unidos, el apoyo a los centros de datos cae si van a estar al lado de casa. Es lo que sale de una encuesta de Kuular y otros a 1.012 personas adultas, que pregunta también por pequeños reactores nucleares."],
     ["B", "¿Cuánto es «al lado»?"],
     ["A", "A menos de cinco millas, unos ocho kilómetros. Los dos gustan bastante más como idea para el país que a esa distancia."],
     ["B", "¿Y qué mueve la opinión?"],
@@ -42,7 +42,7 @@
     ["B", "Los firman Ruben Ruiz Torrubiano y otros. La ficha no da resultados ni explica el muestreo."]]},
   {"tipo": "breve", "id": "aa0b5bea41", "turnos": [
     ["A", "El peligro no es que la IA tome el poder, sino quien la use para tomarlo. Lo escribe Philip Torr en un ensayo que publica la Royal Society."],
-    ["B", "Teme una vigilancia sin contrapesos y pide capacidad pública propia. Es una opinión, no un estudio."]]},
+    ["B", "Teme que las fortunas de la IA compren influencia política. Y, si la economía se automatiza, pide que las empresas de IA pasen a propiedad colectiva. Es una opinión, no un estudio."]]},
   {"tipo": "breve", "id": "7ec5c03851", "turnos": [
     ["A", "Facilitar la IA a candidatos con menos recursos puede no reducir la desigualdad. Si todo el mundo presenta mejores textos, esos textos dejan de servir como señal."],
     ["B", "Es un preprint con un modelo matemático, de Cheng Li, Huangxing Mao y Wenke Wu. No usa datos de empresas reales."]]},
