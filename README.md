@@ -28,7 +28,7 @@ Cada día reúne libros, artículos, preprints, informes, encuestas, datos y nor
 | 18. Voz y canal del podcast | `prensa/podcast.py`, en GitHub Actions, con voces sintéticas abiertas | Al subir el guion, los que faltan o han cambiado | Entregas `podcast-AAAA-MM`, rama `podcast`, `https://www.ase.es/podcast/` y `canales/podcast.xml` |
 | 19. Boletín por correo | `ingesta/correo.py`, en GitHub Actions | Apagado hasta que se active en `datos/base/correo.json` | Campañas del servicio de envío |
 
-Lo que hacen los pasos 6, 7, 8 y 17, el directorio de encuestas y las fichas del paso 12 que la dirección todavía no ha decidido salen con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
+Lo que hacen los pasos 6, 7, 8 y 17, el directorio de encuestas y las fichas del paso 12 que la dirección todavía no ha decidido salen con la etiqueta «Sin revisar». Si un día falla la edición, la portada sigue con la última y, desde el mediodía, dice que la de ese día no ha salido. La página de ese día muestra las piezas con más puntuación.
 
 La recogida se corta sola para no perder lo leído por culpa de una fuente lenta: a los 8 minutos y 40 segundos en la tarea diaria, que le da diez, y a los 25 en GitHub. Lo que no da tiempo a leer sale como fuente sin respuesta y se intenta en la pasada siguiente.
 
@@ -51,7 +51,7 @@ GitHub retrasa a menudo sus tareas programadas, a veces varias horas. Por eso la
 | `datos/en/` | Traducciones al inglés: `interfaz.json`, `fichas.json` y una por edición |
 | `prensa/` | El boletín en PDF: composición, estilos para papel y tipografías. Y el podcast: `podcast.py` graba, escucha y monta; `decir.py` pasa cifras y siglas a palabras, y `sintonia.py` hace la música |
 | `construir.py` | Hace `_site/`: compila el archivo, crea una página por día y por reseña, los canales RSS y el mapa del sitio |
-| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado y lo que pasa el cotejo, cada cosa con su etiqueta. `cotejo.py`, qué se da por encontrado al cotejar una ficha. `copia.py`, que la copia privada recibe lo nuevo y conserva lo suyo. `correo.py`, los envíos, con un servicio simulado. `podcast.py`, que la comprobación de los guiones ve lo que tiene que ver, y el canal. `ingles.py` busca los menús sin traducir |
+| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado y lo que pasa el cotejo, cada cosa con su etiqueta. `cotejo.py`, qué se da por encontrado al cotejar una ficha. `copia.py`, que la copia privada recibe lo nuevo y conserva lo suyo. `correo.py`, los envíos, con un servicio simulado. `podcast.py`, que la comprobación de los guiones ve lo que tiene que ver, y el canal. `metadatos.py`, que los títulos no mezclen lenguas, los apellidos no se partan y dos versiones de un depósito no entren dos veces. `edicion.py`, que una edición no se ponga el sello de la dirección ni lleve direcciones web. `ingles.py` busca los menús sin traducir. `navegador.py` mide en Chrome si la página salta al cargar, el título de cada pestaña, los nombres de los botones, el contraste y el teclado; se pasa a mano cuando cambia algo en `web/` |
 | `apps-script/` | Servidor opcional que entrega solo las filas validadas de la hoja de trabajo |
 | `sitio/` | Ficheros fijos: `CNAME`, `robots.txt`, icono e imagen para compartir |
 
@@ -73,6 +73,7 @@ python3 ingesta/cotejo.py lecturas/            # coteja las fichas nuevas con su
 python3 ingesta/hoja.py --ensayo lecturas/     # qué saldría de la hoja de trabajo, sin escribir nada
 python3 ingesta/portadas.py --dia 2026-12-24   # busca las portadas con licencia de las obras reseñadas ese día
 python3 ingesta/idioma.py faltan               # lo que no tiene traducción al inglés; «guardar» y «comprobar» completan el paso
+python3 pruebas/navegador.py                   # dos minutos, después de construir; necesita Chrome
 python3 pruebas/ingles.py /tmp/menus.json      # recorre la web inglesa ya construida y apunta los menús que siguen en español; necesita Chrome
 python3 prensa/boletin.py 2026-12-24           # el boletín de un día en PDF, en las dos lenguas, en _boletin/
 python3 ingesta/guion.py material 2026-12-24   # lo que se puede contar ese día; «comprobar» revisa el guion y «ver» enseña el episodio entero

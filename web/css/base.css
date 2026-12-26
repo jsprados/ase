@@ -8,7 +8,7 @@
 :root{color-scheme:light dark;
   --papel:light-dark(#ffffff,#0e1233); --cal:light-dark(#f3f4fb,#151a45); --cal2:light-dark(#e6e9f7,#1e2558);
   --tinta:light-dark(#161c4f,#f1f2fb); --tinta2:light-dark(#515883,#b3b9e2); --linea:light-dark(#d9ddf0,#303879);
-  --anil:light-dark(#2a37a6,#8f9df5); --es:light-dark(#c2532f,#e2704c); --ue:light-dark(#3d55c9,#7c90f2); --gris:light-dark(#8b91b8,#7f87b8);
+  --anil:light-dark(#2a37a6,#8f9df5); --es:light-dark(#c2532f,#e2704c); --es-letra:light-dark(#b24726,#e2704c); --ue:light-dark(#3d55c9,#7c90f2); --gris:light-dark(#8b91b8,#7f87b8);
   --off:light-dark(#dfe2f3,#2b3270);
   --f-anil:#2a37a6; --f-noche:#0d1240; --f-albero:#e9ad3c; --f-almagra:#a83f28; --claro:#f5f6fb; --oscuro:#161c4f;
   --tit:"Ibarra Real Nova",Georgia,"Times New Roman",serif; --ui:Archivo,"Helvetica Neue",Arial,sans-serif;

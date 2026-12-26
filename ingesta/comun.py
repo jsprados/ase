@@ -105,7 +105,7 @@ def limpiar(x):
     x = re.sub(r'<!\[CDATA\[(.*?)\]\]>', r'\1', str(x or ''), flags=re.S)
     x = html.unescape(html.unescape(x))
     x = re.sub(r'<(?:br|/p|/div|/li|/jats:p|/jats:title)[^>]*>', ' ', x, flags=re.I)
-    x = re.sub(r'<[^<>]{1,300}>', '', x)
+    x = re.sub(r'<[^<>]{1,300}>|[\u00ad\u200b\u2060\ufeff]', '', x)  # y sin caracteres invisibles
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFC', x)).strip()
 
 
@@ -123,6 +123,7 @@ def titular(t):
     """Quita añadidos de la editorial, pone la inicial y baja a tipo oración los títulos escritos enteros en mayúsculas."""
     t = re.sub(r'\s*[(\[](?:online first|early view|in press|ahead of print|accepted manuscript)[)\]]\s*$', '', t, flags=re.I)
     t = re.sub(r'\s*\.$', '', t) if t.count('.') == 1 else t
+    t = re.sub(r':\s*[–—-]+\s+', ': ', re.sub(r'[\s:]+$', '', t))  # dos puntos sin nada detrás, o seguidos de un guion
     t = t[:1].upper() + t[1:] if re.match(r'[a-záéíóúñ][a-záéíóúñ]', t) else t
     letras = [c for c in t if c.isalpha()]
     if len(letras) > 12 and sum(c.isupper() for c in letras) / len(letras) > .7:
@@ -146,6 +147,12 @@ def url_clave(u):
 
 def clave_de(p):
     return doi_limpio(p.get('doi')) or url_clave(p.get('url'))
+
+
+def sin_version(clave):
+    """La clave de una obra sin el número de versión. Figshare, ICPSR, OSF, Preprints.org, Research Square y Authorea dan un DOI nuevo a
+    cada versión del mismo depósito («….v1», «…_v2», «…/v3»)."""
+    return re.sub(r'^(10\.(?:6084|3886|31234|31235|31219|31222|35542|20944|21203|22541)/\S+?)[./_]v\d+$', r'\1', clave or '')
 
 
 def isbn13(x):

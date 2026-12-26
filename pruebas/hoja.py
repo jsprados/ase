@@ -168,6 +168,11 @@ es('se marca con la fecha de la hoja', (H.marcar(d, True, '2027-01-10', DIA), d)
 es('sin cambios no se vuelve a escribir', H.marcar(d, True, '2027-01-10', DIA), False)
 es('sin fecha en la hoja vale la que ya había', (H.marcar(d, True, '', DIA), d['revisada']), (False, '2027-01-10'))
 es('si se quita la aprobación, se quita la marca', (H.marcar(d, False, '', DIA), d), (True, {}))
+ed = lambda **k: {'dia': '2027-01-01', 'hecha': '2027-01-01', 'piezas': [], **k}
+es('el sello de una edición sale de la hoja', H.sellar({'2027-01-01': (True, '2027-01-10')}, {'2027-01-01': ed()}, DIA), ({'2027-01-01': '2027-01-10'}, {'2027-01-01': ed(revisada='2027-01-10')}, []))
+es('un sello que la hoja no respalda se quita y se avisa', H.sellar({}, {'2027-01-01': ed(revisada='2027-01-01')}, DIA), ({}, {'2027-01-01': ed()}, ['la edición del 2027-01-01 llevaba el sello de la dirección y en la hoja no consta: se quita']))
+es('sin sello y sin fila no se escribe nada', H.sellar({}, {'2027-01-01': ed()}, DIA), ({}, {}, []))
+es('una fila sin edición se avisa', H.sellar({'2027-01-02': (True, '')}, {}, DIA)[2], ['no hay edición del «2027-01-02»'])
 cambios, resumen, avisos = H.aplicar(lee(hoja_de_prueba(**{H.WEB: W})) | {}, DIA) if not H.leer(H.SALIDA) else ([(H.SALIDA, {})], '', [])
 es('lo primero que cambia es lo validado y, después, lo que sale sin revisar', [c[0].name for c in cambios[:2]], ['validado.json', 'sin_revisar.json'] if len(cambios) > 1 else ['validado.json'])
 

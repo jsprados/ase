@@ -48,10 +48,20 @@ def nombres(l):
     return out
 
 
+def _subtitulo(x, t):
+    """El subtítulo, si de verdad sigue al título. Hay revistas que depositan ahí el título traducido, y alguna, el de otro artículo:
+    si ya figura entre los títulos, o si los dos son largos y están en lenguas distintas sin que la ficha lo declare, no se une."""
+    sub = titular(re.sub(r'^[\s:–—-]+', '', limpiar((x.get('subtitle') or [''])[0])))
+    if not sub or norm(sub) in norm(t) or norm(sub) in [norm(titular(limpiar(y))) for y in (x.get('title') or [])[1:]]:
+        return ''
+    a, b = K.lengua(t), K.lengua(sub)  # con menos de ocho palabras la lengua no se reconoce bien
+    return '' if min(len(t.split()), len(sub.split())) > 7 and a and b and a != b and b != (x.get('language') or '')[:2].lower() else sub
+
+
 def _crossref(x, apartado):
     t = titular(limpiar((x.get('title') or [''])[0]))
-    sub = titular(limpiar((x.get('subtitle') or [''])[0]))
-    if sub and norm(sub) not in norm(t):
+    sub = _subtitulo(x, t)
+    if sub:
         t = t.rstrip(' .:') + (' ' if t[-1:] in '?!' else ': ') + sub
     return {'titulo': t, 'autores': nombres(x.get('author')), 'editores': nombres(x.get('editor')), 'fuente': limpiar((x.get('container-title') or [''])[0]),
             'editorial': limpiar(x.get('publisher')), 'issn': x.get('ISSN') or [], 'isbn': (x.get('ISBN') or [''])[0], 'fecha': fecha_partes(x.get('published-online') or x.get('published') or x.get('issued')),  # «published» trae a veces la del volumen anual
@@ -184,6 +194,37 @@ def crossref_articulos(d1, d2):
     return list(out.values())
 
 
+HISPANOS = set('AR BO CL CO CR CU DO EC ES GT HN MX NI PA PE PR PY SV UY VE'.split())
+ENLACES = {'de', 'del', 'la', 'las', 'los', 'y', 'da', 'das', 'do', 'dos', 'e', 'van', 'von', 'der'}
+
+
+def partir(nombre, pais=''):
+    """«Judith Josefina Hernández García» como [apellidos, nombre]. En una revista de un país hispanohablante, cuatro palabras son dos
+    nombres y dos apellidos. Con tres no se sabe («Juan Diego Restrepo», «Elisa Vázquez Trejo») y se queda con el último."""
+    l = nombre.split()
+    if len(l) < 2:
+        return l
+    dos = pais in HISPANOS and sum(w.lower() not in ENLACES for w in l) > 3 and '-' not in l[-1] and l[-2].lower() not in ENLACES
+    k = 2 if dos else 1
+    return [' '.join(l[-k:]), ' '.join(l[:-k])]
+
+
+def firmas_de_crossref(piezas):
+    """DOAJ da cada nombre entero y no dice dónde empiezan los apellidos. Crossref sí: si tiene la ficha, manda la suya."""
+    por = {p['doi']: p for p in piezas if p.get('doi') and not re.search(r'[,\s]', p['doi'])}
+    for i in range(0, len(por), 40):
+        try:
+            fichas = _pagina(','.join('doi:' + d for d in list(por)[i:i + 40]), filas=40, campos='DOI,author')
+        except RuntimeError as e:
+            print('  aviso, los apellidos se quedan como los parte el programa:', e)
+            return
+        for x in fichas:
+            p, l = por.get(doi_limpio(x.get('DOI'))), nombres(x.get('author'))
+            junto = lambda a: ''.join(sorted(re.sub(r'\W', '', norm(' '.join(a)))))
+            if p and len(l) == len(p['autores']) and all(len(a) > 1 and a[1] and junto(a) == junto(b) for a, b in zip(l, p['autores'])):  # las mismas personas, con todos sus nombres
+                p['autores'] = l
+
+
 def doaj(d1, d2):
     """DOAJ da el resumen y la licencia de cada artículo: es la mejor vía para lo que no está en inglés."""
     out = {}
@@ -200,12 +241,13 @@ def doaj(d1, d2):
                 mes = f'-{int(mes):02d}' if mes.isdigit() and 0 < int(mes) < 13 else ''
                 k = doi or enl
                 if k:
-                    out[k] = {'titulo': titular(limpiar(b.get('title'))), 'autores': [[a['name'].split()[-1], ' '.join(a['name'].split()[:-1])] if len(a['name'].split()) > 1 else [a['name']] for a in b.get('author', []) if a.get('name')],
+                    out[k] = {'titulo': titular(limpiar(b.get('title'))), 'autores': [partir(limpiar(a['name']), j.get('country')) for a in b.get('author', []) if a.get('name')],
                               'fuente': limpiar(j.get('title')), 'editorial': limpiar(j.get('publisher')), 'issn': j.get('issns') or [], 'fecha': str(b.get('year') or '') + mes, 'creado': x.get('created_date', '')[:10], 'resumen': limpiar(b.get('abstract')),
                               'doi': doi, 'url': 'https://doi.org/' + doi if doi else enl, 'vol': j.get('volume'), 'num': j.get('number'), 'pag': '-'.join(str(b[c]) for c in ('start_page', 'end_page') if b.get(c)), 'abierto': True, 'doaj': True, 'apartado': 'articulos'}
             if pag * tope >= d.get('total', 0):
                 break
             pag += 1
+    firmas_de_crossref(list(out.values()))
     return list(out.values())
 
 
@@ -329,7 +371,7 @@ def openlibrary(d1, d2):
                 continue
             des = w.get('description')
             t = limpiar(x['title']) + (': ' + limpiar(x['subtitle']) if x.get('subtitle') else '')
-            out[x['key']] = {'titulo': re.sub(r'\s+:', ':', titular(t)), 'autores': [[a.split()[-1], ' '.join(a.split()[:-1])] if ' ' in a else [a] for a in x.get('author_name', [])], 'fuente': ed, 'editorial': ed, 'fecha': str(x.get('first_publish_year') or ''), 'creado': alta,
+            out[x['key']] = {'titulo': re.sub(r'\s+:', ':', titular(t)), 'autores': [partir(a, 'ES' if lang == 'es' and K.lengua(t) in ('es', '') else '') for a in x.get('author_name', [])], 'fuente': ed, 'editorial': ed, 'fecha': str(x.get('first_publish_year') or ''), 'creado': alta,
                              'isbn': next((i for i in x.get('isbn', []) if len(i) == 13), (x.get('isbn') or [''])[0]), 'idioma': K.lengua(t) or lang, 'resumen': limpiar(des.get('value') if isinstance(des, dict) else des), 'url': 'https://openlibrary.org' + x['key'], 'apartado': 'libros'}
     guardar(ruta, dict(sorted(altas.items())))
     return list(out.values())

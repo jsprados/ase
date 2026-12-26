@@ -84,7 +84,7 @@ const infografia = (() => {
     let dib; try { dib = FORMAS[g.forma](g); } catch (x) { return null; }
     const dicho = enPalabras(g); if (typeof traducir === 'function') traducir.propio(dicho); // los datos ya vienen en su lengua
     dib.setAttribute('role', 'img'); dib.setAttribute('aria-label', dicho);
-    const t = filas(g), d = e('details', {class: 'if__mas'}, e('summary', {texto: r(g.leer ? 'Cómo leer este dato' : 'Ver los datos')}), g.leer ? e('p', {texto: g.leer}) : null, e('div', {class: 'if__tabla'}, e('table', null, e('thead', null, e('tr', null, t[0].map(c => e('th', {scope: 'col', texto: c})))), e('tbody', null, t.slice(1).map(f => e('tr', null, f.map((c, i) => e(i ? 'td' : 'th', {scope: i ? null : 'row', texto: c}))))))));
+    const t = filas(g), d = e('details', {class: 'if__mas'}, e('summary', {texto: r(g.leer ? 'Cómo leer este dato' : 'Ver los datos')}), g.leer ? e('p', {texto: g.leer}) : null, e('div', {class: 'if__tabla', tabindex: '0', role: 'region', 'aria-label': g.titulo}, e('table', null, e('thead', null, e('tr', null, t[0].map(c => c ? e('th', {scope: 'col', texto: c}) : e('td')))), e('tbody', null, t.slice(1).map(f => e('tr', null, f.map((c, i) => e(i ? 'td' : 'th', {scope: i ? null : 'row', texto: c}))))))));
     return e('figure', {class: `if if--${op.tema || 'claro'} if--f-${g.forma}` + (op.ancha ? ' if--ancha' : '')}, e('figcaption', null, e(op.titulo || 'h3', {class: 'if__t', texto: g.titulo}), g.sub ? e('p', {class: 'if__s', texto: g.sub}) : null), dib,
       e('div', {class: 'if__pie'}, d, e('p', {class: 'if__f'}, r('Fuente: '), /^https:\/\//.test(g.url || '') ? e('a', {href: g.url, rel: 'noopener', texto: g.fuente}) : g.fuente, g.donde ? ', ' + g.donde : '', '.')));
   };

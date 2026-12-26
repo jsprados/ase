@@ -20,6 +20,7 @@ async function arrancar(guardado) {
   document.documentElement.dataset.vista = ASE.vista;
   if (IDIOMA !== 'es') { await traducir.cargar().catch(() => {}); traducir.pagina(); }
   $('#b-menu').onclick = () => { const a = $('#nav').classList.toggle('abierto'); $('#b-menu').setAttribute('aria-expanded', a); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#nav').classList.contains('abierto')) { $('#nav').classList.remove('abierto'); $('#b-menu').setAttribute('aria-expanded', 'false'); $('#b-menu').focus(); } });
   if ($('#b-lengua')) $('#b-lengua').addEventListener('click', cambiarIdioma);
   $('#nav').addEventListener('click', e => { if (e.target.matches('a')) $('#nav').classList.remove('abierto'); });
   try {

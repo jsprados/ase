@@ -2069,7 +2069,19 @@
 "La primera validación, del @, la decidió la dirección en bloque, no ficha a ficha.": "The first validation, on @, was decided by the director in bulk, not entry by entry.",
 "# fichas validadas de #.": "# validated entries out of #.",
 "Repositorio de preprints": "Preprint repository",
-"Naciones Unidas, Panel Científico Internacional Independiente sobre IA (40 expertos de las 5 regiones ONU)": "United Nations, Independent International Scientific Panel on AI (40 experts from the 5 UN regions)"
+"Naciones Unidas, Panel Científico Internacional Independiente sobre IA (40 expertos de las 5 regiones ONU)": "United Nations, Independent International Scientific Panel on AI (40 experts from the 5 UN regions)",
+"Datos del gráfico": "Chart data",
+"Texto redactado con IA, sin revisar por la dirección.": "Text written with AI, not reviewed by the director.",
+"Texto redactado con IA y validado por la dirección.": "Text written with AI and approved by the director.",
+"Lo nuevo sobre inteligencia artificial y sociedad. Selección automática y textos redactados con IA, sin revisar por la dirección.": "What is new on artificial intelligence and society. Automatic selection and texts written with AI, not reviewed by the director.",
+"Selección automática y reseñas redactadas con IA a partir de cada fuente, revisadas por la dirección.": "Automatic selection, with reviews written and translated by AI from each source, reviewed by the director.",
+"ya ha entrado una pieza. Su edición no ha salido: aquí sigue la última.": "one item has already come in. That day's edition did not come out: this is still the last one.",
+"ya han entrado # piezas. Su edición no ha salido: aquí sigue la última.": "# items have already come in. That day's edition did not come out: this is still the last one.",
+"Admón.": "Public adm.",
+"La portada ya no salta al cargar. El botón de buscar, las tablas y el calendario se usan mejor con lector de pantalla, con teclado o con poca vista.": "The front page no longer jumps while it loads. The search button, the tables and the calendar are easier to use with a screen reader, with a keyboard or with low vision.",
+"El aviso de que un texto lo ha escrito una IA va también en los canales, en los buscadores y en la tarjeta que sale al compartir un enlace.": "The notice that a text was written by AI now also travels with the feeds, the search results and the card shown when a link is shared.",
+"Un título ya no se une con su traducción y los dos apellidos no se parten al citar. Vale para lo que entra desde hoy; lo publicado antes conserva esos errores hasta que se corrija.": "A title is no longer joined to its translation, and double surnames are no longer split in citations. This applies to what comes in from today; earlier items keep those errors until they are corrected.",
+"Si un día no sale la edición, la portada lo dice.": "If a day's edition does not come out, the front page says so."
 },
 "patrones": [
 [

@@ -41,7 +41,7 @@ ASE.cielo = (() => {
   }
   function dibujarCupula() {
     vaciar(cupula); const eb = cupula.getBoundingClientRect(), cy = Y - (eb.top - caja.getBoundingClientRect().top), r = R0 * .36, tecla = R0 - r, ancho = tecla >= 70;      // con teclas cortas, números en vez de nombres
-    cupula.setAttribute('viewBox', `0 0 ${W} ${eb.height}`);
+    cupula.setAttribute('viewBox', `0 0 ${W} ${eb.height}`); cupula.dataset.tecla = Math.round(tecla);
     cupula.append(s('line', {x1: 0, x2: W, y1: cy + .5, y2: cy + .5, stroke: '#4c5ad0'}));
     /* Rótulos de antigüedad, de fuera hacia dentro. El que no cabe junto al anterior no se pinta. */
     let libre = 0; ANILLOS.slice().reverse().forEach(([m, t]) => {
@@ -53,7 +53,7 @@ ASE.cielo = (() => {
       const o = ORDEN(i + 1), g = anguloMed(i), sec = s('g', {class: 'cup', tabindex: 0, role: 'button', 'aria-pressed': 'false', 'aria-label': o.largo, 'data-i': i});
       sec.append(s('path', {class: 'cup__haz', d: sectorD(i, X, cy, Rm + 6, R0 + 5)}), s('path', {class: 'cup__s', d: sectorD(i, X, cy, R0, r)}));
       const [tx, ty] = polar(X, cy, ancho ? R0 - 8 : (R0 + r) / 2 + 2, g), izq = g > 90;
-      sec.append(ancho ? s('text', {class: 'cup__t', x: tx, y: ty, dy: '.35em', transform: `rotate(${izq ? 180 - g : -g} ${tx} ${ty})`, 'text-anchor': izq ? 'start' : 'end'}, o.corto === 'Género y ciclo vital' ? 'Ciclo vital' : o.corto === 'Administración' ? 'Administr.' : o.corto === 'Opinión pública' && tecla < 95 ? 'Opinión' : o.corto)
+      sec.append(ancho ? s('text', {class: 'cup__t', x: tx, y: ty, dy: '.35em', transform: `rotate(${izq ? 180 - g : -g} ${tx} ${ty})`, 'text-anchor': izq ? 'start' : 'end'}, o.corto)
         : s('text', {class: 'cup__t', x: tx, y: ty, dy: '.35em', 'text-anchor': 'middle'}, String(i + 1)));
       sec.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') elegir(i, false); });
       sec.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') elegir(fijo, false); });
@@ -61,6 +61,8 @@ ASE.cielo = (() => {
       const pulsa = () => { fijo = fijo === i ? -1 : i; elegir(fijo, true); };
       sec.addEventListener('click', pulsa); sec.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pulsa(); } });
       cupula.append(sec);
+      const rot = $('.cup__t', sec), breve = {6: 'Ciclo vital', 9: 'Admón.', 10: 'Opinión'}[i]; // se mide el texto ya dibujado: en inglés unos nombres son más largos
+      if (ancho && breve && rot.getComputedTextLength() > tecla - 14) rot.textContent = traducir(breve);
     });
   }
   function elegir(i) {

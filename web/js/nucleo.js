@@ -154,9 +154,11 @@ async function descargar(nombre, texto, tipo) {
 const celdaCsv = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
 const aCsv = (cab, filas) => [cab].concat(filas).map(f => f.map(celdaCsv).join(',')).join('\n');
 
+/* Caja con desplazamiento lateral. En el móvil la tabla no cabe: con el teclado también hay que poder recorrerla. */
+const deslizable = (rotulo, tabla, estilo) => h('div', {class: 'scroll', tabindex: '0', role: 'region', 'aria-label': rotulo, style: estilo || null}, tabla);
 /* Pie común de los gráficos: fuente, lectura, tabla de datos y salidas. */
 function tablaDatos(cab, filas, numericas) {
-  return h('div', {class: 'scroll'}, h('table', null, h('thead', null, h('tr', null, cab.map((c, i) => h('th', {text: c, class: numericas && i >= numericas ? 'n' : null})))),
+  return deslizable('Datos del gráfico', h('table', null, h('thead', null, h('tr', null, cab.map((c, i) => h('th', {text: c, class: numericas && i >= numericas ? 'n' : null})))),
     h('tbody', null, filas.map(f => h('tr', null, f.map((c, i) => h('td', {text: c == null ? '' : typeof c === 'number' ? num(c, 1) : c, class: numericas && i >= numericas ? 'n' : null})))))));
 }
 function pieDato({fuente, notas, datos, nombre, enlace, numericas = 1}) {
@@ -206,17 +208,22 @@ function guardarEnlace(ruta) {
   if (window.claude) avisar('El enlace de esta página ya guarda el ajuste. Cópialo desde Compartir.');
   else copiar(location.href, null, 'Enlace copiado con este ajuste');
 }
-let primera = true;
+let primera = true, tituloPortada;
+/* La pestaña lleva el nombre de la vista. Las que se pintan después de leer datos avisan cuando ya tienen su encabezado. */
+function ponerTitulo(id) {
+  tituloPortada = tituloPortada || document.title; if (document.body.dataset.ruta !== id) return;
+  const t = id !== 'inicio' && $('#v-' + id + ' h1'); if (t || id === 'inicio') document.title = t ? t.textContent.replace(/[.]$/, '') + (/[?!]$/.test(t.textContent) ? ' ASE' : '. ASE') : tituloPortada;
+}
 function entrar() {
   if (ASE.silencio) return;
   const r = leerRuta(); if (!r) return;
   if (r.id === 'redaccion' && (ASE.sitioPublico || ASE.vista === 'publica')) { ir('inicio'); return; }
   const def = ASE.vistas[r.id];
   if (def && def.montar && !ASE.montadas[r.id]) {
-    const v = h('section', {class: 'vista', id: 'v-' + r.id}); $('#vistas').appendChild(v); ASE.montadas[r.id] = v; def.montar(v, r.p);
+    const v = h('section', {class: 'vista', id: 'v-' + r.id}); $('#vistas').appendChild(v); ASE.montadas[r.id] = v; Promise.resolve(def.montar(v, r.p)).then(() => ponerTitulo(r.id));
   } else if (def && def.entrar) def.entrar(r.p);
   $$('.vista').forEach(v => { v.hidden = v.id !== 'v-' + r.id; });
-  document.body.dataset.ruta = r.id;
+  document.body.dataset.ruta = r.id; ponerTitulo(r.id);
   $$('#nav a').forEach(a => { const d = a.getAttribute('href').slice(1); const act = d === r.id || (d === 'instrumentos' && INSTR.some(i => i.id === r.id)); if (act) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $$('#apart a').forEach(a => { const d = a.getAttribute('href').slice(1); if (d === r.id || (r.id === 'archivo' && d === 'archivo-' + (r.p[0] || 'libros'))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $('#nav').classList.remove('abierto'); $('#b-menu').setAttribute('aria-expanded', 'false'); ocultarTip();

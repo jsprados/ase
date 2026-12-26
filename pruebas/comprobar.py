@@ -67,8 +67,12 @@ I = leer('datos/diario/indice.json')
 if not I['dias']:
     mal('El archivo diario está vacío')
 ids = set()
+SELLOS = json.loads((RAIZ / 'datos' / 'hoja' / 'validado.json').read_text(encoding='utf-8')).get('ediciones') or {}
 for x in I['dias']:
     X = leer(f'datos/diario/dias/{x["d"]}.json')
+    sello = (X.get('edicion') or {}).get('revisada')
+    if sello and SELLOS.get(x['d']) != sello:
+        mal(f'{x["d"]}: la edición sale como validada por la dirección y en la hoja de trabajo no consta')
     if len(X['piezas']) != x['total']:
         mal(f'{x["d"]}: el índice no cuadra con el día')
     for p in X['piezas']:
@@ -96,7 +100,7 @@ for s in S['series'] + S['contexto']:
         mal(f'Falta la página de la serie {s["id"]}')
     if not str(s['ahora'].get('url') or s['url']).startswith('https://'):
         mal(f'{s["id"]}: enlace no seguro')
-for n in ('series', 'libros', 'revistas', 'cotejo', 'hoja', 'copia', 'correo', 'podcast'):
+for n in ('series', 'libros', 'revistas', 'cotejo', 'hoja', 'copia', 'correo', 'podcast', 'metadatos', 'edicion'):
     prueba = subprocess.run([sys.executable, str(RAIZ / 'pruebas' / f'{n}.py')], capture_output=True, text=True)
     if prueba.returncode:
         mal(f'Pruebas de {n}: ' + (prueba.stdout.strip() or prueba.stderr.strip())[-600:])
@@ -159,6 +163,33 @@ if (SITE / 'en').exists():
     de = lambda h: {n: [t[0], *([c for i, c in enumerate(f) if norm(t[0][i]).startswith(('validacion', 'estado', 'escala', 'tipo', 'clave'))] for f in t[1:])] for n, t in (h.get('tabs') or {}).items() if t}
     if de(hoja) != de(leer('en/datos/hoja.json')):
         mal('La versión inglesa cambia los nombres de las columnas o los estados de la hoja, y sus fichas no se verían')
+
+# 8 bis. El aviso de que un texto lo ha escrito una IA va con él adonde vaya: buscadores, tarjetas al compartir, canales y datos para máquinas
+for en, frases in (('', ('Texto redactado con IA', 'redactadas con IA')), ('en/', ('Text written with AI', 'written and translated by AI'))):
+    for f in sorted([*(SITE / en / 'resena').glob('*/index.html'), *(SITE / en / 'dia').glob('*/index.html')]):
+        t = f.read_text(encoding='utf-8')
+        if '/dia/' in f.as_posix() and '<article' not in t:
+            continue  # día sin reseñas
+        cab, cuerpo = t.split('<body', 1)
+        if len(re.findall(r'(?:name="description"|property="og:description") content="' + frases[0], cab)) != 2 or f'"description": "{frases[0]}' not in cab or 'TrainedAlgorithmicMedia' not in cab or 'name="twitter:card"' not in cab:
+            mal(f'{f.relative_to(SITE)}: falta el aviso de texto hecho con IA en la descripción o en los datos de la página')
+        if '/dia/' in f.as_posix() and frases[1] not in cuerpo.split('<article', 1)[0]:
+            mal(f'{f.relative_to(SITE)}: falta el aviso de texto hecho con IA antes de la primera reseña')
+    for c in ('resenas', 'diario'):
+        items = re.findall(r'<item>.*?</item>', (SITE / en / 'canales' / f'{c}.xml').read_text(encoding='utf-8'), re.S)
+        sin = [x for x in items if f'<description>{frases[0]}' not in x and (c == 'resenas' or 'boletin' in x or 'piezas nuevas' not in x and 'new items' not in x)]
+        if sin:
+            mal(f'{en}canales/{c}.xml: {len(sin)} de {len(items)} entradas sin el aviso de texto hecho con IA')
+
+# 8 ter. Lo que Método dice de quién ha revisado cada cosa no contradice a los datos
+fila = re.search(r"\['Revistas: qué parte trata de la IA, y ficha'.*?\]", (SITE / 'js' / 'metodo.js').read_text(encoding='utf-8'))
+if not fila or 'pendiente de la dirección' in fila[0] and all(r.get('revisada') for r in V['revistas']):
+    mal('Método dice que las revistas están pendientes de la dirección, y todas llevan su sello')
+
+# 8 quater. Ningún mando se para en un año escrito a mano: el 1 de enero dejaría fuera lo nuevo
+for f in sorted((SITE / 'js').glob('*.js')):
+    for m in re.finditer(r'.{0,30}(?:<|(?<!=)>)=?\s*(?:' + '|'.join(map(str, range(2026, int(I['hoy'][:4]) + 1))) + r')\b.{0,20}', f.read_text(encoding='utf-8')):
+        mal(f'js/{f.name}: año fijo como tope, «{m[0].strip()}»')
 
 # 9. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
 for f in SITE.rglob('*.html'):
