@@ -49,6 +49,28 @@
     "Encuesta de hábitos culturales de Dinamarca (serie)",
     "Real Instituto Elcano"
    ]
+  },
+  {
+   "hora": "2026-12-26T12:50:48+01:00",
+   "nuevas": 1,
+   "cribado": {
+    "ya archivada": 190,
+    "la IA no es central": 186,
+    "paratexto": 10,
+    "sin dimensión social": 204,
+    "sin resumen": 98,
+    "revista": 405,
+    "publicada hace meses": 91,
+    "puntuación baja": 272,
+    "lengua": 14,
+    "editorial fuera de la lista": 26,
+    "por encima del tope diario": 151
+   },
+   "sin_respuesta": [
+    "ACE, escritores",
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Real Instituto Elcano"
+   ]
   }
  ],
  "dato": {
@@ -114,6 +136,7 @@
   {"id":"7d4ebd6926","clave":"10.2139/ssrn.7825740","apartado":"preprints","titulo":"Promotion or Control of Artificial Intelligence and Machine Learning Adoption in Public Sector Decision-making: Insights from the Central Bank of Nigeria","autores":[["Atoi","Ngozi Victor"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7825740","doi":"10.2139/ssrn.7825740","idioma":"en","ambitos":[12,10,4],"escala":"otro","detalle":"Nigeria","emisor":"B","estatuto":["c"],"abierto":true,"ia":[2,6],"puntos":7.3},
   {"id":"7d3d8296b2","clave":"10.2139/ssrn.7822639","apartado":"preprints","titulo":"First Exposure to Educational Pathways and Rehearsed Self-Advocacy: Pathway Clarity, Self-Efficacy and Family Negotiation Among Girls Aged 9–14 in a Low-Income Mumbai Community, with Implications for Unequal Access to AI","autores":[["Iyer","Sreeya Srikesh"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7822639","doi":"10.2139/ssrn.7822639","idioma":"en","ambitos":[7,2,5],"escala":"otro","detalle":"India","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,2],"puntos":7.2},
   {"id":"48d17ea5cf","clave":"10.2139/ssrn.7825039","apartado":"preprints","titulo":"Artificial Intelligence in Wealth Management: Vision, Challenges and Opportunities","autores":[["Lee","Joash"],["Loh","Roy"],["Niyato","Dusit"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7825039","doi":"10.2139/ssrn.7825039","idioma":"en","ambitos":[2,12],"emisor":"B","abierto":true,"ia":[1,10],"puntos":6.6},
+  {"id":"597ea73db7","clave":"10.2139/ssrn.7825983","apartado":"preprints","titulo":"Artificial Intelligence and Islamic Jurisprudence (Fiqh): Challenges, Fatwa, and Accountability","autores":[["Begum","Shamshunnisa"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7825983","doi":"10.2139/ssrn.7825983","idioma":"en","ambitos":[4,12],"escala":"otro","detalle":"India","emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,6],"puntos":6.6},
   {"id":"f26e64c412","clave":"10.5281/zenodo.25645753","apartado":"encuestas","titulo":"Data and code for \"Security and Reliability of Generative AI Agents: A Systematic Survey\"","autores":[["Rajeswari","P"],["Purushothaman","S"],["Shwetha","P"]],"fuente":"Zenodo","fecha":"2026-12-26","url":"https://doi.org/10.5281/zenodo.25645753","doi":"10.5281/zenodo.25645753","idioma":"en","ambitos":[4],"emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[2,4],"microdatos":true,"puntos":6.5}
  ]
 }
