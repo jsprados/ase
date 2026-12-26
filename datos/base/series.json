@@ -1964,6 +1964,116 @@
    "se_mira": "La fecha de la versión. Si cambia, se leen los totales de Europa y de España",
    "comprobada": "2026-12-23",
    "revisada": "2026-12-23"
+  },
+  {
+   "id": "convenios-espana",
+   "nombre": "Cláusulas sobre IA en los convenios colectivos",
+   "original": "Estadística de Convenios Colectivos de Trabajo",
+   "productor": "Ministerio de Trabajo y Economía Social",
+   "firma": "Ministerio de Trabajo y Economía Social",
+   "tipo": "estadistica",
+   "apartado": "datos",
+   "mide": "Cuántos convenios regulan el uso de la IA y cuántos dan participación a la representación de la plantilla en los sistemas de IA o los algoritmos.",
+   "limites": "No representa a todos los convenios: de los 1.371 firmados en 2025, solo 81 se registraron con la hoja nueva, la que pregunta por la IA. Tampoco dice qué pacta cada cláusula ni si se cumple.",
+   "naturaleza": "Declaración obligatoria",
+   "poblacion": "Convenios colectivos de empresa, de grupo de empresas y de sector inscritos en el registro oficial (REGCON)",
+   "lugar": "España",
+   "cifra": [
+    2,
+    "convenios de 81 dan voz a la plantilla sobre la IA"
+   ],
+   "muestra": "81 convenios firmados en 2025, que afectan a 39.401 personas. Ninguno regula el uso de la IA; dos, con 133 personas, regulan la participación en los sistemas de IA o los algoritmos",
+   "seleccion": "No hay muestra: entran todos los convenios inscritos con la hoja nueva, en vigor desde el 15 de enero de 2026. Los otros 1.290 firmados en 2025 usaron la anterior, cuya tabla solo habla de nuevas tecnologías",
+   "modo": "Hoja estadística que rellena la comisión negociadora al inscribir el convenio en línea",
+   "campo": "Convenios firmados en 2025 y registrados hasta junio de 2026",
+   "pregunta": "Dos preguntas de sí o no: si el convenio regula el uso de la IA (15.3.2), que solo se hace si regula la implantación de nuevas tecnologías, y si regula la participación de la representación legal de la plantilla en la elaboración, el desarrollo o la aplicación de sistemas de IA o algoritmos (15.8)",
+   "definicion": "No la define",
+   "denominador": "Los 81 convenios registrados con la hoja nueva, o las 39.401 personas a las que afectan",
+   "primera": "Hay resultados desde 2005. Los primeros sobre IA son los de los convenios firmados en 2025",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2026-07-30"
+   },
+   "periodicidad": "Anual para esta tabla; los avances mensuales no la traen",
+   "proxima": "30 de julio de 2027, con los datos definitivos de 2025, según el calendario del Ministerio",
+   "rupturas": "La hoja cambió el 15 de enero de 2026: no hay datos anteriores sobre IA, y los de 2025 cubren muy pocos convenios. Son provisionales; el fichero en línea, ya corregido, es del 30 de noviembre de 2026",
+   "financiacion": "Ministerio de Trabajo y Economía Social",
+   "microdatos": "El registro es de consulta pública. El Ministerio cede volcados sin datos personales a equipos de investigación que presenten un proyecto",
+   "acceso": "Libro Excel en abierto, tabla CCT-I.3.4. Licencia sin comprobar",
+   "url": "https://www.mites.gob.es/es/estadisticas/condiciones_trabajo_relac_laborales/CCT/welcome.htm",
+   "metodo": "https://www.mites.gob.es/estadisticas/cct/Metodologia_CCT.pdf",
+   "datos": "https://www.mites.gob.es/estadisticas/cct/cct25pro/cct_2025_av.xls",
+   "ambitos": [
+    1
+   ],
+   "escala": "espana",
+   "emisor": "A",
+   "estatuto": [
+    "a"
+   ],
+   "se_mira": "De qué año son los últimos datos anuales. La tabla sobre la IA hay que abrirla a mano",
+   "vigila": {
+    "tipo": "pagina",
+    "url": "https://www.mites.gob.es/es/estadisticas/condiciones_trabajo_relac_laborales/CCT/welcome.htm",
+    "edicion": "Datos anuales\\W+(20\\d\\d) (?:provisionales|definitivos)",
+    "frase": "El Ministerio de Trabajo publica los datos anuales de los convenios de {edicion}, con las cláusulas sobre IA"
+   },
+   "comprobada": "2026-12-26"
+  },
+  {
+   "id": "sgae-musica",
+   "nombre": "Encuesta de la SGAE sobre la IA en la creación musical",
+   "original": "Estudio sobre el impacto económico y social de la IA en la creación musical y sus efectos en otros ámbitos de la cultura",
+   "productor": "Sociedad General de Autores y Editores (SGAE). Elaborada por Know Media, con la Universidad Carlos III de Madrid. Trabajo de campo de Odec",
+   "firma": "SGAE",
+   "tipo": "encuesta",
+   "apartado": "encuestas",
+   "unica": true,
+   "mide": "Cuántos autores de música de la SGAE han usado IA, para qué y qué efecto esperan en sus ingresos. Añade un cálculo de los derechos de autor en riesgo hasta 2028.",
+   "limites": "No representa a todos los músicos: contesta quien quiere, entre los socios de la SGAE. El 28% de derechos en riesgo en 2028 no es una medición: sale de lo que esperan los encuestados y deja fuera a quienes no saben o no prevén ningún efecto, seis de cada diez.",
+   "naturaleza": "Muestra no probabilística",
+   "poblacion": "Socios de la SGAE del colegio de pequeño derecho, el de la música. El 62% de quienes contestan dice pertenecer a él",
+   "lugar": "España",
+   "cifra": [
+    1257,
+    "respuestas"
+   ],
+   "muestra": "1.257 respuestas válidas; 428 son de personas que han usado IA. El 87% son hombres",
+   "seleccion": "Invitación por correo electrónico a los socios y participación voluntaria, sin cuotas. No se publica la tasa de respuesta. El error de ±2,82% que declara solo valdría con una muestra al azar",
+   "modo": "Cuestionario en línea, de unos 25 minutos. Además, 11 entrevistas a expertos",
+   "campo": "Del 3 de diciembre de 2024 al 3 de enero de 2025",
+   "pregunta": "Si se han usado o se usarán herramientas de IA en el trabajo con la música (P2), para qué y con qué frecuencia, qué efecto se espera en los ingresos en tres años (P17), si se cederían las obras para entrenar modelos a cambio de dinero (P30) y si hace falta una norma (P28)",
+   "definicion": "No la define en las preguntas que reproduce el informe. El cuestionario completo no se publica",
+   "denominador": "1.257 respuestas. En las preguntas sobre el uso, las 428 personas que han usado IA",
+   "primera": "Septiembre de 2025",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2025-09-10"
+   },
+   "periodicidad": "Una sola vez",
+   "proxima": "Ninguna anunciada",
+   "rupturas": "No procede: es una edición única",
+   "financiacion": "Encargo de la SGAE, que gestiona los derechos de los autores encuestados",
+   "microdatos": "La página de la SGAE no los ofrece",
+   "acceso": "PDF en abierto. No indica licencia",
+   "url": "https://www.sgae.es/noticia/estudio-de-sgae-sobre-la-ia-en-la-musica/",
+   "metodo": "https://documentos-sgae.s3.eu-west-1.amazonaws.com/2025/WEB/ESTUDIO+IA+EN+LA+M%C3%9ASICA+DE+SGAE/Estudio+IA+y+Musica+SGAE.pdf",
+   "ambitos": [
+    9
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "b",
+    "c"
+   ],
+   "se_mira": "Si el informe completo sigue en su dirección. Otra encuesta habría que buscarla a mano",
+   "vigila": {
+    "tipo": "documento",
+    "url": "https://documentos-sgae.s3.eu-west-1.amazonaws.com/2025/WEB/ESTUDIO+IA+EN+LA+M%C3%9ASICA+DE+SGAE/Estudio+IA+y+Musica+SGAE.pdf"
+   },
+   "comprobada": "2026-12-26"
   }
  ],
  "contexto": [
