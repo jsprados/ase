@@ -28,7 +28,7 @@ Cada día reúne libros, artículos, preprints, informes, encuestas, datos y nor
 | 18. Voz y canal del podcast | `prensa/podcast.py`, en GitHub Actions, con voces sintéticas abiertas | Al subir el guion, los que faltan o han cambiado | Entregas `podcast-AAAA-MM`, rama `podcast`, `https://www.ase.es/podcast/` y `canales/podcast.xml` |
 | 19. Boletín por correo | `ingesta/correo.py`, en GitHub Actions | Apagado hasta que se active en `datos/base/correo.json` | Campañas del servicio de envío |
 
-Lo que hacen los pasos 6, 7, 8 y 17, el directorio de encuestas y las fichas del paso 12 que la dirección todavía no ha decidido salen con la etiqueta «Sin revisar». Si un día falla la edición, la portada muestra las piezas con más puntuación y lo dice.
+Lo que hacen los pasos 6, 7, 8 y 17, el directorio de encuestas y las fichas del paso 12 que la dirección todavía no ha decidido salen con la etiqueta «Sin revisar». Si un día falla la edición, la portada sigue con la última y, desde el mediodía, dice que la de ese día no ha salido. La página de ese día muestra las piezas con más puntuación.
 
 La recogida se corta sola para no perder lo leído por culpa de una fuente lenta: a los 8 minutos y 40 segundos en la tarea diaria, que le da diez, y a los 25 en GitHub. Lo que no da tiempo a leer sale como fuente sin respuesta y se intenta en la pasada siguiente.
 

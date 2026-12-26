@@ -40,6 +40,7 @@ addEventListener('load', async () => {
   sale.contraste = [...vista.querySelectorAll('.que > span:first-child, .ed__dias > *, .cal__g a, .cal__g small')].filter(seVe).map(e => [contraste(e), e.className || e.parentElement.className, e.textContent.slice(0, 20)]).sort((a, b) => a[0] - b[0])[0] || null;
   sale.sinTeclado = [...vista.querySelectorAll('*')].filter(e => seVe(e) && /auto|scroll/.test(getComputedStyle(e).overflowX) && e.scrollWidth > e.clientWidth + 1 && e.tabIndex < 0 && !e.querySelector('a[href],button,input,select,[tabindex]')).map(e => e.className || e.tagName);
   sale.sinCabecera = [...vista.querySelectorAll('th')].filter(t => !t.textContent.trim() && !t.getAttribute('aria-label')).length;
+  sale.espera = ASE.diario.queEspera ? [['2026-12-26', '2026-12-26T05:30:00Z'], ['2026-12-26', '2026-12-26T22:00:00Z'], ['2026-12-25', '2026-12-26T05:30:00Z']].map(([d, t]) => ASE.diario.queEspera(d, new Date(t)).includes('no ha salido')) : null;
   sale.titulos = []; if (!location.hash) for (const r of ['lecturas', 'encuestas', 'metodo', 'suscripcion', 'inicio']) { location.hash = 'archivo-libros'; await espera(700); location.hash = r; await espera(900); const h = document.querySelector('.vista:not([hidden]) h1'); sale.titulos.push([r, document.title, h ? h.textContent : '']); }
   if (sale.titulos.length) { location.hash = 'resena-' + (await fetch('datos/diario/resenas.json').then(r => r.json()))[0].id; await espera(1500); const m = /[^.]*\\b(?:de|a) el [a-záéíóúñ][^.]*/.exec(document.querySelector('.vista:not([hidden])').innerText); sale.contraccion = m && m[0].trim(); }
   fetch('/__sale', {method: 'POST', body: JSON.stringify(sale)});
@@ -110,6 +111,8 @@ def main():
                 fallos.append(f'{q}: {x["sinCabecera"]} cabeceras de tabla vacías')
             if x['contraste'] and x['contraste'][0] < 4.5:
                 fallos.append(f'{q}: «{x["contraste"][2]}» ({x["contraste"][1]}) tiene un contraste de {x["contraste"][0]} y el mínimo es 4,5')
+            if x['espera'] != [False, True, True]:
+                fallos.append(f'{q}: si falta la edición, la portada no lo dice')
             if x.get('contraccion'):
                 fallos.append(f'{q}: falta la contracción en «{x["contraccion"]}»')
             for r, t, h in x['titulos']:
