@@ -23,6 +23,29 @@
     "Encuesta de hábitos culturales de Dinamarca (serie)",
     "Real Instituto Elcano"
    ]
+  },
+  {
+   "hora": "2026-12-27T12:58:06+01:00",
+   "nuevas": 0,
+   "cribado": {
+    "ya archivada": 146,
+    "sin dimensión social": 169,
+    "puntuación baja": 228,
+    "la IA no es central": 92,
+    "paratexto": 7,
+    "revista": 344,
+    "sin resumen": 80,
+    "publicada hace meses": 86,
+    "lengua": 19,
+    "editorial fuera de la lista": 14,
+    "por encima del tope diario": 122
+   },
+   "sin_respuesta": [
+    "ACE, escritores",
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Encuesta mundial UNESCO-ICOM sobre la IA en los museos (serie)",
+    "Fedea"
+   ]
   }
  ],
  "dato": {
