@@ -102,7 +102,7 @@ const traducir = (() => {
 
 /* El enlace de la cabecera que cambia de lengua sin perder la página en la que se está. */
 function cambiarIdioma(e) {
-  if (window.ASE_PUBLICO) { e.currentTarget.href = (IDIOMA === 'es' ? 'en/' : '../') + location.hash; return; }
+  if (window.ASE_PUBLICO) { e.currentTarget.href = (IDIOMA === 'es' ? 'en/' : '../') + location.pathname.slice(CASA.pathname.length) + location.hash; return; }
   e.preventDefault();
   try { localStorage.setItem('ase.idioma', IDIOMA === 'es' ? 'en' : 'es'); location.reload(); } catch (x) { avisar('Este navegador no deja guardar el idioma. La versión en inglés está en www.ase.es/en/.'); }
 }

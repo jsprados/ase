@@ -28,6 +28,7 @@ from zoneinfo import ZoneInfo
 from comun import RAIZ, leer, pedir_json
 
 SITIO, SALIDA = RAIZ / '_site', RAIZ / '.cache' / 'copia'
+PLANTILLA = RAIZ / 'web' / 'index.html'  # la de origen, con sus enlaces de almohadilla: la copia es una sola página y no tiene direcciones propias
 CARPETAS = ('css', 'js', 'fuentes', 'datos', 'en/datos', 'portadas')
 PROPIOS = {'js/redaccion.js', 'datos/hoja.json', 'datos/biblioteca.json', 'datos/encuestas-por-abrir.json', 'datos/portada.json'}
 LISTA, TANDA = 'datos/copia.json', 200
@@ -43,13 +44,12 @@ ICONO = ("<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.
 
 
 def privada(s):
-    """La página de la copia privada, a partir de la pública: sin lo que solo vale en www.ase.es y con la mesa de redacción."""
+    """La página de la copia privada, a partir de la plantilla: sin lo que solo vale en www.ase.es y con la mesa de redacción."""
     def una(patron, nuevo):
         nonlocal s
         s, n = re.subn(patron, lambda m: m.expand(nuevo) if '\\1' in nuevo else nuevo, s, flags=re.S)
         if n != 1:
             sys.exit(f'La plantilla ha cambiado y no se sabe hacer la copia privada: {patron[:60]} aparece {n} veces')
-    s = re.sub(r'((?:src|href)="(?:js|css)/[\w-]+\.(?:js|css))\?v=\d+"', r'\1"', s)
     una(r'<title>.*?</title>', TITULO + '\n' + BUSCA)
     una(r'<meta name="description"[^>]*>(?:\n<(?:link rel="(?:canonical|alternate)"|meta property="og:|meta name="twitter:)[^>]*>)*', DE_QUE)
     una(r'<link rel="icon"[^>]*>', ICONO)
@@ -62,7 +62,7 @@ def privada(s):
 
 def ficheros(lecturas=(), hoja_id='', dia='', web=''):
     """Lo que ha de tener la copia privada: la ruta con que se sirve, su contenido y dónde está en este disco, si ya está."""
-    l = {'index.html': (privada((SITIO / 'index.html').read_text(encoding='utf-8')).encode(), None)}
+    l = {'index.html': (privada(PLANTILLA.read_text(encoding='utf-8')).encode(), None)}
     for c in CARPETAS:
         for f in sorted((SITIO / c).rglob('*')) if (SITIO / c).is_dir() else []:
             r = f.relative_to(SITIO).as_posix()

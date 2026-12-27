@@ -18,20 +18,19 @@ def mira(que, bien):
 
 
 publica = (RAIZ / 'web' / 'index.html').read_text(encoding='utf-8')
-con_v = publica.replace('.js"></script>', '.js?v=202612240600"></script>')
-s = copia.privada(con_v)
+s = copia.privada(publica)
 mira('la página privada no activa el modo público', 'ASE_PUBLICO' not in s)
 mira('no quedan direcciones ni canales de la web pública', 'rel="canonical"' not in s and 'og:' not in s and 'rel="alternate"' not in s)
 mira('la mesa se carga justo antes del arranque', '<script src="js/redaccion.js"></script>\n<script src="js/arranque.js"></script>' in s)
 mira('está el enlace a Redacción', s.count('href="#redaccion"') == 1)
 mira('están la franja y el título', s.count('id="franja"') == 1 and copia.TITULO in s)
-mira('sin número de versión en los programas', '?v=' not in s)
+mira('sin número de versión en los programas ni direcciones propias, que solo existen en la web pública', '?v=' not in s and '<base' not in s and 'ASE_PAGINAS' not in s and 'href="#europa"' not in s and s.count('href="#metodo"') == publica.count('href="#metodo"') and 'href="metodo/"' not in s)
 mira('todos los programas públicos están también en la privada', all(x in s for x in __import__('re').findall(r'<script src="js/[\w-]+\.js"></script>', publica)))
 
 with tempfile.TemporaryDirectory() as t:
     t = Path(t)
     copia.SITIO, copia.SALIDA = t / '_site', t / 'salida'
-    for r, x in {'index.html': publica, 'css/base.css': 'a', 'js/nucleo.js': 'b', 'js/redaccion.js': 'no debería', 'datos/series.json': '{}', 'datos/biblioteca.json': '{}', 'datos/encuestas.json': '{}', 'datos/encuestas-por-abrir.json': '{}', 'datos/portada.json': '{}',
+    for r, x in {'index.html': 'la pública, que no es la plantilla', 'css/base.css': 'a', 'js/nucleo.js': 'b', 'js/redaccion.js': 'no debería', 'datos/series.json': '{}', 'datos/biblioteca.json': '{}', 'datos/encuestas.json': '{}', 'datos/encuestas-por-abrir.json': '{}', 'datos/portada.json': '{}',
                  'datos/hoja.json': '{}', 'datos/boletines.json': '{}', 'datos/episodios.json': '{}', 'datos/diario/dias/2026-12-24.json': '{}', 'portadas/x.jpg': 'z', 'canales/diario.xml': 'x', 'CNAME': 'www.ase.es'}.items():
         f = copia.SITIO / r
         f.parent.mkdir(parents=True, exist_ok=True)

@@ -116,7 +116,7 @@ for s in S['series'] + S['contexto']:
         mal(f'Falta la página de la serie {s["id"]}')
     if not str(s['ahora'].get('url') or s['url']).startswith('https://'):
         mal(f'{s["id"]}: enlace no seguro')
-for n in ('series', 'libros', 'revistas', 'cotejo', 'hoja', 'copia', 'correo', 'podcast', 'metadatos', 'edicion', 'entrada', 'boletin'):
+for n in ('series', 'libros', 'revistas', 'cotejo', 'hoja', 'copia', 'correo', 'podcast', 'metadatos', 'edicion', 'entrada', 'boletin', 'propias'):
     prueba = subprocess.run([sys.executable, str(RAIZ / 'pruebas' / f'{n}.py')], capture_output=True, text=True)
     if prueba.returncode:
         mal(f'Pruebas de {n}: ' + (prueba.stdout.strip() or prueba.stderr.strip())[-600:])
@@ -213,8 +213,9 @@ for f in SITE.rglob('*.html'):
     for patron in (r'<link[^>]+rel="stylesheet"[^>]+href="https?://', r'<script[^>]+src="https?://', r'<img[^>]+src="https?://', r'<iframe', r'@import\s+url\(\s*["\']?https?://'):
         if re.search(patron, t):
             mal(f'Recurso de terceros en {f.relative_to(SITE)}')
-    base = f.parent
-    for h in re.findall(r'(?:href|src)="((?!https?:|data:|#|mailto:)[^"]+)"', t):
+    b_ = re.search(r'<base href="([^"]+)">', t)  # en las páginas de cada sección, los enlaces no parten de su carpeta sino de aquí
+    base = (f.parent / b_[1]).resolve() if b_ else f.parent
+    for h in re.findall(r'(?:href|src)="((?!https?:|data:|#|mailto:)[^"]+)"', t.replace(b_[0], '') if b_ else t):
         ruta = re.sub(r'[?#].*$', '', h)
         r = SITE / ruta.lstrip('/') if ruta.startswith('/') else (base / ruta).resolve() if ruta else base
         if r.is_dir():

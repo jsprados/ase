@@ -370,8 +370,8 @@ class Pagina(html.parser.HTMLParser):
         dentro = self.pila[-1][0] if self.pila else ''
         if dentro in ('script', 'style'):
             self.s.append(d)
-        elif dentro == 'title' and d.endswith('. ASE'):
-            self.s.append(html.escape(self.m(d[:-5]) + '. ASE', quote=False))
+        elif dentro == 'title' and (x := re.fullmatch(r'(.*?)(\. ASE|(?<=[?!]) ASE)', d)):
+            self.s.append(html.escape(self.m(x[1]) + x[2], quote=False))
         elif not d.strip() or any(x[1] for x in self.pila):
             self.s.append(html.escape(d, quote=False))
         else:
@@ -433,8 +433,9 @@ def _enlaces(h):
     return re.sub(r'((?:href|src)=")((?:\.\./)*)((?:css|js|fuentes|portadas)/|icono\.svg|ase\.png)', r'\1../\2\3', h)
 
 
-def web(sitio, dir_):
-    """Escribe en sitio/en/ la versión inglesa de todo lo construido: aplicación, páginas propias, datos y canales."""
+def web(sitio, dir_, secciones=()):
+    """Escribe en sitio/en/ la versión inglesa de todo lo construido: aplicación, páginas propias, datos y canales. `secciones` son las
+    direcciones de las que tienen página propia dentro de la aplicación."""
     m, en, n = motor(), sitio / 'en', 0
     for f in (sitio / 'datos' / 'diario' / 'dias').glob('*.json'):
         m.nombres(json.loads(f.read_text(encoding='utf-8'))['piezas'])
@@ -452,17 +453,19 @@ def web(sitio, dir_):
         g.write_text(json.dumps(_json(r, json.loads(f.read_text(encoding='utf-8')), m), ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     i = interfaz()
     (en / 'datos' / 'idioma.json').write_text(json.dumps({'t': {k: v for k, v in i['textos'].items() if v}, 'p': i['patrones']}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    for f in [sitio / 'index.html', *sorted(sitio.glob('dia/*/index.html')), *sorted(sitio.glob('resena/*/index.html')), *sorted(sitio.glob('serie/*/index.html')), *sorted(sitio.glob('coleccion/*/index.html')), *sorted(sitio.glob('revistas/index.html'))]:
+    for f in [sitio / 'index.html', *sorted(sitio.glob('dia/*/index.html')), *sorted(sitio.glob('resena/*/index.html')), *sorted(sitio.glob('serie/*/index.html')), *sorted(sitio.glob('coleccion/*/index.html')), *sorted(sitio.glob('revistas/index.html')), *(sitio / s / 'index.html' for s in secciones)]:
         ruta = f.parent.relative_to(sitio).as_posix()
         ruta = '' if ruta == '.' else ruta + '/'
-        h, sube = f.read_text(encoding='utf-8'), '../' * (ruta.count('/') + 1)
+        h = f.read_text(encoding='utf-8')
+        sube = '../' if '<base href=' in h else '../' * (ruta.count('/') + 1)  # con <base>, los enlaces parten ya de en/
         h = _enlaces(pagina(h, m))
         h = re.sub(r'(<link rel="canonical" href="|property="og:url" content=")' + re.escape(dir_), r'\1' + dir_ + 'en/', h)
         h = re.sub(r'<a ([^>]*)href="[^"]*" hreflang="en" lang="en"([^>]*)>.*?</a>', lambda x: f'<a {x[1]}href="{sube}{ruta}" hreflang="es" lang="es"{x[2].replace("English version", "Versión en español")}>' + ('<span>Español</span><span aria-hidden="true">ES</span>' if 'aria-hidden' in x[0] else 'Español') + '</a>', h, flags=re.S)
 
         def ld(x):
             d = json.loads(x[1])
-            d.update(inLanguage='en', url=dir_ + 'en/' + ruta, **{k: m(d[k]) for k in ('headline', 'description') if d.get(k)})
+            en_ = lambda y: {**y, **{k: m(y[k]) for k in ('headline', 'description', 'name') if y.get(k)}, **({'url': y['url'].replace(dir_, dir_ + 'en/')} if str(y.get('url')).startswith(dir_) else {})}
+            d = {**en_(d), 'inLanguage': 'en', 'url': dir_ + 'en/' + ruta, **{k: en_(d[k]) for k in ('isPartOf', 'mainEntity') if d.get(k)}}
             return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace('</', '<\\/') + '</script>'
         h = re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, h, flags=re.S)
         h = h.replace('window.ASE_PUBLICO = true;', "window.ASE_PUBLICO = true; window.ASE_IDIOMA = 'en';")
