@@ -12,7 +12,8 @@ Hace cinco cosas:
   2. Aparta los artículos e informes sin decidir que pasan el cotejo tal como están hoy. Van a sin_revisar.json y salen con
      esa etiqueta hasta que la dirección los valida o los rechaza. La función libres() dice cuáles se quedan en la hoja.
   3. Aplica la pestaña «Validación_web»: lo que la dirección aprueba y no es una fila de las otras. Tipos: Serie, Revista
-     (su ID es el ISSN), Edición, Encuesta, Archivo y Obra. Los tres últimos traen en «Datos» lo que se publica.
+     (su ID es el ISSN), Edición (su ID es la fecha), Reseña (su ID es el del final de su dirección), Encuesta, Archivo y
+     Obra. Los tres últimos traen en «Datos» lo que se publica.
   4. Quita del catálogo de libros lo que la dirección ha rechazado en «Libros» o en «Fuentes_libros».
   5. Anota en datos/cola.json cuántas fichas hay en la hoja.
 Si falta una pestaña, si viene cortada o si algo no cuadra, sale con error y no escribe nada: la web sigue como estaba. Las
@@ -168,7 +169,7 @@ def libres(tabs, antes=(), releidas=()):
 
 def aprobados(tabs):
     """Las filas de Validación_web, por tipo: {tipo: {id: (validada, fecha, datos, rechazada)}}. Si un ID se repite, vale la última."""
-    out = {t: {} for t in ('serie', 'revista', 'edicion', 'encuesta', 'archivo', 'obra')}
+    out = {t: {} for t in ('serie', 'revista', 'edicion', 'resena', 'encuesta', 'archivo', 'obra')}
     if WEB not in tabs:
         return out
     cab = tabs[WEB][0]
@@ -248,6 +249,29 @@ def sellar(A, ediciones, dia):
     return consta, cambian, avisos
 
 
+def sellar_resenas(A, ediciones, dia, corregidas=None):
+    """Lo mismo, reseña a reseña: {id: fecha} de las validadas y las ediciones que hay que volver a escribir. El sello dice que la dirección
+    ha leído ese texto: si se corrige después, la reseña vuelve a salir sin revisar hasta que se valide otra vez, con la fecha nueva."""
+    consta, cambian, avisos, estan = {}, {}, [], {r.get('id') for x in ediciones.values() for r in x.get('piezas') or []}
+    avisos += [f'no hay ninguna reseña «{i}»' for i in A if i not in estan]
+    for d, x in ediciones.items():
+        toca = False
+        for r in x.get('piezas') or []:
+            i = r['id']
+            ok, fecha, *_ = A.get(i) or (False, '')
+            if ok and (fecha or r.get('revisada') or dia) < (corregidas or {}).get(i, ''):
+                ok = False
+                avisos.append(f'la reseña «{r["titular"]}» se ha corregido después de validarla: vuelve a salir sin revisar')
+            if r.get('revisada') and i not in A:
+                avisos.append(f'la reseña {i} llevaba el sello de la dirección y en la hoja no consta: se quita')
+            toca |= marcar(r, ok, fecha, dia)
+            if ok:
+                consta[i] = r['revisada']
+        if toca:
+            cambian[d] = x
+    return consta, cambian, avisos
+
+
 def aplicar(tabs, dia):
     """Calcula todo antes de escribir nada. Devuelve [(ruta, datos), …] y el resumen."""
     cambios, avisos = [], []
@@ -261,7 +285,7 @@ def aplicar(tabs, dia):
     for n, k in (antes.get('filas') or {}).items():
         if filas.get(n, 0) < .9 * k:
             raise Alto(f'{n}: llegan {filas.get(n, 0)} filas y antes había {k}. Parece una lectura incompleta')
-    salida = {'leida': dia, 'filas': filas, 'ediciones': antes.get('ediciones') or {}, 'tabs': publico}
+    salida = {'leida': dia, 'filas': filas, 'ediciones': antes.get('ediciones') or {}, 'resenas': antes.get('resenas') or {}, 'tabs': publico}
     cambios.append((SALIDA, salida))
     ayer = leer(SIN_REVISAR, {})
     if COTEJO in tabs and len(tabs[COTEJO]) < .9 * ayer.get('cotejadas', 0):
@@ -306,9 +330,14 @@ def aplicar(tabs, dia):
     if toca:
         cambios.append((BASE / 'revistas.json', V))
     if WEB in tabs:
-        salida['ediciones'], nuevas, mas = sellar(A['edicion'], {f.stem: leer(f) for f in sorted(EDICIONES.glob('*.json'))}, dia)
-        cambios += [(EDICIONES / f'{i}.json', x) for i, x in nuevas.items()]
-        avisos += mas
+        todas, corregidas = {f.stem: leer(f) for f in sorted(EDICIONES.glob('*.json'))}, {}
+        for x in leer(RAIZ / 'datos' / 'correcciones.json', []):
+            if x.get('id'):
+                corregidas[x['id']] = max(x['fecha'], corregidas.get(x['id'], ''))
+        salida['ediciones'], nuevas, mas = sellar(A['edicion'], todas, dia)
+        salida['resenas'], sueltas, otros = sellar_resenas(A['resena'], {**todas, **nuevas}, dia, corregidas)
+        cambios += [(EDICIONES / f'{i}.json', x) for i, x in {**nuevas, **sueltas}.items()]
+        avisos += mas + otros
     E, B = leer(BASE / 'encuestas.json'), leer(BASE / 'biblioteca.json')
     e = {**E, 'encuestas': fichas(A, 'encuesta', 'id', E['encuestas'], dia), 'archivos': fichas(A, 'archivo', 'id', E['archivos'], dia)}
     b = {**B, 'obras': fichas(A, 'obra', 'clave', B['obras'])}

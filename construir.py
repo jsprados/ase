@@ -520,6 +520,18 @@ def aviso_ia(ed):
     return 'Texto redactado con IA y validado por la dirección. ' if ed.get('revisada') else 'Texto redactado con IA, sin revisar por la dirección. '
 
 
+def entrada(t, n=300):
+    """El principio de un texto para la descripción de su página: las frases enteras que caben. Nunca corta una palabra."""
+    if len(t) <= n:
+        return t
+    s = ''
+    for f in en_frases(t):
+        if len(s) + len(f) + 1 > n:
+            break
+        s = f'{s} {f}'.strip()
+    return s or t[:n - 1].rsplit(' ', 1)[0].rstrip(' ,;:') + '…'
+
+
 def con_aviso(x, texto):
     """El texto con su aviso de IA: delante mientras la dirección no lo haya validado y detrás cuando lleva su sello."""
     return f'{texto} {aviso_ia(x).strip()}' if x.get('revisada') else aviso_ia(x) + texto
@@ -533,7 +545,7 @@ def pagina(ruta, titulo, resumen, cuerpo, spa, datos=None, tipo='article', con_i
     """Una página propia. `con_ia` es la reseña o la edición de la que sale el resumen: con ella, la descripción lleva el aviso de texto hecho
     con IA. La imagen es la general; prensa/tarjetas.py pone la de cada página cuando la tiene hecha."""
     base = '../' * ruta.count('/')
-    desc = con_aviso(con_ia, resumen[:300]) if con_ia else resumen[:300]
+    desc = con_aviso(con_ia, entrada(resumen)) if con_ia else entrada(resumen)
     ld = {'@context': 'https://schema.org', '@type': 'WebPage' if tipo == 'website' else 'Article', 'headline': titulo, 'description': con_aviso(con_ia, resumen) if con_ia else resumen, 'inLanguage': 'es', 'url': DIR + ruta, 'author': OBSERVATORIO, 'publisher': {'@type': 'Organization', 'name': 'ASE, Algoritmos, Sociedad y Evidencia'}, **(datos or {})}
     ld = json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')
     return f'''<!DOCTYPE html>

@@ -103,7 +103,7 @@ class Numero:
 
     def firma(self, p, r):
         lengua = f' En {LENG.get(p["idioma"], p["idioma"])}.' if p['idioma'] != 'es' else ''
-        return f'<p class="firma"><span>{e(C.de_quien(p))}.</span>{lengua} <a href="{e(p["url"])}">Leer la fuente</a>. Reseña hecha a partir {BASE.get(r.get("base"), "de la fuente")}.</p>'
+        return f'<p class="firma"><span>{e(C.de_quien(p))}.</span>{lengua} <a href="{e(p["url"])}">Leer la fuente</a>. Reseña hecha a partir {BASE.get(r.get("base"), "de la fuente")}.{" Validada por la dirección." if r.get("revisada") and not self.ed.get("revisada") else ""}</p>'
 
     @staticmethod
     def grafico(g, tema, ancha=False):
@@ -124,7 +124,7 @@ class Numero:
         pr, br = [r for r in R if r['lugar'] == 'principal'], [r for r in R if r['lugar'] == 'breve']
         enl = lambda r, t: f'<a href="{C.DIR}resena/{r["id"]}/">{e(t)}</a>'
         rev = ed.get('revisada')
-        nota = f'Edición revisada por la dirección el {C.fecha_larga(rev)}.' if rev else 'Selección automática y reseñas redactadas con IA a partir de cada fuente, sin revisar por la dirección.'
+        nota = f'Edición revisada por la dirección el {C.fecha_larga(rev)}.' if rev else 'Selección automática y reseñas redactadas con IA a partir de cada fuente, ' + C.quien_revisa(ed)
         n, leng = collections.Counter(p['apartado'] for p in X['piezas']), collections.Counter(p['idioma'] for p in X['piezas'])
         cuenta = lista([una(n[a], u.lower(), t.lower()) for a, (t, u) in C.APARTADOS.items() if n[a]])
         lenguas = lista([f'{v} en {LENG.get(k, k)}' for k, v in leng.most_common()])

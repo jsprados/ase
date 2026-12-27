@@ -199,6 +199,8 @@ def comprobar(dia, piezas=None):
         if r.get('id') not in piezas:
             fallos.append(f'{q} no está en el archivo: añádela antes con «anadir»')
             continue
+        if r.get('revisada') and (leer(RAIZ / 'datos' / 'hoja' / 'validado.json', {}).get('resenas') or {}).get(r['id']) != r['revisada']:
+            fallos.append(f'{q} lleva «revisada» y en la hoja de trabajo no consta que la dirección la haya validado. Esa marca solo la pone hoja.py: quítala')
         p = piezas[r['id']]
         t, s = str(r.get('titular') or ''), str(r.get('resena') or '')
         if r.get('lugar') not in PALABRAS:

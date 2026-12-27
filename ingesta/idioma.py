@@ -441,10 +441,13 @@ def web(sitio, dir_, secciones=()):
         m.nombres(json.loads(f.read_text(encoding='utf-8'))['piezas'])
     m.nombres(leer(sitio / 'datos' / 'diario' / 'resenas.json', []))
     m.volumenes(leer(sitio / 'datos' / 'colecciones.json', {}).get('colecciones') or [])
-    m.D.update({k[:300]: v[:300] for k, v in m.D.items() if len(k) > 300})  # las descripciones de las páginas van cortadas a 300
+    from construir import entrada
+    m.D.update({entrada(k): entrada(v) for k, v in m.D.items() if len(k) > 300})  # la descripción de una página es el principio de su texto
     for n, l, a, b in (('series', 'series', 'mide', 'limites'), ('colecciones', 'colecciones', 'publica', 'garantias')):
-        for x in leer(sitio / 'datos' / f'{n}.json', {}).get(l) or []:
-            m.D[f'{x[a]} {x[b]}'[:300]] = f'{m(x[a])} {m(x[b])}'[:300]
+        c = leer(sitio / 'datos' / f'{n}.json', {})
+        for x in (c.get(l) or []) + (c.get('contexto') or []):
+            todo_es, todo_en = f'{x[a]} {x[b]}', f'{m(x[a])} {m(x[b])}'
+            m.D.update({todo_es: todo_en, entrada(todo_es): entrada(todo_en)})
     n = 0
     for f in sorted((sitio / 'datos').rglob('*.json')):
         r = f.relative_to(sitio / 'datos').as_posix()
