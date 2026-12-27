@@ -120,7 +120,7 @@ for s in S['series'] + S['contexto']:
         mal(f'Falta la página de la serie {s["id"]}')
     if not str(s['ahora'].get('url') or s['url']).startswith('https://'):
         mal(f'{s["id"]}: enlace no seguro')
-for n in ('series', 'libros', 'revistas', 'cotejo', 'hoja', 'copia', 'correo', 'podcast', 'metadatos', 'edicion', 'entrada', 'boletin', 'propias'):
+for n in ('series', 'libros', 'revistas', 'cotejo', 'hoja', 'copia', 'correo', 'podcast', 'metadatos', 'edicion', 'entrada', 'boletin', 'propias', 'tarjetas', 'difusion'):
     prueba = subprocess.run([sys.executable, str(RAIZ / 'pruebas' / f'{n}.py')], capture_output=True, text=True)
     if prueba.returncode:
         mal(f'Pruebas de {n}: ' + (prueba.stdout.strip() or prueba.stderr.strip())[-600:])
@@ -165,12 +165,15 @@ for f in (SITE / 'portadas').glob('*'):
 K = leer('datos/correo.json')
 if K['activo'] and not (K['contacto'] and K['responsable'] and any(K['listas'].values()) and any(str(u).startswith('https://') for u in K['alta'].values())):
     mal('El correo está activado sin responsable, contacto, lista o formulario')
+Q = leer('datos/buscadores.json')
+if Q['activo'] and not (re.fullmatch(r'[A-Za-z0-9-]{8,128}', Q['clave']) and (SITE / f'{Q["clave"]}.txt').exists()):
+    mal('El aviso a los buscadores está activado y su clave no vale o no está publicada')
 if re.search(r'xkeysib|api[-_]?key', json.dumps(K), re.I):
     mal('La configuración del correo lleva una clave')
 
 # 8. Versión inglesa: la misma web, en su carpeta
 if (SITE / 'en').exists():
-    es_ = {f.relative_to(SITE).as_posix() for f in SITE.rglob('index.html') if f.relative_to(SITE).parts[0] != 'en'}
+    es_ = {f.relative_to(SITE).as_posix() for f in SITE.rglob('index.html') if f.relative_to(SITE).parts[0] not in ('en', 'rase')}  # la de RASE solo orienta a quien llega de una cita antigua
     en_ = {f.relative_to(SITE / 'en').as_posix() for f in (SITE / 'en').rglob('index.html')}
     if es_ != en_:
         mal(f'La versión inglesa no tiene las mismas páginas: {sorted(es_ ^ en_)[:4]}')

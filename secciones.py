@@ -256,7 +256,8 @@ def propia(ind, seccion, ruta, titulo, desc, h1, color):
     if seccion in INSTRUMENTOS:
         aqui = lambda s: ' aria-current="page"' if s == seccion else ''
         otras = '<nav class="nav-inst" aria-label="Instrumentos"><div class="cont nav-inst__c">' + ''.join(f'<a href="{x[1]}/"{aqui(x[0])}>{e(CORTO[x[0]])}</a>' for x in SECCIONES[:7]) + '</div></nav>'
-    fijo = f'<div class="fijo" id="fijo">{otras}<header class="testa{' testa--' + color if color else ''}"><div class="cont testa__c"><h1>{e(h1)}</h1><p>{e(desc)}</p></div></header><div class="cont cuerpo"><p class="con-js nota" role="status">Preparando los datos…</p><div class="sin-js fijo__c">{cuerpo}</div></div></div>'
+    clase = f'testa testa--{color}' if color else 'testa'
+    fijo = f'<div class="fijo" id="fijo">{otras}<header class="{clase}"><div class="cont testa__c"><h1>{e(h1)}</h1><p>{e(desc)}</p></div></header><div class="cont cuerpo"><p class="con-js nota" role="status">Preparando los datos…</p><div class="sin-js fijo__c">{cuerpo}</div></div></div>'
     t = _pon(t, r'<section class="vista" id="v-inicio">', fijo + '\n  <section class="vista" id="v-inicio" hidden>')
     antes, despues = t.split('<main', 1)  # solo en los menús, que son los que la aplicación va cambiando
     t = antes.replace(f'<a href="{ruta}/">', f'<a href="{ruta}/" aria-current="page">') + '<main' + despues

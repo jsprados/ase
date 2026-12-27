@@ -2193,7 +2193,15 @@
 "En la biblioteca:": "In the library:",
 "sin revisar por la dirección salvo las que llevan su sello.": "not reviewed by the director except those carrying the seal.",
 "Selección automática y reseñas redactadas con IA a partir de cada fuente, sin revisar por la dirección salvo las que llevan su sello.": "Automatic selection, with reviews written and translated by AI from each source, not reviewed by the director except those carrying the seal.",
-"Observatorio permanente sobre inteligencia artificial y sociedad.": "Permanent observatory on artificial intelligence and society."
+"Observatorio permanente sobre inteligencia artificial y sociedad.": "Permanent observatory on artificial intelligence and society.",
+"Dieciocho secciones tienen dirección propia, en español y en inglés. Al compartirlas salen con su título y su imagen, y lo principal se lee sin JavaScript. Los enlaces antiguos siguen valiendo.": "Eighteen sections have their own address, in Spanish and in English. When shared they appear with their title and their image, and the main content can be read without JavaScript. Old links still work.",
+"La dirección puede validar una reseña suelta, sin validar la edición entera. Si después se corrige, vuelve a salir sin revisar.": "The director can approve a single review without approving the whole edition. If it is corrected later, it goes back to not reviewed.",
+"Cada reseña enlaza su edición, su ámbito en la biblioteca y otras tres.": "Each review links to its edition, to its area in the library and to three more.",
+"Los plazos del Reglamento de IA se pueden añadir a un calendario.": "The AI Act deadlines can be added to a calendar.",
+"Imagen de cada página al compartirla": "Image of each page when shared",
+"Cada día. Las de reseñas sin sello caducan a los 60 días": "Every day. Those of reviews without the seal expire after 60 days",
+"Programa, con el titular, la fuente y el gráfico que ya están en la web": "Program, with the headline, the source and the chart already on the website",
+"La misma que su página": "The same as its page"
 },
 "patrones": [
 [

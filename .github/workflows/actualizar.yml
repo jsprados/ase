@@ -32,8 +32,9 @@ jobs:
     timeout-minutes: 45
     outputs:
       correo: ${{ steps.correo.outputs.activo }}
-      # Estos cinco pasos no paran la publicación si fallan: se anotan aquí y los cuenta el trabajo «avisar».
-      fallos: "${{ steps.recoger.outcome == 'failure' && 'la recogida;' || '' }}${{ steps.portadas.outcome == 'failure' && 'la búsqueda de portadas;' || '' }}${{ steps.guardar.outcome == 'failure' && 'el guardado de lo recogido;' || '' }}${{ steps.pdf.outcome == 'failure' && 'el paso de los PDF;' || '' }}${{ steps.audio.outcome == 'failure' && 'el paso del podcast;' || '' }}"
+      buscadores: ${{ steps.buscadores.outputs.activo }}
+      # Estos seis pasos no paran la publicación si fallan: se anotan aquí y los cuenta el trabajo «avisar».
+      fallos: "${{ steps.recoger.outcome == 'failure' && 'la recogida;' || '' }}${{ steps.portadas.outcome == 'failure' && 'la búsqueda de portadas;' || '' }}${{ steps.guardar.outcome == 'failure' && 'el guardado de lo recogido;' || '' }}${{ steps.pdf.outcome == 'failure' && 'el paso de los PDF;' || '' }}${{ steps.audio.outcome == 'failure' && 'el paso del podcast;' || '' }}${{ steps.tarjetas.outcome == 'failure' && 'el paso de las imágenes;' || '' }}"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,8 +94,17 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: python prensa/podcast.py --web
+      - name: Imagen de cada página
+        id: tarjetas
+        # La que se ve al compartirla y el gráfico para los buscadores. Las hechas están en la rama «tarjetas», que no guarda historia.
+        # Pillow ya está instalado, con los PDF. Si algo falla, la página sale con la imagen general.
+        continue-on-error: true
+        timeout-minutes: 9
+        run: python prensa/tarjetas.py --web --guardar
       - id: correo
         run: python -c "import json; print('activo=' + str(json.load(open('datos/base/correo.json'))['activo']).lower())" >> "$GITHUB_OUTPUT"
+      - id: buscadores
+        run: python -c "import json; print('activo=' + str(json.load(open('datos/base/buscadores.json'))['activo']).lower())" >> "$GITHUB_OUTPUT"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -127,6 +137,20 @@ jobs:
         env:
           FALLOS: ${{ needs.construir.outputs.fallos }}
         run: python3 pruebas/viva.py
+
+  buscadores:
+    # Apagado mientras datos/base/buscadores.json diga «activo: false». Una vez al día, y solo con páginas oficiales o con el sello de la dirección.
+    needs: [construir, publicar]
+    if: needs.construir.outputs.buscadores == 'true' && github.event.schedule == '41 10 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 ingesta/buscadores.py avisar
 
   correo:
     # Apagado mientras datos/base/correo.json diga «activo: false». No repite envíos.

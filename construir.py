@@ -592,6 +592,9 @@ def seguir(r, d, todas, nombres):
     return '<nav aria-label="Seguir leyendo"><h2 style="font-size:26px">Seguir leyendo</h2><ul class="met__r">' + ''.join(f'<li>{x}</li>' for x in l) + '</ul></nav>'
 
 
+VALIDADA = '<span class="sello sello--ok">Validada</span>'
+
+
 def quien_revisa(ed):
     """Qué parte de una edición ha validado la dirección, dicho en su página."""
     n = sum(1 for r in ed['piezas'] if r.get('revisada'))
@@ -607,7 +610,7 @@ def paginas(dias, por_id, ediciones, portadas):
         partes = [f'<h1 style="font:700 clamp(30px,4.4vw,48px)/1.06 var(--tit)">{e(dia_largo(d).capitalize())}</h1><p class="nota">{len(X["piezas"])} piezas nuevas' + (f' y {len(ed["piezas"])} reseñas' if ed else '') + '.</p>' + (f'<p class="lim">Selección automática y reseñas redactadas con IA a partir de cada fuente, {quien_revisa(ed)} <a href="../../metodo/">Cómo se hace</a>.</p><!--boletin--><!--podcast-->' if ed else '')]
         for r in ed['piezas'] if ed else []:
             p = por_id[r['id']]
-            partes.append(f'<article class="nota1" style="grid-column:auto"><p class="que"><span>{APARTADOS[p["apartado"]][1]}</span>{'<span class="sello sello--ok">Validada</span>' if r.get("revisada") else ""}</p><h2 style="font-size:clamp(24px,2.8vw,34px)"><a style="color:inherit" href="../../resena/{r["id"]}/">{e(r["titular"])}</a></h2><p class="res__t">{e(r["resena"])}</p><p class="deq">{e(de_quien(p))}. <a href="{e(p["url"])}" rel="noopener">Leer la fuente</a></p></article>')
+            partes.append(f'<article class="nota1" style="grid-column:auto"><p class="que"><span>{APARTADOS[p["apartado"]][1]}</span>{VALIDADA if r.get("revisada") else ""}</p><h2 style="font-size:clamp(24px,2.8vw,34px)"><a style="color:inherit" href="../../resena/{r["id"]}/">{e(r["titular"])}</a></h2><p class="res__t">{e(r["resena"])}</p><p class="deq">{e(de_quien(p))}. <a href="{e(p["url"])}" rel="noopener">Leer la fuente</a></p></article>')
         if X.get('dato'):
             partes.append(hueco_grafico(X['dato']['g'], 'noche'))
         for a, (n, _) in APARTADOS.items():
@@ -658,6 +661,9 @@ def main():
     for f in (RAIZ / 'datos' / 'base').glob('*.json'):
         escribir('datos/' + f.name, leer(f))
     escribir('datos/hoja.json', {'lectura': leida, 'tabs': tabs})
+    avisos = leer(RAIZ / 'datos' / 'base' / 'buscadores.json')
+    if avisos['activo']:  # con este fichero, los buscadores saben que quien avisa es el dueño del sitio. La clave es pública
+        (SALIDA / f'{avisos["clave"]}.txt').write_text(avisos['clave'], encoding='utf-8')
     escribir('datos/boletines.json', {})  # lo rellena prensa/boletin.py cuando ha hecho los PDF
     escribir('datos/episodios.json', {})  # y este, prensa/podcast.py, con los audios ya hechos
     dias, por_id, ediciones = cargar()

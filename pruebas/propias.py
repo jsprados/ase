@@ -99,7 +99,7 @@ for l in ('', 'en/'):
     mira(f'{l}agenda: hay líneas de más de 75 octetos o sin su final', all(len(x) <= 75 for x in b.split(b'\r\n')) and b.endswith(b'END:VCALENDAR\r\n') and b.count(b'\n') == b.count(b'\r\n'))
     t = b.decode().replace('\r\n ', '')  # una línea partida sigue en la siguiente, que empieza por un espacio
     mira(f'{l}agenda: no están las fechas del Reglamento', re.findall(r'DTSTART;VALUE=DATE:(\d+)', t) == [h['f'].replace('-', '') for h in R['hitos']] and len(set(re.findall(r'UID:(.*)', t))) == len(R['hitos']))
-    mira(f'{l}agenda: un aviso de un día no acaba al día siguiente', all(dt.date.fromisoformat(z) - dt.date.fromisoformat(a) == dt.timedelta(1) for a, z in re.findall(r'DTSTART;VALUE=DATE:(\d+)\r\nDTEND;VALUE=DATE:(\d+)', t)))
+    mira(f'{l}agenda: un aviso de un día no acaba al día siguiente', all(dt.datetime.strptime(z, '%Y%m%d') - dt.datetime.strptime(a, '%Y%m%d') == dt.timedelta(1) for a, z in re.findall(r'DTSTART;VALUE=DATE:(\d+)\r\nDTEND;VALUE=DATE:(\d+)', t)))
     mira(f'{l}agenda: los textos no son los del Reglamento', l or all(h['t'].replace(',', r'\,').replace(';', r'\;') in t for h in R['hitos']))
     mira(f'{l}agenda: sigue en español', not l or 'Plazos del Reglamento' not in t and not any(h['t'].replace(',', r'\,') in t for h in R['hitos']))
 

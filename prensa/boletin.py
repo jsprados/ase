@@ -261,20 +261,21 @@ def composicion(num, lengua):
     return re.sub(re.escape(C.DIR) + r'(?=(?:resena|dia|serie)/|">)', C.DIR + 'en/', h).replace('>www.ase.es</a>', '>www.ase.es/en</a>')
 
 
-# ---------- almacén: la rama «boletines»; prensa/podcast.py usa otra igual ----------
+# ---------- almacén: la rama «boletines»; prensa/podcast.py y prensa/tarjetas.py usan otra igual ----------
 LEEME = '# Boletines de ASE en PDF\n\nLos hace `prensa/boletin.py`, en la rama `main`, a partir de la edición de cada día. Se sirven en https://www.ase.es/boletin/ y no se editan a mano.\n'
 
 
-def git(*a, en=RAIZ, fallar=True):
-    r = subprocess.run(['git', '-C', str(en), *a], capture_output=True, text=True)
+def git(*a, en=None, fallar=True):
+    r = subprocess.run(['git', '-C', str(en or RAIZ), *a], capture_output=True, text=True)  # RAIZ se mira al llamar: las pruebas la cambian por una de usar y tirar
     if fallar and r.returncode:
         raise RuntimeError(f'git {a[0]}: {(r.stderr or r.stdout).strip()[-300:]}')
     return r
 
 
 @contextlib.contextmanager
-def almacen(guardar, rama='boletines', leeme=LEEME, mio=r'(?:ASE_[\w-]+\.pdf|indice\.json)'):
-    """Lo ya hecho, en una carpeta aparte. Al salir, si hay algo nuevo y se pide, se guarda en su rama, donde solo queda lo `mio`."""
+def almacen(guardar, rama='boletines', leeme=LEEME, mio=r'(?:ASE_[\w-]+\.pdf|indice\.json)', historia=True):
+    """Lo ya hecho, en una carpeta aparte. Al salir, si hay algo nuevo y se pide, se guarda en su rama, donde solo queda lo `mio`. Con
+    `historia=False`, la rama se queda siempre con un solo commit: es para lo que caduca y se puede volver a hacer."""
     with tempfile.TemporaryDirectory() as tmp:
         c = Path(tmp) / rama
         if git('fetch', '--depth', '1', 'origin', rama, fallar=False).returncode == 0:
@@ -293,7 +294,11 @@ def almacen(guardar, rama='boletines', leeme=LEEME, mio=r'(?:ASE_[\w-]+\.pdf|ind
                 git('add', '-A', en=c)
                 if git('diff', '--cached', '--quiet', en=c, fallar=False).returncode:
                     git('-c', f'user.name=ASE, {rama}', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-qm', f'{rama.capitalize()}, {dt.datetime.now(C.ZoneInfo("Europe/Madrid")):%Y-%m-%d %H:%M}', en=c)
-                    git('push', 'origin', f'HEAD:refs/heads/{rama}', en=c)
+                    if historia:
+                        git('push', 'origin', f'HEAD:refs/heads/{rama}', en=c)
+                    else:  # el mismo contenido, sin padre: lo que ya no hace falta no se queda en el repositorio
+                        solo = git('-c', f'user.name=ASE, {rama}', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit-tree', 'HEAD^{tree}', '-m', f'{rama.capitalize()} de hoy', en=c).stdout.strip()
+                        git('push', '--force', 'origin', f'{solo}:refs/heads/{rama}', en=c)
                     print(f'Guardado en la rama «{rama}»')
         finally:
             git('worktree', 'remove', '--force', str(c), fallar=False)

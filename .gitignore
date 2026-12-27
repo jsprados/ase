@@ -1,5 +1,6 @@
 _site/
 _boletin/
+_tarjetas/
 .cache/
 __pycache__/
 *.pyc
