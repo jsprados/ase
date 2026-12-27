@@ -1,0 +1,99 @@
+{
+ "dia": "2026-12-27",
+ "retro": false,
+ "pases": [
+  {
+   "hora": "2026-12-27T10:05:33+01:00",
+   "nuevas": 29,
+   "cribado": {
+    "ya archivada": 117,
+    "sin dimensión social": 170,
+    "puntuación baja": 227,
+    "la IA no es central": 92,
+    "paratexto": 7,
+    "revista": 343,
+    "sin resumen": 79,
+    "publicada hace meses": 85,
+    "lengua": 19,
+    "editorial fuera de la lista": 14,
+    "por encima del tope diario": 125
+   },
+   "sin_respuesta": [
+    "ACE, escritores",
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Real Instituto Elcano"
+   ]
+  }
+ ],
+ "dato": {
+  "clave": "opinion:derechos:sexo",
+  "ambitos": [
+   4
+  ],
+  "g": {
+   "forma": "apilada",
+   "titulo": "El 55% de las mujeres ve más perjuicios que beneficios para los derechos; de los hombres, el 48%",
+   "sub": "España. Para la protección de los derechos de las personas, ¿qué traerá más?",
+   "opciones": [
+    "Más beneficios",
+    "Tantos beneficios como perjuicios",
+    "Más perjuicios"
+   ],
+   "filas": [
+    {
+     "n": "Mujeres",
+     "v": [
+      12.9,
+      29.4,
+      54.6
+     ]
+    },
+    {
+     "n": "Hombres",
+     "v": [
+      20.4,
+      29.6,
+      47.9
+     ]
+    }
+   ],
+   "destaca": 2,
+   "leer": "Pregunta hecha a 3.880 personas de 18 años o más que conocían alguna herramienta de IA, del 6 al 15 de febrero de 2025. Lo que falta hasta cien no sabe o no contesta. Es una opinión de aquel momento, no una previsión. Al dividir la muestra en grupos, el margen de error crece.",
+   "unidad": "%",
+   "fuente": "CIS, estudio 3495, «Inteligencia artificial»",
+   "url": "https://www.cis.es/es/estudios/inteligencia-artificial",
+   "donde": "cálculo propio con los microdatos"
+  }
+ },
+ "piezas": [
+  {"id":"c043b9abaf","clave":"isbn:9788828407966","apartado":"libros","titulo":"Università algoritmica: pedagogia, didattica, intelligenza artificiale","autores":[["Panciroli","Chiara"]],"fuente":"Scholé","fecha":"2026","url":"https://opac.sbn.it/bid/SBT0092146","isbn":"9788828407966","idioma":"it","ambitos":[5],"ia":[2,0],"solo_titulo":true,"catalogo":"SBN","puntos":7.8},
+  {"id":"f654c1ee64","clave":"10.1002/9781394462735","apartado":"libros","titulo":"Agentic AI Architectures: Multi‐agent System Patterns with TypeScript","autores":[["Besleaga","Andrei N."]],"fuente":"Wiley","fecha":"2027-01-06","url":"https://doi.org/10.1002/9781394462735","doi":"10.1002/9781394462735","isbn":"9781394462698","idioma":"en","ambitos":[12,5],"estatuto":["e"],"ia":[1,14],"puntos":6.5},
+  {"id":"8a366c92c8","clave":"10.1002/9781394445417","apartado":"libros","titulo":"Enterprise Playbook for the AI Era: A Leadership Roadmap to Cybernetic Innovation","autores":[["Esmaili","Azita"]],"fuente":"Wiley","fecha":"2026-12-18","url":"https://doi.org/10.1002/9781394445417","doi":"10.1002/9781394445417","isbn":"9781394445387","idioma":"en","ambitos":[1,5],"estatuto":["a"],"ia":[1,10],"puntos":6.1},
+  {"id":"9e83ea2bd3","clave":"10.3390/bs16122260","apartado":"articulos","titulo":"Career Adaptability, Perceived Usefulness of Generative AI, and Innovative Work Behavior: The Conditional Role of Occupational Future Time Perspective and Psychological Safety","autores":[["Yoon","Socheon"],["Kim","Kwangtae"]],"fuente":"Behavioral Sciences","fecha":"2026-11","url":"https://doi.org/10.3390/bs16122260","doi":"10.3390/bs16122260","vol":"16","num":"12","pag":"2260","idioma":"en","ambitos":[1],"escala":"otro","detalle":"Corea del Sur","emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[2,3],"puntos":11.5},
+  {"id":"dc8d4ef916","clave":"10.1016/j.ssaho.2026.104301","apartado":"articulos","titulo":"Artificial intelligence and learner regulation in education: A bibliometric analysis of research trends, thematic structure, and intellectual foundations","autores":[["Khau","Anh Hoang"],["Nguyen","Van Thi Ngoc"]],"fuente":"Social Sciences and Humanities Open","fecha":"2027-03","url":"https://doi.org/10.1016/j.ssaho.2026.104301","doi":"10.1016/j.ssaho.2026.104301","vol":"15","pag":"104301","idioma":"en","ambitos":[12,5],"escala":"eeuu","emisor":"B","estatuto":["a"],"abierto":true,"ia":[1,9],"puntos":11.1},
+  {"id":"e1e32b81f1","clave":"10.54097/zzg6np58","apartado":"articulos","titulo":"AI Learning Within and Beyond Formal Coursework: Self-Efficacy and AI Literacy Among Vocational College Students","autores":[["Wang","Meiyu"],["Li","Jiahong"],["Zhou","Lin"]],"fuente":"Journal of Education and Educational Research","fecha":"2026-12-24","url":"https://doi.org/10.54097/zzg6np58","doi":"10.54097/zzg6np58","vol":"21","num":"3","pag":"199-205","idioma":"en","ambitos":[5],"escala":"otro","detalle":"China","emisor":"B","estatuto":["b"],"abierto":true,"ia":[2,9],"puntos":10.7},
+  {"id":"5783732c9d","clave":"10.1080/15512169.2026.2780857","apartado":"articulos","titulo":"Creativity in the Classroom: Who Adopts Creative Teaching Practices?Generative AI Declaration","autores":[["D’Arcy","Michelle"],["Kneafsey","Liam"]],"fuente":"Journal of Political Science Education","fecha":"2026-12-26","url":"https://doi.org/10.1080/15512169.2026.2780857","doi":"10.1080/15512169.2026.2780857","pag":"1-18","idioma":"en","ambitos":[5,9],"escala":"ue","emisor":"B","estatuto":["b","d"],"ia":[2,2],"puntos":10.5},
+  {"id":"852065af4f","clave":"10.1002/pra2.70025","apartado":"articulos","titulo":"Precarious Information Practices: Disabled and Chronically Ill Communities and the Use of AI ‐Enabled Chatbots to Navigate Epistemic Injustice in Healthcare Systems","autores":[["Gray","Morgan"],["Threats","Megan"]],"fuente":"Proceedings of the Association for Information Science and Technology","fecha":"2026-12-24","url":"https://doi.org/10.1002/pra2.70025","doi":"10.1002/pra2.70025","vol":"63","num":"1","pag":"252-263","idioma":"en","ambitos":[2,6,7],"emisor":"B","estatuto":["d"],"ia":[2,6],"puntos":10.4},
+  {"id":"86c9fccdb7","clave":"10.6914/iiej.050303","apartado":"articulos","titulo":"Practice and Exploration on Teaching Quality Evaluation of the Creative Design Practice Course of Mechanical and Electrical Engineering with Generative AI Empowerment","autores":[["HUANG","Bo"],["LI","Hang"],["WANG","Qiang"],["LIU","Zhongbin"],["LIAO","Yinghua"]],"fuente":"Integration of Industry and Education Journal","fecha":"2026-12-15","url":"https://doi.org/10.6914/iiej.050303","doi":"10.6914/iiej.050303","vol":"5","num":"3","pag":"20-25","idioma":"en","ambitos":[5,9],"emisor":"B","abierto":true,"ia":[2,4],"puntos":10.3},
+  {"id":"7a7b374a95","clave":"10.11648/j.ijefm.20261406.20","apartado":"articulos","titulo":"Artificial Intelligence and Labour Market Disruption: Economic Implications for Australia and Malaysia","autores":[["Nirmal","Deval"],["Osman","Khalid"],["Sajini","Dinithya"]],"fuente":"International Journal of Economics, Finance and Management Sciences","fecha":"2026-12-24","url":"https://doi.org/10.11648/j.ijefm.20261406.20","doi":"10.11648/j.ijefm.20261406.20","vol":"14","num":"6","pag":"570-575","idioma":"en","ambitos":[1,5],"escala":"otro","detalle":"Australia","emisor":"B","abierto":true,"ia":[1,8],"puntos":10.2},
+  {"id":"433629c13a","clave":"10.59236/td2026vol19iss42052","apartado":"articulos","titulo":"Changing the Tune: A Dialogue on Asset-Based Approaches to Generative AI in Higher Education","autores":[["Caushi","Klaudja"],["Eaton","Lance"]],"fuente":"Transformative Dialogues: Teaching and Learning Journal","fecha":"2026-12-24","url":"https://doi.org/10.59236/td2026vol19iss42052","doi":"10.59236/td2026vol19iss42052","vol":"19","num":"4","idioma":"en","ambitos":[5],"emisor":"B","estatuto":["e"],"abierto":true,"ia":[2,6],"puntos":10.2},
+  {"id":"f4c654b8b0","clave":"10.5539/jel.v16n3p1","apartado":"articulos","titulo":"Using Generative AI to Support Language Development and Access to Academic Content in Multilingual Education: A Social Media Analysis","autores":[["Alexandrowicz","Viviana"]],"fuente":"Journal of Education and Learning","fecha":"2026-12-22","url":"https://doi.org/10.5539/jel.v16n3p1","doi":"10.5539/jel.v16n3p1","vol":"16","num":"3","pag":"1","idioma":"en","ambitos":[5,11],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[2,6],"puntos":10.2},
+  {"id":"c326a47917","clave":"10.59236/td2026vol19iss42013","apartado":"articulos","titulo":"“A Robot Taking a Jab at Me”: Student Perceptions of Facework in Generative AI vs. Instructor Feedback in Online Courses","autores":[["Rister","Alex"],["Velez","Meghan"]],"fuente":"Transformative Dialogues: Teaching and Learning Journal","fecha":"2026-12-24","url":"https://doi.org/10.59236/td2026vol19iss42013","doi":"10.59236/td2026vol19iss42013","vol":"19","num":"4","idioma":"en","ambitos":[5],"emisor":"B","estatuto":["d"],"abierto":true,"ia":[2,7],"puntos":10.2},
+  {"id":"9c2c7a6b33","clave":"10.58524/oler.v6i4.1347","apartado":"articulos","titulo":"Algorithmic Bias in AI-Based Educational Systems: An Integrative Literature Review","autores":[["Deka","Pratisha Padmasri"],["Choudhury","Anisha"],["Boruah","Lipika"],["Bharali","Mousumi"],["Thakuria","Jintu"],["Kausar","Kausar"]],"fuente":"Online Learning In Educational Research (OLER)","fecha":"2026-12-26","url":"https://doi.org/10.58524/oler.v6i4.1347","doi":"10.58524/oler.v6i4.1347","vol":"6","num":"4","pag":"71-83","idioma":"en","ambitos":[4,5],"escala":"otro","detalle":"India","emisor":"B","estatuto":["c"],"abierto":true,"ia":[2,7],"puntos":10.1},
+  {"id":"40d0ae590e","clave":"10.2478/bjes-2026-0031","apartado":"articulos","titulo":"The legal implications and integrating reliable artificial intelligence into foreign and security policies","autores":[["Burkadze","Khatuna"]],"fuente":"TalTech Journal of European Studies","fecha":"2026-12-23","url":"https://doi.org/10.2478/bjes-2026-0031","doi":"10.2478/bjes-2026-0031","vol":"16","num":"3","pag":"31-57","idioma":"en","ambitos":[4],"escala":"ue","emisor":"B","abierto":true,"ia":[1,9],"puntos":10.0},
+  {"id":"ae7943904a","clave":"10.1136/bmjopen-2026-123129","apartado":"articulos","titulo":"Guideline concordance of large language models in critical care: a multirater evaluation of retrieval-augmented generation versus standard generative artificial intelligence","autores":[["Derector","Evan"],["Metheny","Jacob"],["Watanabe","Hiroto"],["Patel","Aakash K"],["Ben-Jacob","Talia"]],"fuente":"BMJ Open","fecha":"2026-12-26","url":"https://doi.org/10.1136/bmjopen-2026-123129","doi":"10.1136/bmjopen-2026-123129","vol":"16","num":"12","pag":"e123129","idioma":"en","ambitos":[12,6],"escala":"ue","emisor":"B","abierto":true,"ia":[2,7],"puntos":10.0},
+  {"id":"a2c5c8cb0a","clave":"10.2478/bjes-2026-0038","apartado":"articulos","titulo":"Generative AI maturity and value assessment frameworks in contract lifecycle management","autores":[["Manuhoro","Putranto"],["Adhiutama","Akbar"],["Anggoro","Yudo"]],"fuente":"TalTech Journal of European Studies","fecha":"2026-12-23","url":"https://doi.org/10.2478/bjes-2026-0038","doi":"10.2478/bjes-2026-0038","vol":"16","num":"3","pag":"263-289","idioma":"en","ambitos":[4,12,9],"emisor":"B","estatuto":["e"],"abierto":true,"ia":[2,6],"puntos":9.7},
+  {"id":"02afd14e07","clave":"10.23917/jisel.v9i02.17947","apartado":"articulos","titulo":"Modeling Loyalty in Islamic Mobile Banking: AI Chatbots, Trust, and Perceived Sharia Compliance","autores":[["Suharto","Ugi"],["Mujahidah","Anisa Syahidah"]],"fuente":"Journal of Islamic Economic Laws","fecha":"2026-10-23","url":"https://doi.org/10.23917/jisel.v9i02.17947","doi":"10.23917/jisel.v9i02.17947","vol":"9","num":"02","pag":"110-137","idioma":"en","ambitos":[12],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[2,13],"puntos":9.7},
+  {"id":"e5a319801d","clave":"10.1108/ijssp-07-2026-0651","apartado":"articulos","titulo":"Artificial intelligence governance, digital welfare and human dignity: institutional mechanisms and the contribution of Christian social ethics","autores":[["Pilani","Michael Paul"],["Kanu","Ikechukwu Anthony"]],"fuente":"International Journal of Sociology and Social Policy","fecha":"2026-12-28","url":"https://doi.org/10.1108/ijssp-07-2026-0651","doi":"10.1108/ijssp-07-2026-0651","pag":"1-16","idioma":"en","ambitos":[12,10],"escala":"ue","emisor":"B","ia":[1,5],"puntos":9.7},
+  {"id":"47a6248c5c","clave":"10.1016/j.dsm.2026.100205","apartado":"articulos","titulo":"Generative AI as a process of socio-technical co-evolution: a structured review of the transition from content generation to operational intelligence","autores":[["Zhang","Haowei"],["Wu","Ruobing"],["Hou","Wenjie"],["Lan","Ping"],["Hu","Senchang"]],"fuente":"Data Science and Management","fecha":"2026-12","url":"https://doi.org/10.1016/j.dsm.2026.100205","doi":"10.1016/j.dsm.2026.100205","vol":"9","num":"4","pag":"100205","idioma":"en","ambitos":[12,6],"emisor":"B","abierto":true,"ia":[2,4],"puntos":9.5},
+  {"id":"cd0139b81e","clave":"10.1002/pra2.70215","apartado":"articulos","titulo":"From Curiosity to Caution: Early‐career Scholars’ Generative AI Use in Cultural Heritage Research","autores":[["Li","Yiying"],["Chen","Xiaoyu"],["Wu","Qian"],["Wang","Lihua"]],"fuente":"Proceedings of the Association for Information Science and Technology","fecha":"2026-12-24","url":"https://doi.org/10.1002/pra2.70215","doi":"10.1002/pra2.70215","vol":"63","num":"1","pag":"1471-1473","idioma":"en","ambitos":[9,5],"emisor":"B","estatuto":["d"],"ia":[2,6],"puntos":9.4},
+  {"id":"7763d4b8d2","clave":"10.1002/pra2.70262","apartado":"articulos","titulo":"Navigating Sexual Health in Algorithmic Environments: Digital Literacy and Information Practices of Young Adults on Social Media","autores":[["Vera","A. Nick"],["Lookingbill","Valerie"]],"fuente":"Proceedings of the Association for Information Science and Technology","fecha":"2026-12-24","url":"https://doi.org/10.1002/pra2.70262","doi":"10.1002/pra2.70262","vol":"63","num":"1","pag":"1607-1609","idioma":"en","ambitos":[11,6,7],"emisor":"B","estatuto":["d"],"ia":[1,4],"puntos":9.4},
+  {"id":"8fc485baa9","clave":"10.1002/pra2.70267","apartado":"articulos","titulo":"Analysis of Responsibility‐Avoidance Discourse in Policy Texts Generated by Large Language Models: A Case Study of Higher Education AI Governance","autores":[["Wang","Yan"],["Xia","Linxin"],["Li","Lei"]],"fuente":"Proceedings of the Association for Information Science and Technology","fecha":"2026-12-24","url":"https://doi.org/10.1002/pra2.70267","doi":"10.1002/pra2.70267","vol":"63","num":"1","pag":"1623-1625","idioma":"en","ambitos":[12,5],"emisor":"B","estatuto":["d","c"],"ia":[2,8],"puntos":9.4},
+  {"id":"ff18d2ac86","clave":"10.68996/mesrids.6545","apartado":"articulos","titulo":"Graphisme, infographie et intelligence artificielle : vers un cadre de co-création humain-machine pour la communication visuelle","autores":[["MUKONDA EKE-SHOMBA","Andreas"]],"fuente":"Mouvements et Enjeux Sociaux","fecha":"2026-12-27","url":"https://doi.org/10.68996/mesrids.6545","doi":"10.68996/mesrids.6545","num":"161","pag":"476-487","idioma":"fr","ambitos":[9],"escala":"otro","detalle":"África","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,3],"puntos":9.3},
+  {"id":"a88c15f9d5","clave":"10.26858/dw8vre77","apartado":"articulos","titulo":"The Practice and Implications of Artificial Intelligence in Indonesia's Public Administration","autores":[["Esmati","Shahabuddin"],["Tikson","Deddy T."],["Salim","Ishak"],["Yani","Andi Ahmad"]],"fuente":"Jurnal Ilmiah Ilmu Administrasi Publik","fecha":"2026-12-23","url":"https://doi.org/10.26858/dw8vre77","doi":"10.26858/dw8vre77","vol":"16","num":"1","pag":"107-122","idioma":"en","ambitos":[10,12],"escala":"otro","detalle":"Indonesia","emisor":"B","estatuto":["d","a"],"abierto":true,"ia":[1,15],"puntos":9.3},
+  {"id":"0567a909da","clave":"10.1108/cdi-11-2025-0678","apartado":"articulos","titulo":"Generative AI crafting: scale development and validation","autores":[["Fong","Christine Yin Man"],["Leung","Yik Kiu"],["Junker","Tom L."],["Kooij","Dorien"]],"fuente":"Career Development International","fecha":"2026-12-25","url":"https://doi.org/10.1108/cdi-11-2025-0678","doi":"10.1108/cdi-11-2025-0678","pag":"1-27","idioma":"en","ambitos":[1,6],"emisor":"B","ia":[2,6],"puntos":9.3},
+  {"id":"17b3383117","clave":"10.38124/ijisrt/26dec1163","apartado":"articulos","titulo":"The Perceptions of Job Applicants and Human Resources Professionals and their Influence on Decision Acceptance in the Recruitment and Selection Process Using Algorithmic Systems","autores":[["Matias","Achegar Tiodósio"],["Macome","Iasmina Custódio"]],"fuente":"International Journal of Innovative Science and Research Technology","fecha":"2026-12-25","url":"https://doi.org/10.38124/ijisrt/26dec1163","doi":"10.38124/ijisrt/26dec1163","vol":"11","num":"12","pag":"1796","idioma":"en","ambitos":[1,3,4],"emisor":"B","abierto":true,"ia":[1,7],"puntos":9.3},
+  {"id":"c088a95d53","clave":"10.5281/zenodo.25670897","apartado":"encuestas","titulo":"Information Disclosure in Generative AI: A Privacy Calculus-Informed Survey with Implications for Software Engineering","autores":[["Anonymous"]],"fuente":"Zenodo","fecha":"2026-12-26","url":"https://doi.org/10.5281/zenodo.25670897","doi":"10.5281/zenodo.25670897","idioma":"en","ambitos":[4],"escala":"latam","emisor":"B","estatuto":["b"],"abierto":true,"ia":[2,4],"microdatos":true,"puntos":7.5},
+  {"id":"516103e643","clave":"10.5281/zenodo.25641071","apartado":"encuestas","titulo":"Artificial Intelligence in Critical Care Nursing Practice: Reciprocal Association of the Trio of Nurses Attitudes, Resilience and Critical Thinking Motivation in Intensive Care Unit","autores":[["Mohammed Majeed","Haider"],["Mohammed Ghabish Altaie2","Amer"],["Dhahir Abdulyemmah3","Ali"],["Hashim Abdullah4","Husam"],["Hussein Alek Al-Ganmi","Ali"],["Fleih Hassan","Ahmed"],["Rajab Mohammed","Tahseen"],["Abdulellah","M Alsolais"]],"fuente":"Zenodo","fecha":"2026-12-27","url":"https://doi.org/10.5281/zenodo.25641071","doi":"10.5281/zenodo.25641071","idioma":"en","ambitos":[6,1],"emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[1,13],"microdatos":true,"puntos":6.8}
+ ]
+}

@@ -1,11 +1,11 @@
 {
  "Biblioteca Nacional de Alemania": {
-  "lectura": "2026-12-26",
+  "lectura": "2026-12-27",
   "consultas": {
    "Arbeit* Ungleichheit Kapitalismus Macht": "2026-12-26",
    "Bildung* Schule Hochschule Kunst Kultur* Urheberrecht": "2026-12-23",
    "Demokratie Politik* Öffentlichkeit Desinformation Medien": "2026-12-25",
-   "Geschlecht* Gender Kinder Jugend* Alter Diskriminierung": "2026-12-23",
+   "Geschlecht* Gender Kinder Jugend* Alter Diskriminierung": "2026-12-27",
    "Gesellschaft* Soziologie soziale* Alltag*": "2026-12-24",
    "Gesundheit* Pflege Medizin Umwelt Klima* Nachhaltigkeit": "2026-12-23",
    "Recht* Datenschutz Verwaltung Staat Ethik": "2026-12-23"
@@ -761,7 +761,7 @@
   }
  },
  "swisscovery": {
-  "lectura": "2026-12-26",
+  "lectura": "2026-12-27",
   "consultas": {
    "Algorithmen": "2026-12-26",
    "IA": "2026-12-26",
@@ -769,9 +769,9 @@
    "algorithmes": "2026-12-25",
    "algorithmique": "2026-12-26",
    "algoritmi": "2026-12-25",
-   "intelligence artificielle": "2026-12-24",
-   "intelligenza artificiale": "2026-12-24",
-   "künstliche Intelligenz": "2026-12-24"
+   "intelligence artificielle": "2026-12-27",
+   "intelligenza artificiale": "2026-12-27",
+   "künstliche Intelligenz": "2026-12-27"
   },
   "vistos": {
    "991173184587805501": "2026",
@@ -870,7 +870,7 @@
   }
  },
  "SBN": {
-  "lectura": "2026-12-26",
+  "lectura": "2026-12-27",
   "consultas": {
    "algoritmi democrazia": "2026-12-23",
    "algoritmi diritto": "2026-12-23",
@@ -887,26 +887,26 @@
    "intelligenza artificiale diritto d'autore": "2026-12-23",
    "intelligenza artificiale disinformazione": "2026-12-25",
    "intelligenza artificiale disuguaglianze": "2026-12-26",
-   "intelligenza artificiale donne": "2026-12-23",
+   "intelligenza artificiale donne": "2026-12-27",
    "intelligenza artificiale etica": "2026-12-24",
    "intelligenza artificiale filosofia": "2026-12-24",
-   "intelligenza artificiale genere": "2026-12-23",
+   "intelligenza artificiale genere": "2026-12-27",
    "intelligenza artificiale geopolitica": "2026-12-23",
    "intelligenza artificiale giustizia penale": "2026-12-26",
    "intelligenza artificiale informazione giornalismo": "2026-12-25",
    "intelligenza artificiale lavoro": "2026-12-26",
-   "intelligenza artificiale minori": "2026-12-23",
+   "intelligenza artificiale minori": "2026-12-27",
    "intelligenza artificiale politica": "2026-12-25",
    "intelligenza artificiale potere": "2026-12-25",
    "intelligenza artificiale pubblica amministrazione": "2026-12-23",
    "intelligenza artificiale salute": "2026-12-23",
    "intelligenza artificiale sanità": "2026-12-23",
-   "intelligenza artificiale scuola": "2026-12-23",
+   "intelligenza artificiale scuola": "2026-12-27",
    "intelligenza artificiale sociale": "2026-12-24",
    "intelligenza artificiale società": "2026-12-24",
    "intelligenza artificiale sociologia": "2026-12-24",
    "intelligenza artificiale sostenibilità": "2026-12-23",
-   "intelligenza artificiale università": "2026-12-23"
+   "intelligenza artificiale università": "2026-12-27"
   },
   "vistos": {
    "IT\\ICCU\\ARE\\0010436": "2026",
@@ -1060,6 +1060,7 @@
    "IT\\ICCU\\RMS\\3150739": "2026",
    "IT\\ICCU\\RT1\\0222831": "2026",
    "IT\\ICCU\\SBS\\0051080": "2026",
+   "IT\\ICCU\\SBT\\0092146": "2026",
    "IT\\ICCU\\TO0\\2179572": "2026",
    "IT\\ICCU\\TO0\\2184878": "2026",
    "IT\\ICCU\\TO0\\2185823": "2026",
