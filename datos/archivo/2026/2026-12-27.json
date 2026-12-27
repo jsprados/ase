@@ -46,6 +46,30 @@
     "Encuesta mundial UNESCO-ICOM sobre la IA en los museos (serie)",
     "Fedea"
    ]
+  },
+  {
+   "hora": "2026-12-27T18:10:05+01:00",
+   "nuevas": 2,
+   "cribado": {
+    "ya archivada": 142,
+    "sin dimensión social": 164,
+    "puntuación baja": 224,
+    "la IA no es central": 92,
+    "paratexto": 7,
+    "revista": 374,
+    "sin resumen": 81,
+    "publicada hace meses": 91,
+    "lengua": 20,
+    "editorial fuera de la lista": 15,
+    "por encima del tope diario": 120
+   },
+   "sin_respuesta": [
+    "ACE, escritores",
+    "BOE",
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Encuesta mundial UNESCO-ICOM sobre la IA en los museos (serie)",
+    "Fedea"
+   ]
   }
  ],
  "dato": {
@@ -102,6 +126,7 @@
   {"id":"433629c13a","clave":"10.59236/td2026vol19iss42052","apartado":"articulos","titulo":"Changing the Tune: A Dialogue on Asset-Based Approaches to Generative AI in Higher Education","autores":[["Caushi","Klaudja"],["Eaton","Lance"]],"fuente":"Transformative Dialogues: Teaching and Learning Journal","fecha":"2026-12-24","url":"https://doi.org/10.59236/td2026vol19iss42052","doi":"10.59236/td2026vol19iss42052","vol":"19","num":"4","idioma":"en","ambitos":[5],"emisor":"B","estatuto":["e"],"abierto":true,"ia":[2,6],"puntos":10.2},
   {"id":"f4c654b8b0","clave":"10.5539/jel.v16n3p1","apartado":"articulos","titulo":"Using Generative AI to Support Language Development and Access to Academic Content in Multilingual Education: A Social Media Analysis","autores":[["Alexandrowicz","Viviana"]],"fuente":"Journal of Education and Learning","fecha":"2026-12-22","url":"https://doi.org/10.5539/jel.v16n3p1","doi":"10.5539/jel.v16n3p1","vol":"16","num":"3","pag":"1","idioma":"en","ambitos":[5,11],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[2,6],"puntos":10.2},
   {"id":"c326a47917","clave":"10.59236/td2026vol19iss42013","apartado":"articulos","titulo":"“A Robot Taking a Jab at Me”: Student Perceptions of Facework in Generative AI vs. Instructor Feedback in Online Courses","autores":[["Rister","Alex"],["Velez","Meghan"]],"fuente":"Transformative Dialogues: Teaching and Learning Journal","fecha":"2026-12-24","url":"https://doi.org/10.59236/td2026vol19iss42013","doi":"10.59236/td2026vol19iss42013","vol":"19","num":"4","idioma":"en","ambitos":[5],"emisor":"B","estatuto":["d"],"abierto":true,"ia":[2,7],"puntos":10.2},
+  {"id":"399edfb99f","clave":"10.68996/mesrids.6723","apartado":"articulos","titulo":"Utilisation de l’intelligence artificielle et perception de ses effets sur la qualité de l’enseignement dans les écoles de la sous-province éducationnelle de Lemba 1","autores":[["LUABEYA KANJINGA","Ralya"],["ELENGE","Jacques"]],"fuente":"Mouvements et Enjeux Sociaux","fecha":"2026-08-21","url":"https://doi.org/10.68996/mesrids.6723","doi":"10.68996/mesrids.6723","vol":"2","num":"165","pag":"319-325","idioma":"fr","ambitos":[5],"emisor":"B","estatuto":["b"],"ia":[1,5],"puntos":10.2},
   {"id":"9c2c7a6b33","clave":"10.58524/oler.v6i4.1347","apartado":"articulos","titulo":"Algorithmic Bias in AI-Based Educational Systems: An Integrative Literature Review","autores":[["Deka","Pratisha Padmasri"],["Choudhury","Anisha"],["Boruah","Lipika"],["Bharali","Mousumi"],["Thakuria","Jintu"],["Kausar","Kausar"]],"fuente":"Online Learning In Educational Research (OLER)","fecha":"2026-12-26","url":"https://doi.org/10.58524/oler.v6i4.1347","doi":"10.58524/oler.v6i4.1347","vol":"6","num":"4","pag":"71-83","idioma":"en","ambitos":[4,5],"escala":"otro","detalle":"India","emisor":"B","estatuto":["c"],"abierto":true,"ia":[2,7],"puntos":10.1},
   {"id":"40d0ae590e","clave":"10.2478/bjes-2026-0031","apartado":"articulos","titulo":"The legal implications and integrating reliable artificial intelligence into foreign and security policies","autores":[["Burkadze","Khatuna"]],"fuente":"TalTech Journal of European Studies","fecha":"2026-12-23","url":"https://doi.org/10.2478/bjes-2026-0031","doi":"10.2478/bjes-2026-0031","vol":"16","num":"3","pag":"31-57","idioma":"en","ambitos":[4],"escala":"ue","emisor":"B","abierto":true,"ia":[1,9],"puntos":10.0},
   {"id":"ae7943904a","clave":"10.1136/bmjopen-2026-123129","apartado":"articulos","titulo":"Guideline concordance of large language models in critical care: a multirater evaluation of retrieval-augmented generation versus standard generative artificial intelligence","autores":[["Derector","Evan"],["Metheny","Jacob"],["Watanabe","Hiroto"],["Patel","Aakash K"],["Ben-Jacob","Talia"]],"fuente":"BMJ Open","fecha":"2026-12-26","url":"https://doi.org/10.1136/bmjopen-2026-123129","doi":"10.1136/bmjopen-2026-123129","vol":"16","num":"12","pag":"e123129","idioma":"en","ambitos":[12,6],"escala":"ue","emisor":"B","abierto":true,"ia":[2,7],"puntos":10.0},
@@ -116,6 +141,7 @@
   {"id":"a88c15f9d5","clave":"10.26858/dw8vre77","apartado":"articulos","titulo":"The Practice and Implications of Artificial Intelligence in Indonesia's Public Administration","autores":[["Esmati","Shahabuddin"],["Tikson","Deddy T."],["Salim","Ishak"],["Yani","Andi Ahmad"]],"fuente":"Jurnal Ilmiah Ilmu Administrasi Publik","fecha":"2026-12-23","url":"https://doi.org/10.26858/dw8vre77","doi":"10.26858/dw8vre77","vol":"16","num":"1","pag":"107-122","idioma":"en","ambitos":[10,12],"escala":"otro","detalle":"Indonesia","emisor":"B","estatuto":["d","a"],"abierto":true,"ia":[1,15],"puntos":9.3},
   {"id":"0567a909da","clave":"10.1108/cdi-11-2025-0678","apartado":"articulos","titulo":"Generative AI crafting: scale development and validation","autores":[["Fong","Christine Yin Man"],["Leung","Yik Kiu"],["Junker","Tom L."],["Kooij","Dorien"]],"fuente":"Career Development International","fecha":"2026-12-25","url":"https://doi.org/10.1108/cdi-11-2025-0678","doi":"10.1108/cdi-11-2025-0678","pag":"1-27","idioma":"en","ambitos":[1,6],"emisor":"B","ia":[2,6],"puntos":9.3},
   {"id":"17b3383117","clave":"10.38124/ijisrt/26dec1163","apartado":"articulos","titulo":"The Perceptions of Job Applicants and Human Resources Professionals and their Influence on Decision Acceptance in the Recruitment and Selection Process Using Algorithmic Systems","autores":[["Matias","Achegar Tiodósio"],["Macome","Iasmina Custódio"]],"fuente":"International Journal of Innovative Science and Research Technology","fecha":"2026-12-25","url":"https://doi.org/10.38124/ijisrt/26dec1163","doi":"10.38124/ijisrt/26dec1163","vol":"11","num":"12","pag":"1796","idioma":"en","ambitos":[1,3,4],"emisor":"B","abierto":true,"ia":[1,7],"puntos":9.3},
+  {"id":"407614ad59","clave":"10.31009/iuslabor.2026.i03.04","apartado":"articulos","titulo":"El derecho individual de información en la gestión algorítmica de las relaciones laborales","autores":[["Escribá Pérez","Ana Nieves"]],"fuente":"IUSLABOR","fecha":"2026-12-23","url":"https://doi.org/10.31009/iuslabor.2026.i03.04","doi":"10.31009/iuslabor.2026.i03.04","num":"3","pag":"129-170","idioma":"en","ambitos":[4,1],"escala":"espana","emisor":"B","abierto":true,"ia":[1,1],"puntos":9.3},
   {"id":"c088a95d53","clave":"10.5281/zenodo.25670897","apartado":"encuestas","titulo":"Information Disclosure in Generative AI: A Privacy Calculus-Informed Survey with Implications for Software Engineering","autores":[["Anonymous"]],"fuente":"Zenodo","fecha":"2026-12-26","url":"https://doi.org/10.5281/zenodo.25670897","doi":"10.5281/zenodo.25670897","idioma":"en","ambitos":[4],"escala":"latam","emisor":"B","estatuto":["b"],"abierto":true,"ia":[2,4],"microdatos":true,"puntos":7.5},
   {"id":"516103e643","clave":"10.5281/zenodo.25641071","apartado":"encuestas","titulo":"Artificial Intelligence in Critical Care Nursing Practice: Reciprocal Association of the Trio of Nurses Attitudes, Resilience and Critical Thinking Motivation in Intensive Care Unit","autores":[["Mohammed Majeed","Haider"],["Mohammed Ghabish Altaie2","Amer"],["Dhahir Abdulyemmah3","Ali"],["Hashim Abdullah4","Husam"],["Hussein Alek Al-Ganmi","Ali"],["Fleih Hassan","Ahmed"],["Rajab Mohammed","Tahseen"],["Abdulellah","M Alsolais"]],"fuente":"Zenodo","fecha":"2026-12-27","url":"https://doi.org/10.5281/zenodo.25641071","doi":"10.5281/zenodo.25641071","idioma":"en","ambitos":[6,1],"emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[1,13],"microdatos":true,"puntos":6.8}
  ]
