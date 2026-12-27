@@ -25,7 +25,7 @@ SECCIONES = [
     ('europa', 'europa', 'Uso de la IA en Europa, país a país', 'Qué parte de las personas y de las empresas usa inteligencia artificial en cada país europeo, y cuánto ha cambiado en un año. Datos de Eurostat.', '¿Quién va delante en Europa?', ''),
     ('espana', 'espana', 'Qué empresas usan IA en España, por comunidad y sector', 'Mapa del uso de inteligencia artificial en las empresas españolas, por comunidad autónoma, sector y tecnología. Datos oficiales, con su fuente.', '¿Dónde y para qué la usan las empresas en España?', 'almagra'),
     ('reglamento', 'reglamento-ia', 'Reglamento de IA: qué obliga ya y qué falta', 'Las fechas del Reglamento europeo de inteligencia artificial, de 2024 a 2030, con el aplazamiento de 2026. Elige quién eres y mira qué te toca.', '¿Qué obliga ya el Reglamento de IA?', 'noche'),
-    ('lecturas', 'biblioteca', 'Biblioteca sobre inteligencia artificial y sociedad', 'Libros, artículos, informes y encuestas sobre IA y sociedad, en doce ámbitos. Filtra, guarda lo que te sirva y expórtalo a tu gestor de referencias.', 'Lecturas', ''),
+    ('lecturas', 'biblioteca', 'Biblioteca sobre inteligencia artificial y sociedad', 'Libros, artículos, informes y encuestas sobre IA y sociedad, en doce ámbitos. Filtra, guarda lo que te sirva y expórtalo a tu gestor de referencias.', 'Lecturas', 'biblioteca'),
     ('encuestas', 'encuestas', 'Encuestas sobre inteligencia artificial: directorio', 'Qué se ha preguntado a la gente sobre la inteligencia artificial, a quién, dónde y cuándo, con enlace al cuestionario o a la ficha técnica.', 'Encuestas', 'almagra'),
     ('series', 'series', 'Estadísticas y registros de IA, con sus límites', 'Encuestas periódicas, estadísticas e inventarios con datos sobre inteligencia artificial. Qué mide cada uno, qué no mide y cuándo cambió.', 'Series y registros', 'noche'),
     ('colecciones', 'colecciones', 'Colecciones de libros sobre IA y sociedad', 'Colecciones académicas dedicadas a la inteligencia artificial y la sociedad, con sus últimos volúmenes. Un programa las mira cada día.', 'Libros y colecciones', ''),
@@ -256,8 +256,8 @@ def propia(ind, seccion, ruta, titulo, desc, h1, color):
     if seccion in INSTRUMENTOS:
         aqui = lambda s: ' aria-current="page"' if s == seccion else ''
         otras = '<nav class="nav-inst" aria-label="Instrumentos"><div class="cont nav-inst__c">' + ''.join(f'<a href="{x[1]}/"{aqui(x[0])}>{e(CORTO[x[0]])}</a>' for x in SECCIONES[:7]) + '</div></nav>'
-    clase = f'testa testa--{color}' if color else 'testa'
-    fijo = f'<div class="fijo" id="fijo">{otras}<header class="{clase}"><div class="cont testa__c"><h1>{e(h1)}</h1><p>{e(desc)}</p></div></header><div class="cont cuerpo"><p class="con-js nota" role="status">Preparando los datos…</p><div class="sin-js fijo__c">{cuerpo}</div></div></div>'
+    clase, caja = ('lec__cab', 'cont') if color == 'biblioteca' else (f'testa testa--{color}' if color else 'testa', 'cont testa__c')  # la biblioteca tiene su propia cabecera
+    fijo = f'<div class="fijo" id="fijo">{otras}<header class="{clase}"><div class="{caja}"><h1>{e(h1)}</h1><p>{e(desc)}</p></div></header><div class="cont cuerpo"><p class="con-js nota" role="status">Preparando los datos…</p><div class="sin-js fijo__c">{cuerpo}</div></div></div>'
     t = _pon(t, r'<section class="vista" id="v-inicio">', fijo + '\n  <section class="vista" id="v-inicio" hidden>')
     antes, despues = t.split('<main', 1)  # solo en los menús, que son los que la aplicación va cambiando
     t = antes.replace(f'<a href="{ruta}/">', f'<a href="{ruta}/" aria-current="page">') + '<main' + despues

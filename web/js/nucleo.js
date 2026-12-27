@@ -200,7 +200,7 @@ ASE.registrar = (id, def) => { ASE.vistas[id] = def; };
 const PAGINAS = window.ASE_PAGINAS || {}, CASA = ASE.sitioPublico ? new URL('.', document.baseURI) : null;
 const esRuta = x => x === 'inicio' || x === 'instrumentos' || RUTAS.some(r => x === r || x.startsWith(r + '-'));
 /* Lo que se pone en un enlace a una vista. */
-const enlace = x => !CASA || !esRuta(x) ? '#' + x : x === 'inicio' ? './' : Object.hasOwn(PAGINAS, x) ? PAGINAS[x] + '/' : /^(?:dia-\d{4}-\d\d-\d\d|resena-\w+)$/.test(x) ? x.replace('-', '/') + '/' : '#' + x;
+const enlace = x => !CASA || !esRuta(x) ? '#' + x : x === 'inicio' ? './' : PAGINAS[x] ? PAGINAS[x] + '/' : /^(?:dia-\d{4}-\d\d-\d\d|resena-\w+)$/.test(x) ? x.replace('-', '/') + '/' : '#' + x;
 /* La vista que pide una dirección, o nada si lleva fuera de la aplicación. Con `sola`, sin mirar la almohadilla. */
 function rutaDe(u, sola) {
   const x = u.hash.slice(1); if (!CASA) return x || 'inicio';
