@@ -1,16 +1,17 @@
 {
- "leida": "2026-12-26",
+ "leida": "2026-12-28",
  "filas": {
   "Registro": 69,
   "Informes": 126,
   "Libros": 29,
   "Contradicciones": 8,
   "Matriz": 12,
-  "Calendario": 52,
+  "Calendario": 54,
   "Fuentes": 57,
   "Fuentes_informes": 127,
   "Fuentes_libros": 10
  },
+ "ediciones": {},
  "tabs": {
   "Registro": [
    [

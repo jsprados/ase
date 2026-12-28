@@ -1,6 +1,6 @@
 {
  "Biblioteca Nacional de Alemania": {
-  "lectura": "2026-12-27",
+  "lectura": "2026-12-28",
   "consultas": {
    "Arbeit* Ungleichheit Kapitalismus Macht": "2026-12-26",
    "Bildung* Schule Hochschule Kunst Kultur* Urheberrecht": "2026-12-23",
@@ -8,7 +8,7 @@
    "Geschlecht* Gender Kinder Jugend* Alter Diskriminierung": "2026-12-27",
    "Gesellschaft* Soziologie soziale* Alltag*": "2026-12-24",
    "Gesundheit* Pflege Medizin Umwelt Klima* Nachhaltigkeit": "2026-12-23",
-   "Recht* Datenschutz Verwaltung Staat Ethik": "2026-12-23"
+   "Recht* Datenschutz Verwaltung Staat Ethik": "2026-12-28"
   },
   "vistos": {
    "1251896952": "2026",
@@ -761,14 +761,14 @@
   }
  },
  "swisscovery": {
-  "lectura": "2026-12-27",
+  "lectura": "2026-12-28",
   "consultas": {
    "Algorithmen": "2026-12-26",
    "IA": "2026-12-26",
-   "KI": "2026-12-25",
-   "algorithmes": "2026-12-25",
+   "KI": "2026-12-28",
+   "algorithmes": "2026-12-28",
    "algorithmique": "2026-12-26",
-   "algoritmi": "2026-12-25",
+   "algoritmi": "2026-12-28",
    "intelligence artificielle": "2026-12-27",
    "intelligenza artificiale": "2026-12-27",
    "künstliche Intelligenz": "2026-12-27"
@@ -870,7 +870,7 @@
   }
  },
  "SBN": {
-  "lectura": "2026-12-27",
+  "lectura": "2026-12-28",
   "consultas": {
    "algoritmi democrazia": "2026-12-23",
    "algoritmi diritto": "2026-12-23",
@@ -878,9 +878,9 @@
    "algoritmi lavoro": "2026-12-23",
    "algoritmi potere": "2026-12-23",
    "algoritmi società": "2026-12-23",
-   "intelligenza artificiale ambiente": "2026-12-23",
+   "intelligenza artificiale ambiente": "2026-12-28",
    "intelligenza artificiale arte": "2026-12-23",
-   "intelligenza artificiale cura": "2026-12-23",
+   "intelligenza artificiale cura": "2026-12-28",
    "intelligenza artificiale democrazia": "2026-12-25",
    "intelligenza artificiale diritti fondamentali": "2026-12-26",
    "intelligenza artificiale diritto": "2026-12-26",
@@ -899,13 +899,13 @@
    "intelligenza artificiale politica": "2026-12-25",
    "intelligenza artificiale potere": "2026-12-25",
    "intelligenza artificiale pubblica amministrazione": "2026-12-23",
-   "intelligenza artificiale salute": "2026-12-23",
-   "intelligenza artificiale sanità": "2026-12-23",
+   "intelligenza artificiale salute": "2026-12-28",
+   "intelligenza artificiale sanità": "2026-12-28",
    "intelligenza artificiale scuola": "2026-12-27",
    "intelligenza artificiale sociale": "2026-12-24",
    "intelligenza artificiale società": "2026-12-24",
    "intelligenza artificiale sociologia": "2026-12-24",
-   "intelligenza artificiale sostenibilità": "2026-12-23",
+   "intelligenza artificiale sostenibilità": "2026-12-28",
    "intelligenza artificiale università": "2026-12-27"
   },
   "vistos": {
@@ -947,6 +947,7 @@
    "IT\\ICCU\\IEI\\0793460": "2026",
    "IT\\ICCU\\IEI\\0799395": "2026",
    "IT\\ICCU\\IEI\\0800038": "2026",
+   "IT\\ICCU\\IEI\\0803299": "2026",
    "IT\\ICCU\\LIG\\0516103": "2026",
    "IT\\ICCU\\LIG\\0518389": "2026",
    "IT\\ICCU\\LIG\\0518391": "2026",
@@ -1101,6 +1102,8 @@
    "IT\\ICCU\\UBO\\4987806": "2026",
    "IT\\ICCU\\UBO\\4990894": "2026",
    "IT\\ICCU\\UBO\\4993090": "2026",
+   "IT\\ICCU\\UBO\\4994979": "2026",
+   "IT\\ICCU\\UBO\\4995313": "2026",
    "IT\\ICCU\\UBS\\0029604": "2026",
    "IT\\ICCU\\UBS\\0029648": "2026",
    "IT\\ICCU\\UBS\\0029677": "2026",
@@ -1146,6 +1149,7 @@
    "IT\\ICCU\\UTO\\1627595": "2026",
    "IT\\ICCU\\UTO\\1628019": "2026",
    "IT\\ICCU\\UTO\\1628674": "2026",
+   "IT\\ICCU\\UTO\\1628722": "2026",
    "IT\\ICCU\\VEA\\1456319": "2026",
    "IT\\ICCU\\VEA\\1469985": "2026",
    "IT\\ICCU\\VIA\\0645052": "2026",

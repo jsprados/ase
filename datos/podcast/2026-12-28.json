@@ -1,0 +1,260 @@
+{
+ "dia": "2026-12-28",
+ "hecho": "2026-12-28T06:40:00+01:00",
+ "gancho": "Ver mucho futuro en el propio trabajo no basta para encontrar útil la IA. Lo apunta una encuesta en Corea del Sur. ¿Tendrá que ver con el miedo a equivocarse?",
+ "bloques": [
+  {
+   "tipo": "fondo",
+   "id": "9e83ea2bd3",
+   "turnos": [
+    [
+     "A",
+     "Corea del Sur. Alguien mira su carrera y ve muchas oportunidades por delante. ¿Le parecerá más útil la IA generativa? Socheon Yoon y Kwangtae Kim lo han mirado con 525 empleados."
+    ],
+    [
+     "B",
+     "Lo natural sería pensar que sí."
+    ],
+    [
+     "A",
+     "Pues sale al revés. Quienes ven más futuro la encuentran algo menos útil. Ocurre sobre todo donde no se sienten seguros para probar y equivocarse."
+    ],
+    [
+     "B",
+     "¿Y si en ese trabajo se puede fallar sin miedo?"
+    ],
+    [
+     "A",
+     "Entonces la relación casi desaparece. Lo que sí va con ver más útil la IA, y con innovar más, es saber adaptarse a los cambios profesionales."
+    ],
+    [
+     "B",
+     "¿Cuánta gente de esa muestra usa ya la IA?"
+    ],
+    [
+     "A",
+     "La mitad, cada semana y en el trabajo. En torno al 16% no la había usado allí nunca."
+    ],
+    [
+     "B",
+     "Pongamos los frenos. Son personas de un panel en línea, no todos los trabajadores coreanos. Y que dos cosas vayan juntas no dice cuál empuja a cuál."
+    ],
+    [
+     "A",
+     "Los autores añaden otro. Preguntaron dos veces, con ocho semanas de diferencia. El papel de la seguridad es pequeño, y no se confirma si se toma la que se midió en la primera encuesta."
+    ]
+   ]
+  },
+  {
+   "tipo": "fondo",
+   "id": "c088a95d53",
+   "turnos": [
+    [
+     "A",
+     "De Corea a Brasil. Allí han preguntado a 122 personas que usan IA generativa qué pasa con lo que escriben en ella."
+    ],
+    [
+     "B",
+     "¿Saben que se puede guardar?"
+    ],
+    [
+     "A",
+     "El 93% dice que sí, y que puede servir para entrenar modelos. Pero el 83% siente que su control es limitado."
+    ],
+    [
+     "B",
+     "¿Y saberlo les frena?"
+    ],
+    [
+     "A",
+     "Decir que se conoce la ley brasileña de datos no va con compartir menos. En cambio, quien ve más ventajas en la IA comparte más documentos del trabajo."
+    ],
+    [
+     "B",
+     "La muestra es pequeña. Además, el estudio está depositado en Zenodo sin firma y sin revisión por pares. Del resumen, lo único que hemos leído, no sale cómo buscaron a los participantes."
+    ]
+   ]
+  },
+  {
+   "tipo": "fondo",
+   "id": "cc976e7b65",
+   "turnos": [
+    [
+     "B",
+     "Una universidad compra herramientas de IA y forma a su profesorado. ¿Asunto resuelto?"
+    ],
+    [
+     "A",
+     "No parece. Jaspaljeet Singh Dhillon y su equipo comparan dos centros, uno a distancia en China y otro presencial en Malasia. El chino tiene más herramientas aprobadas y más formación."
+    ],
+    [
+     "B",
+     "¿Y les va mejor?"
+    ],
+    [
+     "A",
+     "Al 54% de sus docentes le cuesta encajar la IA en su trabajo. En el malasio, al 2%."
+    ],
+    [
+     "B",
+     "Menuda distancia. ¿Se repite con el alumnado?"
+    ],
+    [
+     "A",
+     "Se ve capaz de guiar un uso responsable el 26% en el centro chino y el 70% en el malasio."
+    ],
+    [
+     "B",
+     "Pero contestaron 81 docentes en total, y hay una sola universidad de cada tipo. No se le puede echar la culpa a la enseñanza a distancia. También aquí hemos leído solo el resumen."
+    ]
+   ]
+  },
+  {
+   "tipo": "fondo",
+   "id": "50ab9373b3",
+   "turnos": [
+    [
+     "A",
+     "Llamas a un servicio y te reconoce por la voz. Hadar Levy-Landesberg ha leído de cerca los folletos y los documentos técnicos de la industria que vende esos sistemas."
+    ],
+    [
+     "B",
+     "¿Qué ha cambiado en ellos?"
+    ],
+    [
+     "A",
+     "La pregunta. Antes bastaba con saber de quién es la voz. Con las voces sintéticas, la máquina decide también si es humana."
+    ],
+    [
+     "B",
+     "Eso antes lo hacía nuestro oído."
+    ],
+    [
+     "A",
+     "Ahí está su argumento. La confianza pasa del oído de las personas a sistemas difíciles de examinar."
+    ],
+    [
+     "B",
+     "La autora estudia lo que la industria cuenta de sí misma. No mide cuánto aciertan sus productos. Y lo sabemos por el resumen, no por el texto completo."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "410f21c619",
+   "turnos": [
+    [
+     "A",
+     "¿Curso teórico o recursos de apoyo? Siyu Cheng y su equipo lo probaron con 141 empleados. A quien le atrae menos pensar a fondo, los recursos le acercan más a la IA. Entre los demás no hubo diferencia clara."
+    ],
+    [
+     "B",
+     "Fue un experimento simulado. Midieron cuánto creía haber cambiado cada uno, no su rendimiento."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "8102a431b5",
+   "turnos": [
+    [
+     "A",
+     "En el turismo, quienes ven más autónomo a su asistente de IA también confían más en él. Lo encuentran Umer Zaman y Armand Faganel entre 413 viajeros que ya habían usado uno."
+    ],
+    [
+     "B",
+     "Se les preguntó una sola vez y la muestra no es aleatoria."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "eade88b2e3",
+   "turnos": [
+    [
+     "A",
+     "¿Es fiable lo que contesta la IA en un servicio público? En Malasia, Azwan Abd Aziz y su equipo han preparado un cuestionario de 59 preguntas para medirlo. Lo probaron con 61 funcionarios."
+    ],
+    [
+     "B",
+     "De momento se ensaya la regla de medir. Si la información es buena o mala, todavía no lo dice."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "99656d6525",
+   "turnos": [
+    [
+     "A",
+     "La IA hace más necesaria la universidad como árbitro del saber, y a la vez la debilita. Lo plantean Simon Chesterman y Hui-chieh Loy. La investigación puntera se va a empresas y hay más textos sintéticos que revisar."
+    ],
+    [
+     "B",
+     "Es un ensayo. Defiende una idea y no trae datos propios."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "c043b9abaf",
+   "turnos": [
+    [
+     "A",
+     "En la misma línea, un libro italiano. Pier Cesare Rivoltella y Chiara Panciroli piden que la universidad oriente el desarrollo de la IA, en lugar de solo adaptarse a ella."
+    ],
+    [
+     "B",
+     "De este conocemos la presentación, no sus páginas. Recorre el gobierno de la universidad, la investigación y las aulas."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "597ea73db7",
+   "turnos": [
+    [
+     "A",
+     "Y un preprint desde la India. Shamshunnisa Begum defiende que una IA puede ayudar a los juristas del islam, pero no dictar fetuas. Le preocupan las consultas sobre matrimonio, divorcio o herencias."
+    ],
+    [
+     "B",
+     "Es una argumentación religiosa y jurídica, y no ha pasado revisión por pares."
+    ]
+   ]
+  },
+  {
+   "tipo": "dato",
+   "turnos": [
+    [
+     "A",
+     "En las ciudades españolas usa IA generativa el 58% de las personas. En las zonas rurales, el 45%."
+    ],
+    [
+     "B",
+     "Es de Eurostat, de 2026, y cuenta los tres meses anteriores a la encuesta, entre los 16 y los 74 años. No dice para qué la usan."
+    ]
+   ]
+  },
+  {
+   "tipo": "metodo",
+   "ids": [
+    "9e83ea2bd3"
+   ],
+   "turnos": [
+    [
+     "A",
+     "Una encuesta no da un número exacto, sino una estimación con su intervalo."
+    ],
+    [
+     "B",
+     "Y conviene mirar si ese intervalo cruza el cero. En el estudio coreano, lo cruza cuando hay mucha seguridad para probar."
+    ],
+    [
+     "A",
+     "Quiere decir que ahí no se ve una relación clara. No que se haya demostrado que no existe."
+    ]
+   ]
+  }
+ ]
+}

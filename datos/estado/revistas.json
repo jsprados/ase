@@ -258,6 +258,13 @@
   "GB",
   0.1
  ],
+ "0007-1013": [
+  "British Journal of Educational Technology",
+  1,
+  0,
+  "GB",
+  0.7
+ ],
  "0007-6813": [
   "Business Horizons",
   1,
@@ -720,6 +727,13 @@
   "GB",
   1.0
  ],
+ "0022-0302": [
+  "Journal of Dairy Science",
+  1,
+  1,
+  "US",
+  0.0
+ ],
  "0022-0337": [
   "Journal of Dental Education",
   1,
@@ -1167,6 +1181,13 @@
   0,
   "NL",
   0.9
+ ],
+ "0031-8248": [
+  "Philosophy of Science",
+  1,
+  0,
+  "US",
+  0.7
  ],
  "0031-8949": [
   "Physica Scripta",
@@ -2064,12 +2085,33 @@
   "MY",
   1.0
  ],
+ "0127-9319": [
+  "Journal of Nusantara Studies (JONUS)",
+  0,
+  0,
+  "MY",
+  1.0
+ ],
+ "0127-9386": [
+  "Journal of Nusantara Studies (JONUS)",
+  0,
+  0,
+  "MY",
+  1.0
+ ],
  "0127-9815": [
   "International Journal of Business Management (IJBM)",
   0,
   0,
   "MY",
   1.0
+ ],
+ "0127-984X": [
+  "Journal of Clinical and Health Sciences",
+  0,
+  1,
+  "MY",
+  0.3
  ],
  "0127-9890": [
   "International Journal of Business Management (IJBM)",
@@ -2854,6 +2896,13 @@
   0,
   "US",
   0.9
+ ],
+ "0197-3851": [
+  "Prenatal Diagnosis",
+  1,
+  0,
+  "US",
+  0.0
  ],
  "0197-9183": [
   "International Migration Review",
@@ -3926,6 +3975,13 @@
   "GB",
   0.0
  ],
+ "0360-4497": [
+  "Биоорганическая химия / Russian Journal of Bioorganic Chemistry",
+  0,
+  0,
+  "",
+  0
+ ],
  "0360-5442": [
   "Energy",
   1,
@@ -4254,6 +4310,13 @@
   1,
   "ES",
   1.0
+ ],
+ "0490-6756": [
+  "四川大学学报：自然科学版",
+  0,
+  1,
+  "CN",
+  0.0
  ],
  "0502-9902": [
   "",
@@ -4744,6 +4807,13 @@
   0,
   "GB",
   0.0
+ ],
+ "0818-9935": [
+  "Asian-Pacific Economic Literature",
+  1,
+  0,
+  "AU",
+  1.0
  ],
  "0827-6331": [
   "Journal of Small Business & Entrepreneurship",
@@ -5837,6 +5907,13 @@
   "NL",
   1.0
  ],
+ "0953-4814": [
+  "Journal of Organizational Change Management",
+  1,
+  0,
+  "GB",
+  1.0
+ ],
  "0953-6205": [
   "European Journal of Internal Medicine",
   1,
@@ -6116,6 +6193,13 @@
   0,
   "GB",
   1.0
+ ],
+ "0965-7452": [
+  "European Journal of Prosthodontics and Restorative Dentistry",
+  0,
+  0,
+  "",
+  0.0
  ],
  "0965-8564": [
   "Transportation Research Part A: Policy and Practice",
@@ -7047,6 +7131,20 @@
   0,
   "US",
   1.0
+ ],
+ "1041-6102": [
+  "International Psychogeriatrics",
+  1,
+  1,
+  "GB",
+  0.3
+ ],
+ "1043-1489": [
+  "Seminars in Colon and Rectal Surgery",
+  1,
+  0,
+  "US",
+  0.0
  ],
  "1043-7797": [
   "Journal of Social Work Education",
@@ -8035,6 +8133,13 @@
   "US",
   0.0
  ],
+ "1097-0223": [
+  "Prenatal Diagnosis",
+  1,
+  0,
+  "US",
+  0.0
+ ],
  "1097-4660": [
   "Journal of Chemical Technology & Biotechnology",
   1,
@@ -8261,6 +8366,13 @@
  ],
  "1110-3906": [
   "مجلة کلیة البنات الإسلامیة بأسیوط",
+  0,
+  0,
+  "EG",
+  1.0
+ ],
+ "1110-4341": [
+  "مجلة الآداب والعلوم الإنسانية",
   0,
   0,
   "EG",
@@ -9036,6 +9148,13 @@
   "TR",
   0.0
  ],
+ "1301-0085": [
+  "Pamukkale University Journal of Education",
+  0,
+  0,
+  "TR",
+  1.0
+ ],
  "1302-3284": [
   "Dokuz Eylül Üniversitesi Sosyal Bilimler Enstitüsü Dergisi",
   0,
@@ -9097,6 +9216,13 @@
   0,
   0,
   "",
+  1.0
+ ],
+ "1305-2020": [
+  "Van Yüzüncü Yıl Üniversitesi Eğitim Fakültesi dergisi/Yüzüncü Yıl Üniversitesi Eğitim Fakültesi dergisi",
+  0,
+  1,
+  "TR",
   1.0
  ],
  "1305-2411": [
@@ -11444,6 +11570,13 @@
   "GB",
   1.0
  ],
+ "1467-8411": [
+  "Asian-Pacific Economic Literature",
+  1,
+  0,
+  "AU",
+  1.0
+ ],
  "1467-8462": [
   "Australian Economic Review",
   1,
@@ -11457,6 +11590,13 @@
   0,
   "GB",
   0.4
+ ],
+ "1467-8535": [
+  "British Journal of Educational Technology",
+  1,
+  0,
+  "GB",
+  0.7
  ],
  "1467-8721": [
   "Current Directions in Psychological Science",
@@ -13005,6 +13145,13 @@
   "US",
   0.0
  ],
+ "1525-3198": [
+  "Journal of Dairy Science",
+  1,
+  1,
+  "US",
+  0.0
+ ],
  "1525-3252": [
   "Baylor University Medical Center Proceedings",
   1,
@@ -13053,6 +13200,13 @@
   0,
   "CN",
   0.0
+ ],
+ "1526-9523": [
+  "Journal of Midwifery & Women's Health",
+  1,
+  0,
+  "US",
+  0.1
  ],
  "1527-1315": [
   "Radiology",
@@ -13740,6 +13894,13 @@
   "US",
   0.5
  ],
+ "1539-767X": [
+  "Philosophy of Science",
+  1,
+  0,
+  "US",
+  0.7
+ ],
  "1540-4595": [
   "Decision Sciences Journal of Innovative Education",
   1,
@@ -13837,6 +13998,13 @@
   0,
   "GB",
   1.0
+ ],
+ "1542-2011": [
+  "Journal of Midwifery & Women's Health",
+  1,
+  0,
+  "US",
+  0.1
  ],
  "1542-474X": [
   "Annals of Noninvasive Electrocardiology",
@@ -16953,6 +17121,13 @@
   "EG",
   0.0
  ],
+ "1687-2630": [
+  "مجلة الآداب والعلوم الإنسانية",
+  0,
+  0,
+  "EG",
+  1.0
+ ],
  "1687-3815": [
   "The Egyptian Science Magazine",
   0,
@@ -17380,6 +17555,13 @@
   "KR",
   1.0
  ],
+ "1738-2424": [
+  "Korean Society of Hazard Mitigation",
+  0,
+  0,
+  "KR",
+  0.2
+ ],
  "1738-3544": [
   "Korean Journal of Clinical Laboratory Science",
   0,
@@ -17610,6 +17792,13 @@
   0,
   "GB",
   1.0
+ ],
+ "1741-203X": [
+  "International Psychogeriatrics",
+  1,
+  1,
+  "GB",
+  0.3
  ],
  "1741-2234": [
   "World Review of Science, Technology and Sustainable Development",
@@ -19241,6 +19430,13 @@
   0,
   "GB",
   0.8
+ ],
+ "1758-7816": [
+  "Journal of Organizational Change Management",
+  1,
+  0,
+  "GB",
+  1.0
  ],
  "1758-7859": [
   "Journal of Workplace Learning",
@@ -20999,6 +21195,13 @@
   "NL",
   0.0
  ],
+ "1876-035X": [
+  "Journal of Infection and Public Health",
+  1,
+  1,
+  "NL",
+  0.0
+ ],
  "1876-1399": [
   "Clinical Simulation in Nursing",
   1,
@@ -21256,6 +21459,13 @@
   1,
   1,
   "DK",
+  1.0
+ ],
+ "1907-1183": [
+  "An-Nabighoh Jurnal Pendidikan dan Pembelajaran Bahasa Arab",
+  0,
+  1,
+  "ID",
   1.0
  ],
  "1907-3224": [
@@ -23406,6 +23616,13 @@
   1,
   "PE",
   0.9
+ ],
+ "1994-2796": [
+  "Bulletin of Chelyabinsk State University",
+  0,
+  0,
+  "RU",
+  1.0
  ],
  "1994-4098": [
   "Tumors of female reproductive system",
@@ -26109,6 +26326,13 @@
   "ID",
   1.0
  ],
+ "2087-0256": [
+  "SMATIKA JURNAL",
+  0,
+  0,
+  "ID",
+  0.1
+ ],
  "2087-4839": [
   "Titian Ilmu: Jurnal Ilmiah Multi Sciences",
   0,
@@ -28132,6 +28356,13 @@
   "ES",
   0.1
  ],
+ "2173-5794": [
+  "Archivos de la Sociedad Española de Oftalmología (English Edition)",
+  0,
+  0,
+  "ES",
+  0.0
+ ],
  "2173-6405": [
   "Pertsonak eta Antolakunde Publikoak kudeatzeko Euskal Aldizkaria / Revista Vasca de Gestión de Personas y Organizaciones Públicas",
   0,
@@ -28376,6 +28607,13 @@
   0,
   "BR",
   0.1
+ ],
+ "2178-1176": [
+  "Revista Opinião Filosófica",
+  0,
+  1,
+  "BR",
+  1.0
  ],
  "2178-1842": [
   "InterAção",
@@ -29686,6 +29924,13 @@
   "UA",
   1.0
  ],
+ "2221-0482": [
+  "Kirkuk University Journal For Agricultural Sciences",
+  0,
+  1,
+  "IQ",
+  0.0
+ ],
  "2221-1993": [
   "Informatics in school",
   0,
@@ -30736,6 +30981,13 @@
   "SG",
   1.0
  ],
+ "2251-9904": [
+  "Journal of optimization in industrial engineering",
+  0,
+  1,
+  "IR",
+  0.6
+ ],
  "2252-3839": [
   "Compiler",
   0,
@@ -31141,6 +31393,13 @@
   0,
   "KR",
   0.0
+ ],
+ "2287-6723": [
+  "Korean Society of Hazard Mitigation",
+  0,
+  0,
+  "KR",
+  0.2
  ],
  "2287-7355": [
   "Journal of the Society of Naval Architects of Korea",
@@ -31792,6 +32051,13 @@
   1,
   "KW",
   0.1
+ ],
+ "2307-2075": [
+  "Inter",
+  0,
+  1,
+  "RU",
+  1.0
  ],
  "2307-2393": [
   "Memoria ... congreso IDEICE ....",
@@ -32492,6 +32758,13 @@
   0,
   "IN",
   0.0
+ ],
+ "2319-7560": [
+  "International Journal of Science and Engineering Applications",
+  1,
+  0,
+  "IN",
+  0.5
  ],
  "2319-9016": [
   "International Journal of Information Technology & Computer Sciences Perspectives",
@@ -35384,6 +35657,13 @@
   "GB",
   0.0
  ],
+ "2396-8893": [
+  "European Journal of Prosthodontics and Restorative Dentistry",
+  0,
+  0,
+  "",
+  0.0
+ ],
  "2397-0618": [
   "Journal of Digital Banking",
   0,
@@ -35594,12 +35874,26 @@
   "NL",
   0.0
  ],
+ "2405-5816": [
+  "Petroleum",
+  1,
+  1,
+  "CN",
+  0.0
+ ],
  "2405-6030": [
   "Perioperative Care and Operating Room Management",
   1,
   0,
   "US",
   0.1
+ ],
+ "2405-6561": [
+  "Petroleum",
+  1,
+  1,
+  "CN",
+  0.0
  ],
  "2405-8440": [
   "Heliyon",
@@ -36315,6 +36609,13 @@
   "",
   0.8
  ],
+ "2423-3935": [
+  "Journal of optimization in industrial engineering",
+  0,
+  1,
+  "IR",
+  0.6
+ ],
  "2424-7073": [
   "International Multidisciplinary Research Journal",
   0,
@@ -36398,6 +36699,13 @@
   0,
   "JP",
   0.4
+ ],
+ "2433-7609": [
+  "The Proceedings of the Annual Convention of the Japanese Psychological Association",
+  0,
+  0,
+  "JP",
+  0.7
  ],
  "2436-1712": [
   "Information and Technology in Education and Learning",
@@ -37946,6 +38254,13 @@
   "IR",
   0.9
  ],
+ "2476-5325": [
+  "پژوهشنامه کلام",
+  0,
+  0,
+  "IR",
+  1.0
+ ],
  "2476-7263": [
   "Interdisciplinary Journal of Virtual Learning in Medical Sciences",
   0,
@@ -38666,6 +38981,20 @@
   1,
   "HK",
   0.0
+ ],
+ "2519-4666": [
+  "Fìlosofsʹkì ta metodologìčnì problemi prava",
+  0,
+  0,
+  "UA",
+  1.0
+ ],
+ "2519-4674": [
+  "Fìlosofsʹkì ta metodologìčnì problemi prava",
+  0,
+  0,
+  "UA",
+  1.0
  ],
  "2519-6928": [
   "Academic Journal of International University of Erbil",
@@ -39591,6 +39920,20 @@
   "EG",
   0.0
  ],
+ "2536-975X": [
+  "المجلة العلمیة للدراسات و البحوث التربویة والنوعیة",
+  0,
+  1,
+  "EG",
+  0.9
+ ],
+ "2537-0251": [
+  "Mağallaẗ Al-Tarbiyyaẗ wa Ṯaqāfiẗ Al-Ṯifl",
+  0,
+  1,
+  "EG",
+  0.8
+ ],
  "2537-0332": [
   "Maǧallaẗ Kulliyyaẗ Al-Tarbiyyaẗ Ǧāmiʻaẗ Al-Minufiyyaẗ",
   0,
@@ -40038,6 +40381,20 @@
   0,
   "MK",
   1.0
+ ],
+ "2545-4366": [
+  "Macedonian Journal of Anaesthesia",
+  0,
+  0,
+  "MK",
+  0.0
+ ],
+ "2545-4404": [
+  "Macedonian Journal of Anaesthesia",
+  0,
+  0,
+  "MK",
+  0.0
  ],
  "2545-4803": [
   "Balkan Journal of Applied Mathematics and Informatics",
@@ -41005,6 +41362,13 @@
   "ID",
   0.9
  ],
+ "2579-7484": [
+  "Voices of English Language Education Society",
+  0,
+  0,
+  "ID",
+  1.0
+ ],
  "2579-7956": [
   "Kode: Jurnal Bahasa",
   0,
@@ -41102,6 +41466,13 @@
   1,
   "ID",
   1.0
+ ],
+ "2580-6939": [
+  "SMATIKA JURNAL",
+  0,
+  0,
+  "ID",
+  0.1
  ],
  "2580-720X": [
   "J-INTECH",
@@ -41201,6 +41572,13 @@
   "ID",
   0.8
  ],
+ "2581-2815": [
+  "An-Nabighoh Jurnal Pendidikan dan Pembelajaran Bahasa Arab",
+  0,
+  1,
+  "ID",
+  1.0
+ ],
  "2581-2971": [
   "Nagari Law Review",
   0,
@@ -41285,6 +41663,13 @@
   "IN",
   1.0
  ],
+ "2581-8988": [
+  "IP Indian Journal of Conservative and Endodontics",
+  0,
+  0,
+  "IN",
+  0.0
+ ],
  "2581-9151": [
   "IP International Journal of Orthopaedic Rheumatology",
   0,
@@ -41295,6 +41680,13 @@
  "2581-9429": [
   "International Journal of Advanced Research in Science Communication and Technology",
   1,
+  0,
+  "IN",
+  0.0
+ ],
+ "2581-9534": [
+  "IP Indian Journal of Conservative and Endodontics",
+  0,
   0,
   "IN",
   0.0
@@ -41312,6 +41704,13 @@
   0,
   "IN",
   0.0
+ ],
+ "2581-9925": [
+  "International Journal of Education Modern Management Applied Science & Social Science",
+  0,
+  0,
+  "",
+  0.9
  ],
  "2582-0176": [
   "International Journal of Social Sciences and Management Review",
@@ -41865,6 +42264,13 @@
   1,
   "MD",
   1.0
+ ],
+ "2587-5574": [
+  "ECONOMICS AND INNOVATION MANAGEMENT",
+  0,
+  0,
+  "RU",
+  0.9
  ],
  "2587-6104": [
   "Changing Societies & Personalities",
@@ -42592,6 +42998,13 @@
   0,
   1,
   "ID",
+  1.0
+ ],
+ "2600-5557": [
+  "Revista de Investigación Científica TSE DE",
+  0,
+  0,
+  "EC",
   1.0
  ],
  "2600-5565": [
@@ -44155,6 +44568,20 @@
   "EG",
   0.3
  ],
+ "2636-4131": [
+  "International Journal of Heritage, Tourism, and Hospitality",
+  0,
+  0,
+  "EG",
+  1.0
+ ],
+ "2636-414X": [
+  "International Journal of Heritage, Tourism, and Hospitality",
+  0,
+  0,
+  "EG",
+  1.0
+ ],
  "2636-7599": [
   "Sosyal Bilimler Akademi Dergisi",
   0,
@@ -44182,6 +44609,13 @@
   0,
   "MY",
   0.3
+ ],
+ "2636-9419": [
+  "International Journal of Islamic Economics and Finance Research",
+  0,
+  0,
+  "MY",
+  1.0
  ],
  "2637-0972": [
   "International Journal of Innovation and Industrial Revolution",
@@ -44967,6 +45401,20 @@
   "RU",
   1.0
  ],
+ "2658-7602": [
+  "Siberian Law Review",
+  0,
+  1,
+  "RU",
+  1.0
+ ],
+ "2658-7610": [
+  "Siberian Law Review",
+  0,
+  1,
+  "RU",
+  1.0
+ ],
  "2658-7939": [
   "OpenScience",
   0,
@@ -45001,6 +45449,13 @@
   1,
   "ES",
   0.4
+ ],
+ "2660-9037": [
+  "Clío. Revista de Historia, Ciencias Humanas y Pensamiento Crítico.",
+  0,
+  1,
+  "ES",
+  1.0
  ],
  "2660-9126": [
   "C3-BIOECONOMY: Circular and Sustainable Bioeconomy",
@@ -45770,6 +46225,13 @@
   1,
   1,
   "NL",
+  0.0
+ ],
+ "2666-061X": [
+  "Arthroscopy, Sports Medicine, and Rehabilitation",
+  1,
+  1,
+  "US",
   0.0
  ],
  "2666-0873": [
@@ -46955,6 +47417,13 @@
   "EG",
   0.9
  ],
+ "2682-4019": [
+  "المجلة العلمیة للدراسات و البحوث التربویة والنوعیة",
+  0,
+  1,
+  "EG",
+  0.9
+ ],
  "2682-4213": [
   "المجلة الدولية للفقه والقضاء والتشريع",
   0,
@@ -46975,6 +47444,13 @@
   1,
   "EG",
   1.0
+ ],
+ "2682-4590": [
+  "Mağallaẗ Al-Tarbiyyaẗ wa Ṯaqāfiẗ Al-Ṯifl",
+  0,
+  1,
+  "EG",
+  0.8
  ],
  "2682-5910": [
   "WORLD JOURNAL OF INNOVATION AND MODERN TECHNOLOGY",
@@ -47130,10 +47606,24 @@
   "ID",
   1.0
  ],
+ "2685-0818": [
+  "REiLA: Journal of Research and Innovation in Language",
+  0,
+  1,
+  "ID",
+  1.0
+ ],
  "2685-3485": [
   "DIEGESIS: Jurnal Teologi Kharismatika",
   0,
   0,
+  "ID",
+  1.0
+ ],
+ "2685-3906": [
+  "REiLA: Journal of Research and Innovation in Language",
+  0,
+  1,
   "ID",
   1.0
  ],
@@ -47351,6 +47841,13 @@
   "Pravosudie / Justice",
   0,
   0,
+  "RU",
+  1.0
+ ],
+ "2687-0401": [
+  "Inter",
+  0,
+  1,
   "RU",
   1.0
  ],
@@ -49139,6 +49636,13 @@
   "TR",
   0.9
  ],
+ "2717-9346": [
+  "Kapadokya Eğitim Dergisi",
+  0,
+  0,
+  "TR",
+  1.0
+ ],
  "2718-6423": [
   "Temas y Problemas de Comunicación",
   0,
@@ -50006,6 +50510,13 @@
   0,
   "EG",
   1.0
+ ],
+ "2735-4202": [
+  "MEJ Mansoura Engineering Journal",
+  0,
+  1,
+  "EG",
+  0.1
  ],
  "2735-4350": [
   "Compunet ( The Egyptian Information Journal )",
@@ -51526,6 +52037,13 @@
   "ID",
   0.9
  ],
+ "2774-6828": [
+  "Jurnal Online Dekonstruksi",
+  0,
+  0,
+  "ID",
+  1.0
+ ],
  "2774-7034": [
   "ELEMENTARY: Jurnal Inovasi Pendidikan Dasar",
   0,
@@ -51974,6 +52492,13 @@
   "RU",
   1.0
  ],
+ "2782-4829": [
+  "Bulletin of Chelyabinsk State University",
+  0,
+  0,
+  "RU",
+  1.0
+ ],
  "2782-5019": [
   "Tambov Medical Journal",
   0,
@@ -52000,6 +52525,13 @@
   0,
   0,
   "",
+  1.0
+ ],
+ "2783-0667": [
+  "پژوهشنامه کلام",
+  0,
+  0,
+  "IR",
   1.0
  ],
  "2783-2619": [
@@ -52289,6 +52821,13 @@
   "KE",
   1.0
  ],
+ "2789-1941": [
+  "مجلة رابطة التربويين الفلسطينيين للآداب والدراسات التربوية والنفسية",
+  0,
+  1,
+  "PS",
+  0.9
+ ],
  "2789-2557": [
   "International Journal of Artificial Intelligence and Machine Learning",
   1,
@@ -52569,6 +53108,13 @@
   "",
   0.9
  ],
+ "2790-9441": [
+  "TESOL Communications",
+  0,
+  1,
+  "HK",
+  1.0
+ ],
  "2791-0210": [
   "Highlights in Science Engineering and Technology",
   1,
@@ -52758,6 +53304,13 @@
   "ID",
   0.8
  ],
+ "2797-233X": [
+  "Jurnal Online Dekonstruksi",
+  0,
+  0,
+  "ID",
+  1.0
+ ],
  "2797-2674": [
   "Jurnal Al Burhan",
   0,
@@ -52793,6 +53346,13 @@
   "ID",
   1.0
  ],
+ "2797-3905": [
+  "PADMA",
+  0,
+  0,
+  "ID",
+  0.6
+ ],
  "2797-5460": [
   "Kawanua International Journal of Multicultural Studies",
   0,
@@ -52813,6 +53373,13 @@
   0,
   "ID",
   0.9
+ ],
+ "2797-6394": [
+  "PADMA",
+  0,
+  0,
+  "ID",
+  0.6
  ],
  "2797-7196": [
   "Jurnal Inovasi Teknologi dan Edukasi Teknik",
@@ -53500,6 +54067,13 @@
   "EG",
   1.0
  ],
+ "2812-5762": [
+  "Buḥūṯ Al-Iʿlām Al-Raqamī",
+  0,
+  0,
+  "EG",
+  1.0
+ ],
  "2812-9466": [
   "Kultura polisa",
   0,
@@ -54018,12 +54592,26 @@
   "ID",
   0.7
  ],
+ "2829-2863": [
+  "Journal of Arabic Language Teaching",
+  0,
+  1,
+  "ID",
+  0.9
+ ],
  "2829-3061": [
   "AJIRSS: Asian Journal of Innovative Research in Social Science",
   0,
   0,
   "ID",
   1.0
+ ],
+ "2829-4475": [
+  "Journal of Arabic Language Teaching",
+  0,
+  1,
+  "ID",
+  0.9
  ],
  "2829-5323": [
   "Journal of Islamic Thought and Philosophy",
@@ -55348,6 +55936,13 @@
   "",
   0.6
  ],
+ "2958-6585": [
+  "Kirkuk University Journal For Agricultural Sciences",
+  0,
+  1,
+  "IQ",
+  0.0
+ ],
  "2958-7921": [
   "Health Technologies",
   0,
@@ -55824,6 +56419,13 @@
   "ID",
   1.0
  ],
+ "2963-0657": [
+  "Assuthur: Jurnal Pendidikan Bahasa Arab",
+  0,
+  0,
+  "ID",
+  1.0
+ ],
  "2963-1130": [
   "SENTRI: Jurnal Riset Ilmiah",
   0,
@@ -55877,6 +56479,13 @@
   "IJLHE: International Journal of Language, Humanities, and Education",
   0,
   0,
+  "ID",
+  1.0
+ ],
+ "2963-4970": [
+  "Jurnal Nusantara Raya",
+  0,
+  1,
   "ID",
   1.0
  ],
@@ -56846,6 +57455,13 @@
   "ID",
   0.3
  ],
+ "2985-9352": [
+  "International Journal of Applied Mathematics, Sciences, and Technology for National Defense",
+  0,
+  1,
+  "ID",
+  0.3
+ ],
  "2985-9735": [
   "Jurnal Sistem Informasi Dan Informatika",
   0,
@@ -56859,6 +57475,13 @@
   0,
   "ID",
   1.0
+ ],
+ "2986-0776": [
+  "International Journal of Applied Mathematics, Sciences, and Technology for National Defense",
+  0,
+  1,
+  "ID",
+  0.3
  ],
  "2986-2957": [
   "Harmoni: Jurnal Ilmu Komunikasi dan Sosial",
@@ -59237,6 +59860,13 @@
   "Journal of Public Policy",
   0,
   0,
+  "ID",
+  1.0
+ ],
+ "3032-7865": [
+  "Journal of Digital Sociohumanities",
+  0,
+  1,
   "ID",
   1.0
  ],
@@ -62649,6 +63279,13 @@
   "",
   0
  ],
+ "3101-2531": [
+  "JOINETECH (International Journal of Economic and Technological Studies)",
+  0,
+  0,
+  "ES",
+  0.9
+ ],
  "3103-1188": [
   "Remulci",
   0,
@@ -63811,6 +64448,13 @@
   "",
   0.1
  ],
+ "3117-969X": [
+  "Intelligent Translational Medicine",
+  0,
+  0,
+  "",
+  0.0
+ ],
  "3117-9770": [
   "Pharma-X",
   0,
@@ -64749,6 +65393,13 @@
   "",
   1.0
  ],
+ "3139-2385": [
+  "Noventia Journal",
+  0,
+  0,
+  "",
+  0.3
+ ],
  "3139-2954": [
   "International Research Journal of Innovation in Science and Technology",
   0,
@@ -65336,6 +65987,13 @@
   0,
   "",
   0
+ ],
+ "3155-5926": [
+  "Asian Journal of Educational Leadership, Management and Pedagogy",
+  0,
+  0,
+  "",
+  0.9
  ],
  "3155-6043": [
   "Pantao (International Journal of the Humanities and Social Sciences)",

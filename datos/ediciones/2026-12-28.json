@@ -1,0 +1,282 @@
+{
+ "dia": "2026-12-28",
+ "hecha": "2026-12-28T06:14:00+01:00",
+ "piezas": [
+  {
+   "id": "9e83ea2bd3",
+   "lugar": "apertura",
+   "base": "texto",
+   "ambitos": [
+    1
+   ],
+   "escala": "otro",
+   "detalle": "Corea del Sur",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "En Corea, verse con mucho futuro laboral no basta para encontrar útil la IA, según una encuesta a 525 empleados",
+   "resena": "Socheon Yoon y Kwangtae Kim preguntaron dos veces, con ocho semanas de diferencia, a 525 empleados de Corea del Sur. Quienes ven muchas oportunidades por delante en su carrera encuentran la IA generativa algo menos útil, sobre todo si en su trabajo no se sienten seguros para probar y equivocarse. Con mucha seguridad, esa relación casi desaparece. En cambio, saber adaptarse a los cambios profesionales va con verla más útil y con innovar más. Son asociaciones, no causas. Los autores piden prudencia: el papel de la seguridad es pequeño y no se confirma cuando se usa la que se midió en la primera encuesta. Los participantes salen de un panel en línea.",
+   "cifra": {
+    "forma": "rango",
+    "unidad": "puntos",
+    "dec": 2,
+    "titulo": "Con poca seguridad para probar, ver más futuro va con ver menos útil la IA",
+    "sub": "Relación entre las oportunidades que cada persona ve en su carrera y lo útil que le parece la IA generativa. 525 empleados, Corea del Sur, agosto y octubre de 2025",
+    "datos": [
+     {
+      "n": "Poca seguridad",
+      "v": -0.177,
+      "lo": -0.286,
+      "hi": -0.06,
+      "d": 1
+     },
+     {
+      "n": "Seguridad media",
+      "v": -0.091,
+      "lo": -0.164,
+      "hi": -0.012
+     },
+     {
+      "n": "Mucha seguridad",
+      "v": -0.004,
+      "lo": -0.09,
+      "hi": 0.093
+     }
+    ],
+    "leer": "Cuánto cambia la utilidad percibida, en una escala de 1 a 7, por cada punto más de oportunidades vistas. Bajo cero, la utilidad baja. La línea es el intervalo del 95%: si cruza el cero, no hay una relación clara. No es un porcentaje ni prueba que una cosa cause la otra.",
+    "fuente": "Yoon y Kim, Behavioral Sciences",
+    "url": "https://www.mdpi.com/2076-328X/16/12/2260",
+    "donde": "apartado 4.4 y tabla 2"
+   },
+   "cifras": [
+    {
+     "forma": "barras",
+     "unidad": "%",
+     "dec": 1,
+     "titulo": "La mitad de los encuestados usaba IA generativa en el trabajo cada semana",
+     "sub": "Uso de IA generativa en el trabajo, según la primera encuesta. 525 empleados de un panel en línea, Corea del Sur, agosto de 2025",
+     "datos": [
+      {
+       "n": "Al menos una vez por semana",
+       "v": 52,
+       "d": 1
+      },
+      {
+       "n": "Nunca la ha usado en el trabajo",
+       "v": 15.8
+      }
+     ],
+     "leer": "Porcentaje sobre las 525 personas que contestaron las dos encuestas. Faltan quienes la usan con menos frecuencia, así que las barras no suman cien. Es un panel en línea y no representa a todos los trabajadores coreanos.",
+     "fuente": "Yoon y Kim, Behavioral Sciences",
+     "url": "https://www.mdpi.com/2076-328X/16/12/2260",
+     "donde": "apartado 3.1"
+    }
+   ]
+  },
+  {
+   "id": "c088a95d53",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    4,
+    11
+   ],
+   "escala": "latam",
+   "detalle": "Brasil",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "En Brasil, casi todos los usuarios de IA encuestados saben que puede guardar sus datos, y pocos sienten control",
+   "resena": "La encuesta reúne a 122 personas que usan IA generativa en Brasil, unas de perfil técnico y otras no. El 93,4% dice saber que lo que escribe puede guardarse y servir para entrenar modelos. El 82,8% siente que tiene un control limitado. Quien le ve más ventajas comparte más documentos del trabajo. Decir que se conoce la ley brasileña de datos no va con compartir menos. Es una muestra pequeña, depositada en Zenodo sin firma y sin revisión por pares. Solo hemos leído el resumen, que no explica cómo se buscó a los participantes.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "%",
+    "dec": 1,
+    "titulo": "Saber que la IA puede guardar los datos no da sensación de control",
+    "sub": "Respuestas de 122 personas que usan IA generativa en Brasil",
+    "datos": [
+     {
+      "n": "Sabe que puede guardar lo escrito y entrenar con ello",
+      "v": 93.4
+     },
+     {
+      "n": "Siente un control limitado",
+      "v": 82.8,
+      "d": 1
+     }
+    ],
+    "leer": "Porcentaje sobre las 122 personas encuestadas. Son dos preguntas distintas y una misma persona puede estar en las dos barras. Es lo que cada una declara. No se puede aplicar a toda la población de Brasil.",
+    "fuente": "Encuesta depositada sin firma en Zenodo",
+    "url": "https://doi.org/10.5281/zenodo.25670897",
+    "donde": "resumen"
+   }
+  },
+  {
+   "id": "cc976e7b65",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    5
+   ],
+   "escala": "mundial",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Tener acceso a la IA no basta: en la universidad con más herramientas, a más docentes les cuesta encajarla",
+   "resena": "Jaspaljeet Singh Dhillon y su equipo comparan a 81 docentes de dos universidades: una a distancia en China y otra presencial en Malasia. En la primera hay más herramientas aprobadas y más formación. Aun así, al 54% le cuesta encajar la IA en su trabajo, frente al 2% en la segunda. También son menos los que se ven capaces de guiar el uso responsable del alumnado. Con una sola universidad de cada tipo, la diferencia no se puede atribuir a la enseñanza a distancia. Solo hemos leído el resumen.",
+   "cifra": {
+    "forma": "pares",
+    "unidad": "%",
+    "titulo": "Con más herramientas, más dificultad y menos confianza",
+    "sub": "81 docentes de dos universidades, 35 de una a distancia en China y 46 de una presencial en Malasia. Octubre y noviembre de 2025",
+    "series": [
+     "A distancia, China",
+     "Presencial, Malasia"
+    ],
+    "datos": [
+     {
+      "n": "Le cuesta encajar la IA en su trabajo",
+      "a": 54,
+      "b": 2
+     },
+     {
+      "n": "Se ve capaz de guiar un uso responsable del alumnado",
+      "a": 26,
+      "b": 70
+     }
+    ],
+    "leer": "Porcentaje sobre los docentes que contestaron en cada universidad. Con 35 y 46 personas, unas pocas respuestas mueven mucho la cifra. Describe dos centros, no a los dos países ni a toda la enseñanza a distancia.",
+    "fuente": "Dhillon y su equipo, JOIV",
+    "url": "https://doi.org/10.62527/joiv.10.6-2.7079",
+    "donde": "resumen"
+   }
+  },
+  {
+   "id": "50ab9373b3",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    4,
+    11
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Los sistemas que identifican por la voz ya no preguntan solo quién habla, sino si habla un ser humano",
+   "resena": "Hadar Levy-Landesberg lee de cerca los folletos, informes y documentos técnicos de la industria que verifica identidades por la voz. Con las voces sintéticas, comprobar a quién pertenece una voz se queda corto: ahora la máquina decide también si es humana. La autora sostiene que la confianza se traslada así del oído de las personas a sistemas difíciles de examinar. Estudia lo que la industria dice de sí misma, no cuánto aciertan sus productos. Solo hemos leído el resumen."
+  },
+  {
+   "id": "410f21c619",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    1
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "A quien le atrae menos pensar a fondo, los recursos de apoyo le acercan más a la IA que un curso teórico",
+   "resena": "Siyu Cheng y su equipo compararon las dos ayudas con 141 empleados en un experimento simulado. Entre quienes disfrutan pensando a fondo no hubo diferencia clara. Se midió cuánto creían haber cambiado, no su rendimiento."
+  },
+  {
+   "id": "8102a431b5",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    11
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Los turistas que ven más autónomo a su asistente de IA también confían más en él, según una encuesta",
+   "resena": "Umer Zaman y Armand Faganel preguntaron a 413 viajeros que habían usado uno en los seis meses anteriores. El rechazo a los algoritmos debilita la relación entre confiar y colaborar con el asistente. La muestra no es aleatoria y se preguntó una sola vez."
+  },
+  {
+   "id": "eade88b2e3",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    10
+   ],
+   "escala": "otro",
+   "detalle": "Malasia",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Un equipo prueba en Malasia cómo medir si es fiable la información que da la IA en los servicios públicos",
+   "resena": "El cuestionario de Azwan Abd Aziz y su equipo tiene 59 preguntas. Está pensado para una plataforma pública que integra Gemini y se probó con 61 funcionarios. Es un ensayo del instrumento: no dice si la información de la plataforma es buena."
+  },
+  {
+   "id": "99656d6525",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    5,
+    12
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "titular": "La IA hace más necesaria la universidad como árbitro del saber y a la vez la debilita, plantea un ensayo",
+   "resena": "Simon Chesterman y Hui-chieh Loy ven tres causas: la investigación puntera se va a empresas, hay más textos y datos sintéticos que revisar, y se depende de sistemas cerrados. Es un argumento, sin datos propios."
+  },
+  {
+   "id": "c043b9abaf",
+   "lugar": "breve",
+   "base": "pagina",
+   "ambitos": [
+    5
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "corrige": {
+    "autores": [
+     [
+      "Rivoltella",
+      "Pier Cesare"
+     ],
+     [
+      "Panciroli",
+      "Chiara"
+     ]
+    ],
+    "titulo": "Università algoritmica. Pedagogie, didattica, intelligenza artificiale",
+    "fecha": "2026-08"
+   },
+   "titular": "Un libro italiano pide que la universidad oriente el desarrollo de la IA en lugar de solo adaptarse a ella",
+   "resena": "Pier Cesare Rivoltella y Chiara Panciroli recorren el gobierno de la universidad, la investigación y las aulas, con atención a estudiantes que ya la usan y a docentes que deben repensar la evaluación. Solo hemos leído su presentación."
+  },
+  {
+   "id": "597ea73db7",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    4,
+    11
+   ],
+   "escala": "otro",
+   "detalle": "India",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "titular": "Una IA puede ayudar a los juristas del islam, pero no dictar fetuas, defiende un preprint desde la India",
+   "resena": "Shamshunnisa Begum escribe ante el uso de aplicaciones para consultas sobre matrimonio, divorcio o herencias. Quiere que decidan juristas humanos y que respondan de los daños quienes crean, gestionan o usan mal la herramienta. Es una argumentación religiosa y jurídica, sin revisión por pares."
+  }
+ ]
+}

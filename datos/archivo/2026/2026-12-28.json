@@ -1,0 +1,97 @@
+{
+ "dia": "2026-12-28",
+ "retro": false,
+ "pases": [
+  {
+   "hora": "2026-12-28T06:00:34+01:00",
+   "nuevas": 29,
+   "cribado": {
+    "ya archivada": 69,
+    "sin dimensión social": 83,
+    "la IA no es central": 62,
+    "paratexto": 5,
+    "sin resumen": 50,
+    "revista": 360,
+    "publicada hace meses": 85,
+    "puntuación baja": 133,
+    "lengua": 23,
+    "editorial fuera de la lista": 9,
+    "por encima del tope diario": 45
+   },
+   "sin_respuesta": [
+    "Derecom. Derecho de la Comunicación y de Nuevas Tecnologías (revista)",
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "arXiv"
+   ]
+  }
+ ],
+ "dato": {
+  "clave": "personas:ES:Lugar de residencia",
+  "ambitos": [
+   2,
+   11
+  ],
+  "g": {
+   "forma": "pares",
+   "titulo": "En las ciudades usa IA generativa el 58%; en las zonas rurales, el 45%",
+   "sub": "España. Personas que usaron IA generativa en los tres meses anteriores",
+   "series": [
+    "2025",
+    "2026"
+   ],
+   "datos": [
+    {
+     "n": "Ciudades",
+     "a": 41.08,
+     "b": 58.1
+    },
+    {
+     "n": "Localidades intermedias",
+     "a": 35.34,
+     "b": 52.97
+    },
+    {
+     "n": "Zonas rurales",
+     "a": 30.82,
+     "b": 45.37
+    }
+   ],
+   "leer": "Cuenta a las personas de 16 a 74 años, salvo que se indique otra edad, que dicen haber usado herramientas de IA generativa en los tres meses anteriores a la encuesta. No mide cuánto ni para qué la usan. No se puede comparar con encuestas que preguntan por «alguna vez».",
+   "unidad": "%",
+   "fuente": "Eurostat, tabla isoc_ai_iaiu",
+   "url": "https://ec.europa.eu/eurostat/databrowser/product/view/isoc_ai_iaiu",
+   "donde": "actualizada el 17 de diciembre de 2026"
+  }
+ },
+ "piezas": [
+  {"id":"02176bd5e9","clave":"isbn:9788875246730","apartado":"libros","titulo":"Intelligenza artificiale ed e-commerce: applicazioni, regole e strategie: privacy, cybersecurity, marketing e proprietà intellettuale nel commercio elettronico basato sull'intelligenza artificiale","fuente":"Giappichelli","fecha":"2026","url":"https://opac.sbn.it/bid/UTO1628722","isbn":"9788875246730","idioma":"it","ambitos":[4],"ia":[2,0],"solo_titulo":true,"catalogo":"SBN","puntos":8.8},
+  {"id":"8102a431b5","clave":"10.3390/tourhosp0004765652","apartado":"articulos","titulo":"Do Travelers Co-Create with Autonomous AI? Sequential Mediation Model of AI Concierge Co-Creation Behavior, AI Trust and Travel Empowerment","autores":[["Zaman","Umer"],["Faganel","Armand"]],"fuente":"Tourism and Hospitality","fecha":"2026-12-25","url":"https://doi.org/10.3390/tourhosp0004765652","doi":"10.3390/tourhosp0004765652","vol":"8","num":"1","pag":"12","idioma":"en","ambitos":[9],"emisor":"B","estatuto":["b"],"ia":[3,20],"puntos":11.2},
+  {"id":"410f21c619","clave":"10.1108/jocm-11-2025-0972","apartado":"articulos","titulo":"Enhancing employees' competence need satisfaction in human-AI collaboration: the roles of AI literacy, work-related AI usage and organizational support","autores":[["Cheng","Siyu"],["Yang","Sophie Xin"],["Liu","Ping"],["Song","Xuhao"],["Xu","Bei"]],"fuente":"Journal of Organizational Change Management","fecha":"2026-12-29","url":"https://doi.org/10.1108/jocm-11-2025-0972","doi":"10.1108/jocm-11-2025-0972","pag":"1-23","idioma":"en","ambitos":[1,5],"emisor":"B","estatuto":["c","a"],"ia":[3,15],"puntos":11.0},
+  {"id":"7b64b8197f","clave":"10.1016/j.ssaho.2026.104299","apartado":"articulos","titulo":"Artificial intelligence use, benefits, risk awareness, and practice perspectives among Thai pharmacy students: A cross-sectional survey","autores":[["Ruanglertboon","Warit"],["Chairattanapiwong","Korranis"],["Kasemsan","Affan"],["Waesalaemae","Husnai"],["Hopkins","Ashley M."],["Boonrit","Nuntapong"]],"fuente":"Social Sciences and Humanities Open","fecha":"2027-03","url":"https://doi.org/10.1016/j.ssaho.2026.104299","doi":"10.1016/j.ssaho.2026.104299","vol":"15","pag":"104299","idioma":"en","ambitos":[5,11],"escala":"otro","detalle":"Tailandia","emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,15],"puntos":10.3},
+  {"id":"0cece6f308","clave":"10.36948/ijfmr.2026.v08i06.94932","apartado":"articulos","titulo":"Navigating the Labyrinth : The legal and ethical dimensions of Artificial Intelligence regulation in India","autores":[["Kansal","Garisha"]],"fuente":"International Journal For Multidisciplinary Research","fecha":"2026-12-25","url":"https://doi.org/10.36948/ijfmr.2026.v08i06.94932","doi":"10.36948/ijfmr.2026.v08i06.94932","vol":"8","num":"6","pag":"94932","idioma":"en","ambitos":[4,12],"escala":"otro","detalle":"India","emisor":"B","abierto":true,"ia":[1,7],"puntos":10.1},
+  {"id":"6e6b6e4ea9","clave":"10.3390/su0004692217","apartado":"articulos","titulo":"Transforming Communication in School Management: Perspectives of Generative AI Tools and School Managers","autores":[["Selçuk","Gülenaz"],["Asil","Ayşegül Ayyıldız"],["Özbey","Selhan"],["Sert","Nuray Yılmaz"],["Pelek","Aybike"]],"fuente":"Sustainability","fecha":"2026-12-23","url":"https://doi.org/10.3390/su0004692217","doi":"10.3390/su0004692217","vol":"19","num":"1","pag":"64","idioma":"en","ambitos":[5,1],"emisor":"B","estatuto":["d","a"],"abierto":true,"ia":[2,14],"puntos":9.9},
+  {"id":"eade88b2e3","clave":"10.62527/joiv.10.6-2.7044","apartado":"articulos","titulo":"Development and Validation of an Information Quality Measurement Instrument for Generative AI-Enabled e-Government Services (GAIGS): Expert Review and Pilot Study Results","autores":[["Aziz","Azwan Abd"],["Haizan Nor","Rozi Nor"],["Jusoh","Yusmadi Yah"],["Ab. Rahman","Wan Nurhayati Wan"],["Adiwilaga","Anugrah"],["Dwi Putra","Muhammad Taufik"]],"fuente":"JOIV : International Journal on Informatics Visualization","fecha":"2026-12-31","url":"https://doi.org/10.62527/joiv.10.6-2.7044","doi":"10.62527/joiv.10.6-2.7044","vol":"10","num":"6-2","pag":"3273","idioma":"en","ambitos":[10,4],"escala":"otro","detalle":"Malasia","emisor":"B","ia":[2,4],"puntos":9.9},
+  {"id":"d949534bc4","clave":"10.25304/rlt.v34.4068","apartado":"articulos","titulo":"From content generation to classroom conversation: orchestrating ChatGPT and NotebookLM in university teaching","autores":[["Ghorbani","Amir"],["Blankesteijn","Marie Louise"]],"fuente":"Research in Learning Technology","fecha":"2026-12-26","url":"https://doi.org/10.25304/rlt.v34.4068","doi":"10.25304/rlt.v34.4068","vol":"34","idioma":"en","ambitos":[5],"emisor":"B","abierto":true,"ia":[1,17],"puntos":9.8},
+  {"id":"55f4e10b3c","clave":"10.46991/educ-21st-century.v8.i2.116","apartado":"articulos","titulo":"Generative AI in university efl teaching: a descriptive survey of practice, usefulness, and concerns","autores":[["Duisenova","Marzhan"]],"fuente":"Education in the 21st Century","fecha":"2026-12-26","url":"https://doi.org/10.46991/educ-21st-century.v8.i2.116","doi":"10.46991/educ-21st-century.v8.i2.116","vol":"8","num":"2","pag":"116-128","idioma":"en","ambitos":[5],"emisor":"B","estatuto":["b","a"],"ia":[2,3],"puntos":9.8},
+  {"id":"cc976e7b65","clave":"10.62527/joiv.10.6-2.7079","apartado":"articulos","titulo":"Beyond Tool Access: A Readiness Framework for Academics’ Generative AI Use in a Distance-Based and an In-Person University","autores":[["Dhillon","Jaspaljeet Singh"],["Pillai","Shobana"],["Subramaniam","Suthashini"],["Visvalingam","Archanaa"]],"fuente":"JOIV : International Journal on Informatics Visualization","fecha":"2026-12-31","url":"https://doi.org/10.62527/joiv.10.6-2.7079","doi":"10.62527/joiv.10.6-2.7079","vol":"10","num":"6-2","pag":"3393","idioma":"en","ambitos":[5],"escala":"otro","detalle":"China","emisor":"B","estatuto":["b","a"],"ia":[2,5],"puntos":9.4},
+  {"id":"b134ce70f3","clave":"10.11648/j.si.20261406.26","apartado":"articulos","titulo":"Evaluating Large Language Models on Solving Quadratic Inequalities in One Variable and Its Implications for Teaching","autores":[["Wu","Jiaxin"],["Qu","Haidong"]],"fuente":"Science Innovation","fecha":"2026-12-24","url":"https://doi.org/10.11648/j.si.20261406.26","doi":"10.11648/j.si.20261406.26","vol":"14","num":"6","pag":"358-364","idioma":"en","ambitos":[5,2],"escala":"otro","detalle":"China","emisor":"B","abierto":true,"ia":[1,5],"puntos":9.3},
+  {"id":"fb8a54364b","clave":"10.31516/2410-5325.095.04","apartado":"articulos","titulo":"Artificial intelligence algorithms and creativity in transmedia production: a new role of the producer","autores":[["Alforova","Z."],["Pervysheva","I."]],"fuente":"Culture of Ukraine","fecha":"2026-12-25","url":"https://doi.org/10.31516/2410-5325.095.04","doi":"10.31516/2410-5325.095.04","num":"95","pag":"40-52","idioma":"en","ambitos":[9],"emisor":"B","abierto":true,"ia":[2,10],"puntos":9.2},
+  {"id":"99fe3f6f90","clave":"10.1108/sbr-03-2026-0115","apartado":"articulos","titulo":"When resilience becomes harmful: the dark side of “always adapting” under generative AI","autores":[["Atay","Erhan"],["Uddin","Mohammad Jasim"],["See","Eugene"]],"fuente":"Society and Business Review","fecha":"2026-12-28","url":"https://doi.org/10.1108/sbr-03-2026-0115","doi":"10.1108/sbr-03-2026-0115","pag":"1-26","idioma":"en","ambitos":[1,12],"emisor":"B","estatuto":["e"],"abierto":true,"ia":[2,5],"puntos":9.2},
+  {"id":"6f52698944","clave":"10.56028/aehssr.18.1.703-708.2026","apartado":"articulos","titulo":"The Widening Gender Ideological Gap: Psychological Mechanisms and Algorithmic Amplification","autores":[["Wang","Yanchu"]],"fuente":"Advances in Education, Humanities and Social Science Research","fecha":"2026-11-30","url":"https://doi.org/10.56028/aehssr.18.1.703-708.2026","doi":"10.56028/aehssr.18.1.703-708.2026","vol":"18","num":"1","pag":"703-708","idioma":"en","ambitos":[7],"emisor":"B","abierto":true,"ia":[1,1],"puntos":9.2},
+  {"id":"097d1752c3","clave":"10.56028/aehssr.18.1.607-613.2026","apartado":"articulos","titulo":"Psychological Mechanisms of the Widening Gender Ideological Gap: Media Fragmentation, Social Identity, and Algorithmic Amplification","autores":[["Wang","Puqi"]],"fuente":"Advances in Education, Humanities and Social Science Research","fecha":"2026-11-30","url":"https://doi.org/10.56028/aehssr.18.1.607-613.2026","doi":"10.56028/aehssr.18.1.607-613.2026","vol":"18","num":"1","pag":"607-613","idioma":"en","ambitos":[7],"emisor":"B","abierto":true,"ia":[1,1],"puntos":9.2},
+  {"id":"c6e3a79994","clave":"10.63954/866kfj58","apartado":"articulos","titulo":"Algorithmic Governance and the Right to Fair Trial: Reinterpreting Article 10-A of the Constitution of Pakistan in the Age of Automated Administrative Decision-Making","autores":[["Danish","Mohammad Atiq Ur Rehman"],["Baig","Barrister Dr Anwar"]],"fuente":"Wah Academia Journal of Social Sciences","fecha":"2026-09-30","url":"https://doi.org/10.63954/866kfj58","doi":"10.63954/866kfj58","vol":"5","num":"3","pag":"438-445","idioma":"en","ambitos":[12,4],"escala":"otro","detalle":"Pakistán","emisor":"B","estatuto":["d"],"abierto":true,"ia":[1,3],"puntos":9.2},
+  {"id":"add84b916e","clave":"10.56975/tijer.v13i12.165173","apartado":"articulos","titulo":"A Study on the Role of AI Assistants and Chatbots in EcoFriendly Buying Behaviour among Consumers in Dharmapuri District","autores":[["Purusothaman M","Senthil"],["Ph.D.","P. Karthikeyan"]],"fuente":"Technix International Journal for Engineering Research","fecha":"2026","url":"https://doi.org/10.56975/tijer.v13i12.165173","doi":"10.56975/tijer.v13i12.165173","vol":"13","num":"12","idioma":"en","ambitos":[11],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[2,9],"puntos":9.2},
+  {"id":"ae54436c36","clave":"10.56028/aemr.18.1.801-811.2026","apartado":"articulos","titulo":"How Does Human–AI Collaboration Affect Corporate Investment Efficiency? Evidence from Substantive AI Investment and the Identification of Superficial Collaboration","autores":[["Liu","Sitong"]],"fuente":"Advances in Economics and Management Research","fecha":"2026-11-26","url":"https://doi.org/10.56028/aemr.18.1.801-811.2026","doi":"10.56028/aemr.18.1.801-811.2026","vol":"18","num":"1","pag":"801-811","idioma":"en","ambitos":[12],"emisor":"B","estatuto":["d"],"abierto":true,"ia":[2,11],"puntos":9.2},
+  {"id":"dd1477bd7c","clave":"10.1017/psa.2026.10308","apartado":"articulos","titulo":"A Networked, Process-first View of Creativity in the Age of Generative AI","autores":[["Karsizadeh","Atoosa"],["Moruzzi","Caterina"]],"fuente":"Philosophy of Science","fecha":"2026-12-28","url":"https://doi.org/10.1017/psa.2026.10308","doi":"10.1017/psa.2026.10308","pag":"1-12","idioma":"en","ambitos":[9],"emisor":"B","estatuto":["d"],"ia":[2,5],"puntos":9.1},
+  {"id":"3b6b5996fb","clave":"10.1108/dta-04-2026-0397","apartado":"articulos","titulo":"Digital evidence governance in AI-enabled decision processes: an information systems theory of governance debt","autores":[["Mosa","Mohamed Atef"]],"fuente":"Data Technologies and Applications","fecha":"2026-12-28","url":"https://doi.org/10.1108/dta-04-2026-0397","doi":"10.1108/dta-04-2026-0397","pag":"1-33","idioma":"en","ambitos":[12],"emisor":"B","estatuto":["d"],"ia":[1,1],"puntos":9.1},
+  {"id":"67b2eeb8ab","clave":"10.1080/09669582.2026.2781592","apartado":"articulos","titulo":"Wellbeing displacement in AI-enabled smart tourism: a conceptual framework and governance response","autores":[["Kachel","Ulrike E."],["Dwyer","Larry"]],"fuente":"Journal of Sustainable Tourism","fecha":"2026-12-26","url":"https://doi.org/10.1080/09669582.2026.2781592","doi":"10.1080/09669582.2026.2781592","pag":"1-24","idioma":"en","ambitos":[6,12],"emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,3],"puntos":9.1},
+  {"id":"4a041b37d0","clave":"10.1016/j.actpsy.2026.108412","apartado":"articulos","titulo":"Psychological and cognitive antecedents of generative AI dependency: The moderating roles of efficiency and interaction motivations","autores":[["Kim","Jieun"],["Kim","Junghwan"],["Kim","Min Sung"]],"fuente":"Acta Psychologica","fecha":"2027-02","url":"https://doi.org/10.1016/j.actpsy.2026.108412","doi":"10.1016/j.actpsy.2026.108412","vol":"272","pag":"108412","idioma":"en","ambitos":[4,6],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[2,13],"puntos":9.1},
+  {"id":"080066c7ae","clave":"10.29173/cjnser967","apartado":"articulos","titulo":"Editorial: Artificial Intelligence for the Common Good? Social Economy Organizations and AI","autores":[["Sengupta","Ushnish"],["Pearl","Catherine"]],"fuente":"Canadian Journal of Nonprofit and Social Economy Research","fecha":"2026-12-26","url":"https://doi.org/10.29173/cjnser967","doi":"10.29173/cjnser967","vol":"17","num":"2","pag":"3-17","idioma":"en","ambitos":[12],"escala":"otro","detalle":"Canadá","emisor":"B","estatuto":["d"],"ia":[2,9],"puntos":9.0},
+  {"id":"c077a0991c","clave":"10.11648/j.iotcc.20261404.12","apartado":"articulos","titulo":"Algorithmic Sovereignty for National AI Compute: A Carbon- and Water-Aware Cascade Router with Provable Data Residency for Resource-Constrained States","autores":[["Malik","Muhammad"]],"fuente":"Internet of Things and Cloud Computing","fecha":"2026-12-25","url":"https://doi.org/10.11648/j.iotcc.20261404.12","doi":"10.11648/j.iotcc.20261404.12","vol":"14","num":"4","pag":"107-116","idioma":"en","ambitos":[8,12],"escala":"otro","detalle":"Pakistán","emisor":"B","estatuto":["c"],"abierto":true,"ia":[2,6],"puntos":8.9},
+  {"id":"27df1d6920","clave":"10.19073/2658-7602-2026-23-4-714-726","apartado":"articulos","titulo":"The Use of Artificial Intelligence in the Electoral Process of the Russian Federation","autores":[["Andreev","A. V."]],"fuente":"Siberian Law Review","fecha":"2026-12","url":"https://www.siberianlawreview.ru/jour/article/view/2377","vol":"23","num":"4","pag":"714-726","idioma":"en","ambitos":[3,4,12],"escala":"otro","detalle":"Rusia","emisor":"B","estatuto":["d"],"abierto":true,"ia":[1,11],"puntos":8.9},
+  {"id":"962c6daf55","clave":"10.63158/journalisi.v8i6.1894","apartado":"articulos","titulo":"Artificial Intelligence-Based Decision Support Systems for Workplace Mental Health: A Scoping Review","autores":[["Pohan","Sry Dhina"],["Isnanto","R. Rizal"],["Somantri","Maman"],["Dewi","Kartika Sari"]],"fuente":"Journal of Information Systems and Informatics","fecha":"2026-12-25","url":"https://doi.org/10.63158/journalisi.v8i6.1894","doi":"10.63158/journalisi.v8i6.1894","vol":"8","num":"6","pag":"7183-7219","idioma":"en","ambitos":[1,6],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,7],"puntos":8.8},
+  {"id":"13e5a4f274","clave":"10.56028/aemr.18.1.476-484.2026","apartado":"articulos","titulo":"The Economic Effects of Algorithmic Personalised Pricing in Three Price Tiers","autores":[["Gao","Jingze"]],"fuente":"Advances in Economics and Management Research","fecha":"2026-11-26","url":"https://doi.org/10.56028/aemr.18.1.476-484.2026","doi":"10.56028/aemr.18.1.476-484.2026","vol":"18","num":"1","pag":"476-484","idioma":"en","ambitos":[11,4],"emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,5],"puntos":8.8},
+  {"id":"80c91aea7a","clave":"10.56028/aemr.18.1.158-165.2026","apartado":"articulos","titulo":"The Short-Run and Long-Run Market Consequences of Algorithmic Personalized Pricing in Digital Economies","autores":[["Fang","Haoxuan"]],"fuente":"Advances in Economics and Management Research","fecha":"2026-11-26","url":"https://doi.org/10.56028/aemr.18.1.158-165.2026","doi":"10.56028/aemr.18.1.158-165.2026","vol":"18","num":"1","pag":"158-165","idioma":"en","ambitos":[11,2,4],"emisor":"B","abierto":true,"ia":[1,7],"puntos":8.8},
+  {"id":"135c32b3b6","clave":"10.15295/bmij.v14i5.2901","apartado":"articulos","titulo":"Çevresel yönetişimde katılımcı ve algoritmik izleme: Türkiye su kalitesi izleme rejiminin örgüt kuramı perspektifinden belge analizi","autores":[["Turhan","Talha"]],"fuente":"Business & Management Studies: An International Journal","fecha":"2026-12-25","url":"https://doi.org/10.15295/bmij.v14i5.2901","doi":"10.15295/bmij.v14i5.2901","vol":"14","num":"5","pag":"2344-2370","idioma":"en","ambitos":[12,10,11],"emisor":"B","abierto":true,"ia":[1,5],"puntos":8.8}
+ ]
+}
