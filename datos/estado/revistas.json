@@ -55,6 +55,13 @@
   "NL",
   0.4
  ],
+ "0001-7310": [
+  "Actas Dermo-Sifiliográficas",
+  1,
+  1,
+  "ES",
+  0.0
+ ],
  "0001-9240": [
   "The Aeronautical Journal",
   1,
@@ -1070,6 +1077,13 @@
   "RU",
   0.0
  ],
+ "0028-6060": [
+  "New Left Review",
+  0,
+  0,
+  "GB",
+  1.0
+ ],
  "0029-2559": [
   "North Carolina Medical Journal",
   1,
@@ -1348,6 +1362,13 @@
   1,
   1,
   "BR",
+  0.0
+ ],
+ "0035-0052": [
+  "Revista Mexicana de Pediatría",
+  0,
+  0,
+  "MX",
   0.0
  ],
  "0035-9009": [
@@ -1923,6 +1944,13 @@
   0,
   "BR",
   0.6
+ ],
+ "0103-8486": [
+  "Revista Psicopedagogia",
+  0,
+  1,
+  "BR",
+  0.9
  ],
  "0104-4249": [
   "Estudos em Design",
@@ -2995,6 +3023,13 @@
   "PL",
   0.0
  ],
+ "0208-6069": [
+  "Acta Universitatis Lodziensis. Folia Iuridica",
+  0,
+  1,
+  "PL",
+  1.0
+ ],
  "0209-3324": [
   "Scientific Journal of Silesian University of Technology Series Transport",
   0,
@@ -3361,6 +3396,13 @@
  ],
  "0263-6352": [
   "Journal of Hypertension",
+  1,
+  0,
+  "GB",
+  0.0
+ ],
+ "0263-8762": [
+  "Chemical Engineering Research and Design",
   1,
   0,
   "GB",
@@ -4646,6 +4688,13 @@
   0,
   "US",
   0.0
+ ],
+ "0736-5853": [
+  "Telematics and Informatics",
+  1,
+  0,
+  "US",
+  0.9
  ],
  "0736-6825": [
   "Facial Plastic Surgery",
@@ -7629,6 +7678,13 @@
   "US",
   0.1
  ],
+ "1062-7375": [
+  "Journal of Global Information Management",
+  1,
+  0,
+  "US",
+  0.9
+ ],
  "1063-3995": [
   "Clinical Psychology & Psychotherapy",
   1,
@@ -7999,6 +8055,13 @@
   0,
   "US",
   0.0
+ ],
+ "1089-9472": [
+  "Journal of PeriAnesthesia Nursing",
+  1,
+  0,
+  "US",
+  0.1
  ],
  "1090-1027": [
   "Journal of Early Childhood Teacher Education",
@@ -8987,6 +9050,13 @@
   "KR",
   0.9
  ],
+ "1225-4568": [
+  "Structural Engineering and Mechanics",
+  1,
+  0,
+  "KR",
+  0.0
+ ],
  "1225-4657": [
   "Pacific Focus",
   1,
@@ -9168,6 +9238,13 @@
   0,
   "",
   1.0
+ ],
+ "1229-9367": [
+  "Steel and Composite Structures",
+  1,
+  0,
+  "KR",
+  0.0
  ],
  "1229-9936": [
   "The e-Business Studies",
@@ -10240,6 +10317,13 @@
   "NL",
   0.7
  ],
+ "1385-8947": [
+  "Chemical Engineering Journal",
+  1,
+  0,
+  "CH",
+  0.0
+ ],
  "1386-145X": [
   "World Wide Web",
   1,
@@ -11122,6 +11206,20 @@
   "AU",
   0.0
  ],
+ "1443-9905": [
+  "The Journal of Applied Management Accounting Research",
+  0,
+  0,
+  "",
+  0.9
+ ],
+ "1443-9913": [
+  "The Journal of Applied Management Accounting Research",
+  0,
+  0,
+  "",
+  0.9
+ ],
  "1444-5921": [
   "Pacific Rim Property Research Journal",
   1,
@@ -11224,6 +11322,13 @@
   "Scientific Bulletin of Naval Academy",
   0,
   0,
+  "RO",
+  0.1
+ ],
+ "1454-9166": [
+  "Annals of the University of Petroşani. Mechanical Engineering",
+  0,
+  1,
   "RO",
   0.1
  ],
@@ -13726,6 +13831,13 @@
   "US",
   0.1
  ],
+ "1533-7995": [
+  "Journal of Global Information Management",
+  1,
+  0,
+  "US",
+  0.9
+ ],
  "1533-8010": [
   "Journal of Database Management",
   1,
@@ -14495,6 +14607,20 @@
   0,
   "AE",
   0.0
+ ],
+ "1549-6325": [
+  "ACM Transactions on Algorithms",
+  1,
+  0,
+  "US",
+  0.1
+ ],
+ "1549-6333": [
+  "ACM Transactions on Algorithms",
+  1,
+  0,
+  "US",
+  0.1
  ],
  "1549-7852": [
   "Critical Reviews in Food Science and Nutrition",
@@ -15889,6 +16015,13 @@
   "NL",
   0.0
  ],
+ "1573-840X": [
+  "Differential Equations",
+  0,
+  0,
+  "",
+  0.0
+ ],
  "1573-9015": [
   "",
   0,
@@ -16134,6 +16267,20 @@
   "",
   0.8
  ],
+ "1598-6217": [
+  "Structural Engineering and Mechanics",
+  1,
+  0,
+  "KR",
+  0.0
+ ],
+ "1598-6233": [
+  "Steel and Composite Structures",
+  1,
+  0,
+  "KR",
+  0.0
+ ],
  "1598-6357": [
   "Journal of Korean Medical Science",
   1,
@@ -16175,6 +16322,20 @@
   0,
   "",
   1.0
+ ],
+ "1598-818X": [
+  "Computers and Concrete, an International Journal",
+  1,
+  0,
+  "KR",
+  0.0
+ ],
+ "1598-8198": [
+  "Computers and Concrete, an International Journal",
+  1,
+  0,
+  "KR",
+  0.0
  ],
  "1598-8201": [
   "Teaching Korean as a Foreign Language",
@@ -16588,6 +16749,13 @@
   1,
   "LT",
   0.4
+ ],
+ "1648-5831": [
+  "Informatics in Education",
+  1,
+  1,
+  "LT",
+  0.5
  ],
  "1648-9144": [
   "Medicina",
@@ -17701,6 +17869,20 @@
   0,
   "KR",
   0.9
+ ],
+ "1738-1584": [
+  "Smart Structures and Systems",
+  1,
+  0,
+  "KR",
+  0.0
+ ],
+ "1738-1991": [
+  "Smart Structures and Systems",
+  1,
+  0,
+  "KR",
+  0.0
  ],
  "1738-2084": [
   "Asian Communication Research",
@@ -24142,6 +24324,13 @@
   "",
   0.0
  ],
+ "1999-5849": [
+  "Adam alemi",
+  0,
+  0,
+  "KZ",
+  1.0
+ ],
  "1999-5903": [
   "Future Internet",
   1,
@@ -24253,6 +24442,13 @@
   0,
   "",
   1.0
+ ],
+ "2005-307X": [
+  "Geomechanics and Engineering",
+  1,
+  0,
+  "KR",
+  0.0
  ],
  "2005-727X": [
   "Korean journal of medical education",
@@ -24709,6 +24905,13 @@
   "GB",
   1.0
  ],
+ "2044-0480": [
+  "New Left Review",
+  0,
+  0,
+  "GB",
+  1.0
+ ],
  "2044-1398": [
   "China Finance Review International",
   1,
@@ -24968,6 +25171,20 @@
   "GB",
   0.5
  ],
+ "2050-3636": [
+  "Middle East J of Management",
+  1,
+  0,
+  "GB",
+  1.0
+ ],
+ "2050-3644": [
+  "Middle East J of Management",
+  1,
+  0,
+  "GB",
+  1.0
+ ],
  "2050-3806": [
   "Aslib Journal of Information Management",
   1,
@@ -25086,6 +25303,13 @@
   1,
   "GB",
   0.1
+ ],
+ "2052-2207": [
+  "British Journal of Cardiac Nursing",
+  1,
+  0,
+  "GB",
+  0.0
  ],
  "2052-4617": [
   "Early Years Educator",
@@ -25962,6 +26186,13 @@
   "RU",
   0.9
  ],
+ "2074-2738": [
+  "Pakistan Journal of Criminology",
+  0,
+  0,
+  "",
+  1.0
+ ],
  "2074-2975": [
   "Nauchno-analiticheskii zhurnal Obozrevatel - Observer",
   0,
@@ -26480,6 +26711,13 @@
   "PL",
   0.0
  ],
+ "2083-1617": [
+  "Progress in Health Sciences",
+  0,
+  1,
+  "PL",
+  0.1
+ ],
  "2083-3156": [
   "Dydaktyka Informatyki",
   0,
@@ -26934,6 +27172,13 @@
   0,
   "NP",
   0.6
+ ],
+ "2092-6219": [
+  "Geomechanics and Engineering",
+  1,
+  0,
+  "KR",
+  0.0
  ],
  "2092-7681": [
   "시민과세계",
@@ -27439,6 +27684,13 @@
   "TR",
   0.4
  ],
+ "2146-7943": [
+  "Pressacademia",
+  1,
+  0,
+  "TR",
+  1.0
+ ],
  "2146-8877": [
   "Turkiye Klinikleri Journal of Biostatistics",
   0,
@@ -27928,6 +28180,13 @@
   1,
   "US",
   0.0
+ ],
+ "2158-3595": [
+  "Journal of Higher Education Theory and Practice",
+  1,
+  0,
+  "US",
+  1.0
  ],
  "2158-7205": [
   "American Journal of Innovation in Science and Engineering",
@@ -28734,6 +28993,13 @@
   "BR",
   0.0
  ],
+ "2176-171X": [
+  "Revista EDaPECI",
+  0,
+  1,
+  "BR",
+  0.9
+ ],
  "2176-4573": [
   "Bakhtiniana: Revista de Estudos do Discurso",
   0,
@@ -28975,6 +29241,13 @@
  "2179-3565": [
   "Journal on Innovation and Sustainability RISUS",
   1,
+  1,
+  "BR",
+  0.9
+ ],
+ "2179-4057": [
+  "Revista Psicopedagogia",
+  0,
   1,
   "BR",
   0.9
@@ -29861,6 +30134,13 @@
   "NL",
   1.0
  ],
+ "2212-0947": [
+  "Weather and Climate Extremes",
+  1,
+  1,
+  "NL",
+  0.0
+ ],
  "2212-134X": [
   "Spine Deformity",
   1,
@@ -30092,6 +30372,13 @@
   "RS",
   0.8
  ],
+ "2217-7337": [
+  "Research in Pedagogy",
+  1,
+  1,
+  "RS",
+  1.0
+ ],
  "2217-8309": [
   "TEM Journal",
   1,
@@ -30304,6 +30591,13 @@
  ],
  "2222-4378": [
   "Научное мнение",
+  0,
+  0,
+  "",
+  1.0
+ ],
+ "2222-6648": [
+  "Pakistan Journal of Criminology",
   0,
   0,
   "",
@@ -30862,6 +31156,20 @@
   "KR",
   0.8
  ],
+ "2234-2184": [
+  "Coupled systems mechanics an international journal",
+  1,
+  0,
+  "KR",
+  0.0
+ ],
+ "2234-2192": [
+  "Coupled systems mechanics an international journal",
+  1,
+  0,
+  "KR",
+  0.0
+ ],
  "2234-2400": [
   "Clinical Endoscopy",
   1,
@@ -31176,6 +31484,13 @@
   0,
   "RO",
   0.6
+ ],
+ "2247-8604": [
+  "Annals of the University of Petroşani. Mechanical Engineering",
+  0,
+  1,
+  "RO",
+  0.1
  ],
  "2247-8671": [
   "Educatia 21",
@@ -31702,6 +32017,20 @@
   "",
   1.0
  ],
+ "2287-237X": [
+  "Advances in nano research",
+  1,
+  0,
+  "",
+  0.0
+ ],
+ "2287-2388": [
+  "Advances in nano research",
+  1,
+  0,
+  "",
+  0.0
+ ],
  "2287-2825": [
   "The Jounal of Cultural Exchange",
   0,
@@ -31728,6 +32057,20 @@
   0,
   0,
   "KR",
+  0.0
+ ],
+ "2287-5301": [
+  "Advances in concrete construction",
+  1,
+  0,
+  "",
+  0.0
+ ],
+ "2287-531X": [
+  "Advances in concrete construction",
+  1,
+  0,
+  "",
   0.0
  ],
  "2287-6723": [
@@ -34075,6 +34418,13 @@
   "RS",
   1.0
  ],
+ "2335-8971": [
+  "Informatics in Education",
+  1,
+  1,
+  "LT",
+  0.5
+ ],
  "2336-3525": [
   "HISTORICKÁ SOCIOLOGIE",
   0,
@@ -35125,6 +35475,13 @@
   "AR",
   1.0
  ],
+ "2362-616X": [
+  "Millcayac",
+  0,
+  0,
+  "AR",
+  1.0
+ ],
  "2363-5169": [
   "Asian-Pacific Journal of Second and Foreign Language Education",
   1,
@@ -35699,6 +36056,13 @@
   "KR",
   0.0
  ],
+ "2383-8477": [
+  "Advances in Computational Design",
+  0,
+  0,
+  "KR",
+  0.0
+ ],
  "2383-9945": [
   "Journal of the Korea Society of Computer and Information",
   0,
@@ -36168,6 +36532,13 @@
   "GB",
   0.5
  ],
+ "2397-5563": [
+  "Journal of Portuguese Linguistics",
+  1,
+  1,
+  "GB",
+  0.9
+ ],
  "2397-5776": [
   "Trauma Surgery & Acute Care Open",
   1,
@@ -36381,6 +36752,13 @@
  "2406-1239": [
   "Ekonomika preduzeca",
   0,
+  1,
+  "RS",
+  1.0
+ ],
+ "2406-2006": [
+  "Research in Pedagogy",
+  1,
   1,
   "RS",
   1.0
@@ -36804,6 +37182,13 @@
   1,
   "CH",
   0.7
+ ],
+ "2413-9009": [
+  "Path of Science",
+  0,
+  0,
+  "SK",
+  0.9
  ],
  "2413-9084": [
   "Philosophy of Science and Technology",
@@ -37603,6 +37988,13 @@
   "PL",
   0.3
  ],
+ "2450-2782": [
+  "Acta Universitatis Lodziensis. Folia Iuridica",
+  0,
+  1,
+  "PL",
+  1.0
+ ],
  "2450-5358": [
   "Studia Paedagogica Ignatiana",
   0,
@@ -38337,6 +38729,13 @@
   1,
   "IT",
   0.2
+ ],
+ "2466-0523": [
+  "Advances in Computational Design",
+  0,
+  0,
+  "KR",
+  0.0
  ],
  "2466-1716": [
   "The e-Business Studies",
@@ -39486,12 +39885,33 @@
   "KZ",
   0.0
  ],
+ "2518-8488": [
+  "Journal of Accounting and Finance in Emerging Economies",
+  0,
+  1,
+  "PK",
+  1.0
+ ],
+ "2519-0318": [
+  "Journal of Accounting and Finance in Emerging Economies",
+  0,
+  1,
+  "PK",
+  1.0
+ ],
  "2519-0792": [
   "Video-Assisted Thoracic Surgery",
   1,
   1,
   "HK",
   0.0
+ ],
+ "2519-4461": [
+  "Bulletin of the National Technical University Kharkiv Polytechnic Institute (economic sciences)",
+  0,
+  0,
+  "UA",
+  1.0
  ],
  "2519-4666": [
   "Fìlosofsʹkì ta metodologìčnì problemi prava",
@@ -42566,6 +42986,13 @@
   "",
   1.0
  ],
+ "2583-4894": [
+  "International Journal of Emerging Research in Engineering, Science, and Management",
+  0,
+  1,
+  "IN",
+  0.1
+ ],
  "2583-5300": [
   "Indian Journal of Computer Science and Technology",
   0,
@@ -42685,6 +43112,13 @@
   "",
   0.5
  ],
+ "2584-0630": [
+  "Journal of Inventive and Scientific Research Studies",
+  0,
+  0,
+  "",
+  1.0
+ ],
  "2584-0789": [
   "The Social Science Review A Multidisciplinary Journal",
   0,
@@ -42796,6 +43230,13 @@
   1,
   "TR",
   0.0
+ ],
+ "2587-1285": [
+  "Yeni Medya Dergisi",
+  0,
+  1,
+  "TR",
+  1.0
  ],
  "2587-358X": [
   "Vector European",
@@ -43161,6 +43602,13 @@
   "CN",
   0.0
  ],
+ "2590-0595": [
+  "Kidney Medicine",
+  1,
+  1,
+  "US",
+  0.0
+ ],
  "2590-0617": [
   "Progress in Disaster Science",
   1,
@@ -43373,6 +43821,13 @@
  ],
  "2595-4520": [
   "Revista Insignare Scientia - RIS",
+  0,
+  1,
+  "BR",
+  0.9
+ ],
+ "2595-4768": [
+  "ConCI: Convergências em Ciência da Informação",
   0,
   1,
   "BR",
@@ -44316,6 +44771,13 @@
   "BD",
   0.1
  ],
+ "2618-0367": [
+  "The International Journal of Frontier Sciences",
+  0,
+  1,
+  "PK",
+  0.0
+ ],
  "2618-060X": [
   "International Journal of Research in Agronomy",
   0,
@@ -44854,6 +45316,13 @@
   0,
   "TR",
   0.4
+ ],
+ "2630-6220": [
+  "Türkiye İletişim Araştırmaları Dergisi",
+  0,
+  1,
+  "TR",
+  1.0
  ],
  "2630-6425": [
   "Journal of Traditional Medical Complementary Therapies",
@@ -48245,6 +48714,13 @@
  ],
  "2685-0818": [
   "REiLA: Journal of Research and Innovation in Language",
+  0,
+  1,
+  "ID",
+  1.0
+ ],
+ "2685-1334": [
+  "Kalijaga Journal of Communication",
   0,
   1,
   "ID",
@@ -51911,6 +52387,13 @@
   "TR",
   1.0
  ],
+ "2757-6329": [
+  "Journal of Design for Resilience in Architecture and Planning",
+  1,
+  1,
+  "TR",
+  0.7
+ ],
  "2757-7422": [
   "Advances in Artificial Intelligence Research",
   0,
@@ -52778,6 +53261,13 @@
   0,
   "ID",
   0.1
+ ],
+ "2775-1414": [
+  "Kalijaga Journal of Communication",
+  0,
+  1,
+  "ID",
+  1.0
  ],
  "2775-1708": [
   "Indonesian Journal of School Counseling: Theory, Application, and Development",
@@ -53906,6 +54396,13 @@
   "TR",
   0.1
  ],
+ "2792-5897": [
+  "Recursos para el Aula de Español investigación y enseñanza",
+  0,
+  0,
+  "ES",
+  1.0
+ ],
  "2794-0292": [
   "Revista de Educación de la Universidad de Granada",
   0,
@@ -54262,6 +54759,13 @@
   1,
   "FR",
   0.0
+ ],
+ "2805-1874": [
+  "REICIT",
+  0,
+  0,
+  "PA",
+  0.6
  ],
  "2805-2633": [
   "Alsun Beni-Suef International Journal of Linguistics Translation and Literature",
@@ -56216,6 +56720,13 @@
   "NL",
   0.1
  ],
+ "2950-1601": [
+  "Nexus",
+  1,
+  1,
+  "",
+  0.3
+ ],
  "2950-2063": [
   "EyeQuest",
   0,
@@ -56866,6 +57377,13 @@
   0,
   "CN",
   0.9
+ ],
+ "2959-7544": [
+  "Adam alemi",
+  0,
+  0,
+  "KZ",
+  1.0
  ],
  "2959-8753": [
   "The Innovation Geoscience",
@@ -57770,6 +58288,20 @@
   "",
   1.0
  ],
+ "2977-6031": [
+  "International Journal of Artificial Intelligence Governance and Human Rights",
+  0,
+  0,
+  "",
+  0.5
+ ],
+ "2977-604X": [
+  "International Journal of Artificial Intelligence Governance and Human Rights",
+  0,
+  0,
+  "",
+  0.5
+ ],
  "2977-6481": [
   "Design for Augmented Humanity",
   1,
@@ -57888,6 +58420,13 @@
   0,
   "",
   0.67
+ ],
+ "2978-882X": [
+  "Wellbeing Futures: Innovation, Policy and Research",
+  0,
+  0,
+  "GB",
+  0.6
  ],
  "2979-0557": [
   "Applied Language Sciences",
@@ -59730,6 +60269,20 @@
   "AR",
   0.7
  ],
+ "3008-8062": [
+  "REVISTA JURÍDICA UNIVERSIDAD NACIONAL DEL OESTE",
+  0,
+  0,
+  "AR",
+  1.0
+ ],
+ "3008-8321": [
+  "REVISTA JURÍDICA UNIVERSIDAD NACIONAL DEL OESTE",
+  0,
+  0,
+  "AR",
+  1.0
+ ],
  "3009-3481": [
   "Journal of Soft Computing and Decision Analytics",
   1,
@@ -60341,6 +60894,13 @@
  ],
  "3028-9165": [
   "Comunica360",
+  0,
+  0,
+  "PE",
+  1.0
+ ],
+ "3028-9890": [
+  "Alternativas en Ciencias Sociales",
   0,
   0,
   "PE",
@@ -62614,12 +63174,33 @@
   "",
   0.9
  ],
+ "3069-3624": [
+  "Journal of Educational Technology and E-Learning Innovations",
+  0,
+  0,
+  "",
+  0.7
+ ],
  "3069-7913": [
   "Information Systems Student Research Journal",
   0,
   0,
   "",
   0.5
+ ],
+ "3070-0434": [
+  "International Journal of AI Electrical Civil and Mechanical engineering",
+  0,
+  0,
+  "US",
+  0.0
+ ],
+ "3070-0515": [
+  "International Journal of AI Electronics and Nexus Energy",
+  0,
+  0,
+  "US",
+  0.2
  ],
  "3070-0558": [
   "International Journal of Economic Social Science and Management LAW",
@@ -63237,6 +63818,13 @@
   "BO",
   1.0
  ],
+ "3080-1710": [
+  "Gumilyov Journal of Pedagogy",
+  0,
+  0,
+  "",
+  1.0
+ ],
  "3080-1753": [
   "Frontiers in Business Economics and Management",
   1,
@@ -63292,6 +63880,34 @@
   0,
   "KE",
   0.3
+ ],
+ "3080-3977": [
+  "Biomed Thought",
+  0,
+  0,
+  "PK",
+  0
+ ],
+ "3080-3985": [
+  "Biomed Thought",
+  0,
+  0,
+  "PK",
+  0
+ ],
+ "3080-3993": [
+  "Scientific Insights and Perspectives",
+  0,
+  0,
+  "PK",
+  0
+ ],
+ "3080-4000": [
+  "Scientific Insights and Perspectives",
+  0,
+  0,
+  "PK",
+  0
  ],
  "3080-4086": [
   "Arabian Gulf Journal of Humanities and Social Studies",
@@ -63538,6 +64154,20 @@
   "UA",
   0.2
  ],
+ "3083-581X": [
+  "Smart technologies: Industrial and Civil Engineering",
+  0,
+  0,
+  "UA",
+  0.0
+ ],
+ "3083-5828": [
+  "Smart technologies: Industrial and Civil Engineering",
+  0,
+  0,
+  "UA",
+  0.0
+ ],
  "3083-6409": [
   "Scientific and Practical Journal \"Materials of Scientific Conferences of the Petro Mohyla Black Sea National University\"",
   0,
@@ -63666,6 +64296,13 @@
  ],
  "3085-6892": [
   "Revista Disserata",
+  0,
+  0,
+  "BR",
+  1.0
+ ],
+ "3085-7813": [
+  "Journal of Sustainable Competitive Intelligence",
   0,
   0,
   "BR",
@@ -64236,6 +64873,13 @@
   1,
   0,
   "CN",
+  1.0
+ ],
+ "3104-462X": [
+  "Gumilyov Journal of Pedagogy",
+  0,
+  0,
+  "",
   1.0
  ],
  "3104-4727": [
@@ -66009,6 +66653,20 @@
   "",
   0.0
  ],
+ "3136-4322": [
+  "",
+  0,
+  0,
+  "",
+  0
+ ],
+ "3136-4330": [
+  "",
+  0,
+  0,
+  "",
+  0
+ ],
  "3136-4594": [
   "Revista 3i Ingeniería, Innovación, Investigación",
   0,
@@ -66554,6 +67212,20 @@
   0,
   "",
   0.4
+ ],
+ "3144-0452": [
+  "Metafizika Philosophy",
+  0,
+  0,
+  "",
+  0.8
+ ],
+ "3144-0460": [
+  "Metafizika Philosophy",
+  0,
+  0,
+  "",
+  0.8
  ],
  "3144-072X": [
   "World Languages Teaching and Research",
