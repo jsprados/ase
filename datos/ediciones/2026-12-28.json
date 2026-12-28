@@ -18,33 +18,27 @@
    "titular": "En Corea, verse con mucho futuro laboral no basta para encontrar útil la IA, según una encuesta a 525 empleados",
    "resena": "Socheon Yoon y Kwangtae Kim preguntaron dos veces, con ocho semanas de diferencia, a 525 empleados de Corea del Sur. Quienes ven muchas oportunidades por delante en su carrera encuentran la IA generativa algo menos útil, sobre todo si en su trabajo no se sienten seguros para probar y equivocarse. Con mucha seguridad, esa relación casi desaparece. En cambio, saber adaptarse a los cambios profesionales va con verla más útil y con innovar más. Son asociaciones, no causas. Los autores piden prudencia: el papel de la seguridad es pequeño y no se confirma cuando se usa la que se midió en la primera encuesta. Los participantes salen de un panel en línea.",
    "cifra": {
-    "forma": "rango",
+    "forma": "barras",
     "unidad": "puntos",
     "dec": 2,
     "titulo": "Con poca seguridad para probar, ver más futuro va con ver menos útil la IA",
-    "sub": "Relación entre las oportunidades que cada persona ve en su carrera y lo útil que le parece la IA generativa. 525 empleados, Corea del Sur, agosto y octubre de 2025",
+    "sub": "Cuánto baja lo útil que parece la IA generativa por cada punto más de oportunidades vistas en la propia carrera. 525 empleados, Corea del Sur, agosto y octubre de 2025",
     "datos": [
      {
       "n": "Poca seguridad",
-      "v": -0.177,
-      "lo": -0.286,
-      "hi": -0.06,
+      "v": 0.177,
       "d": 1
      },
      {
       "n": "Seguridad media",
-      "v": -0.091,
-      "lo": -0.164,
-      "hi": -0.012
+      "v": 0.091
      },
      {
       "n": "Mucha seguridad",
-      "v": -0.004,
-      "lo": -0.09,
-      "hi": 0.093
+      "v": 0.004
      }
     ],
-    "leer": "Cuánto cambia la utilidad percibida, en una escala de 1 a 7, por cada punto más de oportunidades vistas. Bajo cero, la utilidad baja. La línea es el intervalo del 95%: si cruza el cero, no hay una relación clara. No es un porcentaje ni prueba que una cosa cause la otra.",
+    "leer": "Puntos que baja la utilidad percibida, en una escala de 1 a 7. Con poca seguridad, el intervalo del 95% va de 0,06 a 0,29. Con mucha, el intervalo cruza el cero: no hay una relación clara. No es un porcentaje ni prueba que una cosa cause la otra.",
     "fuente": "Yoon y Kim, Behavioral Sciences",
     "url": "https://www.mdpi.com/2076-328X/16/12/2260",
     "donde": "apartado 4.4 y tabla 2"
