@@ -2106,6 +2106,13 @@
   "CO",
   1.0
  ],
+ "0123-0425": [
+  "Educación y Ciudad",
+  0,
+  1,
+  "CO",
+  1.0
+ ],
  "0123-3432": [
   "Íkala Revista de Lenguaje y Cultura",
   0,
@@ -3723,12 +3730,26 @@
   "US",
   0.7
  ],
+ "0275-004X": [
+  "Retina",
+  1,
+  0,
+  "US",
+  0.0
+ ],
  "0275-5319": [
   "Research in International Business and Finance",
   1,
   0,
   "NL",
   1.0
+ ],
+ "0276-1459": [
+  "Multiphase Science and Technology",
+  1,
+  0,
+  "US",
+  0.0
  ],
  "0276-1467": [
   "Journal of Macromarketing",
@@ -4045,6 +4066,13 @@
   "UA",
   0.0
  ],
+ "0325-0075": [
+  "Archivos Argentinos de Pediatria",
+  1,
+  1,
+  "AR",
+  0.0
+ ],
  "0326-7091": [
   "Revista de Enseñanza de la Física",
   0,
@@ -4289,6 +4317,13 @@
   0,
   "GB",
   0.7
+ ],
+ "0368-5632": [
+  "Химия в школе",
+  0,
+  0,
+  "RU",
+  1.0
  ],
  "0369-4305": [
   "Japanese Journal of Radiological Technology",
@@ -5133,6 +5168,13 @@
  "0882-7958": [
   "AM&P Technical Articles",
   0,
+  0,
+  "US",
+  0.1
+ ],
+ "0883-5691": [
+  "Topics in Clinical Nutrition",
+  1,
   0,
   "US",
   0.1
@@ -6198,6 +6240,13 @@
   "Journal of Dermatological Treatment",
   1,
   1,
+  "GB",
+  0.0
+ ],
+ "0954-898X": [
+  "Network: Computation in Neural Systems",
+  1,
+  0,
   "GB",
   0.0
  ],
@@ -7321,6 +7370,13 @@
   "",
   0
  ],
+ "1027-5495": [
+  "Functional materials",
+  1,
+  0,
+  "UA",
+  0.0
+ ],
  "1027-7218": [
   "Healthcare",
   0,
@@ -8196,6 +8252,13 @@
   "US",
   0.7
  ],
+ "1089-2591": [
+  "Journal of Lower Genital Tract Disease",
+  1,
+  0,
+  "US",
+  0.0
+ ],
  "1089-7682": [
   "Chaos: An Interdisciplinary Journal of Nonlinear Science",
   1,
@@ -8356,6 +8419,13 @@
   0,
   "NL",
   0.9
+ ],
+ "1094-6969": [
+  "IEEE Instrumentation & Measurement Magazine",
+  1,
+  0,
+  "US",
+  0.4
  ],
  "1094-7159": [
   "Neuromodulation: Technology at the Neural Interface",
@@ -8636,6 +8706,13 @@
   1,
   "SE",
   1.0
+ ],
+ "1101-1262": [
+  "European Journal of Public Health",
+  1,
+  1,
+  "GB",
+  0.3
  ],
  "1108-2976": [
   "EUROPEAN RESEARCH STUDIES JOURNAL",
@@ -10058,6 +10135,13 @@
   "GB",
   1.0
  ],
+ "1355-6037": [
+  "Heart",
+  1,
+  0,
+  "GB",
+  0.0
+ ],
  "1355-8196": [
   "Journal of Health Services Research & Policy",
   1,
@@ -10197,6 +10281,13 @@
   0,
   "GB",
   0.9
+ ],
+ "1361-6536": [
+  "Network: Computation in Neural Systems",
+  1,
+  0,
+  "GB",
+  0.0
  ],
  "1361-8415": [
   "Medical Image Analysis",
@@ -10687,6 +10778,20 @@
   0,
   "EC",
   0.8
+ ],
+ "1390-9681": [
+  "Revista de investigación, formación y desarrollo",
+  0,
+  0,
+  "EC",
+  1.0
+ ],
+ "1390-9789": [
+  "Revista de investigación, formación y desarrollo",
+  0,
+  0,
+  "EC",
+  1.0
  ],
  "1391-9210": [
   "Journal of Science of the University of Kelaniya",
@@ -11745,6 +11850,13 @@
   "GB",
   0.0
  ],
+ "1464-360X": [
+  "European Journal of Public Health",
+  1,
+  1,
+  "GB",
+  0.3
+ ],
  "1464-3731": [
   "Journal of African Law",
   0,
@@ -12071,6 +12183,13 @@
   "European Journal of Neurology",
   1,
   1,
+  "GB",
+  0.0
+ ],
+ "1468-201X": [
+  "Heart",
+  1,
+  0,
   "GB",
   0.0
  ],
@@ -12486,6 +12605,20 @@
   0,
   "GB",
   1.0
+ ],
+ "1472-0205": [
+  "Emergency Medicine Journal",
+  1,
+  0,
+  "GB",
+  0.0
+ ],
+ "1472-0213": [
+  "Emergency Medicine Journal",
+  1,
+  0,
+  "GB",
+  0.0
  ],
  "1472-0817": [
   "Journal of Consumer Behaviour",
@@ -13201,6 +13334,13 @@
   "AR",
   0.9
  ],
+ "1515-3460": [
+  "REVISTA ARGENTINA DE MEDICINA",
+  0,
+  1,
+  "AR",
+  0.3
+ ],
  "1515-6877": [
   "Orientación y Sociedad",
   0,
@@ -13599,6 +13739,13 @@
   0,
   "US",
   0.5
+ ],
+ "1526-0976": [
+  "Journal of Lower Genital Tract Disease",
+  1,
+  0,
+  "US",
+  0.0
  ],
  "1526-1506": [
   "Computer Modeling in Engineering & Sciences",
@@ -14167,6 +14314,13 @@
   "US",
   0.0
  ],
+ "1536-1276": [
+  "IEEE Transactions on Wireless Communications",
+  1,
+  0,
+  "US",
+  0.0
+ ],
  "1536-1284": [
   "IEEE Wireless Communications",
   1,
@@ -14297,6 +14451,13 @@
   "Vadose Zone Journal",
   1,
   1,
+  "US",
+  0.0
+ ],
+ "1539-2864": [
+  "Retina",
+  1,
+  0,
   "US",
   0.0
  ],
@@ -14936,6 +15097,13 @@
   0,
   "US",
   0.0
+ ],
+ "1550-5146": [
+  "Topics in Clinical Nutrition",
+  1,
+  0,
+  "US",
+  0.1
  ],
  "1550-7416": [
   "The AAPS Journal",
@@ -15632,6 +15800,13 @@
  ],
  "1558-2205": [
   "IEEE Transactions on Circuits and Systems for Video Technology",
+  1,
+  0,
+  "US",
+  0.0
+ ],
+ "1558-2248": [
+  "IEEE Transactions on Wireless Communications",
   1,
   0,
   "US",
@@ -17267,6 +17442,13 @@
   1,
   "AR",
   0.0
+ ],
+ "1668-0030": [
+  "Revista iberoamericana de ciencia tecnología y sociedad",
+  0,
+  0,
+  "AR",
+  1.0
  ],
  "1671-3710": [
   "Advances in Psychological Science",
@@ -19452,6 +19634,20 @@
   "GB",
   1.0
  ],
+ "1751-956X": [
+  "IET Intelligent Transport Systems",
+  1,
+  1,
+  "GB",
+  0.3
+ ],
+ "1751-9578": [
+  "IET Intelligent Transport Systems",
+  1,
+  1,
+  "GB",
+  0.3
+ ],
  "1751-9659": [
   "IET Image Processing",
   1,
@@ -20521,6 +20717,13 @@
   0,
   0,
   "CZ",
+  0.9
+ ],
+ "1806-1362": [
+  "Revista Brasileira de Aprendizagem Aberta e a Distância",
+  0,
+  1,
+  "BR",
   0.9
  ],
  "1806-2563": [
@@ -23238,6 +23441,13 @@
   0,
   "US",
   0.0
+ ],
+ "1941-0123": [
+  "IEEE Instrumentation & Measurement Magazine",
+  1,
+  0,
+  "US",
+  0.4
  ],
  "1941-0131": [
   "IEEE Internet Computing",
@@ -29581,6 +29791,13 @@
   "BR",
   1.0
  ],
+ "2175-6058": [
+  "Revista de Direitos e Garantias Fundamentais",
+  0,
+  0,
+  "BR",
+  0.9
+ ],
  "2175-7275": [
   "Revista Cereus",
   0,
@@ -31037,6 +31254,13 @@
   "",
   0.3
  ],
+ "2218-2993": [
+  "Functional materials",
+  1,
+  0,
+  "UA",
+  0.0
+ ],
  "2218-3345": [
   "Entorno",
   0,
@@ -31106,6 +31330,13 @@
   0,
   "UA",
   1.0
+ ],
+ "2219-5300": [
+  "Management of Development of Complex Systems",
+  0,
+  0,
+  "UA",
+  0.5
  ],
  "2219-6722": [
   "Economía y Administración (E&A)",
@@ -31981,6 +32212,13 @@
   0,
   "BR",
   1.0
+ ],
+ "2236-6717": [
+  "Revista Científica Semana Acadêmica",
+  0,
+  0,
+  "BR",
+  0.9
  ],
  "2237-4116": [
   "Revista Eletrônica Sala de Aula em Foco/Sala de Aula em Foco",
@@ -35209,6 +35447,20 @@
   "RS",
   0.8
  ],
+ "2334-847X": [
+  "International Journal of Cognitive Research in Science Engineering and Education",
+  1,
+  0,
+  "RS",
+  1.0
+ ],
+ "2334-8496": [
+  "International Journal of Cognitive Research in Science Engineering and Education",
+  1,
+  0,
+  "RS",
+  1.0
+ ],
  "2334-9050": [
   "ESP Today",
   1,
@@ -36175,6 +36427,13 @@
   "EG",
   1.0
  ],
+ "2357-6286": [
+  "Educación y Ciudad",
+  0,
+  1,
+  "CO",
+  1.0
+ ],
  "2357-738X": [
   "Anuário Antropológico",
   0,
@@ -36247,6 +36506,13 @@
  ],
  "2358-7806": [
   "Logeion: Filosofia da Informação",
+  0,
+  1,
+  "BR",
+  0.9
+ ],
+ "2359-0343": [
+  "Revista Brasileira de Aprendizagem Aberta e a Distância",
   0,
   1,
   "BR",
@@ -37967,6 +38233,13 @@
   "RU",
   0.0
  ],
+ "2412-9933": [
+  "Management of Development of Complex Systems",
+  0,
+  0,
+  "UA",
+  0.5
+ ],
  "2413-0559": [
   "Bulletin of the South Ural State University Series Food and Biotechnology",
   0,
@@ -38580,6 +38853,13 @@
   "Innoeduca International Journal of Technology and Educational Innovation",
   1,
   1,
+  "ES",
+  0.9
+ ],
+ "2444-4960": [
+  "Journal of Bussines Development Strategies",
+  0,
+  0,
   "ES",
   0.9
  ],
@@ -39759,6 +40039,20 @@
   "AR",
   1.0
  ],
+ "2469-7303": [
+  "IEEE Transactions on Radiation and Plasma Medical Sciences",
+  1,
+  0,
+  "US",
+  0.0
+ ],
+ "2469-7311": [
+  "IEEE Transactions on Radiation and Plasma Medical Sciences",
+  1,
+  0,
+  "US",
+  0.0
+ ],
  "2469-7818": [
   "ACM Transactions on Social Computing",
   1,
@@ -40664,6 +40958,13 @@
  ],
  "2511-705X": [
   "Methods of Information in Medicine",
+  1,
+  0,
+  "DE",
+  0.0
+ ],
+ "2511-9044": [
+  "Advanced Quantum Technologies",
   1,
   0,
   "DE",
@@ -42790,6 +43091,13 @@
   "EC",
   1.0
  ],
+ "2550-6730": [
+  "Informática y Sistemas: Revista de Tecnologías de la Informática y las Comunicaciones",
+  0,
+  1,
+  "EC",
+  0.2
+ ],
  "2550-682X": [
   "Polo del Conocimiento",
   0,
@@ -43370,6 +43678,13 @@
   0,
   "ID",
   0.6
+ ],
+ "2579-4892": [
+  "Almana: Jurnal Manajemen dan Bisnis",
+  0,
+  1,
+  "ID",
+  1.0
  ],
  "2579-5449": [
   "Jurnal Ilmiah Pendidikan Scholastic",
@@ -44021,6 +44336,13 @@
   0,
   "",
   0.0
+ ],
+ "2583-1712": [
+  "Integrated Journal for Research in Arts and Humanities",
+  0,
+  0,
+  "IN",
+  1.0
  ],
  "2583-1879": [
   "International Journal of Medical and Allied Health Sciences",
@@ -45121,6 +45443,13 @@
   "EC",
   0.2
  ],
+ "2600-5832": [
+  "Revista de Investigación Formativa: Innovación y Aplicaciones Técnico - Tecnológicas",
+  0,
+  0,
+  "",
+  0.6
+ ],
  "2600-5859": [
   "ConcienciaDigital",
   0,
@@ -45960,6 +46289,13 @@
   1,
   "AR",
   1.0
+ ],
+ "2618-4311": [
+  "REVISTA ARGENTINA DE MEDICINA",
+  0,
+  1,
+  "AR",
+  0.3
  ],
  "2618-575X": [
   "International Advanced Researches and Engineering Journal",
@@ -47374,6 +47710,13 @@
   0,
   "ID",
   0.3
+ ],
+ "2655-8327": [
+  "Almana: Jurnal Manajemen dan Bisnis",
+  0,
+  1,
+  "ID",
+  1.0
  ],
  "2655-8793": [
   "Relativitas: Jurnal Riset Inovasi Pembelajaran Fisika",
@@ -50251,6 +50594,13 @@
   0,
   "TR",
   1.0
+ ],
+ "2687-6027": [
+  "Herkes için Spor ve Rekreasyon Dergisi",
+  0,
+  0,
+  "",
+  0.7
  ],
  "2687-7813": [
   "IEEE Open Journal of Intelligent Transportation Systems",
@@ -53793,6 +54143,13 @@
   0,
   "TR",
   0.4
+ ],
+ "2757-9344": [
+  "Journal of Education and Recreation Patterns",
+  0,
+  0,
+  "TR",
+  0.7
  ],
  "2763-6976": [
   "Academia de Direito",
@@ -57699,6 +58056,13 @@
   0,
   "MY",
   0.3
+ ],
+ "2838-5543": [
+  "Paradigma Científico",
+  0,
+  0,
+  "",
+  0.9
  ],
  "2838-5683": [
   "IMPULSA | Revista Científica",
@@ -67668,6 +68032,13 @@
   "",
   0.0
  ],
+ "3117-4426": [
+  "Research Digest on Engineering Management and Social Innovations",
+  0,
+  0,
+  "NL",
+  0.1
+ ],
  "3117-4523": [
   "The Lancet Medical Imaging & Theranostics",
   0,
@@ -68249,6 +68620,13 @@
   "AF",
   0.0
  ],
+ "3134-8831": [
+  "International Journal of Clinical and Medical Research",
+  0,
+  1,
+  "PK",
+  0.0
+ ],
  "3134-898X": [
   "Kushtia Medical College Journal",
   0,
@@ -68710,6 +69088,13 @@
   0,
   "",
   0.8
+ ],
+ "3137-2953": [
+  "International Journal of Clinical and Medical Research",
+  0,
+  1,
+  "PK",
+  0.0
  ],
  "3137-4476": [
   "Emerging Educational Technologies",
