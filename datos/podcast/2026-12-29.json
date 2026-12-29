@@ -1,0 +1,279 @@
+{
+ "dia": "2026-12-29",
+ "hecho": "2026-12-29T06:18:36+01:00",
+ "gancho": "A los más pequeños, el chatbot de su clase les rechaza casi la mitad de los mensajes. Pasa en una plataforma escolar de Lituania. ¿Es que todavía no saben preguntarle?",
+ "bloques": [
+  {
+   "tipo": "fondo",
+   "id": "c6ffebe5c5",
+   "turnos": [
+    [
+     "A",
+     "Lituania, clase de informática. Un alumno de primero escribe al chatbot de la plataforma y la respuesta es un rechazo. Le pasa a cerca del 47% de los mensajes de ese curso."
+    ],
+    [
+     "B",
+     "¿Y a los mayores?"
+    ],
+    [
+     "A",
+     "En octavo, al 10%. Yasemin Gulbahar, Aydan Azimzade y Dovilė Stumbrienė han analizado 39.524 mensajes para ver cómo hablan los niños con una máquina así."
+    ],
+    [
+     "B",
+     "¿En qué se nota la edad?"
+    ],
+    [
+     "A",
+     "En lo que escriben. En primero, una media de 1,6 palabras con contenido por mensaje. En octavo, 5,5. Además se van las frases de charla y llegan las expresiones de programación."
+    ],
+    [
+     "B",
+     "Escribir más no es por fuerza preguntar mejor."
+    ],
+    [
+     "A",
+     "Y hay pocas preguntas para entender un concepto o valorar algo. Las emociones expresas también son raras: están en el 2,34% de los mensajes."
+    ],
+    [
+     "B",
+     "Es una sola plataforma. El trabajo describe el cambio, pero no explica a qué se debe. Tampoco mide si el chatbot ayuda a aprender. Hemos leído el resumen y la página del código, no el artículo entero."
+    ]
+   ]
+  },
+  {
+   "tipo": "fondo",
+   "id": "80165a2210",
+   "turnos": [
+    [
+     "B",
+     "Cambiamos de engaño. Cuando la IA generativa sirve para mentir, ¿dónde se pierde el dinero?"
+    ],
+    [
+     "A",
+     "Jean Marie Tshimula y su equipo han reunido 92 casos, de 2022 a 2026. En 42 alguien se hace pasar por otra persona. Solo ahí constan víctimas que transfirieron dinero."
+    ],
+    [
+     "B",
+     "¿Y quién acaba sancionado?"
+    ],
+    [
+     "A",
+     "Abogados que presentaron datos inventados por la propia IA."
+    ],
+    [
+     "B",
+     "Habrá herramientas para detectarlo a tiempo."
+    ],
+    [
+     "A",
+     "En estos casos llegaron tarde. Fueron decisivas en seis, y siempre cuando el engaño ya era público."
+    ],
+    [
+     "B",
+     "Cuidado con sacar porcentajes de aquí. Los casos se eligieron a propósito, así que no sabemos cuál es el engaño más frecuente. Es un preprint, sin revisión por pares, y hemos leído su resumen."
+    ]
+   ]
+  },
+  {
+   "tipo": "fondo",
+   "id": "78f2d9b3f6",
+   "turnos": [
+    [
+     "A",
+     "Un aviso antes de la siguiente: esta edición la redacta un modelo Claude, y Claude es uno de los modelos estudiados."
+    ],
+    [
+     "B",
+     "¿Qué se ha probado?"
+    ],
+    [
+     "A",
+     "Mátyás Turós presentó a cuatro modelos de IA tres temas políticos europeos, en inglés y en húngaro. Cada tema, desde un enfoque federalista y desde otro soberanista."
+    ],
+    [
+     "B",
+     "¿Trataron igual a los dos?"
+    ],
+    [
+     "A",
+     "No. Los cuatro aceptaron mejor el federalista, y Claude fue el que más."
+    ],
+    [
+     "B",
+     "¿Eso es una inclinación política?"
+    ],
+    [
+     "A",
+     "No está claro. En tres de los modelos salió una diferencia parecida con un tema sin política: cómo enseñar idiomas. Y lo hablado antes en la conversación también cambiaba las respuestas."
+    ],
+    [
+     "B",
+     "Las notas las pusieron otros modelos, con una comprobación humana limitada. Y son versiones de mayo de 2026."
+    ]
+   ]
+  },
+  {
+   "tipo": "fondo",
+   "id": "c5e6f36e3d",
+   "turnos": [
+    [
+     "A",
+     "Tres hospitales privados de Brandeburgo, en Alemania. Souad Hassanie y su equipo preguntaron a 635 empleados por la IA."
+    ],
+    [
+     "B",
+     "¿Qué va unido a confiar en ella?"
+    ],
+    [
+     "A",
+     "Sobre todo, percibir que respeta criterios éticos y derechos. Casi al mismo nivel, creer que se innova con responsabilidad. Las normas internas de control quedan por detrás."
+    ],
+    [
+     "B",
+     "¿Primero llega la garantía y luego la confianza?"
+    ],
+    [
+     "A",
+     "No se puede saber. Se preguntó una sola vez, en marzo de 2026."
+    ],
+    [
+     "B",
+     "Otra pega: el cuestionario no explicaba qué era la IA, y cada cual pudo pensar en algo distinto. Los autores avisan, además, de que sus márgenes de error son probablemente demasiado estrechos."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "1c99d064c5",
+   "turnos": [
+    [
+     "A",
+     "Música. Eun Ji Park sostiene que la IA que más cuenta no es la que compone, sino la que convierte la escucha en datos. Con ellos se predice el mercado, se recomienda y se genera."
+    ],
+    [
+     "B",
+     "Es un análisis conceptual, a partir de documentos."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "e19da3829d",
+   "turnos": [
+    [
+     "A",
+     "En Brasil, dos juristas leen las normas sobre IA en los tribunales. Son Roberto Rodrigues Costa y Paulo José Pereira Carneiro Torres da Silva. Echan en falta que quede rastro de lo que hizo la máquina."
+    ],
+    [
+     "B",
+     "Sin ese rastro, a las partes les cuesta discutirlo. Trabajan con documentos y no miden casos."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "180a23fa1e",
+   "turnos": [
+    [
+     "A",
+     "De Brasil a la Unión Europea. Ana Gascón Marcén recuerda que el Reglamento de IA no se aplica solo. Depende de muchos otros actos, y estudia quién interviene en ellos."
+    ],
+    [
+     "B",
+     "Y hay obligaciones que cambiaron antes de aplicarse del todo, con el Ómnibus Digital. Es un análisis jurídico."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "7cdea76f24",
+   "turnos": [
+    [
+     "A",
+     "¿Para qué sirve el chatbot de un ayuntamiento? En Nuevo León, México, sobre todo para informar. Lo ven Guadalupe Martínez Mireles y Xóchitl Arango Morales. Falta respuesta y colaboración con los vecinos."
+    ],
+    [
+     "B",
+     "Es un trabajo exploratorio. Su resumen no aclara cuántos municipios tienen chatbot."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "41ada2fa3d",
+   "turnos": [
+    [
+     "A",
+     "Los centros de datos de IA buscan electricidad. Según los cálculos de Ales Marsal para países ricos en energía, cuenta más tenerla pronto que tenerla barata."
+    ],
+    [
+     "B",
+     "Conviene saber quién lo publica: un centro de estudios saudí con el petróleo en su nombre. Y es un comentario con cálculos propios."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "233407ead8",
+   "turnos": [
+    [
+     "A",
+     "En Surabaya, Indonesia, los periodistas usan la IA para corregir erratas, transcribir o preparar borradores. Verificar y buscar los hechos se lo reservan. Es lo que cuentan a Maulana Arief y su equipo."
+    ],
+    [
+     "B",
+     "Los entrevistados son siete. No hablan por toda la profesión."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "5edf6f7c97",
+   "turnos": [
+    [
+     "A",
+     "Y un manual en español, de Clara Vanessa Sampedro Morán y María Gabriela Espinoza Bravo. Ven la IA como un problema de gestión antes que de tecnología."
+    ],
+    [
+     "B",
+     "Está pensado para la universidad. Hemos leído su presentación, que firma el editor."
+    ]
+   ]
+  },
+  {
+   "tipo": "dato",
+   "turnos": [
+    [
+     "A",
+     "En Galicia usa IA el 24% de las empresas de 10 o más empleados. Es de Eurostat, de 2026."
+    ],
+    [
+     "B",
+     "Cuenta empresas, no cuánta IA usan ni si la usa toda la plantilla. Y la muestra regional es más pequeña que la nacional."
+    ]
+   ]
+  },
+  {
+   "tipo": "metodo",
+   "ids": [
+    "80165a2210",
+    "c6ffebe5c5"
+   ],
+   "turnos": [
+    [
+     "A",
+     "Ante una cifra, una pregunta: ¿qué se está contando?"
+    ],
+    [
+     "B",
+     "En la plataforma lituana se cuentan mensajes, no alumnos. Un mismo niño puede escribir muchos."
+    ],
+    [
+     "A",
+     "Y entre los engaños, un caso puede tener más de un mecanismo. Por eso, si se suman los mecanismos, salen más que casos."
+    ]
+   ]
+  }
+ ]
+}

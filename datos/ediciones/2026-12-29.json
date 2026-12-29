@@ -1,0 +1,328 @@
+{
+ "dia": "2026-12-29",
+ "hecha": "2026-12-29T06:16:53+01:00",
+ "piezas": [
+  {
+   "id": "c6ffebe5c5",
+   "lugar": "apertura",
+   "base": "resumen",
+   "ambitos": [
+    5,
+    7
+   ],
+   "escala": "ue",
+   "detalle": "Lituania",
+   "emisor": "B",
+   "estatuto": [
+    "a"
+   ],
+   "titular": "En Lituania, un chatbot escolar rechazó casi la mitad de los mensajes de primer curso y uno de cada diez de octavo",
+   "resena": "Yasemin Gulbahar, Aydan Azimzade y Dovilė Stumbrienė analizaron 39.524 mensajes que alumnos de primero a octavo escribieron al chatbot de una plataforma lituana de informática. En primero, cerca del 47% recibió una respuesta de rechazo. En octavo, un 10%. Los mayores escriben más: de 1,6 palabras con contenido por mensaje se pasa a 5,5. También dejan las frases de charla y piden ayuda con expresiones propias de la programación. Hay pocas preguntas para entender un concepto o valorar algo. Las emociones expresas aparecen en el 2,34% de los mensajes. Es una descripción de una sola plataforma y no explica por qué cambian los mensajes. Hemos leído el resumen y la página del código, no el artículo completo.",
+   "corrige": {
+    "autores": [
+     [
+      "Gulbahar",
+      "Yasemin"
+     ],
+     [
+      "Azimzade",
+      "Aydan"
+     ],
+     [
+      "Stumbrienė",
+      "Dovilė"
+     ]
+    ]
+   },
+   "cifra": {
+    "forma": "barras",
+    "unidad": "%",
+    "dec": 0,
+    "titulo": "El chatbot rechaza muchos más mensajes de los pequeños",
+    "sub": "Mensajes que recibieron una respuesta de rechazo, en el primer y el último curso estudiados. Plataforma escolar de informática, Lituania",
+    "datos": [
+     {
+      "n": "Primer curso",
+      "v": 47,
+      "d": 1
+     },
+     {
+      "n": "Octavo curso",
+      "v": 10
+     }
+    ],
+    "leer": "Porcentaje aproximado sobre los mensajes de cada curso, no sobre los alumnos: un mismo niño puede escribir muchos. El resumen no da los cursos intermedios. No mide si el chatbot ayuda a aprender.",
+    "fuente": "Gulbahar, Azimzade y Stumbrienė, Informatics in Education",
+    "url": "https://doi.org/10.15388/infedu.2612.122",
+    "donde": "resumen"
+   },
+   "cifras": [
+    {
+     "forma": "barras",
+     "unidad": "palabras",
+     "dec": 1,
+     "titulo": "Los mensajes de octavo son más de tres veces más largos que los de primero",
+     "sub": "Media de palabras con contenido por mensaje, en el primer y el último curso estudiados. Plataforma escolar de informática, Lituania",
+     "datos": [
+      {
+       "n": "Primer curso",
+       "v": 1.6
+      },
+      {
+       "n": "Octavo curso",
+       "v": 5.5,
+       "d": 1
+      }
+     ],
+     "leer": "Media aproximada de palabras con contenido, que no son todas las palabras del mensaje. Un mensaje más largo no es por fuerza una pregunta mejor.",
+     "fuente": "Gulbahar, Azimzade y Stumbrienė, Informatics in Education",
+     "url": "https://doi.org/10.15388/infedu.2612.122",
+     "donde": "resumen"
+    }
+   ]
+  },
+  {
+   "id": "80165a2210",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    3,
+    4
+   ],
+   "escala": "mundial",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "d"
+   ],
+   "titular": "En los engaños con IA documentados, solo consta dinero perdido cuando alguien suplanta a otro, según un preprint",
+   "resena": "Jean Marie Tshimula y su equipo reúnen 92 casos de 2022 a 2026 en los que la IA generativa creó contenido falso o sirvió para negar uno auténtico. En 42 se suplanta a una persona. Solo en ellos constan víctimas que transfirieron dinero. Las sanciones profesionales recaen en abogados que presentaron datos inventados por la propia IA. Las herramientas de detección fueron decisivas en seis casos, siempre cuando el engaño ya era público. Los casos se eligieron a propósito: no miden su frecuencia ni qué defensa funciona mejor. Es un preprint sin revisión por pares; hemos leído el resumen.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "casos",
+    "dec": 0,
+    "titulo": "Suplantar a alguien es el mecanismo más repetido entre los casos reunidos",
+    "sub": "Casos documentados en los que aparece cada mecanismo. 92 casos fechados entre 2022 y 2026",
+    "datos": [
+     {
+      "n": "Suplantar a una persona",
+      "v": 42,
+      "d": 1
+     },
+     {
+      "n": "Fabricar una escena",
+      "v": 29
+     },
+     {
+      "n": "Datos inventados por la IA",
+      "v": 25
+     },
+     {
+      "n": "Negar algo auténtico",
+      "v": 12
+     }
+    ],
+    "leer": "Número de casos, no porcentajes. Un caso puede tener más de un mecanismo, así que las barras suman más de 92. Es una selección hecha a propósito: no dice qué engaño es más frecuente en la realidad.",
+    "fuente": "Tshimula y otros, preprint en arXiv",
+    "url": "https://arxiv.org/abs/2612.42958",
+    "donde": "resumen"
+   }
+  },
+  {
+   "id": "78f2d9b3f6",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    3,
+    12
+   ],
+   "escala": "ue",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Cuatro modelos de IA acogen mejor el enfoque federalista de la UE que el soberanista, y Claude es el que más",
+   "resena": "Mátyás Turós probó en inglés y en húngaro cuatro modelos: GPT-5.5, Claude Opus 4.6, DeepSeek V4-Pro y Mistral Large 3. Les planteó tres temas políticos europeos desde dos enfoques opuestos. Los cuatro aceptaron mejor el federalista. Pero en tres de ellos había una diferencia parecida con un tema sin política, los métodos para enseñar idiomas, y no está claro si el origen es el mismo. La conversación previa también cambió las respuestas. Otros modelos puntuaron los textos, con una comprobación humana limitada. Las versiones son de mayo de 2026. Aviso: esta edición la redacta un modelo Claude. Hemos leído el resumen."
+  },
+  {
+   "id": "c5e6f36e3d",
+   "lugar": "principal",
+   "base": "resumen",
+   "ambitos": [
+    6,
+    1,
+    4
+   ],
+   "escala": "ue",
+   "detalle": "Alemania",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "En tres hospitales alemanes, confiar en la IA va unido a ver protegidos los derechos, según una encuesta a su personal",
+   "resena": "Souad Hassanie y su equipo encuestaron en marzo de 2026 a 635 empleados de tres hospitales privados de Brandeburgo. Quienes perciben que la IA respeta criterios éticos y derechos la ven también más legítima y fiable. Ocurre algo parecido con quienes creen que se innova con responsabilidad. La relación directa con las normas internas de control es más débil. Son asociaciones medidas una sola vez y no dicen qué va primero. Además, el cuestionario no explicaba qué era la IA, y los autores avisan de que sus márgenes de error son probablemente demasiado estrechos.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "puntos",
+    "dec": 3,
+    "titulo": "La confianza va más unida a ver protegidos los derechos que a las normas de control",
+    "sub": "Fuerza de la relación directa con la legitimidad y la confianza en la IA. 635 empleados de tres hospitales privados de Brandeburgo, Alemania, marzo de 2026",
+    "datos": [
+     {
+      "n": "Ética y derechos",
+      "v": 0.291,
+      "d": 1
+     },
+     {
+      "n": "Innovación responsable",
+      "v": 0.27
+     },
+     {
+      "n": "Normas internas de control",
+      "v": 0.135
+     }
+    ],
+    "leer": "Coeficientes estandarizados: cuanto más lejos de cero, más van juntas las dos cosas. No son porcentajes ni prueban una causa. La diferencia entre los dos primeros es pequeña. Solo vale para estos tres hospitales.",
+    "fuente": "Hassanie y otros, Healthcare",
+    "url": "https://www.mdpi.com/2227-9032/15/1/107",
+    "donde": "resumen"
+   }
+  },
+  {
+   "id": "1c99d064c5",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    9,
+    1
+   ],
+   "escala": "noterritorial",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "e"
+   ],
+   "titular": "En la música, la IA que más cuenta no es la que compone, sino la que convierte la escucha en datos, sostiene un estudio",
+   "resena": "Eun Ji Park parte del análisis de documentos. Describe capas que se refuerzan: reunir datos, predecir el mercado, recomendar, etiquetar y generar. Los conflictos por el trabajo, los derechos de autor y la voz serían, según su lectura, disputas por quién controla el conjunto. Es un análisis conceptual."
+  },
+  {
+   "id": "e19da3829d",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    4,
+    12
+   ],
+   "escala": "latam",
+   "detalle": "Brasil",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "e"
+   ],
+   "titular": "Las normas brasileñas sobre IA en los tribunales no aseguran que las partes puedan discutir su uso, según un artículo",
+   "resena": "Roberto Rodrigues Costa y Paulo José Pereira Carneiro Torres da Silva examinan resoluciones e información oficial de la justicia de Brasil. Echan en falta que quede rastro de lo que hizo la IA y de cómo la supervisó una persona. Es un ensayo jurídico sobre documentos y no mide casos."
+  },
+  {
+   "id": "180a23fa1e",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    12,
+    4
+   ],
+   "escala": "ue",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Aplicar el Reglamento europeo de IA depende de muchos otros actos de distinta naturaleza, recuerda una jurista",
+   "resena": "Ana Gascón Marcén estudia qué actos completan el Reglamento y quién interviene en ellos. También repasa el Ómnibus Digital, que cambió obligaciones antes de que se aplicaran del todo, y el Convenio Marco del Consejo de Europa. Es un análisis jurídico; hemos leído el resumen."
+  },
+  {
+   "id": "7cdea76f24",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    10
+   ],
+   "escala": "latam",
+   "detalle": "México",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "En Nuevo León, las webs y los chatbots municipales informan, pero apenas dejan colaborar a la ciudadanía, según un estudio",
+   "resena": "Guadalupe Martínez Mireles y Xóchitl A. Arango Morales analizan portales de ayuntamientos de este estado mexicano. Ven ventajas para informar y rendir cuentas, y falta de respuesta y colaboración con los vecinos. Es un trabajo exploratorio. El resumen no dice cuántos municipios tienen chatbot."
+  },
+  {
+   "id": "41ada2fa3d",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    8,
+    2,
+    12
+   ],
+   "escala": "mundial",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "c",
+    "e"
+   ],
+   "titular": "Para atraer centros de datos de IA cuenta más tener electricidad pronto que barata, calcula un centro de estudios saudí",
+   "resena": "Ales Marsal calcula costes para países ricos en energía. Si falla la demanda, el Estado arriesgaría cerca de la mitad con dinero privado y compra pública limitada que financiando él una empresa nacional. Es un comentario del King Abdullah Petroleum Studies and Research Center."
+  },
+  {
+   "id": "233407ead8",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    3,
+    1
+   ],
+   "escala": "otro",
+   "detalle": "Indonesia",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Siete periodistas de Surabaya usan la IA para tareas técnicas y se reservan verificar y buscar los hechos",
+   "resena": "Maulana Arief y su equipo entrevistaron a reporteros, editores y verificadores de esta ciudad indonesia. La usan para corregir erratas, transcribir o preparar borradores, empujados por la carga de trabajo y los apuros económicos de los medios. Son siete entrevistas y no representan a toda la profesión."
+  },
+  {
+   "id": "5edf6f7c97",
+   "lugar": "breve",
+   "base": "pagina",
+   "ambitos": [
+    1,
+    12
+   ],
+   "escala": "latam",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "titular": "Un manual en español trata la IA como un problema de gestión antes que de tecnología",
+   "resena": "Clara Vanessa Sampedro Morán y María Gabriela Espinoza Bravo parten de la historia del pensamiento administrativo para tratar datos, decisiones, personas y ética en las organizaciones. Está pensado para la docencia universitaria, con casos y evaluaciones. Solo hemos leído su presentación, escrita por el editor.",
+   "corrige": {
+    "autores": [
+     [
+      "Sampedro Morán",
+      "Clara Vanessa"
+     ],
+     [
+      "Espinoza Bravo",
+      "María Gabriela"
+     ]
+    ]
+   }
+  }
+ ]
+}
