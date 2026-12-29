@@ -1,13 +1,13 @@
 {
  "Biblioteca Nacional de Alemania": {
-  "lectura": "2026-12-28",
+  "lectura": "2026-12-29",
   "consultas": {
    "Arbeit* Ungleichheit Kapitalismus Macht": "2026-12-26",
    "Bildung* Schule Hochschule Kunst Kultur* Urheberrecht": "2026-12-23",
    "Demokratie Politik* Öffentlichkeit Desinformation Medien": "2026-12-25",
    "Geschlecht* Gender Kinder Jugend* Alter Diskriminierung": "2026-12-27",
    "Gesellschaft* Soziologie soziale* Alltag*": "2026-12-24",
-   "Gesundheit* Pflege Medizin Umwelt Klima* Nachhaltigkeit": "2026-12-23",
+   "Gesundheit* Pflege Medizin Umwelt Klima* Nachhaltigkeit": "2026-12-29",
    "Recht* Datenschutz Verwaltung Staat Ethik": "2026-12-28"
   },
   "vistos": {
@@ -757,17 +757,19 @@
    "1428576266": "2026",
    "1428576908": "2026",
    "1428578684": "2026",
-   "1428603956": "2026"
+   "1428603956": "2026",
+   "1428606483": "2026",
+   "1428608559": "2026"
   }
  },
  "swisscovery": {
-  "lectura": "2026-12-28",
+  "lectura": "2026-12-29",
   "consultas": {
-   "Algorithmen": "2026-12-26",
-   "IA": "2026-12-26",
+   "Algorithmen": "2026-12-29",
+   "IA": "2026-12-29",
    "KI": "2026-12-28",
    "algorithmes": "2026-12-28",
-   "algorithmique": "2026-12-26",
+   "algorithmique": "2026-12-29",
    "algoritmi": "2026-12-28",
    "intelligence artificielle": "2026-12-27",
    "intelligenza artificiale": "2026-12-27",
@@ -866,39 +868,41 @@
    "991173197182205501": "2026",
    "991173197182605501": "2026",
    "991173197521505501": "2026",
-   "991173197806405501": "2026"
+   "991173197806405501": "2026",
+   "991173198099505501": "2026",
+   "991173198100805501": "2026"
   }
  },
  "SBN": {
-  "lectura": "2026-12-28",
+  "lectura": "2026-12-29",
   "consultas": {
    "algoritmi democrazia": "2026-12-23",
    "algoritmi diritto": "2026-12-23",
    "algoritmi discriminazione": "2026-12-23",
    "algoritmi lavoro": "2026-12-23",
    "algoritmi potere": "2026-12-23",
-   "algoritmi società": "2026-12-23",
+   "algoritmi società": "2026-12-29",
    "intelligenza artificiale ambiente": "2026-12-28",
-   "intelligenza artificiale arte": "2026-12-23",
+   "intelligenza artificiale arte": "2026-12-29",
    "intelligenza artificiale cura": "2026-12-28",
    "intelligenza artificiale democrazia": "2026-12-25",
    "intelligenza artificiale diritti fondamentali": "2026-12-26",
    "intelligenza artificiale diritto": "2026-12-26",
-   "intelligenza artificiale diritto d'autore": "2026-12-23",
+   "intelligenza artificiale diritto d'autore": "2026-12-29",
    "intelligenza artificiale disinformazione": "2026-12-25",
    "intelligenza artificiale disuguaglianze": "2026-12-26",
    "intelligenza artificiale donne": "2026-12-27",
    "intelligenza artificiale etica": "2026-12-24",
    "intelligenza artificiale filosofia": "2026-12-24",
    "intelligenza artificiale genere": "2026-12-27",
-   "intelligenza artificiale geopolitica": "2026-12-23",
+   "intelligenza artificiale geopolitica": "2026-12-29",
    "intelligenza artificiale giustizia penale": "2026-12-26",
    "intelligenza artificiale informazione giornalismo": "2026-12-25",
    "intelligenza artificiale lavoro": "2026-12-26",
    "intelligenza artificiale minori": "2026-12-27",
    "intelligenza artificiale politica": "2026-12-25",
    "intelligenza artificiale potere": "2026-12-25",
-   "intelligenza artificiale pubblica amministrazione": "2026-12-23",
+   "intelligenza artificiale pubblica amministrazione": "2026-12-29",
    "intelligenza artificiale salute": "2026-12-28",
    "intelligenza artificiale sanità": "2026-12-28",
    "intelligenza artificiale scuola": "2026-12-27",
@@ -1157,11 +1161,11 @@
   }
  },
  "SciELO Livros": {
-  "lectura": "2026-12-26",
+  "lectura": "2026-12-29",
   "consultas": {
-   "algoritmos": "2026-12-26",
-   "inteligencia artificial": "2026-12-26",
-   "inteligência artificial": "2026-12-26"
+   "algoritmos": "2026-12-29",
+   "inteligencia artificial": "2026-12-29",
+   "inteligência artificial": "2026-12-29"
   },
   "vistos": {
    "2h3sk": "",
