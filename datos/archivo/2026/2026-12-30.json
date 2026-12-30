@@ -45,6 +45,29 @@
     "Regulación de la IA en América Latina (serie)",
     "Sistemas de IA en el sector público de América Latina y el Caribe (serie)"
    ]
+  },
+  {
+   "hora": "2026-12-30T14:01:07+01:00",
+   "nuevas": 2,
+   "cribado": {
+    "ya archivada": 163,
+    "sin dimensión social": 153,
+    "la IA no es central": 93,
+    "paratexto": 3,
+    "sin resumen": 92,
+    "puntuación baja": 247,
+    "revista": 494,
+    "publicada hace meses": 129,
+    "lengua": 16,
+    "editorial fuera de la lista": 15,
+    "por encima del tope diario": 87
+   },
+   "sin_respuesta": [
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Real Instituto Elcano",
+    "Regulación de la IA en América Latina (serie)",
+    "Sistemas de IA en el sector público de América Latina y el Caribe (serie)"
+   ]
   }
  ],
  "dato": {
@@ -128,8 +151,10 @@
   {"id":"97e3afe091","clave":"10.23900/ra.v24i125.105","apartado":"articulos","titulo":"Inteligência artificial na predição de riscos assistenciais: integração dos alertas algorítmicos ao julgamento clínico e à tomada de decisão multiprofissional","autores":[["Tomé","Anderson Lézio"],["Caires","Lucas Emanuel Santos"],["Paula","João Victor Fernandes Monteiro de"],["Silva","Antoniela Viana"],["Ferreira","Junio Antonio"],["Almeida","Larícia Maria Diógenes"],["Oliveira","Ana Paula Serino de"],["Camarço","Giovanna Figueiredo"],["Gomes","Vitor Gomes de Matos"],["Silva","Artur Lima da"],["Sousa","Fabrício Bonfim de"]],"fuente":"Aposta: Revista de Ciencias Sociales","fecha":"2026-12-29","url":"https://doi.org/10.23900/ra.v24i125.105","doi":"10.23900/ra.v24i125.105","vol":"24","num":"125","pag":"1-17","idioma":"pt","ambitos":[6],"emisor":"B","ia":[2,8],"puntos":7.1},
   {"id":"68cf077e13","clave":"10.2139/ssrn.7832198","apartado":"preprints","titulo":"Adaptive Bias Mitigation and AI Governance in Recruitment: Integrating Intersectional Reweighing, Multi-Objective Optimization, and Explainable AI","autores":[["Angthong","Thanat"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7832198","doi":"10.2139/ssrn.7832198","idioma":"en","ambitos":[12,1,4],"emisor":"B","estatuto":["d","a"],"abierto":true,"ia":[2,7],"puntos":8.3},
   {"id":"a6c730b411","clave":"10.2139/ssrn.7830418","apartado":"preprints","titulo":"Independent Supervisory Accountability for Financial Consumer Grievances: An AI-Supervised Architecture for SRT-Based Complaint Registration, Customer-Side AI Assistance, Regulatory Escalation & Verified Resolution","autores":[["Choudhari","Rajen Babubhai"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7830418","doi":"10.2139/ssrn.7830418","idioma":"en","ambitos":[12,11],"emisor":"B","estatuto":["d"],"abierto":true,"ia":[2,1],"puntos":8.3},
+  {"id":"0683286d42","clave":"10.2139/ssrn.7832802","apartado":"preprints","titulo":"Regulating AI and Algorithmic Management Through Collective Bargaining: Evidence from Country Case Studies","autores":[["Rainone","Silvia"],["Zwysen","Wouter"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7832802","doi":"10.2139/ssrn.7832802","idioma":"en","ambitos":[1,12,4],"escala":"ue","emisor":"B","estatuto":["d","a"],"abierto":true,"ia":[2,5],"puntos":8.3},
   {"id":"52c01e9719","clave":"10.48550/arxiv.2612.45664","apartado":"preprints","titulo":"For Whom the Skill Tolls: Disability and the Unaided Baseline in Artificial Intelligence Deskilling Research","autores":[["Gilly","Travis"]],"fuente":"arXiv","fecha":"2026-12-28","url":"https://arxiv.org/abs/2612.45664","doi":"10.48550/arxiv.2612.45664","idioma":"en","ambitos":[7,5],"emisor":"B","estatuto":["d","a"],"abierto":true,"ia":[1,7],"puntos":7.3},
   {"id":"d710d4a801","clave":"10.2139/ssrn.7830258","apartado":"preprints","titulo":"The Dual Impact of Generative AI on Students' Critical Thinking in Foreign Language Education","autores":[["Vyklyuk","Kseniya"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7830258","doi":"10.2139/ssrn.7830258","idioma":"en","ambitos":[5],"emisor":"B","estatuto":["e"],"abierto":true,"ia":[2,9],"puntos":7.0},
-  {"id":"f3c3bf7161","clave":"10.48550/arxiv.2612.45622","apartado":"preprints","titulo":"Pathways to Harm from AI in Satellite Systems: An Interdisciplinary Analysis for AI Safety and Space Governance","autores":[["Acker","Alixandra"],["Allen-Ede","Chloë"],["Chambers","Luke"],["Kuruppuaratchi","Dona Chathuni Piumika"],["Lippert","William E."],["Russell","Yvan I."],["Shkabura","Olga"],["Sinno","Omar"],["Tsang","Arden S. H."],["Spagliardi","Fabio"],["Fillingham","Sean P."],["Vergani","Stefano"]],"fuente":"arXiv","fecha":"2026-12-28","url":"https://arxiv.org/abs/2612.45622","doi":"10.48550/arxiv.2612.45622","idioma":"en","ambitos":[12],"escala":"ue","emisor":"B","abierto":true,"ia":[2,8],"puntos":6.6}
+  {"id":"f3c3bf7161","clave":"10.48550/arxiv.2612.45622","apartado":"preprints","titulo":"Pathways to Harm from AI in Satellite Systems: An Interdisciplinary Analysis for AI Safety and Space Governance","autores":[["Acker","Alixandra"],["Allen-Ede","Chloë"],["Chambers","Luke"],["Kuruppuaratchi","Dona Chathuni Piumika"],["Lippert","William E."],["Russell","Yvan I."],["Shkabura","Olga"],["Sinno","Omar"],["Tsang","Arden S. H."],["Spagliardi","Fabio"],["Fillingham","Sean P."],["Vergani","Stefano"]],"fuente":"arXiv","fecha":"2026-12-28","url":"https://arxiv.org/abs/2612.45622","doi":"10.48550/arxiv.2612.45622","idioma":"en","ambitos":[12],"escala":"ue","emisor":"B","abierto":true,"ia":[2,8],"puntos":6.6},
+  {"id":"f8e9827041","clave":"cepr.org/publications/dp22366","apartado":"preprints","titulo":"DP22366 The Reach of AI at Work: Evidence From Large-Scale US Worker Interviews","fuente":"CEPR","fecha":"2026-12-30","url":"https://cepr.org/publications/dp22366","idioma":"en","ambitos":[1],"escala":"mundial","emisor":"B","estatuto":["b","d"],"abierto":true,"ia":[1,13],"puntos":6.5}
  ]
 }
