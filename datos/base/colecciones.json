@@ -1789,6 +1789,487 @@
    "idioma": "fr",
    "abierto": false,
    "comprobada": "2026-12-23"
+  },
+  {
+   "id": "9791254779149",
+   "titulo": "Intelligenza artificiale e sostenibilità: problema o opportunità?",
+   "clase": "monografía",
+   "autores": [
+    [
+     "Bellini",
+     "Alberto"
+    ],
+    [
+     "Bartolini",
+     "Andrea"
+    ]
+   ],
+   "fecha": "2026-12",
+   "anio": 2026,
+   "editorial": "Bologna University Press",
+   "coleccion": "Per un uso etico e responsabile dell'IA generativa",
+   "doi": "10.30682/9791254779149",
+   "isbn": [
+    "9791254779149"
+   ],
+   "url": "https://buponline.com/prodotto/intelligenza-artificiale-e-sostenibilita-problema-od-opportunita/",
+   "trata": "Dos ingenieros de la Universidad de Bolonia explican cuánta energía, qué materiales y qué instalaciones exige la IA generativa, del entrenamiento al uso diario, y sitúan ese gasto en la transición energética. Concluyen que es más una oportunidad que un problema, pero piden un uso consciente, porque las consultas de cada día pesan cada vez más en el consumo.",
+   "rigor": "R2",
+   "garantia": "editorial universitaria, sin declarar pares; el colofón dice que el texto parte de unas charlas transcritas, retocadas con ayuda de Claude, el modelo que también redacta esta ficha, y revisadas por un editor y por los autores",
+   "registros": [
+    [
+     "Crossref",
+     "https://search.crossref.org/search/works?q=10.30682/9791254779149&from_ui=yes"
+    ],
+    [
+     "Bologna University Press",
+     "https://buponline.com/prodotto/intelligenza-artificiale-e-sostenibilita-problema-od-opportunita/"
+    ]
+   ],
+   "ambitos": [
+    8
+   ],
+   "escala": "mundial",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "idioma": "it",
+   "abierto": true,
+   "licencia": "CC BY 4.0",
+   "comprobada": "2026-12-30"
+  },
+  {
+   "id": "9788413699264",
+   "titulo": "Inteligencia artificial y libertad sindical: el impacto de la gestión laboral algorítmica en los derechos colectivos",
+   "clase": "monografía",
+   "autores": [
+    [
+     "García García",
+     "Ana"
+    ]
+   ],
+   "fecha": "2025-12-01",
+   "anio": 2025,
+   "editorial": "Comares",
+   "coleccion": "Trabajo y Seguridad Social",
+   "doi": "10.55323/9788413699264",
+   "isbn": [
+    "9788413699264"
+   ],
+   "url": "https://accesoabiertocomares.com/index.php/coa/catalog/book/195",
+   "trata": "Estudia qué hace la gestión algorítmica del trabajo con los derechos colectivos: la acción del sindicato en la empresa, la información y la consulta, la negociación colectiva y la huelga. En cada uno describe los efectos y propone cambios en la ley y en la práctica sindical. Procede de una tesis doctoral de la Universidad de Salamanca.",
+   "rigor": "R1",
+   "garantia": "COMARES ABIERTO, donde se publica, declara revisión por pares doble ciego",
+   "garantia_url": "https://accesoabiertocomares.com/index.php/coa/proceso",
+   "registros": [
+    [
+     "Crossref",
+     "https://search.crossref.org/search/works?q=10.55323/9788413699264&from_ui=yes"
+    ],
+    [
+     "Comares Abierto",
+     "https://accesoabiertocomares.com/index.php/coa/catalog/book/195"
+    ]
+   ],
+   "ambitos": [
+    1,
+    4
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "idioma": "es",
+   "abierto": true,
+   "licencia": "CC BY-NC-ND 4.0",
+   "comprobada": "2026-12-30"
+  },
+  {
+   "id": "9781529256871",
+   "titulo": "Feminist Machine Learning: Towards New Materialist Informatics",
+   "clase": "monografía",
+   "autores": [
+    [
+     "Klumbytė",
+     "Goda"
+    ]
+   ],
+   "fecha": "2026-11-30",
+   "anio": 2026,
+   "editorial": "Bristol University Press",
+   "coleccion": "Dis-Positions: Troubling Methods and Theory in STS",
+   "doi": "10.51952/9781529256871",
+   "isbn": [
+    "9781529256871",
+    "9781529256864"
+   ],
+   "url": "https://swisscovery.slsp.ch/discovery/fulldisplay?vid=41SLSP_NETWORK:VU1_UNION&docid=alma991173183210005501",
+   "trata": "Lleva las teorías feministas del conocimiento al diseño del aprendizaje automático. Examina tres algoritmos corrientes, la regresión lineal, los vecinos más próximos y los árboles de decisión, para mostrar qué supuestos sociales y qué ideas de norma y diferencia llevan dentro. Después ensaya otras formas de diseñarlos, con un prototipo y con talleres.",
+   "rigor": "R2",
+   "garantia": "editorial universitaria",
+   "registros": [
+    [
+     "Crossref",
+     "https://search.crossref.org/search/works?q=10.51952/9781529256871&from_ui=yes"
+    ],
+    [
+     "swisscovery",
+     "https://swisscovery.slsp.ch/discovery/fulldisplay?vid=41SLSP_NETWORK:VU1_UNION&docid=alma991173183210005501"
+    ],
+    [
+     "CCUC, universidades de Cataluña",
+     "https://ccuc.csuc.cat/discovery/fulldisplay?vid=34CSUC_NETWORK:34CSUC_UNION&docid=alma991062115954306706"
+    ]
+   ],
+   "ambitos": [
+    5,
+    7
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "e"
+   ],
+   "idioma": "en",
+   "abierto": true,
+   "licencia": "CC BY-NC-ND 4.0",
+   "comprobada": "2026-12-30"
+  },
+  {
+   "id": "9789560012371",
+   "titulo": "Inteligencia artificial y bienestar de las juventudes en América Latina",
+   "clase": "volumen colectivo",
+   "editores": [
+    [
+     "Brossi",
+     "Lionel"
+    ],
+    [
+     "Dodds",
+     "Tomás"
+    ],
+    [
+     "Passeron",
+     "Ezequiel"
+    ]
+   ],
+   "fecha": "2019-12",
+   "anio": 2019,
+   "editorial": "LOM Ediciones",
+   "coleccion": "Ciencias sociales y humanas. Sociología",
+   "isbn": [
+    "9789560012371"
+   ],
+   "url": "https://uchile.cl/publicaciones/171146/inteligencia-artificial-y-bienestar-de-juventudes-en-america-latina",
+   "trata": "Obra colectiva que se pregunta qué puede dar y qué puede quitar la IA a las personas jóvenes en el trabajo, la educación, la salud, la información y la privacidad. Se fija en cómo su diseño y su uso incluyen a unas y dejan fuera a otras, también a quienes no tienen acceso a estas tecnologías pero pueden verse afectados por ellas. Nace de la iniciativa Conectados al Sur.",
+   "rigor": "R3",
+   "garantia": "editorial general, en su serie de sociología; la revista académica Última Década, de la Universidad de Chile, lo reseñó en 2020",
+   "garantia_url": "https://repositorio.uchile.cl/handle/2250/190673",
+   "registros": [
+    [
+     "swisscovery",
+     "https://swisscovery.slsp.ch/discovery/fulldisplay?vid=41SLSP_NETWORK:VU1_UNION&docid=alma991171044945105501"
+    ],
+    [
+     "Universidad de Chile",
+     "https://uchile.cl/publicaciones/171146/inteligencia-artificial-y-bienestar-de-juventudes-en-america-latina"
+    ]
+   ],
+   "ambitos": [
+    2,
+    7
+   ],
+   "escala": "latam",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "idioma": "es",
+   "comprobada": "2026-12-30"
+  },
+  {
+   "id": "9789588988962",
+   "titulo": "La sociedad frente a la robótica y la inteligencia artificial (ROB+IA): confianza y expectativas",
+   "clase": "monografía",
+   "autores": [
+    [
+     "Moros Ochoa",
+     "María Andreina"
+    ],
+    [
+     "Castro Nieto",
+     "Gilmer Yovani"
+    ],
+    [
+     "Rivera Hernáez",
+     "Olga"
+    ]
+   ],
+   "fecha": "2024-08-08",
+   "anio": 2024,
+   "editorial": "CESA",
+   "isbn": [
+    "9789588988962"
+   ],
+   "url": "https://swisscovery.slsp.ch/discovery/fulldisplay?vid=41SLSP_NETWORK:VU1_UNION&docid=alma991172706664105501",
+   "trata": "Propone un modelo para medir cómo influyen la robótica y la IA en la sociedad, a partir de la confianza que despiertan y de lo que se espera de ellas. Dedica un capítulo a cada uno de sus tres casos, Colombia, México y Perú, y otro a los hallazgos. Antes explica los métodos de IA para analizar datos.",
+   "rigor": "R2",
+   "garantia": "editorial universitaria, del Colegio de Estudios Superiores de Administración de Bogotá",
+   "registros": [
+    [
+     "Agencia colombiana del ISBN",
+     "https://isbn.camlibro.com.co/catalogo.php?mode=detalle&nt=453291"
+    ],
+    [
+     "swisscovery",
+     "https://swisscovery.slsp.ch/discovery/fulldisplay?vid=41SLSP_NETWORK:VU1_UNION&docid=alma991172706664105501"
+    ]
+   ],
+   "ambitos": [
+    11
+   ],
+   "escala": "latam",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "idioma": "es",
+   "abierto": false,
+   "comprobada": "2026-12-30"
+  },
+  {
+   "id": "9782814305946",
+   "titulo": "Que prêtons-nous aux machines ? Approches interdisciplinaires des interactions homme-robot",
+   "clase": "volumen colectivo",
+   "editores": [
+    [
+     "Collectif PsyPHINe"
+    ]
+   ],
+   "fecha": "2021-09",
+   "anio": 2021,
+   "editorial": "PUN-Éditions universitaires de Lorraine",
+   "coleccion": "MSH Lorraine",
+   "isbn": [
+    "9782814305946"
+   ],
+   "url": "https://inria.hal.science/hal-03550469v1",
+   "trata": "El colectivo PsyPHINe junta psicología, lingüística, filosofía, antropología, robótica y arte para estudiar qué intenciones y emociones atribuimos a los robots y a la IA. Trata la desconfianza hacia ellos, la costumbre de verlos como personas y la comunicación sin palabras, y cuenta los experimentos del grupo con una lámpara robótica.",
+   "rigor": "R2",
+   "garantia": "editorial universitaria",
+   "registros": [
+    [
+     "swisscovery",
+     "https://swisscovery.slsp.ch/discovery/fulldisplay?vid=41SLSP_NETWORK:VU1_UNION&docid=alma991170983242605501"
+    ],
+    [
+     "HAL",
+     "https://inria.hal.science/hal-03550469v1"
+    ]
+   ],
+   "ambitos": [
+    11
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "e"
+   ],
+   "idioma": "fr",
+   "comprobada": "2026-12-30"
+  },
+  {
+   "id": "9782386001000",
+   "titulo": "Intelligence artificielle et santé mentale",
+   "clase": "volumen colectivo",
+   "editores": [
+    [
+     "Cayol",
+     "Amandine"
+    ]
+   ],
+   "fecha": "2025-02",
+   "anio": 2025,
+   "editorial": "Mare & Martin",
+   "coleccion": "Droit & science politique",
+   "isbn": [
+    "9782386001000"
+   ],
+   "url": "https://univ-droit.fr/recherche/actualites-de-la-recherche/parutions/57590-intelligence-artificielle-et-sante-mentale",
+   "trata": "Examina el uso de la IA para prevenir, diagnosticar y tratar trastornos mentales. La primera parte mira el derecho: datos personales, pacientes vulnerables, neuroderechos y normas internacionales, con un capítulo sobre China y Taiwán. La segunda mira la ética: la aceptación social, los derechos fundamentales y el principio de garantía humana.",
+   "rigor": "R2",
+   "garantia": "editorial académica; reúne las ponencias de un coloquio celebrado en Caen en enero de 2024, sin declarar pares",
+   "registros": [
+    [
+     "swisscovery",
+     "https://swisscovery.slsp.ch/discovery/fulldisplay?vid=41SLSP_NETWORK:VU1_UNION&docid=alma991172533556505501"
+    ],
+    [
+     "HAL",
+     "https://hal.science/hal-05012308v1"
+    ],
+    [
+     "CCUC, universidades de Cataluña",
+     "https://ccuc.csuc.cat/discovery/fulldisplay?vid=34CSUC_NETWORK:34CSUC_UNION&docid=alma991061335038006706"
+    ]
+   ],
+   "ambitos": [
+    4,
+    6
+   ],
+   "escala": "ue",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "e"
+   ],
+   "idioma": "fr",
+   "abierto": false,
+   "comprobada": "2026-12-30"
+  },
+  {
+   "id": "9788875902896",
+   "titulo": "Dalla rivoluzione digitale all'intelligenza artificiale: nuove sfide per la teoria della democrazia e l'integrazione europea",
+   "clase": "volumen colectivo",
+   "editores": [
+    [
+     "Giordano",
+     "Filippo Maria"
+    ],
+    [
+     "Quirico",
+     "Stefano"
+    ]
+   ],
+   "fecha": "2024-12",
+   "anio": 2024,
+   "editorial": "Ledizioni",
+   "coleccion": "De Europa Special Issues",
+   "isbn": [
+    "9788875902896",
+    "9791256002009"
+   ],
+   "url": "https://www.ledizioni.it/prodotto/dalla-rivoluzione-digitale-allintelligenza-artificiale/",
+   "trata": "Volumen de varias disciplinas sobre los escenarios políticos, éticos e institucionales que abren la robótica, la digitalización y la IA. Pregunta cómo pueden alterar la democracia que se asentó en los Estados nacionales en el siglo XX y el intento de llevar sus principios a la integración europea. Hay textos en italiano y en inglés.",
+   "rigor": "R2",
+   "garantia": "la colección tiene director y comité científico con afiliación, sin declarar pares",
+   "registros": [
+    [
+     "SBN",
+     "https://opac.sbn.it/bid/UTO1561619"
+    ],
+    [
+     "Ledizioni",
+     "https://www.ledizioni.it/prodotto/dalla-rivoluzione-digitale-allintelligenza-artificiale/"
+    ]
+   ],
+   "ambitos": [
+    3,
+    12
+   ],
+   "escala": "ue",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "idioma": "it",
+   "abierto": true,
+   "comprobada": "2026-12-30"
+  },
+  {
+   "id": "9788484689881",
+   "titulo": "Inteligencia artificial y bioética",
+   "clase": "volumen colectivo",
+   "editores": [
+    [
+     "Amo Usanos",
+     "Rafael"
+    ]
+   ],
+   "fecha": "2023",
+   "anio": 2023,
+   "editorial": "Universidad Pontificia Comillas",
+   "coleccion": "Dilemas éticos de la medicina actual",
+   "isbn": [
+    "9788484689881"
+   ],
+   "url": "https://tienda.comillas.edu/pub/media/catalog/product/capitulos/Intro-InteligenciaArtificialYBioetica.pdf",
+   "trata": "Parte de usos concretos de la IA en salud, como la medicina personalizada o el análisis de datos de hospital, y revisa qué ocurre con los principios de la bioética: autonomía, justicia, confidencialidad y no hacer daño. Añade los sesgos, la propuesta de reglamento europeo y la posición de la Academia Pontificia para la Vida.",
+   "rigor": "R2",
+   "garantia": "editorial universitaria; la colección es de su Cátedra de Bioética, con apoyo económico de la Fundación Sanitas, sin declarar pares",
+   "registros": [
+    [
+     "CCUC, universidades de Cataluña",
+     "https://ccuc.csuc.cat/discovery/fulldisplay?vid=34CSUC_NETWORK:34CSUC_UNION&docid=alma991061048574306706"
+    ],
+    [
+     "Universidad Pontificia Comillas",
+     "https://tienda.comillas.edu/media/catalog/product/indices/indice-InteligenciaArtificialYBioetica.pdf"
+    ]
+   ],
+   "ambitos": [
+    4,
+    6
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "e"
+   ],
+   "idioma": "es",
+   "abierto": false,
+   "comprobada": "2026-12-30"
+  },
+  {
+   "id": "9786559399956",
+   "titulo": "Algoritmos das Redes Sociais e Seitas Políticas: Reflexões sobre Tecnologia, Democracia e Sociedade",
+   "clase": "monografía",
+   "autores": [
+    [
+     "Rocha",
+     "Carlos"
+    ]
+   ],
+   "fecha": "2024",
+   "anio": 2024,
+   "editorial": "Pimenta Cultural",
+   "doi": "10.31560/pimentacultural/2024.99956",
+   "isbn": [
+    "9786559399956",
+    "9786559399963"
+   ],
+   "url": "https://www.pimentacultural.com/livro/algoritmos-redes/",
+   "trata": "Sostiene que los algoritmos de las redes sociales forman burbujas que alimentan la polarización y grupos políticos que funcionan como sectas. Lo sigue en Brasil: el integralismo, el discurso mesiánico, la desinformación con IA y los desafíos al orden institucional. Avisa de que los algoritmos no son la única causa. La mayoría de los capítulos trata del extremismo más que de la técnica.",
+   "rigor": "R1",
+   "garantia": "el libro declara evaluación del consejo editorial y revisión por pares, con los nombres de quienes evalúan",
+   "garantia_url": "https://www.pimentacultural.com/wp-content/uploads/2024/05/eBook_algoritmos-redes.pdf",
+   "registros": [
+    [
+     "Crossref",
+     "https://search.crossref.org/search/works?q=10.31560/pimentacultural/2024.99956&from_ui=yes"
+    ],
+    [
+     "Pimenta Cultural",
+     "https://www.pimentacultural.com/livro/algoritmos-redes/"
+    ]
+   ],
+   "ambitos": [
+    3
+   ],
+   "escala": "latam",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "idioma": "pt",
+   "abierto": true,
+   "licencia": "CC BY-NC-ND 4.0",
+   "comprobada": "2026-12-30"
   }
  ]
 }
