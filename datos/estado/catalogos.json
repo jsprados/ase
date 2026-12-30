@@ -1,9 +1,9 @@
 {
  "Biblioteca Nacional de Alemania": {
-  "lectura": "2026-12-29",
+  "lectura": "2026-12-30",
   "consultas": {
    "Arbeit* Ungleichheit Kapitalismus Macht": "2026-12-26",
-   "Bildung* Schule Hochschule Kunst Kultur* Urheberrecht": "2026-12-23",
+   "Bildung* Schule Hochschule Kunst Kultur* Urheberrecht": "2026-12-30",
    "Demokratie Politik* Öffentlichkeit Desinformation Medien": "2026-12-25",
    "Geschlecht* Gender Kinder Jugend* Alter Diskriminierung": "2026-12-27",
    "Gesellschaft* Soziologie soziale* Alltag*": "2026-12-24",
@@ -763,7 +763,7 @@
   }
  },
  "swisscovery": {
-  "lectura": "2026-12-29",
+  "lectura": "2026-12-30",
   "consultas": {
    "Algorithmen": "2026-12-29",
    "IA": "2026-12-29",
@@ -771,9 +771,9 @@
    "algorithmes": "2026-12-28",
    "algorithmique": "2026-12-29",
    "algoritmi": "2026-12-28",
-   "intelligence artificielle": "2026-12-27",
-   "intelligenza artificiale": "2026-12-27",
-   "künstliche Intelligenz": "2026-12-27"
+   "intelligence artificielle": "2026-12-30",
+   "intelligenza artificiale": "2026-12-30",
+   "künstliche Intelligenz": "2026-12-30"
   },
   "vistos": {
    "991173184587805501": "2026",
@@ -868,19 +868,21 @@
    "991173197182205501": "2026",
    "991173197182605501": "2026",
    "991173197521505501": "2026",
+   "991173197700105501": "2026",
+   "991173197700505501": "2026",
    "991173197806405501": "2026",
    "991173198099505501": "2026",
    "991173198100805501": "2026"
   }
  },
  "SBN": {
-  "lectura": "2026-12-29",
+  "lectura": "2026-12-30",
   "consultas": {
-   "algoritmi democrazia": "2026-12-23",
-   "algoritmi diritto": "2026-12-23",
-   "algoritmi discriminazione": "2026-12-23",
-   "algoritmi lavoro": "2026-12-23",
-   "algoritmi potere": "2026-12-23",
+   "algoritmi democrazia": "2026-12-30",
+   "algoritmi diritto": "2026-12-30",
+   "algoritmi discriminazione": "2026-12-30",
+   "algoritmi lavoro": "2026-12-30",
+   "algoritmi potere": "2026-12-30",
    "algoritmi società": "2026-12-29",
    "intelligenza artificiale ambiente": "2026-12-28",
    "intelligenza artificiale arte": "2026-12-29",
@@ -1178,9 +1180,9 @@
   }
  },
  "UNEbook": {
-  "lectura": "2026-12-23",
+  "lectura": "2026-12-30",
   "consultas": {
-   "mapa del sitio": "2026-12-23"
+   "mapa del sitio": "2026-12-30"
   },
   "vistos": {
    "101131": "",

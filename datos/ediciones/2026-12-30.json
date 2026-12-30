@@ -1,0 +1,235 @@
+{
+ "dia": "2026-12-30",
+ "hecha": "2026-12-30T06:12:11+01:00",
+ "piezas": [
+  {
+   "id": "52c01e9719",
+   "lugar": "apertura",
+   "base": "texto",
+   "ambitos": [
+    7,
+    5
+   ],
+   "escala": "mundial",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "e"
+   ],
+   "titular": "De 24 estudios sobre IA y pérdida de habilidades, solo uno anotó si sus participantes tenían alguna discapacidad",
+   "resena": "Muchos experimentos dan una herramienta de IA, la retiran y miden qué sabe hacer cada persona sin ayuda. Travis Gilly revisa 24. En 17 consta el género de los participantes y en 18 la edad. La discapacidad, solo en uno, que contó a tres personas. Su argumento es que esa prueba sin ayuda puede medir la barrera que la herramienta venía a salvar. No discute el daño: admite que quien deja que la IA responda por él mientras estudia aprende menos. El recuento lo hizo una sola persona, describe estos 24 trabajos y no estima lo que pasa en todo el campo. Es un preprint sin revisión por pares. El autor declara que usó Claude para transcribir y ordenar su dictado; esta edición la redacta un modelo Claude.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "estudios",
+    "dec": 0,
+    "titulo": "La edad y el género se anotan mucho más que la discapacidad",
+    "sub": "Estudios en los que consta que se registró cada característica. 24 estudios que midieron qué hacen las personas al retirarles la IA",
+    "datos": [
+     {
+      "n": "Edad",
+      "v": 18
+     },
+     {
+      "n": "Género o sexo",
+      "v": 17
+     },
+     {
+      "n": "Discapacidad",
+      "v": 1,
+      "d": 1
+     }
+    ],
+    "leer": "Número de estudios, sobre un total de 24. Cuenta lo que dicen los informes: un estudio pudo preguntar por la discapacidad y no contarlo. Los 24 no son una muestra de todo el campo.",
+    "fuente": "Gilly, preprint en arXiv",
+    "url": "https://arxiv.org/abs/2612.45664",
+    "donde": "tabla 1"
+   },
+   "cifras": [
+    {
+     "forma": "numero",
+     "unidad": "",
+     "dec": 0,
+     "titulo": "Tres personas con discapacidad declarada entre más de cinco mil participantes",
+     "sub": "Los 15 estudios de IA y aprendizaje del primer grupo revisado",
+     "datos": [
+      {
+       "v": 5546,
+       "n": "participantes analizados en los 15 estudios"
+      },
+      {
+       "v": 3,
+       "n": "con una discapacidad declarada, todos en el mismo estudio"
+      }
+     ],
+     "leer": "No significa que solo hubiera tres. El autor cree que hubo más, pero los informes no lo dicen. No sirve para calcular qué parte de los participantes tiene una discapacidad.",
+     "fuente": "Gilly, preprint en arXiv",
+     "url": "https://arxiv.org/abs/2612.45664",
+     "donde": "apartado III.C y tabla 1"
+    }
+   ]
+  },
+  {
+   "id": "f3c3bf7161",
+   "lugar": "principal",
+   "base": "texto",
+   "ambitos": [
+    12,
+    4
+   ],
+   "escala": "mundial",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "c",
+    "d"
+   ],
+   "titular": "Las políticas de IA apenas hablan de satélites, y las leyes del espacio apenas hablan de IA, según un preprint",
+   "resena": "Alixandra Acker y su equipo buscaron palabras clave en dos bases de datos en octubre de 2026. De 2.587 iniciativas públicas sobre IA, 11 mencionan los satélites. De 144 leyes y políticas espaciales, dos mencionan la IA. También modelan una gran red de satélites inspirada en Starlink. Concluyen que se puede perder el control aunque una persona apruebe cada orden, si solo ve la red a través de la IA. El modelo usa documentos públicos, porque los procedimientos de SpaceX no lo son. Las bases de datos están incompletas. Es un preprint sin revisión por pares; hemos leído partes del texto.",
+   "cifra": {
+    "forma": "numero",
+    "unidad": "",
+    "dec": 0,
+    "titulo": "Once de 2.587 iniciativas sobre IA mencionan los satélites",
+    "sub": "Base de datos de políticas de IA de la OCDE, 94 gobiernos, búsqueda de octubre de 2026",
+    "datos": [
+     {
+      "v": 2587,
+      "n": "iniciativas públicas sobre IA en la base de datos"
+     },
+     {
+      "v": 11,
+      "n": "contienen la palabra «satélite»"
+     }
+    ],
+    "leer": "Cuenta registros que contienen la palabra en inglés al menos una vez. Las 11 tratan de usar datos de satélite para observar la Tierra, no de la IA a bordo. La base de datos está incompleta: que no aparezca no prueba que no haya ninguna norma.",
+    "fuente": "Acker y otros, preprint en arXiv",
+    "url": "https://arxiv.org/abs/2612.45622",
+    "donde": "apartado 6.1 y tabla 6.1"
+   }
+  },
+  {
+   "id": "4cc967e872",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    1,
+    4,
+    12
+   ],
+   "escala": "otro",
+   "detalle": "Kenia",
+   "emisor": "B",
+   "estatuto": [
+    "b",
+    "d"
+   ],
+   "titular": "En Kenia, los trabajadores de plataformas aceptan a menudo las condiciones por necesidad y no por elección informada",
+   "resena": "Tom Kwanya analiza las respuestas de 313 personas. Describen una recogida amplia de datos, algoritmos opacos y poco margen para discutir decisiones. Conocen algo las reglas de la plataforma y poco las protecciones del país. El resumen no dice cómo se eligió a los participantes ni da porcentajes."
+  },
+  {
+   "id": "89acd5b69f",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    7,
+    11
+   ],
+   "escala": "otro",
+   "detalle": "Indonesia",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Familias y docentes de personas con discapacidad se inclinan más por verificar lo que dice la IA que por seguirlo",
+   "resena": "Lilik Sriyanti y su equipo preguntaron en Indonesia a 63 padres y madres y a 68 docentes por seis situaciones hipotéticas. Consultar, adoptar y verificar van muy unidas: no son pasos separados. Es una encuesta exploratoria y mide intenciones, no lo que hacen."
+  },
+  {
+   "id": "d568cc3364",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    7,
+    1
+   ],
+   "escala": "otro",
+   "detalle": "Nigeria",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "En Nigeria, siete de cada diez profesionales de un curso de IA para mujeres dicen que quieren liderar en este campo",
+   "resena": "Kunle Kakanfo y su equipo encuestaron en marzo de 2026 a 138 profesionales al acabar un curso. Un 30,4% señala como obstáculo que sus colegas saben poco de IA. No hay medida previa, así que no prueba el efecto del curso. Es un preprint."
+  },
+  {
+   "id": "c0d779b8b7",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    9,
+    11
+   ],
+   "escala": "otro",
+   "detalle": "China",
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "b"
+   ],
+   "titular": "La moda hecha con IA parece más auténtica si sus símbolos culturales encajan entre sí, según un trabajo hecho en China",
+   "resena": "Yu Sun, Kun Fu y Sunan Gu hacen cuatro estudios, entre encuestas y experimentos, de 210 a 342 participantes cada uno. Explicar cómo se tuvo en cuenta la cultura al crear la prenda también sube esa percepción. Miden lo que opinan los consumidores, no si la prenda respeta una tradición."
+  },
+  {
+   "id": "d7a50c23ea",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    12,
+    4
+   ],
+   "escala": "otro",
+   "detalle": "Rusia",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "e"
+   ],
+   "titular": "Permitir por ley las pruebas con grandes modelos de IA no basta para que funcionen, sostiene un análisis sobre Rusia",
+   "resena": "Elizaveta Gromova y Daniel Ferreira comparan los espacios de pruebas regulados de varios países con el marco ruso. Proponen plazos flexibles, seguros según el riesgo y criterios ambientales. Es un análisis jurídico con propuestas: no evalúa resultados de ninguna prueba."
+  },
+  {
+   "id": "1fd3e2dfa3",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    5,
+    12
+   ],
+   "escala": "latam",
+   "detalle": "Colombia",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "titular": "La autoridad que gana la IA en la escuela depende de cómo se organiza la institución, plantea un ensayo colombiano",
+   "resena": "Jorge Eliécer Villarreal Fernández se pregunta cuándo la IA generativa amplía lo que hace el docente y cuándo le quita decisiones sobre qué enseñar o cómo evaluar. Propone una escala de cuatro niveles para pensarlo. Es una reflexión sobre documentos públicos, sin datos propios."
+  },
+  {
+   "id": "4e7bcc5b63",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    10,
+    12
+   ],
+   "escala": "latam",
+   "detalle": "Brasil",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "En Brasil, un estudio pide que los archivos guarden también el rastro de cómo trabajó la IA",
+   "resena": "Barbara Coelho Neves, Ricardo Coutinho Melo y Marcelo Santana Salomão Mauricio revisan publicaciones, tres proyectos de ley y el plan brasileño de IA. Ven en esos textos una tendencia a exigir sistemas auditables y explicables. Es un trabajo de fin de estudios sobre documentos, no una prueba en archivos reales."
+  }
+ ]
+}

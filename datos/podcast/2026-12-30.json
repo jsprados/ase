@@ -1,0 +1,251 @@
+{
+ "dia": "2026-12-30",
+ "hecho": "2026-12-30T06:12:44+01:00",
+ "gancho": "Hay experimentos que miden qué pasa cuando te quitan la IA. De 24, solo uno anotó si alguien tenía una discapacidad. ¿A quién estaban midiendo los demás?",
+ "bloques": [
+  {
+   "tipo": "fondo",
+   "id": "52c01e9719",
+   "turnos": [
+    [
+     "A",
+     "El experimento se repite. Te dan una herramienta de IA, te la quitan y miden qué sabes hacer sin ayuda. Travis Gilly ha revisado 24 estudios de este tipo."
+    ],
+    [
+     "B",
+     "¿Y qué buscaba en ellos?"
+    ],
+    [
+     "A",
+     "Qué anotaron de sus participantes. En 18 consta la edad. En 17, el género. La discapacidad, solo en uno."
+    ],
+    [
+     "B",
+     "Uno de 24. ¿A cuántas personas contó?"
+    ],
+    [
+     "A",
+     "A tres. Ese estudio está en un primer grupo de 15, que suma 5.546 participantes."
+    ],
+    [
+     "B",
+     "Eso no quiere decir que solo hubiera tres."
+    ],
+    [
+     "A",
+     "No. El autor cree que hubo más, pero los informes no lo dicen."
+    ],
+    [
+     "B",
+     "¿Y por qué importa tanto en una prueba así?"
+    ],
+    [
+     "A",
+     "Porque hay quien usa la herramienta para salvar una barrera. Si se la quitan, la prueba puede medir esa barrera. Ese es su argumento."
+    ],
+    [
+     "B",
+     "Entonces, ¿niega que la IA haga perder habilidades?"
+    ],
+    [
+     "A",
+     "No. Admite que quien deja que la IA responda por él mientras estudia aprende menos."
+    ],
+    [
+     "B",
+     "Los límites. El recuento lo hizo una sola persona y describe estos 24 trabajos, no todo el campo. Es un preprint, sin revisión por pares."
+    ],
+    [
+     "A",
+     "Y un aviso. El autor declara que usó Claude para transcribir y ordenar su dictado. Esta edición la redacta un modelo Claude."
+    ]
+   ]
+  },
+  {
+   "tipo": "fondo",
+   "id": "f3c3bf7161",
+   "turnos": [
+    [
+     "B",
+     "Miremos hacia arriba. Si la IA empieza a manejar satélites, ¿quién ha escrito las normas?"
+    ],
+    [
+     "A",
+     "Pocas normas juntan las dos cosas. Alixandra Acker y su equipo buscaron palabras clave en 2.587 iniciativas públicas sobre IA. Mencionan los satélites 11."
+    ],
+    [
+     "B",
+     "¿Y esas pocas hablan de la IA que va a bordo?"
+    ],
+    [
+     "A",
+     "No. Tratan de usar datos de satélite para observar la Tierra."
+    ],
+    [
+     "B",
+     "¿Y al revés, las leyes del espacio?"
+    ],
+    [
+     "A",
+     "De 144 leyes y políticas espaciales, dos mencionan la IA."
+    ],
+    [
+     "B",
+     "La búsqueda es de octubre de 2026 y las bases de datos están incompletas. Que algo no aparezca no prueba que no exista."
+    ],
+    [
+     "A",
+     "El equipo modela además una gran red de satélites, inspirada en Starlink. Y llega a una conclusión incómoda: se puede perder el control aunque una persona apruebe cada orden."
+    ],
+    [
+     "B",
+     "¿Cómo, si la última palabra es suya?"
+    ],
+    [
+     "A",
+     "Porque puede que solo vea la red a través de la propia IA."
+    ],
+    [
+     "B",
+     "Es un modelo hecho con documentos públicos. Los procedimientos de SpaceX no lo son. También es un preprint, y hemos leído partes del texto."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "4cc967e872",
+   "turnos": [
+    [
+     "A",
+     "En Kenia, Tom Kwanya analiza las respuestas de 313 personas que trabajan en plataformas. A menudo aceptan las condiciones por necesidad. Describen algoritmos opacos y poco margen para discutir decisiones."
+    ],
+    [
+     "B",
+     "El resumen no da porcentajes ni cuenta cómo se eligió a esas personas."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "89acd5b69f",
+   "turnos": [
+    [
+     "A",
+     "Lilik Sriyanti y su equipo preguntaron en Indonesia a familias y docentes de personas con discapacidad. Se inclinan más por verificar lo que dice la IA que por seguirlo."
+    ],
+    [
+     "B",
+     "Lo dicen ante seis situaciones hipotéticas. Son intenciones, no lo que hacen después."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "d568cc3364",
+   "turnos": [
+    [
+     "A",
+     "Nigeria. De 138 profesionales que acabaron un curso de IA para mujeres, siete de cada diez dicen que quieren liderar en este campo. Lo recoge un preprint de Kunle Kakanfo y su equipo."
+    ],
+    [
+     "B",
+     "Falta saber qué pensaban antes de empezar. Sin esa medida, no se puede atribuir al curso."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "c0d779b8b7",
+   "turnos": [
+    [
+     "A",
+     "¿Cuándo parece auténtica una prenda diseñada con IA? En China, cuando sus símbolos culturales encajan entre sí. También ayuda explicar cómo se tuvo en cuenta la cultura al crearla."
+    ],
+    [
+     "B",
+     "Yu Sun, Kun Fu y Sunan Gu miden la opinión de los consumidores. Si la prenda respeta una tradición es otra pregunta."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "d7a50c23ea",
+   "turnos": [
+    [
+     "A",
+     "¿Basta una ley para poner a prueba grandes modelos de IA? Elizaveta Gromova y Daniel Ferreira miran a Rusia y sostienen que no. Piden plazos flexibles, seguros según el riesgo y criterios ambientales."
+    ],
+    [
+     "B",
+     "Son propuestas de un análisis jurídico. No evalúa ninguna prueba ya hecha."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "1fd3e2dfa3",
+   "turnos": [
+    [
+     "A",
+     "En Colombia, Jorge Eliécer Villarreal Fernández se fija en la escuela. ¿Cuándo ayuda la IA al docente y cuándo le quita decisiones? Según él, depende de cómo se organiza la institución."
+    ],
+    [
+     "B",
+     "Lo suyo es un ensayo, escrito a partir de documentos públicos."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "4e7bcc5b63",
+   "turnos": [
+    [
+     "A",
+     "Y en Brasil, Barbara Coelho Neves, Ricardo Coutinho Melo y Marcelo Santana Salomão Mauricio miran los archivos. Piden que guarden también el rastro de cómo trabajó la IA."
+    ],
+    [
+     "B",
+     "Es un trabajo de fin de estudios. Revisa publicaciones, tres proyectos de ley y el plan brasileño. No se ha probado en archivos reales."
+    ]
+   ]
+  },
+  {
+   "tipo": "dato",
+   "turnos": [
+    [
+     "A",
+     "En España, el 72% de quienes conocían alguna herramienta de IA cree que puede hacer el mundo más desigual. El dato es del CIS."
+    ],
+    [
+     "B",
+     "Se preguntó en febrero de 2025, a personas adultas. Es una opinión de aquel momento, no una previsión."
+    ]
+   ]
+  },
+  {
+   "tipo": "metodo",
+   "ids": [
+    "52c01e9719",
+    "f3c3bf7161"
+   ],
+   "turnos": [
+    [
+     "B",
+     "Hoy han salido varios recuentos muy bajos. ¿Qué se puede leer en ellos?"
+    ],
+    [
+     "A",
+     "Que algo no consta. En los estudios de IA, la discapacidad pudo preguntarse y no contarse."
+    ],
+    [
+     "B",
+     "Y en las normas, se buscaron unas palabras concretas en unas bases de datos concretas."
+    ],
+    [
+     "A",
+     "Un silencio en los papeles es una pista. Para saber qué pasó de verdad hay que ir a preguntar."
+    ]
+   ]
+  }
+ ]
+}
