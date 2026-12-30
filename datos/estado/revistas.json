@@ -279,6 +279,13 @@
   "US",
   1.0
  ],
+ "0008-0209": [
+  "Cahiers Economiques et Sociaux",
+  0,
+  0,
+  "",
+  0.9
+ ],
  "0008-428X": [
   "Canadian Journal of Surgery",
   1,
@@ -3373,6 +3380,13 @@
   "PT",
   1.0
  ],
+ "0254-6124": [
+  "Chinese Journal of Space Science",
+  1,
+  1,
+  "CN",
+  0.0
+ ],
  "0256-1530": [
   "Advances in Atmospheric Sciences",
   1,
@@ -4107,6 +4121,13 @@
   1,
   "AR",
   0.0
+ ],
+ "0326-5102": [
+  "Cuadernos de Literatura",
+  0,
+  1,
+  "AR",
+  1.0
  ],
  "0326-7091": [
   "Revista de Enseñanza de la Física",
@@ -5998,6 +6019,13 @@
   "DE",
   0.0
  ],
+ "0942-5977": [
+  "Mitteilungen der Deutschen Mathematiker-Vereinigung",
+  0,
+  0,
+  "DE",
+  0.7
+ ],
  "0943-3058": [
   "Method & Theory in the Study of Religion",
   1,
@@ -6039,6 +6067,13 @@
   0,
   "GB",
   0.2
+ ],
+ "0947-4471": [
+  "Mitteilungen der Deutschen Mathematiker-Vereinigung",
+  0,
+  0,
+  "DE",
+  0.7
  ],
  "0947-7527": [
   "Lebensmittel Zeitung",
@@ -8973,6 +9008,13 @@
   "ES",
   1.0
  ],
+ "1132-175X": [
+  "Dirección y Organización",
+  1,
+  0,
+  "ES",
+  0.8
+ ],
  "1132-1873": [
   "Revista General de Información y Documentación",
   0,
@@ -9301,6 +9343,13 @@
   0,
   "CZ",
   1.0
+ ],
+ "1212-9097": [
+  "Pro-Fil",
+  0,
+  1,
+  "CZ",
+  0.9
  ],
  "1213-1814": [
   "Neurologie pro praxi",
@@ -9743,6 +9792,13 @@
   "TR",
   0.1
  ],
+ "1304-4796": [
+  "Celal Bayar Üniversitesi Sosyal Bilimler Dergisi",
+  0,
+  0,
+  "TR",
+  1.0
+ ],
  "1304-6020": [
   "Journal of Turkish Science Education",
   0,
@@ -9959,6 +10015,13 @@
   1,
   "TR",
   0.4
+ ],
+ "1309-9302": [
+  "ODÜ Sosyal Bilimler Araştırmaları Dergisi (ODÜSOBİAD)",
+  0,
+  0,
+  "TR",
+  1.0
  ],
  "1310-1331": [
   "Proceedings of the Bulgarian Academy of Sciences",
@@ -13096,6 +13159,13 @@
   "GB",
   0.6
  ],
+ "1475-939X": [
+  "Technology Pedagogy and Education",
+  1,
+  0,
+  "GB",
+  0.9
+ ],
  "1476-1645": [
   "American Journal of Tropical Medicine and Hygiene",
   1,
@@ -16148,6 +16218,13 @@
   "RU",
   0.9
  ],
+ "1561-8048": [
+  "Italian Labour Law e-Journal",
+  0,
+  1,
+  "IT",
+  0.9
+ ],
  "1563-2911": [
   "Acción y Reflexión Educativa",
   0,
@@ -16729,6 +16806,13 @@
   "ES",
   0.7
  ],
+ "1579-9794": [
+  "Hikma",
+  1,
+  1,
+  "ES",
+  0.9
+ ],
  "1581-5374": [
   "Lex localis - Journal of Local Self-Government",
   1,
@@ -16805,6 +16889,13 @@
   0,
   "IT",
   0.0
+ ],
+ "1590-492X": [
+  "Encyclopaideia",
+  0,
+  1,
+  "IT",
+  1.0
  ],
  "1590-8658": [
   "Digestive and Liver Disease",
@@ -18248,6 +18339,13 @@
   "GB",
   0.2
  ],
+ "1689-6122": [
+  "Probacja",
+  0,
+  1,
+  "PL",
+  1.0
+ ],
  "1691-5534": [
   "Journal of Teacher Education for Sustainability",
   1,
@@ -19522,6 +19620,13 @@
   "GB",
   1.0
  ],
+ "1747-5139": [
+  "Technology Pedagogy and Education",
+  1,
+  0,
+  "GB",
+  0.9
+ ],
  "1747-5759": [
   "Journal of Intercultural Communication Research",
   1,
@@ -20081,6 +20186,20 @@
   1,
   "GB",
   0.0
+ ],
+ "1753-8394": [
+  "International Journal of Islamic and Middle Eastern Finance and Management",
+  0,
+  0,
+  "GB",
+  1.0
+ ],
+ "1753-8408": [
+  "International Journal of Islamic and Middle Eastern Finance and Management",
+  0,
+  0,
+  "GB",
+  1.0
  ],
  "1754-212X": [
   "Ships and Offshore Structures",
@@ -21404,6 +21523,13 @@
   1,
   "GB",
   0.0
+ ],
+ "1825-8670": [
+  "Encyclopaideia",
+  0,
+  1,
+  "IT",
+  1.0
  ],
  "1826-6983": [
   "La radiologia medica",
@@ -24506,6 +24632,13 @@
   "BR",
   1.0
  ],
+ "1980-8860": [
+  "Revista do Mestrado em Direito da Universidade Católica de Brasília: Escola de Direito",
+  0,
+  0,
+  "BR",
+  1.0
+ ],
  "1980-9662": [
   "Revista Jurídica do Ministério Público",
   0,
@@ -24764,6 +24897,13 @@
   1,
   "BR",
   0.9
+ ],
+ "1984-3917": [
+  "Museologia e Patrimônio",
+  0,
+  0,
+  "BR",
+  1.0
  ],
  "1984-6266": [
   "RC&C Revista de Contabilidade e Controladoria",
@@ -25576,6 +25716,13 @@
   0,
   "SG",
   0.6
+ ],
+ "2011-0731": [
+  "Academia y Virtualidad",
+  0,
+  1,
+  "CO",
+  0.9
  ],
  "2011-0839": [
   "Universitas Médica",
@@ -27642,6 +27789,13 @@
   "RU",
   0.2
  ],
+ "2078-9130": [
+  "Bulletin of the National Technical University «KhPI» Series: Dynamics and Strength of Machines",
+  0,
+  0,
+  "UA",
+  0.0
+ ],
  "2079-004X": [
   "Vestnik Nacionalʹnogo tehničeskogo universiteta \"HPI\". Tehnologii v mašinostroenii/Vìsnik Nacìonalʹnogo tehnìčnogo unìversitetu HPÌ. Serìâ: Tehnologìï v mašinobuduvannì",
   0,
@@ -28005,6 +28159,13 @@
   0,
   "ID",
   0.4
+ ],
+ "2088-7612": [
+  "Jurnal kesehatan komunitas (Journal of community health)",
+  0,
+  1,
+  "ID",
+  0.1
  ],
  "2088-7698": [
   "Jurnal Manajemen",
@@ -28538,6 +28699,13 @@
   "CN",
   0.4
  ],
+ "2097-7689": [
+  "Chinese Journal of Space Science",
+  1,
+  1,
+  "CN",
+  0.0
+ ],
  "2097-776X": [
   "ENGINEERING Cities",
   0,
@@ -28895,6 +29063,13 @@
   "TR",
   1.0
  ],
+ "2147-6683": [
+  "Artium",
+  0,
+  0,
+  "TR",
+  0.6
+ ],
  "2147-7361": [
   "rast müzikoloji dergisi",
   0,
@@ -28908,6 +29083,13 @@
   0,
   "TR",
   0.8
+ ],
+ "2147-9100": [
+  "Advances in Hospitality and Tourism Research (AHTR)",
+  1,
+  0,
+  "TR",
+  1.0
  ],
  "2147-9364": [
   "Konya Journal of Engineering Sciences",
@@ -29525,6 +29707,13 @@
   "US",
   1.0
  ],
+ "2161-5063": [
+  "ACS Synthetic Biology",
+  1,
+  0,
+  "US",
+  0.0
+ ],
  "2161-8712": [
   "Advances in Clinical Medicine",
   1,
@@ -30098,6 +30287,13 @@
   0,
   "US",
   0.3
+ ],
+ "2171-6323": [
+  "Dirección y Organización",
+  1,
+  0,
+  "ES",
+  0.8
  ],
  "2172-7929": [
   "Hachetetepé Revista científica de educación y comunicación",
@@ -31268,6 +31464,13 @@
   "NL",
   0.1
  ],
+ "2210-6502": [
+  "Swarm and Evolutionary Computation",
+  1,
+  0,
+  "NL",
+  0.0
+ ],
  "2210-6561": [
   "Learning, Culture and Social Interaction",
   1,
@@ -31541,6 +31744,13 @@
   "NL",
   0.0
  ],
+ "2214-7144": [
+  "Journal of Water Process Engineering",
+  1,
+  0,
+  "NL",
+  0.0
+ ],
  "2214-7519": [
   "Interdisciplinary Neurosurgery",
   1,
@@ -31806,6 +32016,13 @@
   1,
   "IQ",
   0.0
+ ],
+ "2221-1616": [
+  "VESTNIK INSTITUTA SOTZIOLOGII",
+  0,
+  0,
+  "RU",
+  1.0
  ],
  "2221-1993": [
   "Informatics in school",
@@ -32135,6 +32352,13 @@
   1,
   "CH",
   0.9
+ ],
+ "2226-6070": [
+  "3i intellect idea innovation - интеллект идея инновация",
+  0,
+  0,
+  "KZ",
+  0.2
  ],
  "2226-6348": [
   "International Journal of Academic Research in Progressive Education and Development",
@@ -32898,6 +33122,13 @@
   0,
   "RO",
   0.9
+ ],
+ "2248-1079": [
+  "Anuarul Universitatii Petre Andrei din Iasi - Fascicula Drept Stiinte Economice Stiinte Politice",
+  0,
+  0,
+  "RO",
+  1.0
  ],
  "2248-1354": [
   "Business Excellence and Management",
@@ -34675,6 +34906,13 @@
   0,
   1,
   "PE",
+  1.0
+ ],
+ "2312-9298": [
+  "Strategy of Economic Development of Ukraine",
+  0,
+  0,
+  "UA",
   1.0
  ],
  "2313-0105": [
@@ -39101,6 +39339,13 @@
   "",
   0.0
  ],
+ "2415-7112": [
+  "Strategy of Economic Development of Ukraine",
+  0,
+  0,
+  "UA",
+  1.0
+ ],
  "2415-7740": [
   "Open Semantic Technologies for Intelligent Systems",
   0,
@@ -39458,6 +39703,13 @@
   "ES",
   1.0
  ],
+ "2445-4559": [
+  "Hikma",
+  1,
+  1,
+  "ES",
+  0.9
+ ],
  "2446-5259": [
   "Journal of Law and Regulation",
   0,
@@ -39567,6 +39819,13 @@
   "Cadernos Cajuína",
   0,
   1,
+  "BR",
+  0.9
+ ],
+ "2448-3257": [
+  "Revista Eletrônica de Direito, Democracia e Sociedade",
+  0,
+  0,
   "BR",
   0.9
  ],
@@ -40703,6 +40962,13 @@
   0,
   "US",
   0.4
+ ],
+ "2471-254X": [
+  "Hepatology Communications",
+  1,
+  1,
+  "US",
+  0.0
  ],
  "2471-2566": [
   "ACM Transactions on Privacy and Security",
@@ -43049,6 +43315,13 @@
   "ID",
   0.4
  ],
+ "2541-5255": [
+  "Jurnal Ilmiah Manajemen, Ekonomi, & Akuntansi (MEA)",
+  0,
+  0,
+  "ID",
+  1.0
+ ],
  "2541-626X": [
   "Lumbung Inovasi: Jurnal Pengabdian kepada Masyarakat",
   0,
@@ -43399,6 +43672,13 @@
   "TR",
   0.0
  ],
+ "2548-1290": [
+  "Journal of Family Counseling and Education",
+  0,
+  0,
+  "TR",
+  1.0
+ ],
  "2548-1568": [
   "IJCLS (Indonesian Journal of Criminal Law Studies)",
   0,
@@ -43531,6 +43811,13 @@
   0,
   "ID",
   0.2
+ ],
+ "2548-8538": [
+  "Jurnal kesehatan komunitas (Journal of community health)",
+  0,
+  1,
+  "ID",
+  0.1
  ],
  "2548-8740": [
   "Jurnal Komunikasi Ikatan Sarjana Komunikasi Indonesia",
@@ -44932,6 +45219,13 @@
   "IN",
   1.0
  ],
+ "2583-021X": [
+  "",
+  0,
+  0,
+  "",
+  0
+ ],
  "2583-049X": [
   "International Journal of Advanced Multidisciplinary Research and Studies",
   0,
@@ -45183,6 +45477,13 @@
   0,
   "",
   1.0
+ ],
+ "2584-1912": [
+  "SciWaveBulletin",
+  0,
+  0,
+  "",
+  0.0
  ],
  "2584-2137": [
   "International Research Journal on Advanced Engineering Hub (IRJAEH)",
@@ -45631,6 +45932,20 @@
   1,
   "US",
   0.0
+ ],
+ "2589-8302": [
+  "Medical Journal of Dr D Y Patil Vidyapeeth",
+  0,
+  1,
+  "IN",
+  0.3
+ ],
+ "2589-8310": [
+  "Medical Journal of Dr D Y Patil Vidyapeeth",
+  0,
+  1,
+  "IN",
+  0.3
  ],
  "2589-9791": [
   "Journal of Behavioral and Cognitive Therapy",
@@ -46170,6 +46485,13 @@
   0,
   "",
   0.0
+ ],
+ "2601-7008": [
+  "Anuarul Universitatii Petre Andrei din Iasi - Fascicula Drept Stiinte Economice Stiinte Politice",
+  0,
+  0,
+  "RO",
+  1.0
  ],
  "2601-8209": [
   "Anuarul Universitatii Petre Andrei din Iasi - Fascicula: Asistenta sociala, sociologie, psihologie",
@@ -46857,6 +47179,20 @@
   "UA",
   0.9
  ],
+ "2617-8532": [
+  "Educational Analytics of Ukraine",
+  0,
+  1,
+  "UA",
+  1.0
+ ],
+ "2617-8540": [
+  "Educational Analytics of Ukraine",
+  0,
+  1,
+  "UA",
+  1.0
+ ],
  "2617-9210": [
   "International Journal of Financial Management and Economics",
   0,
@@ -46969,6 +47305,13 @@
   "TR",
   0.0
  ],
+ "2618-5768": [
+  "Bartın University Journal of Educational Research",
+  0,
+  0,
+  "",
+  1.0
+ ],
  "2618-589X": [
   "Türk Akademik Yayınlar Dergisi",
   0,
@@ -46989,6 +47332,13 @@
   0,
   "RU",
   1.0
+ ],
+ "2618-9976": [
+  "SOFT MEASUREMENTS AND COMPUTING",
+  0,
+  0,
+  "RU",
+  0.7
  ],
  "2619-029X": [
   "Current Issues in Philology and Pedagogical Linguistics",
@@ -47024,6 +47374,13 @@
   1,
   "CO",
   0.0
+ ],
+ "2619-9408": [
+  "Kuram ve Uygulamada Sosyal Bilimler Dergisi",
+  0,
+  0,
+  "TR",
+  1.0
  ],
  "2619-9955": [
   "SAR Journal - Science and Research",
@@ -47209,6 +47566,13 @@
  ],
  "2621-3257": [
   "Jurnal Ilmiah Fonema",
+  0,
+  0,
+  "ID",
+  1.0
+ ],
+ "2621-5306": [
+  "Jurnal Ilmiah Manajemen, Ekonomi, & Akuntansi (MEA)",
   0,
   0,
   "ID",
@@ -48586,6 +48950,13 @@
   "ID",
   1.0
  ],
+ "2657-3156": [
+  "European Journal of Translational and Clinical Medicine",
+  0,
+  1,
+  "PL",
+  0.0
+ ],
  "2657-3229": [
   "Prima Educatione",
   0,
@@ -48991,6 +49362,13 @@
   0,
   "KZ",
   1.0
+ ],
+ "2663-1563": [
+  "Academic Journal of Architecture and Geotechnical Engineering",
+  1,
+  0,
+  "",
+  0.2
  ],
  "2663-1946": [
   "Journal of Computer Science and Electrical Engineering",
@@ -50028,6 +50406,13 @@
   "TR",
   1.0
  ],
+ "2667-792X": [
+  "İstanbul Sabahattin Zaim Üniversitesi Fen Bilimleri Enstitüsü Dergisi",
+  1,
+  0,
+  "TR",
+  0.3
+ ],
  "2667-7938": [
   "İZÜ Eğitim Dergisi",
   0,
@@ -50980,6 +51365,13 @@
   "AR",
   1.0
  ],
+ "2684-0499": [
+  "Cuadernos de Literatura",
+  0,
+  1,
+  "AR",
+  1.0
+ ],
  "2684-8570": [
   "Abdi: Jurnal Pengabdian dan Pemberdayaan Masyarakat",
   0,
@@ -51825,6 +52217,13 @@
   0,
   0,
   "ES",
+  1.0
+ ],
+ "2695-9976": [
+  "Revista de la Asociación de Profesores de Derecho Procesal de las Universidades Españolas",
+  0,
+  0,
+  "",
   1.0
  ],
  "2697-3294": [
@@ -52905,6 +53304,13 @@
   "RU",
   0.8
  ],
+ "2713-2072": [
+  "SOFT MEASUREMENTS AND COMPUTING",
+  0,
+  0,
+  "RU",
+  0.7
+ ],
  "2713-2471": [
   "Journal of Film Arts and Film Studies",
   0,
@@ -53267,6 +53673,13 @@
   0,
   1,
   "PH",
+  1.0
+ ],
+ "2719-311X": [
+  "Probacja",
+  0,
+  1,
+  "PL",
   1.0
  ],
  "2719-3276": [
@@ -54928,6 +55341,20 @@
   "TR",
   0.7
  ],
+ "2757-699X": [
+  "Journal of Academic Tourism Studies",
+  0,
+  0,
+  "TR",
+  1.0
+ ],
+ "2757-7279": [
+  "Güncel Pazarlama Yaklaşımları ve Araştırmaları Dergisi",
+  0,
+  0,
+  "TR",
+  1.0
+ ],
  "2757-7422": [
   "Advances in Artificial Intelligence Research",
   0,
@@ -54941,6 +55368,13 @@
   0,
   "TR",
   0.4
+ ],
+ "2757-9255": [
+  "Çukurova Üniversitesi Mühendislik Fakültesi Dergisi",
+  0,
+  0,
+  "TR",
+  0.1
  ],
  "2757-9344": [
   "Journal of Education and Recreation Patterns",
@@ -56838,6 +57272,13 @@
   1,
   "PK",
   0.2
+ ],
+ "2790-5004": [
+  "Journal of South African Democratic Teachers Union (JSADTU)",
+  0,
+  1,
+  "ZA",
+  1.0
  ],
  "2790-5543": [
   "Investigación e Innovación: Revista Científica de Enfermería",
@@ -60346,6 +60787,13 @@
   "ID",
   0.9
  ],
+ "2962-1763": [
+  "Journal of Pedagogy and Education Science",
+  0,
+  0,
+  "ID",
+  1.0
+ ],
  "2962-2115": [
   "El-Dusturie",
   0,
@@ -60404,6 +60852,13 @@
  ],
  "2962-5440": [
   "Al Tahdzib: Jurnal Pendidikan Islam Anak Usia Dini",
+  0,
+  0,
+  "ID",
+  1.0
+ ],
+ "2962-5777": [
+  "Journal of Pedagogy and Education Science",
   0,
   0,
   "ID",
@@ -61172,6 +61627,13 @@
   "",
   0.6
  ],
+ "2978-3836": [
+  "Academic Journal of Architecture and Geotechnical Engineering",
+  1,
+  0,
+  "",
+  0.2
+ ],
  "2978-4344": [
   "Journal of Robotics Research",
   0,
@@ -61297,6 +61759,13 @@
   0,
   "",
   0.1
+ ],
+ "2980-2741": [
+  "Culture, Education, and Future",
+  1,
+  0,
+  "TR",
+  1.0
  ],
  "2980-5465": [
   "HealthManagement org – The Journal",
@@ -64154,6 +64623,13 @@
   "ID",
   1.0
  ],
+ "3031-8971": [
+  "Jurnal Pemberdayaan Masyarakat dan Komunitas",
+  0,
+  0,
+  "ID",
+  0.6
+ ],
  "3031-9137": [
   "International Journal of Instructions and Language Studies",
   0,
@@ -65953,6 +66429,13 @@
   "ID",
   1.0
  ],
+ "3064-1101": [
+  "Journal of Organizational and Human Resource Development Strategies",
+  0,
+  0,
+  "ID",
+  0.9
+ ],
  "3064-1519": [
   "AL-MUSTAQBAL: Jurnal Agama Islam",
   0,
@@ -66001,6 +66484,13 @@
   0,
   "ID",
   0.8
+ ],
+ "3064-9226": [
+  "Journal of Precision Biosciences",
+  0,
+  0,
+  "US",
+  0.2
  ],
  "3064-9870": [
   "Journal of Primeasia",
@@ -66162,6 +66652,13 @@
   0,
   "",
   1.0
+ ],
+ "3068-0115": [
+  "Applied IT & Engineering",
+  0,
+  0,
+  "",
+  0.5
  ],
  "3068-0751": [
   "Regional Events",
@@ -66548,6 +67045,13 @@
   "",
   0.9
  ],
+ "3072-7545": [
+  "Ciencia e Innovación Revista interdisciplinar de investigación",
+  0,
+  0,
+  "AR",
+  0.5
+ ],
  "3072-7707": [
   "LexPolis: Revista de Investigaciones del Departamento de Derecho y Ciencia Política",
   0,
@@ -66729,6 +67233,20 @@
   1,
   "BO",
   0.5
+ ],
+ "3078-770X": [
+  "GBP Proceedings Series",
+  1,
+  0,
+  "CN",
+  0.8
+ ],
+ "3078-7718": [
+  "GBP Proceedings Series",
+  1,
+  0,
+  "CN",
+  0.8
  ],
  "3078-7823": [
   "Sociologías del Sur",
@@ -67121,6 +67639,13 @@
   0,
   "CN",
   1.0
+ ],
+ "3080-7565": [
+  "Cahiers Economiques et Sociaux",
+  0,
+  0,
+  "",
+  0.9
  ],
  "3080-8022": [
   "Sci Online",
@@ -67626,6 +68151,13 @@
   "",
   0.5
  ],
+ "3089-9206": [
+  "Journal of Organizational and Human Resource Development Strategies",
+  0,
+  0,
+  "ID",
+  0.9
+ ],
  "3090-0115": [
   "Journal Social Politics and Humanities",
   0,
@@ -67660,6 +68192,13 @@
   0,
   "ID",
   0.7
+ ],
+ "3090-7187": [
+  "Journal of Educational Technology Innovation and Applications",
+  0,
+  0,
+  "ID",
+  0.8
  ],
  "3090-8302": [
   "Nusantara Journal of Artificial Intelligence and Information Systems",
@@ -69327,6 +69866,13 @@
   "",
   1.0
  ],
+ "3119-7906": [
+  "TechNoLogica",
+  0,
+  0,
+  "PE",
+  0.2
+ ],
  "3119-8880": [
   "Education Science and Modern Approaches in Research & Teaching",
   0,
@@ -69577,6 +70123,13 @@
   0,
   0,
   "",
+  1.0
+ ],
+ "3124-4459": [
+  "UIN Law Review: Jurnal Hukum dan Hak Asasi Manusia",
+  0,
+  0,
+  "ID",
   1.0
  ],
  "3124-6621": [
@@ -69970,6 +70523,13 @@
   0,
   "",
   0.0
+ ],
+ "3136-3121": [
+  "3i intellect idea innovation - интеллект идея инновация",
+  0,
+  0,
+  "KZ",
+  0.2
  ],
  "3136-3393": [
   "Journal of Artificial Intelligence and Technical Sciences",
