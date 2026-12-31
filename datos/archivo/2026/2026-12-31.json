@@ -71,6 +71,31 @@
     "Regulación de la IA en América Latina (serie)",
     "Sistemas de IA en el sector público de América Latina y el Caribe (serie)"
    ]
+  },
+  {
+   "hora": "2026-12-31T19:10:23+01:00",
+   "nuevas": 1,
+   "cribado": {
+    "ya archivada": 202,
+    "sin dimensión social": 189,
+    "la IA no es central": 94,
+    "paratexto": 4,
+    "sin resumen": 98,
+    "puntuación baja": 277,
+    "revista": 578,
+    "publicada hace meses": 92,
+    "lengua": 17,
+    "editorial fuera de la lista": 32,
+    "material suplementario": 1,
+    "por encima del tope diario": 98
+   },
+   "sin_respuesta": [
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Profesional de la Información (revista)",
+    "Real Instituto Elcano",
+    "Regulación de la IA en América Latina (serie)",
+    "Sistemas de IA en el sector público de América Latina y el Caribe (serie)"
+   ]
   }
  ],
  "dato": {
@@ -158,6 +183,7 @@
   {"id":"07adfd62e1","clave":"10.2139/ssrn.7834700","apartado":"preprints","titulo":"Smart Energy Systems and Data Privacy in Nigeria: Legal Challenges of Artificial Intelligence, Smart Metering and Consumer Data Protection","autores":[["Okechukwu","Paul Chidubem"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7834700","doi":"10.2139/ssrn.7834700","idioma":"en","ambitos":[4,11,8],"escala":"otro","detalle":"Nigeria","emisor":"B","estatuto":["c"],"abierto":true,"ia":[1,4],"puntos":7.3},
   {"id":"313465219e","clave":"10.2139/ssrn.7835340","apartado":"preprints","titulo":"AI and the Future of Public Administration: Opportunities, Risks and Institutional Challenges","autores":[["Mamadixonov","Muhammadali"],["Raxmonberdiyev","Azimjon"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7835340","doi":"10.2139/ssrn.7835340","idioma":"en","ambitos":[10,12],"escala":"ue","emisor":"B","estatuto":["d"],"abierto":true,"ia":[1,6],"puntos":7.0},
   {"id":"fdcbcd298f","clave":"10.2139/ssrn.7837499","apartado":"preprints","titulo":"Scientific Publishing in the Age of Generative AI: Implications for Academic Productivity and Research Evaluation","autores":[["Hofflinger","Alvaro"],["Yu","TianTian"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7837499","doi":"10.2139/ssrn.7837499","idioma":"en","ambitos":[5],"emisor":"B","abierto":true,"ia":[2,3],"puntos":6.6},
+  {"id":"7ba92f200f","clave":"rand.org/pubs/research_reports/rra4104-1.html","apartado":"informes","titulo":"Challenges When Collaborating with China on Super Intelligence Research","fuente":"RAND","fecha":"2026-12-31","url":"https://www.rand.org/pubs/research_reports/RRA4104-1.html","idioma":"en","ambitos":[5,12,4],"escala":"eeuu","emisor":"B","abierto":true,"ia":[1,6],"puntos":5.6},
   {"id":"da4149f1b8","clave":"documents.worldbank.org/curated/en/099823112182634938","apartado":"informes","titulo":"Supporting Nigeria's National Edtech Strategy - Completion Note","fuente":"Banco Mundial","fecha":"2026-12-31","url":"https://documents.worldbank.org/curated/en/099823112182634938","idioma":"en","ambitos":[5,7],"escala":"otro","detalle":"Nigeria","emisor":"A","abierto":true,"ia":[0,3],"puntos":4.3},
   {"id":"5d1b3e14cb","clave":"10.5281/zenodo.25821771","apartado":"encuestas","titulo":"Data for \"How generative AI modality shapes design performance, behaviors, and perceptions of AI use across design thinking stages\"","autores":[["Wu","Man"],["Feng","Xuanyue"],["Qin","Ziyang"],["Chen","Zhanhao"],["Chen","Yue"]],"fuente":"Zenodo","fecha":"2026-12-31","url":"https://doi.org/10.5281/zenodo.25821771","doi":"10.5281/zenodo.25821771","idioma":"en","ambitos":[11],"emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[3,5],"microdatos":true,"puntos":5.8},
   {"id":"cd1077dee1","clave":"10.5281/zenodo.25820695","apartado":"encuestas","titulo":"Constraint fidelity, stereotyped indexicality: Complementizer that and the construction of social personas in ChatGPT-4o's simulated sociolinguistic interviews","autores":[["Herman","Emily"],["Requena","Pablo"]],"fuente":"Zenodo","fecha":"2026-12-31","url":"https://doi.org/10.5281/zenodo.25820695","doi":"10.5281/zenodo.25820695","idioma":"en","ambitos":[7],"emisor":"B","estatuto":["d","c"],"abierto":true,"ia":[1,2],"microdatos":true,"puntos":4.6}
