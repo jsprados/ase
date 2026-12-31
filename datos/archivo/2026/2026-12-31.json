@@ -48,6 +48,29 @@
     "Regulación de la IA en América Latina (serie)",
     "Sistemas de IA en el sector público de América Latina y el Caribe (serie)"
    ]
+  },
+  {
+   "hora": "2026-12-31T14:19:24+01:00",
+   "nuevas": 0,
+   "cribado": {
+    "ya archivada": 205,
+    "sin dimensión social": 184,
+    "la IA no es central": 92,
+    "paratexto": 4,
+    "sin resumen": 92,
+    "puntuación baja": 283,
+    "revista": 562,
+    "publicada hace meses": 101,
+    "lengua": 17,
+    "editorial fuera de la lista": 24,
+    "por encima del tope diario": 92
+   },
+   "sin_respuesta": [
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Real Instituto Elcano",
+    "Regulación de la IA en América Latina (serie)",
+    "Sistemas de IA en el sector público de América Latina y el Caribe (serie)"
+   ]
   }
  ],
  "dato": {
