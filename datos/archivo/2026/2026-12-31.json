@@ -96,6 +96,31 @@
     "Regulación de la IA en América Latina (serie)",
     "Sistemas de IA en el sector público de América Latina y el Caribe (serie)"
    ]
+  },
+  {
+   "hora": "2026-12-31T23:44:56+01:00",
+   "nuevas": 1,
+   "cribado": {
+    "ya archivada": 200,
+    "puntuación baja": 276,
+    "sin dimensión social": 190,
+    "la IA no es central": 96,
+    "paratexto": 4,
+    "sin resumen": 103,
+    "revista": 580,
+    "publicada hace meses": 93,
+    "lengua": 17,
+    "editorial fuera de la lista": 32,
+    "material suplementario": 1,
+    "por encima del tope diario": 102
+   },
+   "sin_respuesta": [
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Profesional de la Información (revista)",
+    "Real Instituto Elcano",
+    "Regulación de la IA en América Latina (serie)",
+    "Sistemas de IA en el sector público de América Latina y el Caribe (serie)"
+   ]
   }
  ],
  "dato": {
@@ -181,6 +206,7 @@
   {"id":"0b36eda2b2","clave":"10.48550/arxiv.2612.48529","apartado":"preprints","titulo":"AI: Optimist or Skeptic? The Role of Trust in EU Institutions in Shaping Attitudes Toward AI","autores":[["Castellacci","Fulvio"],["D'Ecclesiis","Enrico"]],"fuente":"arXiv","fecha":"2026-12-30","url":"https://arxiv.org/abs/2612.48529","doi":"10.48550/arxiv.2612.48529","idioma":"en","ambitos":[11,12],"escala":"ue","emisor":"B","estatuto":["b"],"abierto":true,"ia":[2,7],"puntos":7.9},
   {"id":"53e4ef9a2b","clave":"10.2139/ssrn.7875238","apartado":"preprints","titulo":"Artificial Intelligence and Healthcare: The Impact of Algorithmic Bias on Health Disparities","autores":[["Ghansah","Dominic"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7875238","doi":"10.2139/ssrn.7875238","idioma":"en","ambitos":[6,4],"emisor":"B","abierto":true,"ia":[2,7],"puntos":7.3},
   {"id":"07adfd62e1","clave":"10.2139/ssrn.7834700","apartado":"preprints","titulo":"Smart Energy Systems and Data Privacy in Nigeria: Legal Challenges of Artificial Intelligence, Smart Metering and Consumer Data Protection","autores":[["Okechukwu","Paul Chidubem"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7834700","doi":"10.2139/ssrn.7834700","idioma":"en","ambitos":[4,11,8],"escala":"otro","detalle":"Nigeria","emisor":"B","estatuto":["c"],"abierto":true,"ia":[1,4],"puntos":7.3},
+  {"id":"3b76766a7e","clave":"10.35542/osf.io/nrbfp_v1","apartado":"preprints","titulo":"Rehabilitación comunitaria en la formación médica en Psiquiatría: análisis de los informes de visitas domiciliarias y psicoeducación","autores":[["Murillo Molina","Maria"],["Correa Molina","Jhonatan"]],"fuente":"EdArXiv","fecha":"2026-12-31","url":"https://doi.org/10.35542/osf.io/nrbfp_v1","doi":"10.35542/osf.io/nrbfp_v1","idioma":"es","ambitos":[5,6],"escala":"latam","emisor":"B","estatuto":["e"],"abierto":true,"ia":[0,3],"puntos":7.3},
   {"id":"313465219e","clave":"10.2139/ssrn.7835340","apartado":"preprints","titulo":"AI and the Future of Public Administration: Opportunities, Risks and Institutional Challenges","autores":[["Mamadixonov","Muhammadali"],["Raxmonberdiyev","Azimjon"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7835340","doi":"10.2139/ssrn.7835340","idioma":"en","ambitos":[10,12],"escala":"ue","emisor":"B","estatuto":["d"],"abierto":true,"ia":[1,6],"puntos":7.0},
   {"id":"fdcbcd298f","clave":"10.2139/ssrn.7837499","apartado":"preprints","titulo":"Scientific Publishing in the Age of Generative AI: Implications for Academic Productivity and Research Evaluation","autores":[["Hofflinger","Alvaro"],["Yu","TianTian"]],"fuente":"SSRN","fecha":"2026","url":"https://doi.org/10.2139/ssrn.7837499","doi":"10.2139/ssrn.7837499","idioma":"en","ambitos":[5],"emisor":"B","abierto":true,"ia":[2,3],"puntos":6.6},
   {"id":"7ba92f200f","clave":"rand.org/pubs/research_reports/rra4104-1.html","apartado":"informes","titulo":"Challenges When Collaborating with China on Super Intelligence Research","fuente":"RAND","fecha":"2026-12-31","url":"https://www.rand.org/pubs/research_reports/RRA4104-1.html","idioma":"en","ambitos":[5,12,4],"escala":"eeuu","emisor":"B","abierto":true,"ia":[1,6],"puntos":5.6},
