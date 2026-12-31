@@ -1,0 +1,258 @@
+{
+ "dia": "2026-12-31",
+ "hecho": "2026-12-31T06:13:21+01:00",
+ "gancho": "Si alguien quiere adivinar qué piensa un europeo de la IA, le sirve más saber si confía en la UE que conocer su edad o sus estudios. ¿Es esa confianza la que cambia la opinión?",
+ "bloques": [
+  {
+   "tipo": "fondo",
+   "id": "0b36eda2b2",
+   "turnos": [
+    [
+     "A",
+     "Un Eurobarómetro de 2024 preguntó por la IA en los 27 países de la Unión. Fulvio Castellacci y Enrico D'Ecclesiis han vuelto a esas respuestas."
+    ],
+    [
+     "B",
+     "¿Y qué buscaban ahora?"
+    ],
+    [
+     "A",
+     "Ver qué datos de una persona ayudan más a predecir su actitud ante la IA. Gana la confianza en la UE. Pesa más que la confianza en las instituciones nacionales."
+    ],
+    [
+     "B",
+     "¿Cuánto más pesa?"
+    ],
+    [
+     "A",
+     "De toda la capacidad de predicción sobre la actitud general, la confianza en la UE aporta el 45,7%. La confianza en instituciones nacionales, el 9%."
+    ],
+    [
+     "B",
+     "Cuidado, no son porcentajes de personas. Indican cuánto empeora la predicción si se quita cada dato."
+    ],
+    [
+     "A",
+     "Y hay una excepción. Al juzgar usos concretos en el trabajo, como elegir candidatos o vigilar a la plantilla, manda otra cosa: haber tratado con la tecnología en el empleo."
+    ],
+    [
+     "B",
+     "Quien confía en la UE, ¿quiere menos normas para la IA?"
+    ],
+    [
+     "A",
+     "Al contrario. Tiende a apoyar algo más que se regule la IA laboral."
+    ],
+    [
+     "B",
+     "¿Se puede decir entonces que confiar en la UE hace ver mejor la IA?"
+    ],
+    [
+     "A",
+     "No. Es una foto de un solo momento. Los autores admiten que unos valores previos podrían explicar las dos cosas."
+    ],
+    [
+     "B",
+     "Añado dos datos. Son 12.843 personas de 18 a 65 años, así que faltan las mayores. Y es un preprint, sin revisión por pares."
+    ]
+   ]
+  },
+  {
+   "tipo": "fondo",
+   "id": "7f5d956039",
+   "turnos": [
+    [
+     "A",
+     "De la opinión pública a los despachos. En Eslovenia, 73 altos cargos pusieron nota a la preparación de su organismo para la IA. Lo cuentan Aleksander Aristovnik y Matej Babšek."
+    ],
+    [
+     "B",
+     "¿Dónde aprueban y dónde flojean?"
+    ],
+    [
+     "A",
+     "En una escala de 1 a 5, lo legal y ético recibe un 3,73. La tecnología se queda en 2,89."
+    ],
+    [
+     "B",
+     "¿Y las habilidades del personal?"
+    ],
+    [
+     "A",
+     "Un 3,05. Es decir, los directivos ven mejor las normas que los medios para aplicarlas."
+    ],
+    [
+     "B",
+     "Mientras tanto, ¿se usa ya la IA?"
+    ],
+    [
+     "A",
+     "En 48 organismos ya se usan chatbots. En 17 no se usa ninguna IA."
+    ],
+    [
+     "B",
+     "Las notas las pone quien dirige. Nadie ha medido lo que cada organismo sabe hacer. Además, no todos contestaron a todo."
+    ],
+    [
+     "A",
+     "La nota más alta es la de los datos, un 4,31. Los propios autores avisan de que también es la menos fiable."
+    ]
+   ]
+  },
+  {
+   "tipo": "fondo",
+   "id": "16665ffec9",
+   "turnos": [
+    [
+     "B",
+     "¿Qué espera de ChatGPT quien todavía está en la universidad?"
+    ],
+    [
+     "A",
+     "Sobre todo, que las empresas pidan habilidades nuevas y conocimientos de IA. Ahí hay más acuerdo. Carlos Enrique George-Reyes y su equipo lo ven en 8.591 respuestas de cuatro continentes."
+    ],
+    [
+     "B",
+     "¿Y que se pierdan puestos de trabajo?"
+    ],
+    [
+     "A",
+     "En eso las opiniones se reparten más. También al hablar de desigualdad entre jóvenes y mayores."
+    ],
+    [
+     "B",
+     "¿Influye tener ya un empleo?"
+    ],
+    [
+     "A",
+     "En Europa y América, quienes trabajan a tiempo completo son algo más optimistas. El estudio lo describe, pero no explica a qué se debe."
+    ],
+    [
+     "B",
+     "Miro la fecha: la encuesta acabó en febrero de 2024. Tiene casi tres años. Y algo más de la mitad de las respuestas son de Europa."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "cd1077dee1",
+   "turnos": [
+    [
+     "A",
+     "Emily Herman y Pablo Requena pidieron a ChatGPT-4o que simulara entrevistas a vecinos ficticios de Santa Bárbara, en California. En nueve de los 16 personajes de clase obrera, creó a una persona hispana sin que se le pidiera. Con la clase media, nunca."
+    ],
+    [
+     "B",
+     "Eso vale para un modelo y 32 entrevistas. El resumen no aclara si el trabajo pasó revisión por pares."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "0479fa3150",
+   "turnos": [
+    [
+     "A",
+     "Muhamad Subhi Apriantoro ha leído informes anuales de 40 bancos islámicos de países emergentes. Cada vez más citan la IA. Solo un banco la relaciona con un coste ambiental."
+    ],
+    [
+     "B",
+     "Ojo, eso es lo que cuentan los bancos. Cuánto consumen no lo sabemos."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "4ef3a761e7",
+   "turnos": [
+    [
+     "A",
+     "Corea del Sur, a partir de los 45 años. Tener más edad, menos estudios o haber dejado de trabajar va unido a saber menos de IA. Lo firman Ern Chern Khor y Moon Choi."
+    ],
+    [
+     "B",
+     "La encuesta es nacional, de 2024, con 3.664 personas. Es una asociación en un solo momento, no una causa."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "dea8876ec0",
+   "turnos": [
+    [
+     "A",
+     "¿Cómo llega la IA a las escuelas de periodismo de América Latina? Más por iniciativa de los docentes que por cambios en los planes. Lo recogen Paola Palomino, Tomás Dodds y Jeam Rojas-Carreño."
+    ],
+    [
+     "B",
+     "Son entrevistas a 13 docentes y comunicadores. Pocas voces para representar a toda la región. Y es un preprint."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "0683286d42",
+   "turnos": [
+    [
+     "A",
+     "Un volumen de Silvia Rainone y Wouter Zwysen mira los convenios de ocho países europeos, España entre ellos. Apenas tratan cómo repartir lo que se gana con la IA."
+    ],
+    [
+     "B",
+     "Los casos son desiguales entre sí. Es un preprint y solo hemos leído el resumen."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "4553c5c216",
+   "turnos": [
+    [
+     "A",
+     "Y un libro mexicano, coordinado por Edgar Ruvalcaba Gómez y Freddy Mariñez Navarro. Repasa cómo usan la IA los gobiernos y qué problemas de control y sesgo plantea."
+    ],
+    [
+     "B",
+     "Aquí hemos leído la presentación de la editorial, no el libro."
+    ]
+   ]
+  },
+  {
+   "tipo": "dato",
+   "turnos": [
+    [
+     "A",
+     "El dato oficial es de Eurostat. En Serbia, el 29% de la población usó IA generativa en los tres meses anteriores. En España, el 55%."
+    ],
+    [
+     "B",
+     "Son personas de 16 a 74 años, en 2026. El dato no dice cuánto la usan ni para qué."
+    ]
+   ]
+  },
+  {
+   "tipo": "metodo",
+   "ids": [
+    "0b36eda2b2"
+   ],
+   "turnos": [
+    [
+     "B",
+     "Hoy la palabra importante ha sido predecir. ¿Qué diferencia hay con explicar?"
+    ],
+    [
+     "A",
+     "Un dato predice si ayuda a acertar otro. La confianza en la UE ayuda a acertar la opinión sobre la IA."
+    ],
+    [
+     "B",
+     "Pero puede que las dos vengan de una tercera cosa, que la encuesta no midió."
+    ],
+    [
+     "A",
+     "Por eso, acertar no es lo mismo que saber por qué."
+    ]
+   ]
+  }
+ ]
+}

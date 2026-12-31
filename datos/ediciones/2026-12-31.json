@@ -1,0 +1,333 @@
+{
+ "dia": "2026-12-31",
+ "hecha": "2026-12-31T06:10:22+01:00",
+ "piezas": [
+  {
+   "id": "0b36eda2b2",
+   "lugar": "apertura",
+   "base": "texto",
+   "ambitos": [
+    11,
+    3,
+    12
+   ],
+   "escala": "ue",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Confiar en la UE es lo que mejor predice que un europeo vea con buenos ojos la IA, según un preprint",
+   "resena": "Fulvio Castellacci y Enrico D'Ecclesiis usan un Eurobarómetro de 2024 con 12.843 personas de 18 a 65 años de los 27 países. Comparan qué datos de cada persona ayudan más a predecir su actitud ante la IA. La confianza en la UE pesa más que la confianza en las instituciones nacionales, la edad o los estudios. Hay una excepción: al juzgar usos concretos en el trabajo, como elegir candidatos o vigilar a la plantilla, cuenta mucho más haber tratado con la tecnología en el empleo. Quien confía en la UE también tiende a apoyar algo más que se regule la IA laboral. Es una foto de un solo momento y no prueba causas: los autores admiten que valores previos podrían explicar las dos cosas. Es un preprint sin revisión por pares.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "%",
+    "dec": 1,
+    "titulo": "La confianza en la UE es lo que más ayuda a predecir la actitud general ante la IA",
+    "sub": "Parte de la capacidad de predicción que aporta cada dato. Personas de 18 a 65 años de los 27 países de la UE, 2024",
+    "datos": [
+     {
+      "n": "Confianza en la UE",
+      "v": 45.7,
+      "d": 1
+     },
+     {
+      "n": "Contacto con la tecnología en el trabajo",
+      "v": 24.8
+     },
+     {
+      "n": "Satisfacción con la vida",
+      "v": 13.1
+     },
+     {
+      "n": "Confianza en instituciones nacionales",
+      "v": 9.0
+     }
+    ],
+    "leer": "No son porcentajes de personas. Indican cuánto empeora la predicción al quitar cada dato, sobre la suma de lo que empeora con todos. Se muestran los cuatro que más pesan. Predecir no es causar.",
+    "fuente": "Castellacci y D'Ecclesiis, preprint en arXiv",
+    "url": "https://arxiv.org/abs/2612.48529",
+    "donde": "tabla 5"
+   },
+   "cifras": [
+    {
+     "forma": "barras",
+     "unidad": "%",
+     "dec": 1,
+     "titulo": "Al juzgar usos concretos en el trabajo, manda la experiencia con la tecnología",
+     "sub": "Parte de la capacidad de predicción que aporta cada dato sobre la opinión de ocho usos laborales. Mismas personas, 2024",
+     "datos": [
+      {
+       "n": "Contacto con la tecnología en el trabajo",
+       "v": 76.2,
+       "d": 1
+      },
+      {
+       "n": "Confianza en la UE",
+       "v": 12.3
+      },
+      {
+       "n": "Confianza en instituciones nacionales",
+       "v": 7.8
+      },
+      {
+       "n": "Edad",
+       "v": 1.9
+      }
+     ],
+     "leer": "Se lee igual que la figura anterior y tampoco cuenta personas. Entre los ocho usos están elegir candidatos, repartir tareas, vigilar o despedir. No indica si la opinión es buena o mala.",
+     "fuente": "Castellacci y D'Ecclesiis, preprint en arXiv",
+     "url": "https://arxiv.org/abs/2612.48529",
+     "donde": "tabla 5"
+    }
+   ]
+  },
+  {
+   "id": "7f5d956039",
+   "lugar": "principal",
+   "base": "texto",
+   "ambitos": [
+    10,
+    12
+   ],
+   "escala": "ue",
+   "detalle": "Eslovenia",
+   "emisor": "B",
+   "estatuto": [
+    "b",
+    "d"
+   ],
+   "titular": "En la Administración eslovena, los directivos puntúan mejor las normas sobre IA que los medios técnicos y la formación",
+   "resena": "Aleksander Aristovnik y Matej Babšek preguntaron entre mayo y julio de 2025 a 73 altos cargos, uno por organismo, de los 128 que había. En una escala de 1 a 5, lo legal y ético recibe un 3,73. Las habilidades del personal se quedan en 3,05 y la tecnología, en 2,89. En 48 organismos ya se usan chatbots; en 17 no se usa ninguna IA. Son opiniones de quien dirige, no una medida de lo que cada organismo sabe hacer. No todos contestaron a todo. La nota más alta, la de los datos, es también la menos fiable, según los autores.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "puntos",
+    "dec": 2,
+    "titulo": "La tecnología y el personal quedan por detrás de la cultura y las normas",
+    "sub": "Nota media que dan los directivos a la preparación de su organismo para la IA. Eslovenia, mayo a julio de 2025",
+    "datos": [
+     {
+      "n": "Datos",
+      "v": 4.31
+     },
+     {
+      "n": "Cultura de la organización",
+      "v": 4.05
+     },
+     {
+      "n": "Ley y ética",
+      "v": 3.73
+     },
+     {
+      "n": "Estructura",
+      "v": 3.33
+     },
+     {
+      "n": "Entorno",
+      "v": 3.08
+     },
+     {
+      "n": "Personal",
+      "v": 3.05
+     },
+     {
+      "n": "Tecnología",
+      "v": 2.89,
+      "d": 1
+     }
+    ],
+    "leer": "Media de varias preguntas en una escala de 1 a 5. Las respuestas válidas van de 38 a 62 según el apartado. El apartado de datos es el menos fiable. Mide percepciones y no se debe comparar con índices de otros países.",
+    "fuente": "Aristovnik y Babšek, NISPAcee Journal of Public Administration and Policy",
+    "url": "https://doi.org/10.2478/nispa-2026-0013",
+    "donde": "tabla 3"
+   }
+  },
+  {
+   "id": "16665ffec9",
+   "lugar": "principal",
+   "base": "texto",
+   "ambitos": [
+    5,
+    1
+   ],
+   "escala": "mundial",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Universitarios de cuatro continentes ven que ChatGPT exigirá nuevas habilidades, pero se dividen sobre si quitará empleo",
+   "resena": "Carlos Enrique George-Reyes y su equipo reanalizan 8.591 respuestas a una encuesta internacional en línea, hecha entre octubre de 2023 y febrero de 2024. Hay más acuerdo en que las empresas pedirán habilidades nuevas y conocimientos de IA. Las opiniones se reparten más al hablar de menos puestos o de desigualdad entre jóvenes y mayores. En Europa y América, quienes trabajan a tiempo completo son algo más optimistas. El análisis describe diferencias, no explica a qué se deben. La encuesta tiene casi tres años y solo entraron países con más de cien respuestas.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "respuestas",
+    "dec": 0,
+    "titulo": "Algo más de la mitad de las respuestas analizadas son de Europa",
+    "sub": "Estudiantes de educación superior por continente, octubre de 2023 a febrero de 2024",
+    "datos": [
+     {
+      "n": "Europa",
+      "v": 4363,
+      "d": 1
+     },
+     {
+      "n": "América",
+      "v": 2244
+     },
+     {
+      "n": "África",
+      "v": 1075
+     },
+     {
+      "n": "Asia",
+      "v": 909
+     }
+    ],
+    "leer": "Número de respuestas, sobre un total de 8.591. Enseña quién contestó, no qué piensa cada continente. En Europa el estudio incluye a Turquía e Israel. El reparto no guarda relación con cuántos estudiantes hay en cada sitio.",
+    "fuente": "George-Reyes y otros, Revista Española de Educación Comparada",
+    "url": "https://revistas.uned.es/index.php/REEC/article/view/46050",
+    "donde": "apartado 3.3"
+   }
+  },
+  {
+   "id": "cd1077dee1",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    2,
+    7,
+    11
+   ],
+   "escala": "eeuu",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Al inventar personajes de clase obrera, ChatGPT-4o los hizo a menudo hispanos; con los de clase media, nunca",
+   "resena": "Emily Herman y Pablo Requena simularon 32 entrevistas a vecinos ficticios de Santa Bárbara, en California. En nueve de los 16 personajes de clase obrera, el modelo creó a una persona hispana sin que se le pidiera. Es un solo modelo. El resumen no dice si hubo revisión por pares."
+  },
+  {
+   "id": "0479fa3150",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    8,
+    2
+   ],
+   "escala": "mundial",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "d"
+   ],
+   "titular": "De 40 bancos islámicos de países emergentes, solo uno relaciona la IA con un coste ambiental en sus informes anuales",
+   "resena": "Muhamad Subhi Apriantoro analiza 155 informes de 2021 a 2025 de doce países. Cada vez más citan la IA, pero 57 de los 62 pasajes que la nombran junto al medio ambiente no relacionan las dos cosas. Mide lo que los bancos cuentan, no lo que consumen."
+  },
+  {
+   "id": "4ef3a761e7",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    7,
+    11,
+    2
+   ],
+   "escala": "otro",
+   "detalle": "Corea del Sur",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "En Corea del Sur, la edad, los estudios y dejar de trabajar van unidos a saber menos de IA a partir de los 45 años",
+   "resena": "Ern Chern Khor y Moon Choi analizan una encuesta nacional de 2024 con 3.664 personas de 45 años o más. Las mujeres también muestran menos conocimientos. Quien sabe más de IA tiende a usar más la generativa. Es una asociación en un solo momento, no una causa."
+  },
+  {
+   "id": "dea8876ec0",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    3,
+    5,
+    9
+   ],
+   "escala": "latam",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "En América Latina, la IA entra en las escuelas de periodismo por iniciativa docente más que por cambios en los planes",
+   "resena": "Paola Palomino, Tomás Dodds y Jeam Rojas-Carreño entrevistan a 13 docentes y comunicadores de Argentina, Chile, Colombia, México y Perú. Cuentan que enseñar IA refuerza la verificación y el juicio ético. Son pocas voces y no representan a toda la región. Es un preprint."
+  },
+  {
+   "id": "0683286d42",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    1,
+    12,
+    4
+   ],
+   "escala": "ue",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Los convenios europeos apenas tratan cómo repartir lo que se gana con la IA, según un estudio de ocho países",
+   "resena": "El volumen de Silvia Rainone y Wouter Zwysen incluye a España. Ve que sindicatos, empresas y legisladores adaptan reglas que ya existían, como la protección de datos, más que inventar otras. Los casos son desiguales. Solo hemos leído el resumen, en un repositorio de preprints."
+  },
+  {
+   "id": "4e6ae75a6d",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    6,
+    10,
+    4
+   ],
+   "escala": "autonomica",
+   "detalle": "País Vasco",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "titular": "Una IA que ayude a prevenir el suicidio en Euskadi solo sería legítima con supervisión humana, sostiene un artículo",
+   "resena": "El trabajo propone un modelo para coordinar salud, servicios sociales y seguridad. Pide que el sistema explique sus avisos, para que el personal público pueda justificar lo que decide. Es una propuesta conceptual: no prueba ninguna herramienta ni mide si mejora la atención."
+  },
+  {
+   "id": "4553c5c216",
+   "lugar": "breve",
+   "base": "pagina",
+   "ambitos": [
+    10,
+    12,
+    4
+   ],
+   "escala": "latam",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Un libro mexicano repasa cómo usan la IA los gobiernos y qué problemas de control y sesgo plantea",
+   "resena": "Lo coordinan Edgar A. Ruvalcaba Gómez y Freddy Mariñez Navarro. Reúne estudios sobre la adopción en organismos públicos y sobre las políticas de IA en América Latina. Solo hemos leído la presentación de la editorial, que lo fecha en julio de 2026.",
+   "corrige": {
+    "autores": [
+     [
+      "Ruvalcaba Gómez",
+      "Edgar A."
+     ],
+     [
+      "Mariñez Navarro",
+      "Freddy"
+     ]
+    ],
+    "fuente": "Tirant lo Blanch",
+    "fecha": "2026-07-28"
+   }
+  }
+ ]
+}
