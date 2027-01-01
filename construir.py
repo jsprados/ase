@@ -566,7 +566,7 @@ def paginas(dias, por_id, ediciones, portadas):
     for d, X in dias.items():
         ed = ediciones.get(d)
         ap = next((r for r in ed['piezas'] if r.get('lugar') == 'apertura'), ed['piezas'][0]) if ed else None
-        partes = [f'<h1 style="font:700 clamp(30px,4.4vw,48px)/1.06 var(--tit)">{e(dia_largo(d).capitalize())}</h1><p class="nota">{len(X["piezas"])} piezas nuevas' + (f' y {len(ed["piezas"])} reseñas' if ed else '') + '.</p>' + (f'<p class="lim">Selección automática y reseñas redactadas con IA a partir de cada fuente, {"revisadas" if ed.get("revisada") else "sin revisar"} por la dirección. <a href="../../#metodo">Cómo se hace</a>.</p><!--boletin--><!--podcast-->' if ed else '')]
+        partes = [f'<h1 style="font:700 clamp(30px,4.4vw,48px)/1.06 var(--tit)">{e(dia_largo(d).capitalize())}</h1><p class="nota">{len(X["piezas"])} piezas nuevas' + (f' y {len(ed["piezas"])} reseñas' if ed else '') + '.</p>' + (f'<p class="lim"><span>Selección automática y reseñas redactadas con IA a partir de cada fuente, {"revisadas" if ed.get("revisada") else "sin revisar"} por la dirección. <a href="../../#metodo">Cómo se hace</a>.</span></p><!--boletin--><!--podcast-->' if ed else '')]
         for r in ed['piezas'] if ed else []:
             p = por_id[r['id']]
             partes.append(f'<article class="nota1" style="grid-column:auto"><p class="que"><span>{APARTADOS[p["apartado"]][1]}</span></p><h2 style="font-size:clamp(24px,2.8vw,34px)"><a style="color:inherit" href="../../resena/{r["id"]}/">{e(r["titular"])}</a></h2><p class="res__t">{e(r["resena"])}</p><p class="deq">{e(de_quien(p))}. <a href="{e(p["url"])}" rel="noopener">Leer la fuente</a></p></article>')
