@@ -79,6 +79,32 @@
     "Regulación de la IA en América Latina (serie)",
     "Sistemas de IA en el sector público de América Latina y el Caribe (serie)"
    ]
+  },
+  {
+   "hora": "2027-01-01T19:33:43+01:00",
+   "nuevas": 1,
+   "cribado": {
+    "ya archivada": 199,
+    "sin dimensión social": 194,
+    "puntuación baja": 288,
+    "la IA no es central": 82,
+    "sin resumen": 88,
+    "revista": 607,
+    "publicada hace meses": 77,
+    "lengua": 22,
+    "paratexto": 3,
+    "editorial fuera de la lista": 30,
+    "material suplementario": 1,
+    "por encima del tope diario": 92
+   },
+   "sin_respuesta": [
+    "ACE, escritores",
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Profesional de la Información (revista)",
+    "Real Instituto Elcano",
+    "Regulación de la IA en América Latina (serie)",
+    "Sistemas de IA en el sector público de América Latina y el Caribe (serie)"
+   ]
   }
  ],
  "dato": {
@@ -154,6 +180,7 @@
   {"id":"6dce70c967","clave":"10.1922/comdem.v4i1s.19818","apartado":"articulos","titulo":"Beyond Algorithmic Efficiency: Responsible and Sustainable AI Adoption in Waste Management","autores":[["Chakranarayan","Vishwas"],["Taneja","Girish"],["Alhalwachi","Layla"]],"fuente":"Computer and Decision Making: An International Journal","fecha":"2026-12-18","url":"https://doi.org/10.1922/comdem.v4i1s.19818","doi":"10.1922/comdem.v4i1s.19818","vol":"4","num":"1S","pag":"858-871","idioma":"en","ambitos":[8,12],"emisor":"B","estatuto":["c"],"abierto":true,"ia":[2,7],"puntos":9.3},
   {"id":"e095b3f081","clave":"10.1093/geroni/igag127.1708","apartado":"articulos","titulo":"Large Language Models to Understand Caregiver Support for Homebound Adults","autores":[["Adams","Katie"]],"fuente":"Innovation in Aging","fecha":"2026-12-30","url":"https://doi.org/10.1093/geroni/igag127.1708","doi":"10.1093/geroni/igag127.1708","vol":"10","num":"Supplement_1","pag":"igag127.1708","idioma":"en","ambitos":[6,11],"emisor":"B","abierto":true,"ia":[1,4],"puntos":9.3},
   {"id":"8d7ce41010","clave":"10.35987/pefrwd90","apartado":"articulos","titulo":"O poder antes do vínculo: dominação infraestrutural e codeterminação algorítmica no direito material e processual do trabalho","autores":[["Pádua","Thainá Penha"],["Pereira","Amanda S."]],"fuente":"Revista de Direito do Trabalho, Processo do Trabalho e Direito da Seguridade Social","fecha":"2026-12-31","url":"https://doi.org/10.35987/pefrwd90","doi":"10.35987/pefrwd90","vol":"16","num":"2","idioma":"pt","ambitos":[4],"escala":"ue","emisor":"B","estatuto":["e"],"abierto":true,"ia":[1,1],"puntos":9.0},
+  {"id":"1b0212a10e","clave":"10.26843/rencima.v18n1a03","apartado":"articulos","titulo":"Engenharia de prompts e planejamento pedagógico: análise comparativa de planos de aula de matemática gerados por inteligência artificial","autores":[["Aparecido dos Santos Zampieri","Evandro"],["Selleri Silva","Fernando"],["Zamperetti Wolski","Luciano"]],"fuente":"Revista de Ensino de Ciências e Matemática","fecha":"2027-01-01","url":"https://doi.org/10.26843/rencima.v18n1a03","doi":"10.26843/rencima.v18n1a03","vol":"18","num":"1","pag":"1-26","idioma":"pt","ambitos":[5],"emisor":"B","estatuto":["b"],"ia":[1,2],"puntos":9.0},
   {"id":"1bd6a57f96","clave":"10.22481/odeere.v11i2.19985","apartado":"articulos","titulo":"Inteligência artificial e linguagens transatlânticas: uma análise crítica das trocas entre Brasil e Moçambique","autores":[["Flores","Denis Ramón Fúnes"]],"fuente":"Revista Odeere","fecha":"2026","url":"https://periodicos2.uesb.br/odeere/article/view/19985","vol":"11","num":"2","idioma":"pt","ambitos":[2],"escala":"latam","emisor":"B","abierto":true,"ia":[1,5],"puntos":8.8},
   {"id":"284cad9b54","clave":"10.52641/cadcajv11i18.213","apartado":"articulos","titulo":"Uso da inteligência artificial nas aulas de matemática: investigando, resolvendo e validando problemas","autores":[["Santos","Raul Barreira dos"],["Torres","Tauã Dias dos Santos"],["Oliveira","Ivo Sócrates Moraes de"]],"fuente":"Cadernos Cajuína","fecha":"2026-12-30","url":"https://doi.org/10.52641/cadcajv11i18.213","doi":"10.52641/cadcajv11i18.213","vol":"11","num":"18","pag":"1-26","idioma":"pt","ambitos":[5],"escala":"mundial","emisor":"B","abierto":true,"ia":[1,4],"puntos":7.6},
   {"id":"67d8cfc55b","clave":"10.18764/2675-0805v8e28716","apartado":"articulos","titulo":"Inclusão linguística de egressos do sistema prisional com apoio da Inteligência Artificial: uma análise a partir do Projeto Alvorada","autores":[["Pereira","Mauricio Alves de Souza"],["Bicalho","Lucas Matheus Araújo"]],"fuente":"Revista Humanidades & Educação","fecha":"2026-12-21","url":"https://doi.org/10.18764/2675-0805v8e28716","doi":"10.18764/2675-0805v8e28716","idioma":"pt","ambitos":[5],"emisor":"B","abierto":true,"ia":[1,3],"puntos":7.5},
