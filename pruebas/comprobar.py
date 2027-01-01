@@ -171,6 +171,10 @@ if (SITE / 'en').exists():
     if es_ != en_:
         mal(f'La versión inglesa no tiene las mismas páginas: {sorted(es_ ^ en_)[:4]}')
     t = (SITE / 'en' / 'index.html').read_text(encoding='utf-8')
+    for h, lengua, url in ((html, 'es', 'https://www.ase.es/'), (t, 'en', 'https://www.ase.es/en/')):  # qué web es, dicho para los buscadores
+        x = json.loads((re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S) or [0, '{}'])[1])
+        if (x.get('@type'), x.get('inLanguage'), x.get('url')) != ('WebSite', lengua, url):
+            mal(f'La portada en «{lengua}» no dice bien qué web es en sus datos estructurados')
     if "ASE_IDIOMA = 'en'" not in t or '<html lang="en"' not in t:
         mal('La portada inglesa no activa el inglés')
     for f in (SITE / 'datos').rglob('*.json'):
@@ -196,6 +200,13 @@ for en, frases in (('', ('Texto redactado con IA', 'redactadas con IA')), ('en/'
         sin = [x for x in items if f'<description>{frases[0]}' not in x and (c == 'resenas' or 'boletin' in x or 'piezas nuevas' not in x and 'new items' not in x)]
         if sin:
             mal(f'{en}canales/{c}.xml: {len(sin)} de {len(items)} entradas sin el aviso de texto hecho con IA')
+
+# 8 bis 2. La página de un día no se llama como la reseña con la que abre: para un buscador serían la misma
+for en in ('', 'en/'):
+    de_ = lambda c: [(re.search(r'<title>(.*?)</title>', t)[1], re.search(r'name="description" content="(.*?)"', t)[1]) for t in (f.read_text(encoding='utf-8') for f in (SITE / en / c).glob('*/index.html'))]
+    d, r = de_('dia'), de_('resena')
+    if igual := {x[0] for x in d} & {x[0] for x in r} | {x[1] for x in d} & {x[1] for x in r}:
+        mal(f'{en}dia/: {len(igual)} títulos o descripciones iguales que los de una reseña, {sorted(igual)[0][:80]}')
 
 # 8 ter. Lo que Método dice de quién ha revisado cada cosa no contradice a los datos
 fila = re.search(r"\['Revistas: qué parte trata de la IA, y ficha'.*?\]", (SITE / 'js' / 'metodo.js').read_text(encoding='utf-8'))

@@ -52,6 +52,7 @@ def privada(s):
     s = re.sub(r'((?:src|href)="(?:js|css)/[\w-]+\.(?:js|css))\?v=\d+"', r'\1"', s)
     una(r'<title>.*?</title>', TITULO + '\n' + BUSCA)
     una(r'<meta name="description"[^>]*>(?:\n<(?:link rel="(?:canonical|alternate)"|meta property="og:|meta name="twitter:)[^>]*>)*', DE_QUE)
+    una(r'<script type="application/ld\+json">.*?</script>\n', '')
     una(r'<link rel="icon"[^>]*>', ICONO)
     una(r'(<a class="saltar"[^\n]*\n)', '\\1<div id="franja" class="franja" hidden></div>\n')
     una(r'(\n *<a href="#metodo">Método</a>)(?=\n)', '\\1\n    <a href="#redaccion" data-privado>Redacción</a>')

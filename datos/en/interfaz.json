@@ -155,6 +155,7 @@
 "ASE, series y registros": "ASE, series and registers",
 "ASE. Algoritmos, Sociedad y Evidencia": "ASE. Algorithms, Society and Evidence",
 "AUT": "REG",
+"Abre con": "It opens with",
 "Abril": "April",
 "Abrir en la web del observatorio": "Open in the observatory's website",
 "Abrir la colección": "Open the series",
@@ -559,6 +560,7 @@
 "Edad": "Age",
 "Ediciones nuevas y cambios de recuento en las encuestas, estadísticas y registros sobre IA que se vigilan cada día.": "New editions and changes in counts in the surveys, statistics and registers on AI monitored every day.",
 "Ediciones nuevas y recuentos que se mueven.": "New editions and counts that move.",
+"Edición del @, con # reseñas y # piezas nuevas": "Edition of @, with # reviews and # new items",
 "Edición diaria": "Daily edition",
 "Edición diaria con titulares, reseñas e infografías, hemeroteca y siete apartados que se llenan solos.": "Daily edition with headlines, reviews and infographics, back issues and seven sections that fill up by themselves.",
 "Edición nueva, ficha por actualizar.": "New edition, entry to be updated.",
@@ -2118,6 +2120,10 @@
 "Audio del boletín": "Audio of the bulletin"
 },
 "patrones": [
+[
+"^Edición del (\\d{1,2} de [a-z]+ de \\d{4}): (.+)$",
+"Edition of $1: $2"
+],
 [
 "^En España, las empresas usan la IA sobre todo para (.+)$",
 "In Spain, businesses use AI mainly for $1"

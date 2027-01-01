@@ -105,6 +105,11 @@ with tempfile.TemporaryDirectory() as t:
 igual('la nota de la revisión en el título', C.titular('Adaptive Generative AI in Personalized Learning [version 1; peer review: 2 approved]'), 'Adaptive Generative AI in Personalized Learning')
 igual('la llamada a una nota en el título', C.titular('Why Labels Are Settling With AI Music Platforms *'), 'Why Labels Are Settling With AI Music Platforms')
 igual('la llamada a la filiación en el nombre', C.persona(['Shamwiinga*', 'Moonga']), ['Shamwiinga', 'Moonga'])
+for antes, lengua, ahora in (('Preparing the Workforce for AI : A Call to Action', 'en', 'Preparing the Workforce for AI: A Call to Action'), ('Uses,risks, and recommendations', 'en', 'Uses, risks, and recommendations'),
+                             ('la infancia y la adolescencia:Usos y riesgos', 'es', 'la infancia y la adolescencia: Usos y riesgos'), ('¿Desafío o dilema?Análisis crítico', 'es', '¿Desafío o dilema? Análisis crítico'),
+                             ('Environmental Markets(Carbon Credit)', 'en', 'Environmental Markets (Carbon Credit)'), ('L’IA : apports et limites', 'fr', 'L’IA : apports et limites'),
+                             ('CHI:PLAY, Human:AI and Existential(ist) Risk, 1 : 2', 'en', 'CHI:PLAY, Human:AI and Existential(ist) Risk, 1 : 2')):
+    igual('los espacios junto a los signos', C.espacios(antes, lengua), ahora)
 igual('una editorial entre los autores', C.persona(['Centre', 'Worldly Knowledge Publishing']), None)
 
 # 6. Lo archivado: lo retirado no sale y no puede volver, y lo corregido sigue como se anotó
@@ -117,7 +122,7 @@ igual('retiradas que están reseñadas', sorted(r['id'] for f in C.EDICIONES.glo
 TODAS = {p['id']: p for f in C.ARCHIVO.glob('*/*.json') for p in C.leer(f)['piezas']}
 igual('retiradas que volverían a entrar', sorted(i for i in sin if TODAS[i]['clave'] not in claves), [])
 ultima = {(x['id'], x['que']): x['ahora'] for x in reversed(C.leer(RAIZ / 'datos' / 'base' / 'enmiendas.json', []))}
-HOY = {'autoría': lambda p: '; '.join(', '.join(a) for a in p.get('autores') or []), 'título': lambda p: p['titulo'], 'enlace': lambda p: p['url'], 'apartado': lambda p: p['apartado'], 'idioma': lambda p: p['idioma']}
+HOY = {'autoría': lambda p: '; '.join(', '.join(a) for a in p.get('autores') or []), 'título': lambda p: p['titulo'], 'enlace': lambda p: p['url'], 'apartado': lambda p: p['apartado'], 'idioma': lambda p: p['idioma'], 'editorial': lambda p: p['fuente']}
 for (i, que), ahora in ultima.items():
     if i not in TODAS:
         fallos.append(f'enmienda de una pieza que no existe: {i}')
@@ -126,6 +131,8 @@ for (i, que), ahora in ultima.items():
 for i, p in TODAS.items():
     if re.search(r'[:*†]\s*$|\[version \d|\u200b', p['titulo']):
         print(f'aviso, título con restos: {i}, {p["titulo"][:80]}')  # sin parar la publicación: se corrige y se anota
+    if C.espacios(p['titulo'], p.get('idioma')) != p['titulo']:
+        print(f'aviso, título con un espacio de más o de menos: {i}, {p["titulo"][:80]}')
 
 if fallos:
     print('\n'.join('FALLO ' + x for x in fallos))
