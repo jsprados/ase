@@ -105,6 +105,31 @@
     "Regulación de la IA en América Latina (serie)",
     "Sistemas de IA en el sector público de América Latina y el Caribe (serie)"
    ]
+  },
+  {
+   "hora": "2027-01-01T23:50:27+01:00",
+   "nuevas": 1,
+   "cribado": {
+    "ya archivada": 197,
+    "sin dimensión social": 191,
+    "puntuación baja": 287,
+    "la IA no es central": 82,
+    "sin resumen": 99,
+    "revista": 606,
+    "publicada hace meses": 77,
+    "lengua": 22,
+    "paratexto": 3,
+    "editorial fuera de la lista": 30,
+    "material suplementario": 1,
+    "por encima del tope diario": 95
+   },
+   "sin_respuesta": [
+    "ACE, escritores",
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Real Instituto Elcano",
+    "Regulación de la IA en América Latina (serie)",
+    "Sistemas de IA en el sector público de América Latina y el Caribe (serie)"
+   ]
   }
  ],
  "dato": {
@@ -151,6 +176,7 @@
   {"id":"c77a079c9d","clave":"revistas.um.es/red/article/view/740651","apartado":"articulos","titulo":"Diseño y validación de un cuestionario sobre la percepción ética del uso de la inteligencia artificial generativa en educación superior (CPE- IAGen)","autores":[["Tenorio","Elvira Rodríguez"],["Llorente Cejudo","Maria del Carmen"],["Almenara","Julio Cabero"]],"fuente":"RED. Revista de Educación a Distancia","fecha":"2027","url":"https://revistas.um.es/red/article/view/740651","vol":"27","num":"85","idioma":"es","ambitos":[5,4],"emisor":"B","estatuto":["b"],"abierto":true,"ia":[1,2],"puntos":12.6},
   {"id":"c57b73c9be","clave":"10.1080/2331186x.2026.2785862","apartado":"articulos","titulo":"Beyond adoption: How students and faculty negotiate the responsible use of generative AI in Saudi EFL academic writing","autores":[["Alosaimi","Muna"]],"fuente":"Cogent Education","fecha":"2026-12-31","url":"https://doi.org/10.1080/2331186x.2026.2785862","doi":"10.1080/2331186x.2026.2785862","vol":"13","num":"1","pag":"2785862","idioma":"en","ambitos":[5],"escala":"otro","detalle":"Arabia Saudí","emisor":"B","estatuto":["b"],"abierto":true,"ia":[2,8],"puntos":11.7},
   {"id":"0d25a1859a","clave":"10.1080/2331186x.2026.2784567","apartado":"articulos","titulo":"Perceived AI ethics and motivated learning behaviour in higher education: development and validation of the artificial intelligence ethics in education scale (AIEES)","autores":[["Acharya","Vrinda"],["Dmello","Venisha Jenifer"],["Nikitha Dias","Princia"],["Acharya K","Aneesha"]],"fuente":"Cogent Education","fecha":"2026-12-30","url":"https://doi.org/10.1080/2331186x.2026.2784567","doi":"10.1080/2331186x.2026.2784567","vol":"13","num":"1","pag":"2784567","idioma":"en","ambitos":[5,12],"escala":"otro","detalle":"India","emisor":"B","abierto":true,"ia":[2,10],"puntos":11.5},
+  {"id":"1ecf5218e6","clave":"10.26422/rja.2026.0702.con","apartado":"articulos","titulo":"Derechos, algoritmos y transparencia","autores":[["Concha-Camacho","Wilfredo"],["Rettig","Cristián"]],"fuente":"Revista Jurídica Austral","fecha":"2026","url":"https://doi.org/10.26422/rja.2026.0702.con","doi":"10.26422/rja.2026.0702.con","vol":"07","num":"02","idioma":"es","ambitos":[12,4],"emisor":"B","abierto":true,"ia":[1,5],"puntos":11.5},
   {"id":"85bfd33d27","clave":"10.1016/j.ssaho.2026.104296","apartado":"articulos","titulo":"From operational integrity to algorithmic integrity: State capacity and AI governance in public procurement","autores":[["Barboza Zelada","Pedro Arturo"],["Barboza Vidarte","Ana Belén"],["Pérez Vargas","Reina Marlene"],["Casanueva Yáñez","Galvarino Lautaro"],["Rivera Castañeda","Patricia Margarita"]],"fuente":"Social Sciences & Humanities Open","fecha":"2027-03","url":"https://doi.org/10.1016/j.ssaho.2026.104296","doi":"10.1016/j.ssaho.2026.104296","vol":"15","pag":"104296","idioma":"en","ambitos":[12,10],"escala":"latam","emisor":"B","estatuto":["d","a"],"abierto":true,"ia":[2,5],"puntos":11.4},
   {"id":"ed1a47b128","clave":"10.21202/jdtl.2026.28","apartado":"articulos","titulo":"Preventing the Involvement of Minors in Criminal Activities in the Era of Digital Platforms and Algorithms","autores":[["Mayorov","A. V."],["Neznamova","Z. A."],["Rayejian Asli","M."]],"fuente":"Journal of Digital Technologies and Law","fecha":"2026-12-28","url":"https://doi.org/10.21202/jdtl.2026.28","doi":"10.21202/jdtl.2026.28","vol":"4","num":"4","pag":"648-695","idioma":"en","ambitos":[4,12],"escala":"otro","detalle":"Rusia","emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[1,1],"puntos":11.4},
   {"id":"0653aa8626","clave":"10.56889/liwd8465","apartado":"articulos","titulo":"Generative AI Adoption in Project Management: A Technology Acceptance Model Approach","autores":[["Paparić","Mario"],["Bodea","Constanta-Nicoleta"]],"fuente":"European Project Management Journal","fecha":"2026-10-26","url":"https://doi.org/10.56889/liwd8465","doi":"10.56889/liwd8465","vol":"16","num":"2","pag":"108-127","idioma":"en","ambitos":[12,1],"escala":"ue","emisor":"B","estatuto":["b"],"ia":[2,8],"puntos":10.8},
