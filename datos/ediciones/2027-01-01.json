@@ -1,0 +1,296 @@
+{
+ "dia": "2027-01-01",
+ "hecha": "2027-01-01T06:12:04+01:00",
+ "piezas": [
+  {
+   "id": "3b33cc6e95",
+   "lugar": "apertura",
+   "base": "texto",
+   "ambitos": [
+    1,
+    7,
+    2
+   ],
+   "escala": "otro",
+   "detalle": "Filipinas",
+   "emisor": "B",
+   "estatuto": [
+    "a"
+   ],
+   "titular": "En un experimento en Filipinas, la entrevista con IA acerca las notas de mujeres y hombres, pero no las ofertas de empleo",
+   "resena": "Solène Delecourt, Luca Henkel y Brian Jabarian repartieron al azar 67.056 candidaturas para atención al cliente. A unas las entrevistó una IA; a otras, una persona, y al resto se le dejó elegir. Siempre puntúa y decide una persona. La ventaja de los hombres en la nota baja de 0,09 a 0,03 puntos, en una escala de 1 a 3. En las ofertas apenas se mueve: 1,92 puntos porcentuales con entrevistador humano y 1,89 con IA. Con notas parecidas, ellas reciben menos ofertas en los dos casos. Es una sola empresa y un solo sector. Los datos los cede esa empresa y el proyecto tuvo fondos ligados a Microsoft. Es un documento de trabajo, sin revisión por pares.",
+   "cifra": {
+    "forma": "pares",
+    "unidad": "%",
+    "dec": 2,
+    "titulo": "La distancia en ofertas de empleo es casi la misma con IA que con un entrevistador humano",
+    "sub": "Candidaturas que acaban en oferta, según quién entrevista. Atención al cliente en Filipinas, marzo a junio de 2025",
+    "series": [
+     "Mujeres",
+     "Hombres"
+    ],
+    "datos": [
+     {
+      "n": "Entrevista una persona",
+      "a": 7.94,
+      "b": 9.86
+     },
+     {
+      "n": "Entrevista una IA",
+      "a": 8.98,
+      "b": 10.87
+     }
+    ],
+    "leer": "Porcentaje sobre las candidaturas asignadas al azar a cada tipo de entrevista. En los dos casos decide una persona. No se debe extender a otras empresas ni a otros oficios.",
+    "fuente": "Delecourt, Henkel y Jabarian, documento de trabajo en SSRN",
+    "url": "https://doi.org/10.2139/ssrn.7883003",
+    "donde": "tabla 2"
+   },
+   "cifras": [
+    {
+     "forma": "pares",
+     "unidad": "puntos",
+     "dec": 2,
+     "titulo": "En la nota de la entrevista, la ventaja de los hombres se reduce con la IA",
+     "sub": "Nota media de la entrevista, de 1 a 3, según quién entrevista. Mismo experimento, 2025",
+     "series": [
+      "Mujeres",
+      "Hombres"
+     ],
+     "datos": [
+      {
+       "n": "Entrevista una persona",
+       "a": 1.67,
+       "b": 1.77
+      },
+      {
+       "n": "Entrevista una IA",
+       "a": 1.91,
+       "b": 1.94
+      }
+     ],
+     "leer": "La nota la pone siempre una persona: 1 es floja, 2 es media y 3 es buena. El estudio da una diferencia de 0,09 con entrevistador humano; al restar las medias redondeadas sale una centésima más.",
+     "fuente": "Delecourt, Henkel y Jabarian, documento de trabajo en SSRN",
+     "url": "https://doi.org/10.2139/ssrn.7883003",
+     "donde": "tabla 2"
+    }
+   ]
+  },
+  {
+   "id": "cd7b7fabcf",
+   "lugar": "principal",
+   "base": "texto",
+   "ambitos": [
+    5,
+    11
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "De 534 futuros docentes de una universidad española, casi nueve de cada diez usan la IA para buscar información",
+   "resena": "Pablo-César Muñoz-Carril y su equipo pasaron un cuestionario a estudiantes de Magisterio. Un 36,3% usa la IA a diario y un 24%, menos de una vez por semana. El análisis separa tres perfiles. El intermedio reúne a ocho de cada diez. Otro, del 13,55%, puntúa más alto en ética que en manejo, y usar poco la IA va unido a estar en él. Son respuestas sobre uno mismo: nadie midió lo que saben hacer. Participaron voluntarios de una sola universidad, así que no representan a todo el futuro profesorado.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "%",
+    "dec": 1,
+    "titulo": "Buscar información y pedir ideas van muy por delante de automatizar tareas",
+    "sub": "Para qué usan la IA 534 estudiantes de Magisterio de una universidad pública española",
+    "datos": [
+     {
+      "n": "Buscar información",
+      "v": 87.8,
+      "d": 1
+     },
+     {
+      "n": "Ideas y recomendaciones",
+      "v": 86.5
+     },
+     {
+      "n": "Corregir textos",
+      "v": 68.5
+     },
+     {
+      "n": "Crear imágenes",
+      "v": 61.0
+     },
+     {
+      "n": "Generar textos",
+      "v": 52.1
+     },
+     {
+      "n": "Traducir",
+      "v": 46.3
+     },
+     {
+      "n": "Automatizar tareas",
+      "v": 25.3
+     },
+     {
+      "n": "Subtítulos y transcripciones",
+      "v": 14.2
+     },
+     {
+      "n": "Hacer vídeos",
+      "v": 9.7
+     }
+    ],
+    "leer": "Cada persona podía marcar varios usos, por eso no suman cien. Es lo que declaran voluntarios de un solo centro. No se debe comparar con encuestas a toda la población.",
+    "fuente": "Muñoz-Carril y otros, Frontiers in Education",
+    "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.2055980/full",
+    "donde": "tabla 7"
+   },
+   "cifras": [
+    {
+     "forma": "columnas",
+     "unidad": "%",
+     "dec": 1,
+     "titulo": "Algo más de un tercio usa la IA cada día",
+     "sub": "Frecuencia de uso de la IA entre los mismos 534 estudiantes",
+     "datos": [
+      {
+       "n": "Menos de una vez por semana",
+       "v": 24.0
+      },
+      {
+       "n": "Cada semana",
+       "v": 39.7
+      },
+      {
+       "n": "A diario",
+       "v": 36.3,
+       "d": 1
+      }
+     ],
+     "leer": "Porcentaje sobre todos los encuestados. El primer grupo incluye a tres personas que no la han usado nunca. El texto consultado no da la fecha del cuestionario.",
+     "fuente": "Muñoz-Carril y otros, Frontiers in Education",
+     "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.2055980/full",
+     "donde": "apartado 3.1"
+    }
+   ]
+  },
+  {
+   "id": "f1b60500dd",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    3,
+    4
+   ],
+   "escala": "mundial",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Veinte modelos de IA puntúan algo mejor a los medios de izquierda que a los de derecha con igual fiabilidad",
+   "resena": "George-Cristinel Rotaru y su equipo les pidieron valorar 45 medios de Estados Unidos y Reino Unido. Lo que más pesa es la fiabilidad. La diferencia, 0,76 puntos de 1 a 10, no es sólida en todas las comparaciones. El resumen no dice si incluye a Claude, que redacta esta edición."
+  },
+  {
+   "id": "31a9c679e5",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    3,
+    11,
+    2
+   ],
+   "escala": "ue",
+   "detalle": "Alemania",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "En Alemania, creer que la IA es inevitable no va unido a querer participar menos en política sobre ella",
+   "resena": "Marco Lünich y Frank Marcinkowski analizan una encuesta representativa a 2.647 adultos, de mayo y junio de 2025. Esperaban lo contrario. Las diferencias entre clases son limitadas. Mide la intención de participar, no lo que se hace después."
+  },
+  {
+   "id": "20bcc9fed8",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    2,
+    5
+   ],
+   "escala": "mundial",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "El país, el dinero y vivir en ciudad o en el campo se asocian con quién accede a la IA en la universidad",
+   "resena": "Akiko Ueno y su equipo usan datos de estudiantes de 109 países. Entre quienes ya la usan, pagar va unido a usarla más, sobre todo para escribir y corregir. Son asociaciones en un solo momento, no causas."
+  },
+  {
+   "id": "85bfd33d27",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    10,
+    12
+   ],
+   "escala": "latam",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "e"
+   ],
+   "titular": "Los estudios sobre IA y compras públicas firmados desde América Latina citan más la corrupción que los demás",
+   "resena": "Pedro Arturo Barboza Zelada y su equipo comparan 112 trabajos de la región con 1.046 del resto, de 2020 a 2026. Cuentan palabras clave de una base académica. Eso muestra de qué se escribe, no cuánta corrupción hay ni si la IA la reduce."
+  },
+  {
+   "id": "8d7ce41010",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    1,
+    4
+   ],
+   "escala": "latam",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "d",
+    "e"
+   ],
+   "titular": "Proteger a quien trabaja en plataformas no debería esperar a reconocerlo como empleado, defiende un artículo brasileño",
+   "resena": "Thainá Penha Pádua y Amanda S. Pereira comparan la ley brasileña, la directiva europea y un convenio de la OIT. Proponen que los trabajadores codecidan sobre las reglas algorítmicas que les afectan. Es un análisis jurídico: no mide efectos."
+  },
+  {
+   "id": "48b7c43f29",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    4,
+    9
+   ],
+   "escala": "ue",
+   "detalle": "Grecia",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Al traducir derecho penal griego al alemán, la IA deforma menos conceptos con instrucciones expertas y el código alemán",
+   "resena": "Stavroula Paraskevi Vraila prueba GPT-4, Gemini y Claude, que redacta esta edición. Las distorsiones pasan del 61,3% con una orden mínima al 7,3% con instrucciones expertas y el código. Son 50 conceptos y 70 textos de una sola pareja de lenguas."
+  },
+  {
+   "id": "7eeb3400f4",
+   "lugar": "breve",
+   "base": "pagina",
+   "ambitos": [
+    12,
+    8
+   ],
+   "escala": "ue",
+   "detalle": "",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Un libro alemán lee el Reglamento europeo de IA como un conflicto social y ecológico",
+   "resena": "Jakob Scherer, politólogo de la Universidad de Viena, estudia qué actores pesaron en la norma y qué contradicciones tiene una digitalización «sostenible». Solo hemos leído la presentación de la editorial, que anuncia la salida para el 15 de enero, también en acceso abierto."
+  }
+ ]
+}

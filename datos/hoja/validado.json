@@ -1,14 +1,14 @@
 {
- "leida": "2026-12-31",
+ "leida": "2027-01-01",
  "filas": {
   "Registro": 84,
-  "Informes": 126,
+  "Informes": 130,
   "Libros": 39,
   "Contradicciones": 8,
   "Matriz": 12,
   "Calendario": 54,
   "Fuentes": 57,
-  "Fuentes_informes": 127,
+  "Fuentes_informes": 128,
   "Fuentes_libros": 11
  },
  "ediciones": {},
@@ -3904,7 +3904,7 @@
     "https://www.ine.es/dyngs/INEbase/es/categoria.htm?c=Estadistica_P&cid=1254735576692",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Observatorio Nacional de Tecnología y Sociedad (ONTSI / Red.es, MTDFP)",
@@ -3940,7 +3940,7 @@
     "https://aesia.digital.gob.es/es/estudios",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Oficina Nacional de Prospectiva y Estrategia (Ministerio de la Presidencia)",
@@ -3976,7 +3976,7 @@
     "https://www.inmujeres.gob.es",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Basque Artificial Intelligence Center (BAIC) y SPRI (Gobierno Vasco)",
@@ -4048,7 +4048,7 @@
     "https://www.aepd.es",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Eurostat (Comisión Europea)",
@@ -4057,7 +4057,7 @@
     "https://ec.europa.eu/eurostat",
     "",
     "mensual",
-    "2026-12-24"
+    "2026-12-31"
    ],
    [
     "Comisión Europea, Joint Research Centre (JRC)",
@@ -4084,7 +4084,7 @@
     "https://fra.europa.eu",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Comisión Europea (DG ENER) / Consejo de la UE",
@@ -4120,7 +4120,7 @@
     "https://www.who.int/europe/publications",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Asamblea Parlamentaria del Consejo de Europa (PACE)",
@@ -4156,7 +4156,7 @@
     "https://www.ema.europa.eu",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Oficina Europea de IA (AI Office)",
@@ -4192,7 +4192,7 @@
     "https://unctad.org",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Organización Internacional del Trabajo (OIT / ILO) y NASK",
@@ -4228,7 +4228,7 @@
     "https://www.imf.org",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Agencia Internacional de la Energía (AIE / IEA)",
@@ -4264,7 +4264,7 @@
     "https://www.unicef.org/innocenti",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "PNUMA / UNEP",
@@ -4300,7 +4300,7 @@
     "https://elobservatoriosocial.fundacionlacaixa.org",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Fundación Cotec para la Innovación",
@@ -4336,7 +4336,7 @@
     "https://www.realinstitutoelcano.org",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "AlgoRace y EuroMed Rights",
@@ -4408,7 +4408,7 @@
     "https://www.bertelsmann-stiftung.de",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Amnesty International",
@@ -4444,7 +4444,7 @@
     "https://www.adalovelaceinstitute.org/our-work/library/",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Alexander von Humboldt Institute for Internet and Society (HIIG) y WZB (Alemania)",
@@ -4480,7 +4480,7 @@
     "https://internationalaisafetyreport.org",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "CENIA y CEPAL, Índice Latinoamericano de IA (ILIA)",
@@ -4516,7 +4516,7 @@
     "https://datasociety.net/research-library/",
     "https://datasociety.net/library/feed",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Reuters Institute for the Study of Journalism (University of Oxford)",
@@ -4753,7 +4753,7 @@
     "https://publications.iadb.org/es",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Comisión Económica para América Latina y el Caribe (CEPAL)",
@@ -4780,7 +4780,7 @@
     "https://www.pewresearch.org/topic/internet-technology/emerging-technology/artificial-intelligence/",
     "",
     "mensual",
-    "2026-11-26"
+    "2026-12-31"
    ],
    [
     "Instituto Internacional para la Democracia y la Asistencia Electoral (IDEA Internacional)",
@@ -4870,7 +4870,7 @@
     "https://www.apmadrid.es/publicaciones/informe-anual-de-la-profesion/",
     "https://www.apmadrid.es/feed/",
     "trimestral",
-    "2026-12-24"
+    "2026-12-31"
    ],
    [
     "Data for Good, Hubblo e Investigate Europe",
@@ -4915,7 +4915,7 @@
     "https://cetic.br/pt/publicacoes/indice/",
     "https://cetic.br/pt/noticias/feed.rss",
     "trimestral",
-    "2026-12-24"
+    "2026-12-31"
    ],
    [
     "Conselho Nacional de Justiça (CNJ, Brasil) y PNUD",

@@ -1,0 +1,251 @@
+{
+ "dia": "2027-01-01",
+ "hecho": "2027-01-01T06:12:38+01:00",
+ "gancho": "Una IA entrevista a quien busca trabajo, y la nota de las mujeres se acerca a la de los hombres. Entonces, ¿por qué no se acercan también las ofertas de empleo?",
+ "bloques": [
+  {
+   "tipo": "fondo",
+   "id": "3b33cc6e95",
+   "turnos": [
+    [
+     "A",
+     "Una empresa de Filipinas busca personal de atención al cliente. Solène Delecourt, Luca Henkel y Brian Jabarian reparten al azar 67.056 candidaturas. A unas las entrevista una IA. A otras, una persona. Y al resto le dejan elegir."
+    ],
+    [
+     "B",
+     "Antes de seguir, ¿quién pone la nota? ¿También la máquina?"
+    ],
+    [
+     "A",
+     "No. En todos los casos puntúa y decide una persona. La IA solo hace la entrevista."
+    ],
+    [
+     "B",
+     "¿Y cambia algo para las mujeres?"
+    ],
+    [
+     "A",
+     "En la nota, sí. Va de 1 a 3. Con un entrevistador humano, los hombres sacan 0,09 puntos de ventaja. Con la IA, 0,03."
+    ],
+    [
+     "B",
+     "Entonces habrá también más igualdad en las ofertas de empleo."
+    ],
+    [
+     "A",
+     "Pues apenas se mueve. Con entrevistador humano, la distancia es de 1,92 puntos porcentuales. Con IA, de 1,89."
+    ],
+    [
+     "B",
+     "Vamos a las ofertas de cada grupo."
+    ],
+    [
+     "A",
+     "Cuando entrevista la IA, acaba en oferta el 9% de las candidaturas de mujeres y el 11% de las de hombres, en números redondos."
+    ],
+    [
+     "B",
+     "¿Puede ser que ellas llegaran con peores notas?"
+    ],
+    [
+     "A",
+     "Eso no lo explica todo. Con notas parecidas, ellas reciben menos ofertas en los dos casos."
+    ],
+    [
+     "B",
+     "Hay que ponerle marco. Es una sola empresa y un solo sector. Los datos los cede esa empresa, y el proyecto tuvo fondos ligados a Microsoft."
+    ],
+    [
+     "A",
+     "Y es un documento de trabajo. Todavía no ha pasado revisión por pares."
+    ]
+   ]
+  },
+  {
+   "tipo": "fondo",
+   "id": "cd7b7fabcf",
+   "turnos": [
+    [
+     "B",
+     "Ahora, a las aulas. ¿Qué hacen con la IA quienes se preparan para dar clase?"
+    ],
+    [
+     "A",
+     "Pablo-César Muñoz-Carril y su equipo lo preguntan a 534 estudiantes de Magisterio de una universidad pública española. Casi nueve de cada diez la usan para buscar información."
+    ],
+    [
+     "B",
+     "¿Y qué viene después?"
+    ],
+    [
+     "A",
+     "Pedir ideas, casi igual. Corregir textos, el 68,5%. En cambio, automatizar tareas se queda en el 25,3%."
+    ],
+    [
+     "B",
+     "¿La tienen abierta todos los días?"
+    ],
+    [
+     "A",
+     "Un 36% la usa a diario. Un 24%, menos de una vez por semana."
+    ],
+    [
+     "B",
+     "El estudio habla de perfiles. ¿En qué se distinguen?"
+    ],
+    [
+     "A",
+     "Ocho de cada diez están en uno intermedio. Hay otro más pequeño que puntúa más alto en ética que en manejo. Usar poco la IA va unido a estar en ese grupo."
+    ],
+    [
+     "B",
+     "Falta saber cuánto hay de competencia real. Aquí cada cual se valora a sí mismo, y nadie midió lo que sabe hacer."
+    ],
+    [
+     "A",
+     "Tampoco es un retrato de todo el futuro profesorado. Son voluntarios de una sola universidad."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "f1b60500dd",
+   "turnos": [
+    [
+     "A",
+     "Veinte modelos de IA ponen nota a 45 medios de Estados Unidos y Reino Unido. Lo que más pesa es la fiabilidad. Pero, con la misma fiabilidad, los medios de izquierda salen algo mejor que los de derecha. Lo firman George-Cristinel Rotaru y su equipo."
+    ],
+    [
+     "B",
+     "Algo mejor son 0,76 puntos, de 1 a 10, y el resultado no es sólido en todas las comparaciones. El resumen no aclara si está Claude, el modelo que escribe este boletín."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "31a9c679e5",
+   "turnos": [
+    [
+     "B",
+     "Si alguien cree que la IA es inevitable, ¿se desentiende de la política?"
+    ],
+    [
+     "A",
+     "En Alemania no se ve esa relación. Marco Lünich y Frank Marcinkowski esperaban encontrarla en una encuesta representativa a 2.647 adultos."
+    ],
+    [
+     "B",
+     "La encuesta recoge la intención de participar. Lo que cada uno hace luego queda fuera."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "20bcc9fed8",
+   "turnos": [
+    [
+     "A",
+     "Akiko Ueno y su equipo miran quién accede a la IA en la universidad, con datos de estudiantes de 109 países. Cuentan el país, el dinero y vivir en la ciudad o en el campo. Y entre quienes ya la usan, pagar va unido a usarla más."
+    ],
+    [
+     "B",
+     "Van unidos, sin más. Con datos de un solo momento no se puede hablar de causas."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "85bfd33d27",
+   "turnos": [
+    [
+     "A",
+     "Compras públicas e IA. Los estudios firmados desde América Latina citan más la corrupción que los del resto del mundo. Lo cuentan Pedro Arturo Barboza Zelada y su equipo, con 112 trabajos de la región."
+    ],
+    [
+     "B",
+     "Son palabras clave de artículos. Dicen de qué se escribe, no cuánta corrupción hay."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "8d7ce41010",
+   "turnos": [
+    [
+     "A",
+     "Desde Brasil, Thainá Penha Pádua y Amanda Pereira defienden que proteger a quien trabaja en plataformas no debería esperar a reconocerlo como empleado. Piden que los trabajadores codecidan sobre las reglas algorítmicas que les afectan."
+    ],
+    [
+     "B",
+     "Es un análisis jurídico. Compara normas, no mide qué pasaría al aplicarlo."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "48b7c43f29",
+   "turnos": [
+    [
+     "A",
+     "¿Traduce bien la IA el derecho penal? Stavroula Paraskevi Vraila lo prueba del griego al alemán. Con una orden mínima, el 61,3% de los resultados sale deformado. Con instrucciones expertas y el código alemán delante, el 7,3%."
+    ],
+    [
+     "B",
+     "Uno de los modelos probados es Claude, que escribe este boletín. Y se trata de 50 conceptos en una sola pareja de lenguas."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "7eeb3400f4",
+   "turnos": [
+    [
+     "A",
+     "Un libro alemán para cerrar las breves. Jakob Scherer lee el Reglamento europeo de IA como un conflicto social y ecológico, y estudia qué actores pesaron en la norma."
+    ],
+    [
+     "B",
+     "La editorial lo anuncia para el 15 de enero. De momento solo hemos podido leer su presentación."
+    ]
+   ]
+  },
+  {
+   "tipo": "dato",
+   "turnos": [
+    [
+     "A",
+     "Y el dato oficial, de Eurostat. En España usa IA el 74% de las empresas grandes, las de 250 empleados o más. De las pequeñas, las de 10 a 49, el 29%."
+    ],
+    [
+     "B",
+     "Es de 2026 y deja fuera, entre otros, al sector financiero y al agrario. Tampoco dice cuánta IA usa cada empresa."
+    ]
+   ]
+  },
+  {
+   "tipo": "metodo",
+   "ids": [
+    "3b33cc6e95",
+    "20bcc9fed8"
+   ],
+   "turnos": [
+    [
+     "B",
+     "Hoy hemos dicho que la entrevista con IA acerca las notas. Y en otras piezas, solo que dos cosas van unidas. ¿Por qué esa diferencia?"
+    ],
+    [
+     "A",
+     "Por el reparto al azar. En Filipinas, nadie eligió al principio su grupo. Si luego las notas cambian, la entrevista es la explicación más directa."
+    ],
+    [
+     "B",
+     "En cambio, quien paga por una IA lo ha decidido. Puede que ya pensara usarla más."
+    ],
+    [
+     "A",
+     "El azar tiene su límite: explica lo que pasó en esa empresa, no en todas."
+    ]
+   ]
+  }
+ ]
+}
