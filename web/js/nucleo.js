@@ -24,7 +24,7 @@ function h(tag, at, ...hijos) {
     if (k === 'class') e.className = v;
     else if (k === 'text') e.textContent = v;
     else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
-    else e.setAttribute(k, v === true ? '' : v);
+    else e.setAttribute(k, v === true ? '' : k === 'href' && v[0] === '#' ? enlace(v.slice(1)) : v);
   }
   return poner(e, hijos);
 }
@@ -184,7 +184,9 @@ function abrirPanel(titulo, contenido) {
 panel.addEventListener('click', e => { if (e.target === panel) panel.close(); });
 panel.addEventListener('close', () => { if (vuelta && vuelta.isConnected) vuelta.focus({preventScroll: true}); });
 
-/* ---------- rutas: solo #nombre con letras, cifras y guiones ---------- */
+/* ---------- rutas: nombres con letras, cifras y guiones ----------
+   En la copia privada, que es una sola página, todas van con almohadilla: #europa. En www.ase.es, las secciones que tienen página propia, los
+   días y las reseñas usan su dirección: /europa/, /dia/2026-12-26/. La almohadilla sigue valiendo, sola o detrás de una dirección. */
 const INSTR = [
   {id: 'cien-personas', q: '¿Cuántas de cada cien personas usan ya la IA?', corto: 'Cien personas', c: 'almagra'},
   {id: 'meta', q: '¿Llegaremos a la meta de 2030?', corto: 'La meta', c: 'anil'},
@@ -195,28 +197,55 @@ const INSTR = [
   {id: 'reglamento', q: '¿Qué obliga ya el Reglamento de IA?', corto: 'Reglamento de IA', c: 'noche'}];
 const RUTAS = INSTR.map(i => i.id).concat(['lecturas', 'encuestas', 'series', 'colecciones', 'revistas', 'mapa', 'metodo', 'facil', 'redaccion', 'dia', 'hemeroteca', 'suscripcion', 'archivo', 'resena', 'banco']);
 ASE.registrar = (id, def) => { ASE.vistas[id] = def; };
-function leerRuta() {
-  const x = (location.hash || '').slice(1);
+const PAGINAS = window.ASE_PAGINAS || {}, CASA = ASE.sitioPublico ? new URL('.', document.baseURI) : null;
+const esRuta = x => x === 'inicio' || x === 'instrumentos' || RUTAS.some(r => x === r || x.startsWith(r + '-'));
+/* Lo que se pone en un enlace a una vista. */
+const enlace = x => !CASA || !esRuta(x) ? '#' + x : x === 'inicio' ? './' : PAGINAS[x] ? PAGINAS[x] + '/' : /^(?:dia-\d{4}-\d\d-\d\d|resena-\w+)$/.test(x) ? x.replace('-', '/') + '/' : '#' + x;
+/* La vista que pide una dirección, o nada si lleva fuera de la aplicación. Con `sola`, sin mirar la almohadilla. */
+function rutaDe(u, sola) {
+  const x = u.hash.slice(1); if (!CASA) return x || 'inicio';
+  if (u.origin !== CASA.origin || !u.pathname.startsWith(CASA.pathname)) return null;
+  const c = u.pathname.slice(CASA.pathname.length).replace(/index\.html$/, '').replace(/\/$/, ''), pag = !c ? 'inicio' : Object.keys(PAGINAS).find(k => PAGINAS[k] === c) || (/^(?:dia|resena)\/[\w-]+$/.test(c) ? c.replace('/', '-') : null);
+  return pag && !sola && x ? x : pag;
+}
+const destino = a => rutaDe(new URL(a.href, document.baseURI));
+function leerRuta(sola) {
+  const x = rutaDe(location, sola);
   if (!x || x === 'inicio') return {id: 'inicio', p: []};
   if (x === 'instrumentos') return {id: 'inicio', p: [], ancla: 's-instrumentos'};
   const id = RUTAS.find(r => x === r || x.startsWith(r + '-'));
   return id ? {id, p: x === id ? [] : x.slice(id.length + 1).split('-')} : null;
 }
-function ir(ruta) { if (location.hash === '#' + ruta) entrar(); else location.hash = ruta; }
+function ir(ruta) {
+  if (!CASA) { if (location.hash === '#' + ruta) entrar(); else location.hash = ruta; return; }
+  const u = new URL(enlace(ruta), CASA); if (u.href !== location.href) history.pushState(null, '', u); entrar();
+}
+/* Los enlaces de la web pública son direcciones de verdad. Con la aplicación ya abierta no hace falta cargar otra página: se cambia de vista, y lo que esté sonando sigue. */
+ASE.enlaces = () => { if (CASA) document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]'); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
+  const u = new URL(a.href), r = rutaDe(u), x = u.hash.slice(1); if (!r) return;
+  if (x && !esRuta(x)) { const d = document.getElementById(x); if (d) { e.preventDefault(); d.scrollIntoView(); if (!d.hasAttribute('tabindex')) d.tabIndex = -1; d.focus({preventScroll: true}); } return; }
+  e.preventDefault(); ir(r);
+}); };
 function guardarEnlace(ruta) {
   ASE.silencio = true; location.hash = ruta; setTimeout(() => { ASE.silencio = false; }, 60);
   if (window.claude) avisar('El enlace de esta página ya guarda el ajuste. Cópialo desde Compartir.');
   else copiar(location.href, null, 'Enlace copiado con este ajuste');
 }
-let primera = true, tituloPortada;
-/* La pestaña lleva el nombre de la vista. Las que se pintan después de leer datos avisan cuando ya tienen su encabezado. */
+let primera = true, pintada = '', cuando = 0;
+const LLEGADA = {titulo: document.title, camino: location.pathname, id: (leerRuta(true) || {}).id}, tituloPortada = ($('meta[property="og:site_name"]') || {}).content || document.title;
+/* La pestaña lleva el nombre de la vista. Las que se pintan después de leer datos avisan cuando ya tienen su encabezado. Quien llega a la página
+   propia de una sección ve el título con el que esa página sale en los buscadores. */
 function ponerTitulo(id) {
-  tituloPortada = tituloPortada || document.title; if (document.body.dataset.ruta !== id) return;
+  if (document.body.dataset.ruta !== id) return;
+  if (id !== 'inicio' && id === LLEGADA.id && location.pathname === LLEGADA.camino) { document.title = LLEGADA.titulo; return; }
   const t = id !== 'inicio' && $('#v-' + id + ' h1'); if (t || id === 'inicio') document.title = t ? t.textContent.replace(/[.]$/, '') + (/[?!]$/.test(t.textContent) ? ' ASE' : '. ASE') : tituloPortada;
 }
+/* Al volver atrás, el navegador puede avisar dos veces del mismo cambio. */
+const llegar = () => { if (location.href !== pintada || performance.now() - cuando > 300) entrar(); };
 function entrar() {
   if (ASE.silencio) return;
-  const r = leerRuta(); if (!r) return;
+  const r = leerRuta() || (primera && CASA ? leerRuta(true) : null); if (!r) return; pintada = location.href; cuando = performance.now();
   if (r.id === 'redaccion' && (ASE.sitioPublico || ASE.vista === 'publica')) { ir('inicio'); return; }
   const def = ASE.vistas[r.id];
   if (def && def.montar && !ASE.montadas[r.id]) {
@@ -224,8 +253,9 @@ function entrar() {
   } else if (def && def.entrar) def.entrar(r.p);
   $$('.vista').forEach(v => { v.hidden = v.id !== 'v-' + r.id; });
   document.body.dataset.ruta = r.id; ponerTitulo(r.id);
-  $$('#nav a').forEach(a => { const d = a.getAttribute('href').slice(1); const act = d === r.id || (d === 'instrumentos' && INSTR.some(i => i.id === r.id)); if (act) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  $$('#apart a').forEach(a => { const d = a.getAttribute('href').slice(1); if (d === r.id || (r.id === 'archivo' && d === 'archivo-' + (r.p[0] || 'libros'))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const fijo = $('#fijo'); if (fijo) fijo.remove(); // el texto que se lee sin JavaScript deja su sitio a la vista
+  $$('#nav a').forEach(a => { const d = destino(a); const act = d === r.id || (d === 'instrumentos' && INSTR.some(i => i.id === r.id)); if (act) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $$('#apart a').forEach(a => { const d = destino(a); if (d === r.id || (r.id === 'archivo' && d === 'archivo-' + (r.p[0] || 'libros'))) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   $('#nav').classList.remove('abierto'); $('#b-menu').setAttribute('aria-expanded', 'false'); ocultarTip();
   if (panel.open) panel.close();
   if (r.ancla) $('#' + r.ancla).scrollIntoView({behavior: primera || quieto() ? 'auto' : 'smooth'});

@@ -154,9 +154,9 @@ es('un correo en una fila sin validar no estorba', len(H.contenido(lee(hoja_de_p
 # 3. La pestaña Validación_web
 CAB = ['Tipo', 'ID', 'Nombre', 'Enlace', 'Validación', 'Fecha', 'Datos']
 enc = {'id': 'e1', 'n': 'Encuesta', 'pub': False, 'nueva': True}
-W = [CAB, ['Revista', "'2748-5625", '', '', 'Validado', "'2027-01-11", ''], ['Serie', 'pstw', '', '', 'Validado', '2027-01-10', ''], ['Serie', 'aiid', '', '', '', '', ''], ['Encuesta', 'e1', '', '', 'Validado', '', json.dumps(enc)], ['Encuesta', 'e2', '', '', 'Rechazado', '', '{}'], ['Edición', '2026-12-22', '', '', 'Validado', '', '']]
+W = [CAB, ['Revista', "'2748-5625", '', '', 'Validado', "'2027-01-11", ''], ['Serie', 'pstw', '', '', 'Validado', '2027-01-10', ''], ['Serie', 'aiid', '', '', '', '', ''], ['Encuesta', 'e1', '', '', 'Validado', '', json.dumps(enc)], ['Encuesta', 'e2', '', '', 'Rechazado', '', '{}'], ['Edición', '2026-12-22', '', '', 'Validado', '', ''], ['Reseña', '0a52f4cae9', '', '', 'Validado', "'2027-01-09", '']]
 A = H.aprobados(lee(hoja_de_prueba(**{H.WEB: W})))
-es('aprobaciones por tipo', {t: {i: x[0] for i, x in v.items()} for t, v in A.items() if v}, {'serie': {'pstw': True, 'aiid': False}, 'revista': {'2748-5625': True}, 'encuesta': {'e1': True, 'e2': False}, 'edicion': {'2026-12-22': True}})
+es('aprobaciones por tipo', {t: {i: x[0] for i, x in v.items()} for t, v in A.items() if v}, {'serie': {'pstw': True, 'aiid': False}, 'revista': {'2748-5625': True}, 'encuesta': {'e1': True, 'e2': False}, 'edicion': {'2026-12-22': True}, 'resena': {'0a52f4cae9': True}})
 es('una encuesta aprobada entra sin los campos de trabajo', H.fichas(A, 'encuesta', 'id', [{'id': 'fija'}, {'id': 'vieja', 'via': 'hoja'}], DIA), [{'id': 'fija'}, {'id': 'e1', 'n': 'Encuesta', 'revisada': DIA, 'via': 'hoja'}])
 l = H.fichas(A, 'encuesta', 'id', [{'id': 'e2', 'n': 'La rechaza'}, {'id': 'e1', 'n': 'Sin revisar'}, {'id': 'e3', 'n': 'Se quita', 'revisada': DIA}], DIA)
 es('la que ya salía cambia de sello, la rechazada se va y la que pierde la aprobación vuelve a «Sin revisar»', l, [{'id': 'e1', 'n': 'Encuesta', 'revisada': DIA}, {'id': 'e3', 'n': 'Se quita'}])
@@ -173,6 +173,14 @@ es('el sello de una edición sale de la hoja', H.sellar({'2027-01-01': (True, '2
 es('un sello que la hoja no respalda se quita y se avisa', H.sellar({}, {'2027-01-01': ed(revisada='2027-01-01')}, DIA), ({}, {'2027-01-01': ed()}, ['la edición del 2027-01-01 llevaba el sello de la dirección y en la hoja no consta: se quita']))
 es('sin sello y sin fila no se escribe nada', H.sellar({}, {'2027-01-01': ed()}, DIA), ({}, {}, []))
 es('una fila sin edición se avisa', H.sellar({'2027-01-02': (True, '')}, {}, DIA)[2], ['no hay edición del «2027-01-02»'])
+r = lambda i, **k: {'id': i, 'titular': 'T ' + i, **k}
+dos = lambda **k: {'2027-01-01': ed(piezas=[r('a', **k), r('b')])}
+es('el sello de una reseña no toca a las demás de su edición', H.sellar_resenas({'a': (True, '2027-01-10')}, dos(), DIA), ({'a': '2027-01-10'}, dos(revisada='2027-01-10'), []))
+es('una reseña sellada sin que la hoja lo diga pierde el sello, y se avisa', H.sellar_resenas({}, dos(revisada='2027-01-10'), DIA), ({}, dos(), ['la reseña a llevaba el sello de la dirección y en la hoja no consta: se quita']))
+es('si se corrige después de validarla, vuelve a salir sin revisar', H.sellar_resenas({'a': (True, '2027-01-10')}, dos(revisada='2027-01-10'), DIA, {'a': '2027-01-11'}), ({}, dos(), ['la reseña «T a» se ha corregido después de validarla: vuelve a salir sin revisar']))
+es('y si se valida otra vez, recupera el sello', H.sellar_resenas({'a': (True, '2027-01-11')}, dos(), DIA, {'a': '2027-01-11'})[0], {'a': '2027-01-11'})
+es('sin cambios no se vuelve a escribir la edición', H.sellar_resenas({'a': (True, '2027-01-10')}, dos(revisada='2027-01-10'), DIA)[1], {})
+es('una fila de una reseña que no existe se avisa', H.sellar_resenas({'z': (True, '')}, dos(), DIA)[2], ['no hay ninguna reseña «z»'])
 cambios, resumen, avisos = H.aplicar(lee(hoja_de_prueba(**{H.WEB: W})) | {}, DIA) if not H.leer(H.SALIDA) else ([(H.SALIDA, {})], '', [])
 es('lo primero que cambia es lo validado y, después, lo que sale sin revisar', [c[0].name for c in cambios[:2]], ['validado.json', 'sin_revisar.json'] if len(cambios) > 1 else ['validado.json'])
 

@@ -190,6 +190,6 @@ Emisor: A, organismos multilaterales y estadística pública; B, universidad, in
 
 Tipo de prueba (`estatuto`): a, datos primarios y registros; b, encuesta de percepción; c, modelización o prospectiva; d, auditoría, trabajo de campo o análisis jurídico; e, ensayo sin base empírica propia.
 
-## Si la dirección revisa una edición
+## Si la dirección revisa una edición o una reseña
 
-La dirección lo anota en la pestaña `Validación_web` de la hoja de trabajo (Tipo «Edición», ID con la fecha, Validación «Validado») y `ingesta/hoja.py` pone la marca `revisada` en el fichero: la etiqueta de la web pasa a «Validada». No se escribe a mano. Las correcciones se anotan en `datos/correcciones.json` con su fecha y, si son de una reseña, con su `id`.
+La dirección lo anota en la pestaña `Validación_web` de la hoja de trabajo y `ingesta/hoja.py` pone la marca `revisada` en el fichero: la etiqueta de la web pasa a «Validada». No se escribe a mano. Para una edición entera, Tipo «Edición» e ID con la fecha. Para una reseña suelta, Tipo «Reseña» e ID con las diez letras y cifras del final de su dirección, `www.ase.es/resena/0a52f4cae9/`. En las dos, Validación «Validado» y la fecha en que se ha leído. Si la reseña se corrige después de esa fecha, vuelve a salir «Sin revisar» hasta que se valide otra vez. Las correcciones se anotan en `datos/correcciones.json` con su fecha y, si son de una reseña, con su `id`.

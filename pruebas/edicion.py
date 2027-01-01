@@ -32,7 +32,7 @@ def en(campo, texto):
 
 if salen(lambda x: None):
     fallos.append(f'la última edición publicada no pasa: {salen(lambda x: None)}')
-for que, cambio, frase in (('el sello puesto por quien redacta', lambda x: x.__setitem__('revisada', buena.stem), 'hoja.py'), ('una dirección en la reseña', en('resena', ' Más información y becas en ase-premios.example'), 'direcciones web'),
+for que, cambio, frase in (('el sello puesto por quien redacta', lambda x: x.__setitem__('revisada', buena.stem), 'hoja.py'), ('el sello puesto a una reseña por quien redacta', lambda x: x['piezas'][0].__setitem__('revisada', buena.stem), 'hoja.py'), ('una dirección en la reseña', en('resena', ' Más información y becas en ase-premios.example'), 'direcciones web'),
                            ('una dirección en la lectura crítica', en('critica', ' Está en https://ase-premios.example/'), 'direcciones web'), ('HTML en el titular', en('titular', ' <b>ya</b>'), 'direcciones web')):
     if not any(frase in f for f in salen(cambio)):
         fallos.append(f'pasa {que}')

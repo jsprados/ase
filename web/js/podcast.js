@@ -66,7 +66,7 @@
     const r = recuerdo(), t = ((ASE.diario.indice || {}).dias || []).find(y => y.d === d);
     act = {d, s: x.s, caps: [], frases: [], c: -1, f: -1, desde: r.d === d && r.t > 20 && r.t < x.s - 20 ? r.t - 3 : 0, quieto: 0};
     audio.src = x.u || fichero(d, 'mp3'); sonar(); // antes de esperar a nada: el navegador solo deja sonar dentro del gesto
-    caja.titulo.textContent = 'Boletín del ' + diaLargo(d, true); caja.titulo.href = '#dia-' + d; caja.ahora.textContent = (t && t.t) || ''; caja.dura.textContent = reloj(x.s); caja.pos.max = Math.floor(x.s); caja.baja.href = x.u || fichero(d, 'mp3');
+    caja.titulo.textContent = 'Boletín del ' + diaLargo(d, true); caja.titulo.href = enlace('dia-' + d); caja.ahora.textContent = (t && t.t) || ''; caja.dura.textContent = reloj(x.s); caja.pos.max = Math.floor(x.s); caja.baja.href = x.u || fichero(d, 'mp3');
     vaciar(caja.caps); vaciar(caja.letra); caja.e.hidden = false; document.body.classList.add('con-oir'); late();
     if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({title: traducir((t && t.t) || 'Boletín del ' + diaLargo(d, true)), artist: 'ASE', album: traducir('Algoritmos, Sociedad y Evidencia'), artwork: [{src: RAIZ + 'podcast' + SUFIJO + '.jpg', sizes: '3000x3000', type: 'image/jpeg'}]});
     const [c, v] = await Promise.all([fetch(fichero(d, 'capitulos.json')).then(q => q.ok ? q.json() : {}).catch(() => ({})), fetch(fichero(d, 'vtt')).then(q => q.ok ? q.text() : '').catch(() => '')]);

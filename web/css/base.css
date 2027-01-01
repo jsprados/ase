@@ -112,3 +112,8 @@ dialog{color:var(--tinta);background:var(--papel);border:0;padding:0} dialog::ba
 .buscador{margin:8vh auto auto;width:min(720px,100% - 24px);max-height:80vh;overflow-y:auto;border-radius:4px} .buscador__c{padding:18px;display:grid;gap:12px} .buscador input{font-size:20px;min-height:56px;border-width:2px;border-color:var(--tinta)}
 .res{display:grid;gap:2px} .res h4{padding-top:10px;color:var(--tinta2)} .res a,.res button{display:block;width:100%;text-align:start;border:0;background:none;color:inherit;text-decoration:none;padding:9px 10px;border-radius:3px;line-height:1.3} .res a:hover,.res button:hover,.res .foco{background:var(--cal2)} .res small{display:block;font-size:14px;color:var(--tinta2)}
 .pie{background:var(--f-noche);color:#c9cdea;padding-block:44px;font-size:15px} .pie a{color:inherit} .pie__c{display:grid;gap:10px;max-width:1240px} .pie__c p{max-width:80ch} .pie__n{font:700 30px/1 var(--tit);color:var(--claro)}
+
+/* Lo que cada página trae escrito para quien llega sin JavaScript. Con JavaScript se ve la cabecera mientras se leen los datos, y después la vista. */
+.js .sin-js,html:not(.js) .con-js{display:none}
+.fijo__c{display:grid;gap:22px;max-width:960px} .fijo__c h2{margin-top:14px} .fijo__c td,.fijo__c th{vertical-align:top}
+.ed--espera .sin-js{display:grid;gap:14px;margin-top:22px} .ed--espera .met__r{border-color:currentColor} .ed--espera .met__r a{color:inherit}

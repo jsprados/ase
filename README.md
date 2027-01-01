@@ -19,7 +19,7 @@ Cada día reúne libros, artículos, preprints, informes, encuestas, datos y nor
 | 9. Construir, comprobar y publicar | `construir.py` y `pruebas/comprobar.py`, en GitHub Actions | Con cada subida | GitHub Pages |
 | 10. Cotejar las fichas propuestas | `ingesta/cotejo.py`, dentro de la tarea diaria, sin IA | Cada mañana, las nuevas y las que han cambiado | Pestaña `Comprobación` de la hoja de trabajo |
 | 11. Validar | La dirección, en la mesa de redacción de la copia privada o en la hoja de trabajo | Cuando quiera | Hoja de trabajo privada |
-| 12. Traer las fichas de la hoja: lo validado y, con «Sin revisar», lo que pasa el cotejo | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json` y `datos/hoja/sin_revisar.json`, y la marca `revisada` de series, revistas, ediciones, encuestas y archivos |
+| 12. Traer las fichas de la hoja: lo validado y, con «Sin revisar», lo que pasa el cotejo | `ingesta/hoja.py`, dentro de la tarea diaria | Cada mañana | `datos/hoja/validado.json` y `datos/hoja/sin_revisar.json`, y la marca `revisada` de series, revistas, ediciones, reseñas, encuestas y archivos |
 | 13. Renovar la copia privada | `ingesta/copia.py` prepara lo que ha cambiado y la tarea diaria lo sube | Cada mañana | La copia privada, fuera de este repositorio |
 | 14. Portadas | `ingesta/portadas.py`, sin IA | Con la edición y en cada pasada de GitHub, las de obras nuevas | `datos/portadas/`, con la licencia de cada una |
 | 15. Inglés | Un modelo de lenguaje (Claude) que sigue `EDICION.md`, con `ingesta/idioma.py` | Con la edición | `datos/en/` |
@@ -27,7 +27,9 @@ Cada día reúne libros, artículos, preprints, informes, encuestas, datos y nor
 | 17. Guion del podcast | Un modelo de lenguaje (Claude) que sigue `EDICION.md`; `ingesta/guion.py` comprueba cada cifra y cada nombre | Con la edición | `datos/podcast/AAAA-MM-DD.json` |
 | 18. Voz y canal del podcast | `prensa/podcast.py`, en GitHub Actions, con voces sintéticas abiertas | Al subir el guion, los que faltan o han cambiado | Entregas `podcast-AAAA-MM`, rama `podcast`, `https://www.ase.es/podcast/` y `canales/podcast.xml` |
 | 19. Boletín por correo | `ingesta/correo.py`, en GitHub Actions | Apagado hasta que se active en `datos/base/correo.json` | Campañas del servicio de envío |
-| 20. Avisar si falta algo del día | El trabajo `avisar` de `actualizar.yml`, con `pruebas/viva.py`, sin IA | En las pasadas de las 10:41 y las 17:17, hora UTC | La ejecución sale en rojo y GitHub escribe a quien programó el flujo, si tiene encendidos los avisos de Actions |
+| 20. Imagen de cada página | `prensa/tarjetas.py`, en GitHub Actions, sin IA | Con cada subida, las que faltan o han cambiado. Las de reseñas sin sello caducan a los 60 días | Rama `tarjetas`, que no guarda historia, y `https://www.ase.es/tarjetas/` |
+| 21. Avisar a los buscadores | El trabajo `buscadores` de `actualizar.yml`, con `ingesta/buscadores.py`, sin IA | Apagado hasta que se active en `datos/base/buscadores.json`. Encendido, una vez al día y solo de páginas oficiales o con sello | IndexNow, que usan Bing y otros |
+| 22. Avisar si falta algo del día | El trabajo `avisar` de `actualizar.yml`, con `pruebas/viva.py`, sin IA | En las pasadas de las 10:41 y las 17:17, hora UTC | La ejecución sale en rojo y GitHub escribe a quien programó el flujo, si tiene encendidos los avisos de Actions |
 
 Lo que hacen los pasos 6, 7, 8 y 17, el directorio de encuestas y las fichas del paso 12 que la dirección todavía no ha decidido salen con la etiqueta «Sin revisar». Si un día falla la edición, la portada sigue con la última y, desde el mediodía, dice que la de ese día no ha salido. La página de ese día muestra las piezas con más puntuación.
 
@@ -54,11 +56,12 @@ GitHub retrasa a menudo sus tareas programadas, a veces varias horas. Por eso la
 | `ingesta/` | Lectores de fuentes, cribado, edición y subida. La lista de fuentes está en `ingesta/fuentes.json` |
 | `datos/portadas/` | Portadas y primeras páginas originales con licencia para enseñarlas, y `indice.json` con su procedencia |
 | `datos/en/` | Traducciones al inglés: `interfaz.json`, `fichas.json` y una por edición |
-| `prensa/` | El boletín en PDF: composición, estilos para papel y tipografías; `accesible.py` lo deja listo para los lectores de pantalla. Y el podcast: `podcast.py` graba, escucha y monta; `decir.py` pasa cifras y siglas a palabras, y `sintonia.py` hace la música |
+| `prensa/` | El boletín en PDF: composición, estilos para papel y tipografías; `accesible.py` lo deja listo para los lectores de pantalla. `tarjetas.py`, la imagen de cada página. Y el podcast: `podcast.py` graba, escucha y monta; `decir.py` pasa cifras y siglas a palabras, y `sintonia.py` hace la música |
 | `construir.py` | Hace `_site/`: compila el archivo, crea una página por día y por reseña, los canales RSS y el mapa del sitio |
-| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado y lo que pasa el cotejo, cada cosa con su etiqueta. `cotejo.py`, qué se da por encontrado al cotejar una ficha. `copia.py`, que la copia privada recibe lo nuevo y conserva lo suyo. `correo.py`, los envíos, con un servicio simulado. `podcast.py`, que la comprobación de los guiones ve lo que tiene que ver, y el canal. `metadatos.py`, que los títulos no mezclen lenguas, los apellidos no se partan y dos versiones de un depósito no entren dos veces. `edicion.py`, que una edición no se ponga el sello de la dirección ni lleve direcciones web, y que se vea el resumen que trae órdenes para quien redacta. `entrada.py`, que no vuelva a entrar lo que se retiró y que ninguna pieza conserve un dato ya enmendado. `boletin.py`, cuándo se rehace un PDF. `viva.py` mira la web publicada y dice si falta la edición, el PDF o el audio del día. `ingles.py` busca los menús sin traducir. `navegador.py` mide en Chrome si la página salta al cargar, el título de cada pestaña, los nombres de los botones, el contraste y el teclado; se pasa a mano cuando cambia algo en `web/` |
+| `secciones.py` | La dirección propia de cada sección de la aplicación, con su título, su descripción y lo que se lee en ella sin JavaScript. También la agenda de los plazos del Reglamento, `canales/reglamento.ics` |
+| `pruebas/` | `comprobar.py` impide publicar si aparece algo interno, sin fuente o mal formado. `series.py` prueba sin conexión los lectores y qué cambios generan una pieza. `libros.py`, la vigilancia de libros. `revistas.py`, la de revistas. `hoja.py`, que solo sale lo validado y lo que pasa el cotejo, cada cosa con su etiqueta. `cotejo.py`, qué se da por encontrado al cotejar una ficha. `copia.py`, que la copia privada recibe lo nuevo y conserva lo suyo. `correo.py`, los envíos, con un servicio simulado. `podcast.py`, que la comprobación de los guiones ve lo que tiene que ver, y el canal. `metadatos.py`, que los títulos no mezclen lenguas, los apellidos no se partan y dos versiones de un depósito no entren dos veces. `edicion.py`, que una edición no se ponga el sello de la dirección ni lleve direcciones web, y que se vea el resumen que trae órdenes para quien redacta. `entrada.py`, que no vuelva a entrar lo que se retiró y que ninguna pieza conserve un dato ya enmendado. `boletin.py`, cuándo se rehace un PDF. `propias.py`, que cada sección con dirección propia tenga su título, su texto sin JavaScript y sus enlaces, y que el mapa del sitio y la agenda cuadren. `tarjetas.py`, qué imagen va en cada página, sin dibujarla. `difusion.py`, que el aviso a los buscadores solo anuncie lo que puede, con un servicio simulado. `viva.py` mira la web publicada y dice si falta la edición, el PDF o el audio del día. `ingles.py` busca los menús sin traducir. `navegador.py` mide en Chrome si la página salta al cargar, el título de cada pestaña, los nombres de los botones, el contraste y el teclado; se pasa a mano cuando cambia algo en `web/` |
 | `apps-script/` | Servidor opcional que entrega solo las filas validadas de la hoja de trabajo |
-| `sitio/` | Ficheros fijos: `CNAME`, `robots.txt`, icono e imagen para compartir |
+| `sitio/` | Ficheros fijos: `CNAME`, `robots.txt`, icono, imagen general para compartir, la página de error y `rase/`, que orienta a quien llega de una cita de la revista que usó antes esta dirección |
 
 ## Órdenes útiles
 
@@ -81,6 +84,8 @@ python3 ingesta/idioma.py faltan               # lo que no tiene traducción al 
 python3 pruebas/navegador.py                   # dos minutos, después de construir; necesita Chrome
 python3 pruebas/ingles.py /tmp/menus.json      # recorre la web inglesa ya construida y apunta los menús que siguen en español; necesita Chrome
 python3 prensa/boletin.py 2026-12-24           # el boletín de un día en PDF, en las dos lenguas, en _boletin/
+python3 prensa/tarjetas.py --muestra 0a52f4cae9   # la imagen de esa reseña, en _tarjetas/; con --web, todas las que faltan
+python3 ingesta/buscadores.py ver              # qué direcciones se anunciarían hoy a los buscadores, sin mandar nada
 python3 ingesta/guion.py material 2026-12-24   # lo que se puede contar ese día; «comprobar» revisa el guion y «ver» enseña el episodio entero
 python3 prensa/podcast.py --hacer 2026-12-24 es   # graba un episodio en _podcast/, para oírlo antes de subir nada
 python3 ingesta/correo.py ver 2026-12-24 es b.html   # el mensaje de ese día, sin enviar nada
@@ -97,7 +102,7 @@ Solo hace falta Python 3.10 o posterior; no hay que instalar nada. Las portadas 
 - **El título, los autores, la fecha o el enlace de una pieza**: se cambia en `datos/archivo/AAAA/`, y lo que decía y lo que dice se anota en `datos/base/enmiendas.json`.
 - **Una pieza que no debió entrar**: su `id` en `datos/base/retiradas.json`, con la fecha y el motivo. No se borra del archivo. Una pieza con reseña no se retira: se corrige.
 - **Una pieza mal clasificada**: en su reseña, los campos `ambitos`, `escala`, `detalle`, `emisor`, `estatuto` y `corrige` mandan sobre la clasificación automática.
-- **Dar por revisada una edición, una serie, una revista o una encuesta**: una fila en la pestaña `Validación_web` de la hoja de trabajo, con «Validado» y la fecha. El ID de una revista es su ISSN. Al día siguiente su etiqueta pasa a «Validada». Con «Rechazado», una encuesta o un archivo salen del directorio.
+- **Dar por revisada una edición, una reseña, una serie, una revista o una encuesta**: una fila en la pestaña `Validación_web` de la hoja de trabajo, con «Validado» y la fecha. El ID de una edición es su día; el de una reseña, el final de su dirección, y el de una revista, su ISSN. Al día siguiente su etiqueta pasa a «Validada». Con «Rechazado», una encuesta o un archivo salen del directorio.
 - **Sumar una encuesta al directorio**: su ficha en `datos/base/encuestas.json`, solo si se ha visto el cuestionario, la ficha técnica, el informe o el registro del archivo. En `fv` se dice cuál, y sale «Sin revisar». Si la fuente está por abrir, espera en la copia privada.
 - **Añadir o quitar una fuente**: `ingesta/fuentes.json`.
 - **Actualizar la ficha de una serie**: `datos/base/series.json`. Cuando sale una edición nueva, la web avisa de que la ficha describe la anterior (`"antigua": true` en `https://www.ase.es/datos/series.json`); el aviso desaparece al cambiar `ultima`. No avisa en los registros cuya `periodicidad` dice «Se actualiza de forma continua», porque ahí lo que cambia es el recuento: su `campo` empieza por «Registro continuo» y no lleva la fecha de una lectura. Al corregir una ficha se pone la fecha en `comprobada`, y la ficha vuelve a salir sin revisar.
@@ -233,8 +238,8 @@ Reglas de lo validado:
 - El Estado web, quién detectó una ficha y de qué semilla viene se quedan en la hoja: en la web, una ficha validada es validada.
 - De la relación con otras fichas sale lo que une una obra con otra. Los recados se quedan en la hoja: qué laguna llena, si había ficha antes, en qué pestaña se anotó algo. Lo hace `sin_apuntes()`, en `construir.py`.
 - `Fuentes` y `Fuentes_informes`: todas menos las propuestas, y sin las notas de la columna Estado.
-- `Validación_web`: lo que se aprueba y no es una fila de las otras, por tipos: Serie, Revista, Edición, Encuesta, Archivo y Obra. En los tres últimos, la columna Datos trae la ficha que se publica. Una encuesta o un archivo que ya salía «Sin revisar» pasa a «Validada» con el contenido que se aprobó, y vuelve a «Sin revisar» si se quita la aprobación. Las obras propuestas para la biblioteca no salen sin validar: es el fondo que elige la dirección.
-- Una serie o una revista validada vuelve a salir «Sin revisar» si su ficha se corrige después.
+- `Validación_web`: lo que se aprueba y no es una fila de las otras, por tipos: Serie, Revista, Edición, Reseña, Encuesta, Archivo y Obra. En los tres últimos, la columna Datos trae la ficha que se publica. Una encuesta o un archivo que ya salía «Sin revisar» pasa a «Validada» con el contenido que se aprobó, y vuelve a «Sin revisar» si se quita la aprobación. Las obras propuestas para la biblioteca no salen sin validar: es el fondo que elige la dirección.
+- Una serie, una revista o una reseña validada vuelve a salir «Sin revisar» si se corrige después.
 - `Comprobación`, `Cola_series`, `Cola_libros` y `Propuesta_normalización` no salen nunca: son de trabajo interno.
 - Las dos pestañas de libros pueden faltar en una lectura: se avisa y se queda lo que había de ellas.
 - Si falta otra pestaña, si llegan bastantes menos filas que la vez anterior o si aparece un correo electrónico, no se escribe nada y la web se queda como estaba.
@@ -265,6 +270,21 @@ Con un secreto, GitHub lee la hoja en cada publicación, sin esperar a la tarea 
 2. En el repositorio, Settings, Secrets and variables, Actions: crear `ASE_HOJA_URL` con la dirección que termina en `/exec`.
 
 El script publica solo lo validado, y `construir.py` repite el filtro. Sin el secreto vale lo que copió la tarea diaria. Las fichas «Sin revisar» salen siempre de `datos/hoja/sin_revisar.json`.
+
+## Las direcciones
+
+La aplicación es una sola página, y cada sección se abría solo con almohadilla: `www.ase.es/#europa`. Desde la versión 4.5, dieciocho secciones tienen dirección propia en las dos lenguas, `www.ase.es/europa/` y `www.ase.es/en/europa/`, con su título, su descripción, su imagen y un texto que se lee sin JavaScript. Las hace `secciones.py`.
+
+- La plantilla sigue siendo `web/index.html`, con los enlaces de almohadilla. Al construir, los de las secciones con página pasan a ser direcciones de verdad. La copia privada parte de la plantilla y no cambia.
+- Dentro de la aplicación, un enlace a una sección, a un día o a una reseña cambia la vista y la dirección sin volver a cargar la página: por eso el podcast sigue sonando. Lo hacen `enlace()`, `rutaDe()` e `ir()`, en `web/js/nucleo.js`.
+- Las direcciones con almohadilla siguen valiendo, también con ajustes: `www.ase.es/#reglamento-administracion`. No hay que cambiar las que ya se han compartido.
+- Para dar dirección a otra sección basta una línea en `SECCIONES`, su función en `FIJO` si tiene datos que enseñar y su inglés, que pide `python3 ingesta/idioma.py`. `pruebas/propias.py` dice si falta algo.
+
+### Activar el aviso a los buscadores
+
+1. Inventar una clave de 8 a 128 letras, cifras o guiones. No es un secreto: se publica en `www.ase.es/CLAVE.txt`.
+2. En `datos/base/buscadores.json`, escribirla en `clave` y poner `activo` en `true`.
+3. `python3 ingesta/buscadores.py ver` enseña qué se anunciaría hoy. Lo que nadie ha revisado no se anuncia nunca.
 
 ## Dominio
 

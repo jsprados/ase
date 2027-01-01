@@ -43,7 +43,7 @@ def componer(dia, l):
     R = sorted(ed['piezas'], key=lambda r: ['apertura', 'principal', 'breve'].index(r['lugar']))
     enlace = lambda r: f'{base}resena/{r["id"]}/'
     rev = ed.get('revisada')
-    nota = 'Revisado por la dirección.' if rev else 'Selección automática y reseñas redactadas con IA, sin revisar por la dirección.'
+    nota = 'Revisado por la dirección.' if rev else 'Selección automática y reseñas redactadas con IA, ' + C.quien_revisa(ed)
 
     def bloque(r):
         p, grande = por_id[r['id']], r['lugar'] == 'apertura'
