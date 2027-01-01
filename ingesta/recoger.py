@@ -23,7 +23,7 @@ import clasificar as K
 import colecciones
 import revistas as vigia
 import series
-from comun import (APARTADOS, ARCHIVO, CACHE, RAIZ, ahora_iso, clave_de, consulta, dias, guardar, hoy, huella, isbn13, leer, limpiar,
+from comun import (APARTADOS, ARCHIVO, CACHE, RAIZ, ahora_iso, clave_de, consulta, dias, espacios, guardar, hoy, huella, isbn13, leer, limpiar,
                    pedir, pedir_json, persona, ruta_dia, sin_version, titular, titulo_clave, tope)
 from lectores import DE_LISTA, EDIT, LECTORES
 
@@ -314,7 +314,7 @@ def publicable(p):
     """Lo que se guarda: metadatos y clasificación propuesta. Nunca el resumen."""
     au = [x for x in (persona(a) for a in p.get('autores') or [] if a and a[0]) if x]
     corto = au if len(au) <= 20 else au[:19] + au[-1:]
-    x = {'id': huella(p['clave']), 'clave': p['clave'], 'apartado': p['apartado'], 'titulo': titular(p['titulo']), 'autores': corto, 'n_autores': len(au) if len(au) > 20 else None, 'editores': (p.get('editores') or [])[:8] if not au else None,
+    x = {'id': huella(p['clave']), 'clave': p['clave'], 'apartado': p['apartado'], 'titulo': espacios(titular(p['titulo']), p['idioma']), 'autores': corto, 'n_autores': len(au) if len(au) > 20 else None, 'editores': (p.get('editores') or [])[:8] if not au else None,
          'fuente': p.get('fuente') or p.get('editorial') or '', 'editorial': p.get('editorial') if p.get('editorial') != p.get('fuente') and p['apartado'] in ('libros', 'normas') else None, 'fecha': p.get('fecha') or '', 'url': p['url'], 'doi': p.get('doi') or None, 'isbn': p.get('isbn') or None,
          'vol': p.get('vol'), 'num': p.get('num'), 'pag': p.get('pag'), 'idioma': p['idioma'], 'ambitos': [n for n, _ in p['peso']], 'escala': p.get('escala') or None, 'detalle': p.get('detalle') or None,
          'emisor': p.get('emisor') or ('B' if p['apartado'] in ('articulos', 'preprints') else None), 'estatuto': p.get('estatuto') or None, 'abierto': True if p.get('abierto') else None, 'ia': p['ia'], 'lista': True if p.get('lista') else None, 'revista': p.get('revista'),

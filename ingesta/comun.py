@@ -135,6 +135,17 @@ def titular(t):
     return t
 
 
+def espacios(t, lengua=''):
+    """Los espacios junto a los signos: quita el que sobra antes («AI : A Call») y pone el que falta («Uses,risks», «adolescencia:Usos»,
+    «Markets(Carbon Credit)»). En francés los dos puntos llevan espacio delante, así que no se toca. Dos palabras pegadas sin signo entre
+    ellas, o «CHI:PLAY» y «Existential(ist)», se dejan: las primeras se corrigen a mano y las otras se escriben así."""
+    if lengua == 'fr':
+        return t
+    t = re.sub(r'(?<=\S)\s+([:;,])(?=\s|$)(?!(?<=\d\s.)\s*\d)', r'\1', t)  # «1 : 2» es una proporción
+    t = re.sub(r'(?<=[^\W\d_])([,;])(?=[^\W\d_]{2})|(?<=[a-zà-öø-ÿ]{4})([:?!])(?=[^\W\d_]{3})', r'\g<0> ', t)
+    return re.sub(r'(?<=[a-zà-öø-ÿ]{3})\((?=[^\W\d_]{2,}\s[^()]*\))', ' (', t)
+
+
 # ---------- claves ----------
 def doi_limpio(x):
     m = re.search(r'10\.\d{4,9}/[^\s"<>]+', urllib.parse.unquote(str(x or '')))
