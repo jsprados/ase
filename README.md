@@ -266,6 +266,14 @@ Con un secreto, GitHub lee la hoja en cada publicación, sin esperar a la tarea 
 
 El script publica solo lo validado, y `construir.py` repite el filtro. Sin el secreto vale lo que copió la tarea diaria. Las fichas «Sin revisar» salen siempre de `datos/hoja/sin_revisar.json`.
 
+## Fondo claro y oscuro, icono y visitas
+
+Son las mismas piezas en todas las webs del autor.
+
+- `web/js/tema.js` pone el botón de la barra. Mientras nadie elige, manda el dispositivo; lo elegido se guarda en el navegador de cada cual. En la copia privada de Claude no hace nada, porque allí el fondo lo pone el visor.
+- `sitio/favicon.ico`, `icono.svg` y `apple-touch-icon.png` salen del mismo dibujo.
+- `web/js/contador.js` avisa a GoatCounter, código `observatorioase`, de que se ha abierto una página, y escribe el total al pie. Sin cookies. Solo actúa en www.ase.es: ni en copias ni en pruebas. Para verlo al pie hay que tener activado en GoatCounter «Allow adding visitor counts on your website». Lo que se cuenta está dicho al pie de cada página, en las dos lenguas: si cambia el contador, cambia ese texto.
+
 ## Dominio
 
 La web está en https://www.ase.es/. El dominio se escribe en Settings, Pages, Custom domain (al publicar con GitHub Actions, el fichero `CNAME` no basta). En el DNS, que está en OVH, hay un registro `www` CNAME `jsprados.github.io.` y cuatro registros A de `ase.es` a `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`. Así `ase.es` y la dirección antigua, https://jsprados.github.io/ase/, llevan a www.ase.es. Si se cambia de dominio, hay que cambiar también la constante `DIR` de `construir.py`, `sitio/robots.txt` y las direcciones de la cabecera de `web/index.html`.
