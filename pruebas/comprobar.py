@@ -197,6 +197,13 @@ for en, frases in (('', ('Texto redactado con IA', 'redactadas con IA')), ('en/'
         if sin:
             mal(f'{en}canales/{c}.xml: {len(sin)} de {len(items)} entradas sin el aviso de texto hecho con IA')
 
+# 8 bis 2. La página de un día no se llama como la reseña con la que abre: para un buscador serían la misma
+for en in ('', 'en/'):
+    de_ = lambda c: [(re.search(r'<title>(.*?)</title>', t)[1], re.search(r'name="description" content="(.*?)"', t)[1]) for t in (f.read_text(encoding='utf-8') for f in (SITE / en / c).glob('*/index.html'))]
+    d, r = de_('dia'), de_('resena')
+    if igual := {x[0] for x in d} & {x[0] for x in r} | {x[1] for x in d} & {x[1] for x in r}:
+        mal(f'{en}dia/: {len(igual)} títulos o descripciones iguales que los de una reseña, {sorted(igual)[0][:80]}')
+
 # 8 ter. Lo que Método dice de quién ha revisado cada cosa no contradice a los datos
 fila = re.search(r"\['Revistas: qué parte trata de la IA, y ficha'.*?\]", (SITE / 'js' / 'metodo.js').read_text(encoding='utf-8'))
 if not fila or 'pendiente de la dirección' in fila[0] and all(r.get('revisada') for r in V['revistas']):

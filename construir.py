@@ -576,6 +576,8 @@ def paginas(dias, por_id, ediciones, portadas):
             l = [p for p in X['piezas'] if p['apartado'] == a]
             if l:
                 partes.append(f'<section><h2 style="font-size:28px">{n}</h2><ul class="met__r">' + ''.join(f'<li><a href="{e(p["url"])}" rel="noopener"{en_su_lengua(p)}>{e(p["titulo"])}</a>. {e(de_quien(p))}.</li>' for p in l) + '</ul></section>')
+        if ap:  # el día no se llama como la reseña con la que abre: un buscador vería dos páginas iguales
+            ap = {**ap, 'titular': f'Edición del {fecha_larga(d)}: {ap["titular"]}', 'resena': f'Edición del {fecha_larga(d)}, con {len(ed["piezas"])} reseñas y {len(X["piezas"])} piezas nuevas. Abre con: {ap["titular"]}'}
         ruta = f'dia/{d}/'
         escribir(ruta + 'index.html', pagina(ruta, ap['titular'] if ap else 'Novedades del ' + dia_largo(d), ap['resena'] if ap else f'{len(X["piezas"])} piezas nuevas sobre inteligencia artificial y sociedad.', '\n'.join(partes), f'#dia-{d}', {'datePublished': d, **(CON_IA if ed else {})}, aviso=aviso_ia(ed) if ed else ''))
         rutas.append((ruta, d))
