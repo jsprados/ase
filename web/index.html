@@ -19,7 +19,10 @@
 <link rel="alternate" type="application/rss+xml" title="ASE, series y registros" href="canales/series.xml">
 <link rel="alternate" type="application/rss+xml" title="ASE, colecciones de libros" href="canales/colecciones.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "ASE. Algoritmos, Sociedad y Evidencia", "alternateName": "ASE", "url": "https://www.ase.es/", "inLanguage": "es", "publisher": {"@type": "Organization", "name": "ASE, Algoritmos, Sociedad y Evidencia"}}</script>
-<link rel="icon" href="icono.svg">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="js/tema.js"></script>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/vistas.css">
 <link rel="stylesheet" href="css/diario.css">
@@ -40,6 +43,7 @@
     <a href="#metodo">Método</a>
   </nav>
   <a class="cab__lengua" id="b-lengua" href="en/" hreflang="en" lang="en"><span>English</span><span aria-hidden="true">EN</span></a>
+  <button class="cab__tema" id="tema" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="luna" d="M20.5 14.3A8.7 8.7 0 0 1 9.7 3.5a8.7 8.7 0 1 0 10.8 10.8z"/><g class="sol"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></g></svg></button>
   <button class="cab__buscar" id="b-buscar" type="button" aria-label="Buscar"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Buscar</span></button>
 </header>
 <nav class="apart" id="apart" aria-label="Apartados del archivo diario">
@@ -108,6 +112,8 @@
     <p>La edición diaria se hace sola y no está revisada; lo que valida la dirección lleva su sello. La cobertura es parcial y está declarada en <a href="#mapa">Mapa</a>; los criterios, en <a href="#metodo">Método</a>.</p>
     <p><a href="#suscripcion">Suscripción</a>. <a href="#suscripcion-podcast">Podcast</a>. <a href="canales/diario.xml">Canal RSS</a>. <a href="https://github.com/jsprados/ase/issues/new" rel="noopener">Avisar de un error</a>. <a href="#metodo-correcciones">Correcciones</a>. <a href="#facil">Lectura fácil</a>.</p>
     <p id="pie-datos"></p>
+    <p>Esta web no usa cookies. Cuenta las visitas con <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>, que guarda totales por página, país, navegador y procedencia, pero no la dirección IP: la tiene en memoria ocho horas como mucho, para no contar dos veces a la misma persona. Sus servidores están en Alemania y Finlandia.</p>
+    <p id="visitas" hidden>Visitas: <b></b></p>
   </div>
 </footer>
 
@@ -117,6 +123,7 @@
 <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
 <noscript><p class="cont">Esta web dibuja sus instrumentos con JavaScript. Los ficheros de datos están en la carpeta «datos».</p></noscript>
 
+<script src="js/contador.js" data-codigo="ase-es" data-web="www.ase.es" async></script>
 <script>window.ASE_PUBLICO = true;</script>
 <script src="js/idioma.js"></script>
 <script src="js/nucleo.js"></script>

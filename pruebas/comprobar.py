@@ -218,7 +218,7 @@ for f in sorted((SITE / 'js').glob('*.js')):
     for m in re.finditer(r'.{0,30}(?:<|(?<!=)>)=?\s*(?:' + '|'.join(map(str, range(2026, int(I['hoy'][:4]) + 1))) + r')\b.{0,20}', f.read_text(encoding='utf-8')):
         mal(f'js/{f.name}: año fijo como tope, «{m[0].strip()}»')
 
-# 9. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes, ni medición
+# 9. Sin recursos de terceros: ni guiones, ni estilos, ni tipografías, ni imágenes. Lo único que sale de la web es el aviso de visita a GoatCounter, sin cookies
 for f in SITE.rglob('*.html'):
     t = f.read_text(encoding='utf-8')
     for patron in (r'<link[^>]+rel="stylesheet"[^>]+href="https?://', r'<script[^>]+src="https?://', r'<img[^>]+src="https?://', r'<iframe', r'@import\s+url\(\s*["\']?https?://'):
@@ -232,6 +232,15 @@ for f in SITE.rglob('*.html'):
             r = r / 'index.html'
         if not r.exists():
             mal(f'{f.relative_to(SITE)}: enlace roto a {h}')
+
+# 10. Lo que tienen todas las webs del autor: icono, botón de fondo claro y oscuro, contador de visitas y el aviso de qué cuenta
+for f in SITE.rglob('index.html'):
+    t = f.read_text(encoding='utf-8')
+    for que, x in (('icono', 'rel="apple-touch-icon"'), ('botón de fondo', 'id="tema"'), ('guion del fondo', 'js/tema.js'), ('contador', 'js/contador.js" data-codigo="ase-es" data-web="www.ase.es"'), ('total de visitas', 'id="visitas" hidden'), ('aviso de privacidad', 'https://www.goatcounter.com/help/privacy')):
+        if x not in t:
+            mal(f'{f.relative_to(SITE)}: falta el {que}')
+if re.findall(r'https?://[^`\s\'"]+', re.sub(r'(?m)^//.*$', '', (SITE / 'js' / 'contador.js').read_text(encoding='utf-8'))) != ['https://${codigo}.goatcounter.com/']:
+    mal('js/contador.js habla con otro sitio que no es GoatCounter')
 
 if fallos:
     print('\n'.join('FALLO ' + x for x in dict.fromkeys(fallos)))

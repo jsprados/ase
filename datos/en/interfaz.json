@@ -2117,7 +2117,10 @@
 "Ya publicado en": "Now published in",
 "Versión publicada": "Published version",
 "Un preprint que ya ha salido en una revista enlaza esa versión, si su depósito la declara.": "A preprint that has already come out in a journal links to that version, if its deposit declares it.",
-"Audio del boletín": "Audio of the bulletin"
+"Audio del boletín": "Audio of the bulletin",
+"Esta web no usa cookies. Cuenta las visitas con": "This website does not use cookies. Visits are counted with",
+", que guarda totales por página, país, navegador y procedencia, pero no la dirección IP: la tiene en memoria ocho horas como mucho, para no contar dos veces a la misma persona. Sus servidores están en Alemania y Finlandia.": ", which keeps totals by page, country, browser and referrer, but not the IP address: it holds it in memory for eight hours at most, so that nobody is counted twice. Its servers are in Germany and Finland.",
+"Visitas:": "Visits:"
 },
 "patrones": [
 [

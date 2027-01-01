@@ -430,7 +430,7 @@ def _json(ruta, d, m):
 
 def _enlaces(h):
     """La página inglesa vive un nivel más abajo: los ficheros comunes se buscan una carpeta más arriba."""
-    return re.sub(r'((?:href|src)=")((?:\.\./)*)((?:css|js|fuentes|portadas)/|icono\.svg|ase\.png)', r'\1../\2\3', h)
+    return re.sub(r'((?:href|src)=")((?:\.\./)*)((?:css|js|fuentes|portadas)/|icono\.svg|favicon\.ico|apple-touch-icon\.png|ase\.png)', r'\1../\2\3', h)
 
 
 def web(sitio, dir_):
