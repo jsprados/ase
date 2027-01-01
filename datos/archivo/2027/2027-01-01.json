@@ -53,6 +53,32 @@
     "Regulación de la IA en América Latina (serie)",
     "Sistemas de IA en el sector público de América Latina y el Caribe (serie)"
    ]
+  },
+  {
+   "hora": "2027-01-01T14:50:56+01:00",
+   "nuevas": 4,
+   "cribado": {
+    "ya archivada": 197,
+    "sin dimensión social": 197,
+    "puntuación baja": 282,
+    "la IA no es central": 81,
+    "sin resumen": 85,
+    "revista": 605,
+    "publicada hace meses": 79,
+    "lengua": 21,
+    "paratexto": 3,
+    "editorial fuera de la lista": 29,
+    "material suplementario": 1,
+    "por encima del tope diario": 94
+   },
+   "sin_respuesta": [
+    "ACE, escritores",
+    "Encuesta de hábitos culturales de Dinamarca (serie)",
+    "Profesional de la Información (revista)",
+    "Real Instituto Elcano",
+    "Regulación de la IA en América Latina (serie)",
+    "Sistemas de IA en el sector público de América Latina y el Caribe (serie)"
+   ]
   }
  ],
  "dato": {
@@ -135,10 +161,14 @@
   {"id":"f8dccde69f","clave":"10.37711/desafios.2026.17.2.8","apartado":"articulos","titulo":"Apropiación de inteligencia artificial en formación tecnológica y de software en Cauca y Norte de Santander, Colombia","autores":[["Benjumea-Garcés","Juan Sebastián"],["Parra-Bolaños","Nicolás"],["Gutiérrez-Londoño","José María"]],"fuente":"Desafíos","fecha":"2026-08-06","url":"https://doi.org/10.37711/desafios.2026.17.2.8","doi":"10.37711/desafios.2026.17.2.8","vol":"17","num":"2","idioma":"es","ambitos":[5],"escala":"latam","emisor":"B","abierto":true,"ia":[1,1],"puntos":7.2},
   {"id":"89635e5dde","clave":"10.18359/ravi.8732","apartado":"articulos","titulo":"Herramientas digitales para potenciar la escritura académica en tiempos de inteligencia artificial","autores":[["Monsalve-Flórez","Jhon Alexánder"]],"fuente":"Academia y Virtualidad","fecha":"2026-12-30","url":"https://doi.org/10.18359/ravi.8732","doi":"10.18359/ravi.8732","vol":"20","num":"1","idioma":"es","ambitos":[5],"emisor":"B","abierto":true,"ia":[1,5],"puntos":7.0},
   {"id":"a5f3c11721","clave":"10.23900/artefactum.v25i17.253","apartado":"articulos","titulo":"Inteligência artificial aplicada à cirurgia geral: oportunidades perioperatórias, validação clínica e desafios éticos","autores":[["Jesus","Lucas Mathias Costa de"],["Silva","Maria Eduarda Nakade"],["Neves","Lyvia de Paula"],["Costa","Lucila Mendes da"],["Borges","Pedro Caetano"],["Souza","Karen Rodrigues de"],["Filho","Gilmar Bernardes Iagares"],["Azevedo","João Antônio Naves Dias"],["Crunivel","Pedro Barros"],["Leão","Ana Gabriella"]],"fuente":"Artefactum - revista de estudos interdisciplinares","fecha":"2026-12-29","url":"https://doi.org/10.23900/artefactum.v25i17.253","doi":"10.23900/artefactum.v25i17.253","vol":"25","num":"17","pag":"1-9","idioma":"pt","ambitos":[6],"emisor":"B","abierto":true,"ia":[1,3],"puntos":7.0},
+  {"id":"ffe9b2f933","clave":"10.2139/ssrn.7874618","apartado":"preprints","titulo":"Algorithmic Fairness and Bias Mitigation in Artificial Intelligence Models in U.S. Healthcare Systems: Challenges, Methods, and Clinical Implications","autores":[["Ghansah","Dominic"]],"fuente":"SSRN","fecha":"2027","url":"https://doi.org/10.2139/ssrn.7874618","doi":"10.2139/ssrn.7874618","idioma":"en","ambitos":[4,6],"escala":"eeuu","emisor":"B","abierto":true,"ia":[2,4],"puntos":8.3},
+  {"id":"7f7cd9fc45","clave":"10.31235/osf.io/d2435_v1","apartado":"preprints","titulo":"Public Attitudes Toward AI Data Centers in Missouri","autores":[["Fikru","Mahelet"]],"fuente":"SocArXiv","fecha":"2027-01-01","url":"https://doi.org/10.31235/osf.io/d2435_v1","doi":"10.31235/osf.io/d2435_v1","idioma":"en","ambitos":[8,11],"emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[1,2],"puntos":7.8},
+  {"id":"c051b699db","clave":"10.2139/ssrn.7840361","apartado":"preprints","titulo":"Fairness and Employee Trust in AI-Assisted HR Decisions","autores":[["Victor","Israel"]],"fuente":"SSRN","fecha":"2027","url":"https://doi.org/10.2139/ssrn.7840361","doi":"10.2139/ssrn.7840361","idioma":"en","ambitos":[1,4,11],"emisor":"B","estatuto":["c"],"abierto":true,"ia":[1,3],"puntos":7.3},
   {"id":"316e9ef97d","clave":"10.2139/ssrn.7837419","apartado":"preprints","titulo":"AI and the Distribution of Prosperity: A Unified Framework for Understanding How Technology Shapes Inequality","autores":[["Lichtinger","Guy"],["Hosseini","Seyed M."],["Imas","Alex"],["Moll","Benjamin"]],"fuente":"SSRN","fecha":"2027","url":"https://doi.org/10.2139/ssrn.7837419","doi":"10.2139/ssrn.7837419","idioma":"en","ambitos":[2,1],"emisor":"B","abierto":true,"ia":[1,5],"puntos":7.0},
   {"id":"6d1ec8198c","clave":"10.35542/osf.io/ph7tk_v2","apartado":"preprints","titulo":"The Illusion of Professional Growth: Rethinking Teacher Knowledge and Deskilling in the Age of Generative AI","autores":[["Lim","Ju"],["Zhu","Yuxiang"]],"fuente":"EdArXiv","fecha":"2027-01-01","url":"https://doi.org/10.35542/osf.io/ph7tk_v2","doi":"10.35542/osf.io/ph7tk_v2","idioma":"en","ambitos":[5,2],"emisor":"B","estatuto":["e"],"abierto":true,"ia":[2,7],"puntos":7.0},
   {"id":"61353bbf86","clave":"10.35542/osf.io/8rhzf_v1","apartado":"preprints","titulo":"From Diagram Interpretation to Misconception Diagnosis: Evaluating Multimodal Generative AI Feedback in Solid Mechanics","autores":[["Su","Siheng"]],"fuente":"EdArXiv","fecha":"2027-01-01","url":"https://doi.org/10.35542/osf.io/8rhzf_v1","doi":"10.35542/osf.io/8rhzf_v1","idioma":"en","ambitos":[6,5],"emisor":"B","estatuto":["c"],"abierto":true,"ia":[2,2],"puntos":6.7},
   {"id":"10be9c7f7f","clave":"10.18356/9789211591422","apartado":"informes","titulo":"Beyond the Buzz: Real-World Applications of Artificial Intelligence in the Public Sector for Preventing and Combating Corruption","autores":[["United Nations Development Programme"]],"fuente":"United Nations","fecha":"2026-12-08","url":"https://doi.org/10.18356/9789211591422","doi":"10.18356/9789211591422","isbn":"9789211591422","idioma":"en","ambitos":[10],"emisor":"A","ia":[1,0],"puntos":3.8},
+  {"id":"bae43406dc","clave":"10.5281/zenodo.25864089","apartado":"encuestas","titulo":"University students' attitudes towards artificial intelligence and acceptance of generative AI: A cross-sectional survey dataset","autores":[["Sánchez-Reina","J. Roberto"],["Lisdero","Pedro"],["Mohammadi","Leila"]],"fuente":"Zenodo","fecha":"2027-01-01","url":"https://doi.org/10.5281/zenodo.25864089","doi":"10.5281/zenodo.25864089","idioma":"en","ambitos":[5,11],"escala":"latam","emisor":"B","estatuto":["b","a"],"abierto":true,"ia":[3,5],"microdatos":true,"puntos":7.8},
   {"id":"aaddcb9833","clave":"10.5281/zenodo.25857334","apartado":"encuestas","titulo":"Data - Exploring Users' Attitudes Towards ChatGPT Based on Text Mining and Empirical Analysis.xlsx","autores":[["Xie","Yuguang"],["Zhou","Peiyu"]],"fuente":"Zenodo","fecha":"2027-01-01","url":"https://doi.org/10.5281/zenodo.25857334","doi":"10.5281/zenodo.25857334","idioma":"en","ambitos":[11],"emisor":"B","estatuto":["a"],"abierto":true,"ia":[1,0],"microdatos":true,"puntos":4.3}
  ]
 }
