@@ -272,7 +272,7 @@ Son las mismas piezas en todas las webs del autor.
 
 - `web/js/tema.js` pone el botón de la barra. Mientras nadie elige, manda el dispositivo; lo elegido se guarda en el navegador de cada cual. En la copia privada de Claude no hace nada, porque allí el fondo lo pone el visor.
 - `sitio/favicon.ico`, `icono.svg` y `apple-touch-icon.png` salen del mismo dibujo.
-- `web/js/contador.js` avisa a GoatCounter, código `ase-es`, de que se ha abierto una página, y escribe el total al pie. Sin cookies. Solo actúa en www.ase.es: ni en copias ni en pruebas. Para verlo al pie hay que tener activado en GoatCounter «Allow adding visitor counts on your website». Lo que se cuenta está dicho al pie de cada página, en las dos lenguas: si cambia el contador, cambia ese texto.
+- `web/js/contador.js` avisa a GoatCounter, código `observatorioase`, de que se ha abierto una página, y escribe el total al pie. Sin cookies. Solo actúa en www.ase.es: ni en copias ni en pruebas. Para verlo al pie hay que tener activado en GoatCounter «Allow adding visitor counts on your website». Lo que se cuenta está dicho al pie de cada página, en las dos lenguas: si cambia el contador, cambia ese texto.
 
 ## Dominio
 

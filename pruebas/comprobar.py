@@ -236,7 +236,7 @@ for f in SITE.rglob('*.html'):
 # 10. Lo que tienen todas las webs del autor: icono, botón de fondo claro y oscuro, contador de visitas y el aviso de qué cuenta
 for f in SITE.rglob('index.html'):
     t = re.sub(r'\.js\?v=\d+"', '.js"', f.read_text(encoding='utf-8'))
-    for que, x in (('icono', 'rel="apple-touch-icon"'), ('botón de fondo', 'id="tema"'), ('guion del fondo', 'js/tema.js'), ('contador', 'js/contador.js" data-codigo="ase-es" data-web="www.ase.es"'), ('total de visitas', 'id="visitas" hidden'), ('aviso de privacidad', 'https://www.goatcounter.com/help/privacy')):
+    for que, x in (('icono', 'rel="apple-touch-icon"'), ('botón de fondo', 'id="tema"'), ('guion del fondo', 'js/tema.js'), ('contador', 'js/contador.js" data-codigo="observatorioase" data-web="www.ase.es"'), ('total de visitas', 'id="visitas" hidden'), ('aviso de privacidad', 'https://www.goatcounter.com/help/privacy')):
         if x not in t:
             mal(f'{f.relative_to(SITE)}: falta el {que}')
 if re.findall(r'https?://[^`\s\'"]+', re.sub(r'(?m)^//.*$', '', (SITE / 'js' / 'contador.js').read_text(encoding='utf-8'))) != ['https://${codigo}.goatcounter.com/']:
