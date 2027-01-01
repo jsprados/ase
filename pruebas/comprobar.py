@@ -171,6 +171,10 @@ if (SITE / 'en').exists():
     if es_ != en_:
         mal(f'La versión inglesa no tiene las mismas páginas: {sorted(es_ ^ en_)[:4]}')
     t = (SITE / 'en' / 'index.html').read_text(encoding='utf-8')
+    for h, lengua, url in ((html, 'es', 'https://www.ase.es/'), (t, 'en', 'https://www.ase.es/en/')):  # qué web es, dicho para los buscadores
+        x = json.loads((re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S) or [0, '{}'])[1])
+        if (x.get('@type'), x.get('inLanguage'), x.get('url')) != ('WebSite', lengua, url):
+            mal(f'La portada en «{lengua}» no dice bien qué web es en sus datos estructurados')
     if "ASE_IDIOMA = 'en'" not in t or '<html lang="en"' not in t:
         mal('La portada inglesa no activa el inglés')
     for f in (SITE / 'datos').rglob('*.json'):
