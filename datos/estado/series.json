@@ -884,6 +884,23 @@
    }
   ]
  },
+ "funcas-ia": {
+  "marca": "en línea",
+  "edicion": "2025",
+  "fecha": "2026-01-12",
+  "url": "https://www.funcas.es/wp-content/uploads/2026/01/260112_IA_final.pdf",
+  "ia": true,
+  "cambios": [
+   {
+    "d": "2027-01-02",
+    "marca": "en línea",
+    "edicion": "2025",
+    "fecha": "2026-01-12",
+    "url": "https://www.funcas.es/wp-content/uploads/2026/01/260112_IA_final.pdf",
+    "ia": true
+   }
+  ]
+ },
  "eurostat-centros": {
   "marca": "2024: 716.263",
   "edicion": "2024",
