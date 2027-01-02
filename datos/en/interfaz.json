@@ -2124,7 +2124,9 @@
 "Cargar @": "Load @",
 "Inglés, restricted access": "English, restricted access",
 "Español, open CC BY-NC": "Spanish, open CC BY-NC",
-"Inglés, open (arXiv non-exclusive licence)": "English, open (arXiv non-exclusive licence)"
+"Inglés, open (arXiv non-exclusive licence)": "English, open (arXiv non-exclusive licence)",
+"algoritmos.uniandes.edu.co: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local . @. Ficha comprobada en la fuente el @": "algoritmos.uniandes.edu.co: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local . @. Entry checked at the source on @",
+"The last attempt failed: no answer from algoritmos.uniandes.edu.co: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local . @. Ficha comprobada en la fuente el @.": "The last attempt failed: no answer from algoritmos.uniandes.edu.co: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local . @. Entry checked at the source on @."
 },
 "patrones": [
 [

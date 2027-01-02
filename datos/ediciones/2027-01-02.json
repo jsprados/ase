@@ -1,0 +1,264 @@
+{
+ "dia": "2027-01-02",
+ "hecha": "2027-01-02T06:09:23+01:00",
+ "piezas": [
+  {
+   "id": "ac7995daa6",
+   "lugar": "apertura",
+   "base": "texto",
+   "ambitos": [
+    5,
+    1
+   ],
+   "escala": "latam",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "En la Universidad de El Salvador, 163 docentes se ven más capaces de juzgar la IA que de integrarla en sus asignaturas",
+   "resena": "Karina Marisol Guardado de Castillo y Francisco Ernesto Ramas Arauz pidieron a docentes de su universidad que valoraran su propia competencia en IA. Respondieron 163. El 71,2% alcanza el nivel más alto en comprender qué es la IA. Al integrarla en el plan de estudios, lo alcanza el 39,9%. El 77,3% dice tener una formación nula o básica, y el 62,6% no sabe cómo declarar que la ha usado en un trabajo. Quien tiene más formación se puntúa mejor, pero el estudio solo describe esa relación. Son respuestas voluntarias y no representan a toda la universidad. Tampoco se midió lo que saben: los autores avisan de que quien se evalúa a sí mismo suele puntuarse de más. Usaron Claude, que redacta esta edición, para parte de los cálculos y para clasificar comentarios.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "%",
+    "dec": 1,
+    "titulo": "Se sitúan en el nivel más alto al comprender la IA, y bastante menos al llevarla al plan de estudios",
+    "sub": "Encuesta voluntaria en línea a 163 docentes de la Universidad de El Salvador, del 17 de julio al 21 de agosto de 2026",
+    "datos": [
+     {
+      "n": "Educación centrada en el ser humano",
+      "v": 78.5
+     },
+     {
+      "n": "Comprensión conceptual",
+      "v": 71.2
+     },
+     {
+      "n": "Ética",
+      "v": 66.9
+     },
+     {
+      "n": "Uso pedagógico",
+      "v": 55.2
+     },
+     {
+      "n": "Compromiso profesional",
+      "v": 49.7
+     },
+     {
+      "n": "Evaluación con IA",
+      "v": 42.3
+     },
+     {
+      "n": "Integración curricular",
+      "v": 39.9,
+      "d": 1
+     }
+    ],
+    "leer": "Porcentaje de los 163 docentes cuya nota media pasa de 3,5 sobre 5 en cada dimensión, el nivel que el estudio llama Crear. Es lo que cada uno cree de sí mismo, no una prueba. No se debe extender a toda la universidad.",
+    "fuente": "Guardado de Castillo y Ramas Arauz, La Universidad, 2027",
+    "url": "https://revistas.ues.edu.sv/index.php/launiversidad/article/view/4401",
+    "donde": "tabla 1"
+   },
+   "cifras": [
+    {
+     "forma": "columnas",
+     "unidad": "%",
+     "dec": 1,
+     "titulo": "A más formación en IA, más docentes se ven en el nivel alto de integración curricular",
+     "sub": "Docentes en el nivel Crear de integración curricular, según la formación en IA que declaran. Misma encuesta, 2026",
+     "datos": [
+      {
+       "n": "Ninguna",
+       "v": 11.4
+      },
+      {
+       "n": "Básica",
+       "v": 41.5
+      },
+      {
+       "n": "Intermedia",
+       "v": 62.1
+      }
+     ],
+     "leer": "Porcentaje sobre cada grupo: 44 docentes sin formación, 82 con básica y 29 con intermedia. Se deja fuera la avanzada, que solo declaran 8 personas. Ir juntas no prueba que la formación sea la causa.",
+     "fuente": "Guardado de Castillo y Ramas Arauz, La Universidad, 2027",
+     "url": "https://revistas.ues.edu.sv/index.php/launiversidad/article/view/4401",
+     "donde": "apartado 3.2, texto previo a la tabla 3"
+    }
+   ]
+  },
+  {
+   "id": "2f34a87146",
+   "lugar": "principal",
+   "base": "texto",
+   "ambitos": [
+    7,
+    11
+   ],
+   "escala": "eeuu",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "Padres y madres de EE. UU. ven más beneficios, pero también más riesgos, en un compañero de IA para niños pequeños",
+   "resena": "Lanjing Liu, Yaman Yu, Haojian Jin y Yaxing Yao mostraron a 488 padres y madres un compañero de IA ficticio para su hijo. Cambiaban su aspecto y cuánto recordaba. Con menores de 10 años, ven más ventajas y más motivos de preocupación que con los mayores. El aspecto humano inquieta más que el de perrito, que a cambio convence menos para aprender o para la salud. Según la memoria no hay diferencias claras. Nadie usó el producto: opinan sobre un caso imaginado. Hubo fondos públicos y una donación de Google. Es un preprint, con destino a las actas del congreso CHI 2027.",
+   "cifra": {
+    "forma": "barras",
+    "unidad": "personas",
+    "dec": 0,
+    "titulo": "Bloquear ciertos temas es el límite que más eligen padres y madres para un compañero de IA",
+    "sub": "Límites más elegidos para el uso de un compañero de IA por sus hijos. 488 padres y madres de Estados Unidos",
+    "datos": [
+     {
+      "n": "Bloquear ciertos temas",
+      "v": 188,
+      "d": 1
+     },
+     {
+      "n": "Exigir permiso de los padres",
+      "v": 82
+     },
+     {
+      "n": "Poner límites de tiempo",
+      "v": 61
+     }
+    ],
+    "leer": "Número de personas que eligen cada opción. Solo están las tres más elegidas, así que no suman 488. Es lo que dicen que preferirían ante un producto ficticio, no lo que hacen en casa.",
+    "fuente": "Liu, Yu, Jin y Yao, arXiv",
+    "url": "https://arxiv.org/abs/2612.49151",
+    "donde": "apartado 4.3.4"
+   }
+  },
+  {
+   "id": "52377e1d78",
+   "lugar": "principal",
+   "base": "texto",
+   "ambitos": [
+    4,
+    10
+   ],
+   "escala": "latam",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Una decisión pública tomada con un algoritmo que nadie puede explicar sería nula en Argentina, defiende un artículo",
+   "resena": "María Florencia Craviotto, que trabaja en un juzgado contencioso administrativo federal, se pregunta quién explica a una persona por qué un sistema automático le ha denegado algo. Su respuesta es que la ley argentina ya obliga a motivar cada acto y que un algoritmo opaco no cumple ese deber. Propone cinco reformas, entre ellas el derecho a saber que intervino una IA y a pedir una revisión humana. Lee las normas a la luz de una encíclica de León XIV, que toma como marco filosófico y no como ley. Es una tesis jurídica: la propia autora señala que no hay jurisprudencia consolidada."
+  },
+  {
+   "id": "c3ea72483f",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    5,
+    1
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "En España, los docentes de secundaria que se han formado en IA la usan más, pero apenas en más tareas que los demás",
+   "resena": "F. Javier Murillo y Ángel C. Herrero analizan la encuesta TALIS 2024, con 891 docentes españoles que ya usan IA. Formarse va muy unido a usarla. El número de tareas se asocia más a creer en sus beneficios. Son datos declarados y no prueban causas."
+  },
+  {
+   "id": "7f7cd9fc45",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    8,
+    11
+   ],
+   "escala": "eeuu",
+   "emisor": "B",
+   "estatuto": [
+    "b"
+   ],
+   "titular": "En Misuri, el apoyo a los centros de datos de IA no pasa del 30% y cae aún más si el proyecto está cerca de casa",
+   "resena": "Mahelet Fikru encuestó en línea a 1.062 residentes de ese estado de EE. UU. El 73% se opone a un centro en su comunidad o cerca; al ponderar la muestra, el 65%. Temen perder tierras de cultivo, cargar la red y contaminar. Es un preprint.",
+   "cifra": {
+    "forma": "cien",
+    "unidad": "%",
+    "dec": 0,
+    "titulo": "En la encuesta de Misuri, 65 de cada 100 rechazan un centro de datos de IA cerca de su comunidad",
+    "sub": "Encuesta en línea a 1.062 residentes de Misuri, Estados Unidos. Resultado ponderado",
+    "datos": [
+     {
+      "n": "se oponen",
+      "v": 65
+     }
+    ],
+    "resto": "no se oponen o no toman partido",
+    "leer": "Porcentaje ponderado sobre las personas encuestadas. Sin ponderar es el 73%. Quien no se opone no tiene por qué estar a favor. No se debe extender a otros estados.",
+    "fuente": "Fikru, SocArXiv",
+    "url": "https://doi.org/10.31235/osf.io/d2435_v1",
+    "donde": "resumen"
+   }
+  },
+  {
+   "id": "c051b699db",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    1,
+    4
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Que un algoritmo decida en el trabajo no siempre se ve como más injusto, según una revisión de seis estudios",
+   "resena": "Israel Victor compara seis informes. En varios casos de evaluación de personal, el algoritmo se percibe peor. En un almacén, la misma tarea se valora mejor si parece asignada por él. Es un preprint sin datos propios y no calcula un efecto conjunto."
+  },
+  {
+   "id": "1ecf5218e6",
+   "lugar": "breve",
+   "base": "texto",
+   "ambitos": [
+    4,
+    10,
+    12
+   ],
+   "escala": "noterritorial",
+   "emisor": "B",
+   "estatuto": [
+    "e"
+   ],
+   "titular": "La ciudadanía tiene derecho a saber qué algoritmos usa el Estado para decidir, argumentan dos autores desde Chile",
+   "resena": "Wilfredo Concha-Camacho y Cristián Rettig fundan ese derecho en la igualdad, el debido proceso y el acceso a servicios públicos. Piden un registro estatal. Admiten que la transparencia no basta sin supervisión, auditoría y vías para impugnar. Es un argumento filosófico, sin datos propios."
+  },
+  {
+   "id": "9fc9075a4c",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    12,
+    5
+   ],
+   "escala": "mundial",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "La supervisión humana de la IA puede quedarse en una formalidad al llegar a la escuela, advierte un preprint",
+   "resena": "Ananya Soni sigue el camino de las normas de la UNESCO, la OCDE y la UE hasta el aula. Sostiene que quien supervisa sin información, autoridad ni tiempo cumple solo sobre el papel. Se apoya en cinco entrevistas a especialistas, una base pequeña."
+  },
+  {
+   "id": "7ba92f200f",
+   "lugar": "breve",
+   "base": "resumen",
+   "ambitos": [
+    12,
+    5
+   ],
+   "escala": "eeuu",
+   "emisor": "B",
+   "estatuto": [
+    "d"
+   ],
+   "titular": "Un informe de RAND avisa de riesgos para la seguridad y la integridad al investigar sobre IA con centros de China",
+   "resena": "El centro de estudios estadounidense revisa leyes chinas y fuentes públicas. Dice que muchas instituciones ocultan a menudo sus vínculos militares a sus socios extranjeros. Es la lectura de RAND: analiza riesgos del sistema y no casos concretos."
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "dia": "2027-01-02",
+ "hecho": "2027-01-02T06:09:23+01:00",
+ "gancho": "Un grupo de docentes de El Salvador cree que entiende bien la IA. Al llevarla a su asignatura, la confianza baja. ¿Cuánto hay de competencia real en esas notas?",
+ "bloques": [
+  {
+   "tipo": "fondo",
+   "id": "ac7995daa6",
+   "turnos": [
+    [
+     "A",
+     "Empezamos en la Universidad de El Salvador. Karina Marisol Guardado de Castillo y Francisco Ernesto Ramas Arauz pidieron a sus colegas que se pusieran nota en inteligencia artificial. Contestaron 163."
+    ],
+    [
+     "B",
+     "¿Y qué nota se ponen?"
+    ],
+    [
+     "A",
+     "Depende de para qué. En comprender qué es la IA, el 71% se coloca en el nivel más alto. En integrarla en el plan de estudios, el 40%."
+    ],
+    [
+     "B",
+     "O sea, entenderla es una cosa y meterla en la asignatura, otra. ¿Han recibido formación?"
+    ],
+    [
+     "A",
+     "Poca. El 77% dice que es nula o básica. Y el 63% no sabe cómo declarar que ha usado IA en un trabajo."
+    ],
+    [
+     "B",
+     "Quien se ha formado más, ¿se puntúa mejor?"
+    ],
+    [
+     "A",
+     "Sí. A más formación, mejor nota."
+    ],
+    [
+     "B",
+     "Esa relación puede tener otras explicaciones. El estudio lo describe, no prueba que la formación sea la causa."
+    ],
+    [
+     "A",
+     "Y avisa de algo más: quien se evalúa a sí mismo suele puntuarse de más."
+    ],
+    [
+     "B",
+     "Contestó quien quiso, así que no vale para toda la universidad. Otro aviso: los autores usaron Claude para parte de los cálculos. Es el mismo modelo que escribe este boletín."
+    ]
+   ]
+  },
+  {
+   "tipo": "fondo",
+   "id": "2f34a87146",
+   "turnos": [
+    [
+     "B",
+     "Del profesorado, a las familias. Imagina un compañero de IA para tu hijo. ¿Lo querrías en casa?"
+    ],
+    [
+     "A",
+     "Lanjing Liu, Yaman Yu, Haojian Jin y Yaxing Yao se lo plantearon a 488 padres y madres de Estados Unidos. Con hijos menores de 10 años, ven más ventajas que con los mayores. Y también más motivos de preocupación."
+    ],
+    [
+     "B",
+     "Las dos cosas a la vez. ¿Importa qué aspecto tenga?"
+    ],
+    [
+     "A",
+     "Mucho. Si parece humano, inquieta más que si parece un perrito. Pero el perrito convence menos para aprender o para cuidar la salud."
+    ],
+    [
+     "B",
+     "¿Qué límites pondrían?"
+    ],
+    [
+     "A",
+     "El más elegido es bloquear ciertos temas, con 188 personas. Exigir permiso de los padres lo eligen 82. Poner límites de tiempo, 61."
+    ],
+    [
+     "B",
+     "Ojo con esto: el compañero no existe. Opinan sobre un caso inventado, y de ahí a lo que harían en casa hay un trecho."
+    ],
+    [
+     "A",
+     "Es un preprint, y el trabajo recibió fondos públicos y una donación de Google."
+    ]
+   ]
+  },
+  {
+   "tipo": "fondo",
+   "id": "52377e1d78",
+   "turnos": [
+    [
+     "A",
+     "La siguiente historia empieza con una negativa. Un sistema automático te deniega algo y nadie sabe decirte por qué. ¿Vale esa decisión?"
+    ],
+    [
+     "B",
+     "¿Dónde se plantea?"
+    ],
+    [
+     "A",
+     "En Argentina. María Florencia Craviotto trabaja en un juzgado contencioso administrativo federal. Defiende que la ley ya obliga a dar motivos, y que un algoritmo opaco no los da. Por eso la decisión sería nula."
+    ],
+    [
+     "B",
+     "Si la ley ya lo dice, ¿para qué cambiarla?"
+    ],
+    [
+     "A",
+     "Ella propone cinco reformas. Dos ejemplos: saber que ha intervenido una IA y poder pedir que revise el caso una persona."
+    ],
+    [
+     "B",
+     "¿Y los tribunales le dan la razón?"
+    ],
+    [
+     "A",
+     "Todavía no hay jurisprudencia consolidada, y lo reconoce ella misma."
+    ],
+    [
+     "B",
+     "Entonces es una tesis jurídica. Y usa como marco filosófico una encíclica de León XIV, que no es una ley."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "c3ea72483f",
+   "turnos": [
+    [
+     "B",
+     "Volvemos a las aulas, ahora en España. ¿Formarse en IA lleva a usarla más?"
+    ],
+    [
+     "A",
+     "Van muy unidos, según F. Javier Murillo y Ángel C. Herrero, que analizan la encuesta TALIS 2024. Pero entre los 891 docentes que ya la usan, formarse apenas se asocia con emplearla en más tareas."
+    ],
+    [
+     "B",
+     "Lo cuentan los propios docentes, y con estos datos no se puede hablar de causas."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "7f7cd9fc45",
+   "turnos": [
+    [
+     "A",
+     "En Misuri, Estados Unidos, el apoyo a los centros de datos de IA no pasa del 30%. Mahelet Fikru encuestó en línea a 1.062 residentes. Si el centro se propone cerca de su comunidad, se opone el 65%, ya ponderada la muestra. Preocupan las tierras de cultivo, la red eléctrica y la contaminación."
+    ],
+    [
+     "B",
+     "Es un preprint, y habla de un solo estado."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "c051b699db",
+   "turnos": [
+    [
+     "A",
+     "¿Parece más injusto que en el trabajo decida un algoritmo? No siempre. Israel Victor compara seis informes. En varios casos de evaluación de personal, sale peor parado. En un almacén, la misma tarea gusta más si parece asignada por él."
+    ],
+    [
+     "B",
+     "Son seis estudios distintos, sin un resultado común. Y la revisión es un preprint sin datos propios."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "1ecf5218e6",
+   "turnos": [
+    [
+     "A",
+     "Desde Chile, Wilfredo Concha-Camacho y Cristián Rettig defienden que la ciudadanía tiene derecho a saber qué algoritmos usa el Estado para decidir. Piden un registro estatal."
+    ],
+    [
+     "B",
+     "¿Basta con publicarlo?"
+    ],
+    [
+     "A",
+     "Ellos admiten que no. Hace falta supervisión, auditoría y una vía para impugnar. El suyo es un argumento filosófico, sin datos propios."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "9fc9075a4c",
+   "turnos": [
+    [
+     "B",
+     "Muchas normas piden que una persona supervise la IA. ¿Qué queda de eso en una escuela?"
+    ],
+    [
+     "A",
+     "A veces, solo el papel. Es lo que advierte Ananya Soni: quien supervisa sin información, sin autoridad y sin tiempo cumple de forma aparente."
+    ],
+    [
+     "B",
+     "Se apoya en cinco entrevistas, que son pocas, y es un preprint."
+    ]
+   ]
+  },
+  {
+   "tipo": "breve",
+   "id": "7ba92f200f",
+   "turnos": [
+    [
+     "A",
+     "RAND, un centro de estudios estadounidense, avisa de riesgos al investigar sobre IA con instituciones de China. Dice que muchas ocultan a menudo sus vínculos militares a los socios de fuera."
+    ],
+    [
+     "B",
+     "Esa es la lectura de RAND, hecha con leyes y fuentes públicas. No examina casos concretos."
+    ]
+   ]
+  },
+  {
+   "tipo": "dato",
+   "turnos": [
+    [
+     "A",
+     "Y el dato oficial, de Eurostat. En Moldavia usa IA el 19% de las empresas de 10 o más empleados."
+    ],
+    [
+     "B",
+     "Es de 2026 y no cuenta al sector financiero ni al agrario. Además, una empresa grande pesa lo mismo que una pequeña."
+    ]
+   ]
+  },
+  {
+   "tipo": "metodo",
+   "ids": [
+    "ac7995daa6",
+    "2f34a87146"
+   ],
+   "turnos": [
+    [
+     "B",
+     "Hoy hay dos estudios que preguntan y no observan. ¿Qué se puede sacar de ellos?"
+    ],
+    [
+     "A",
+     "Lo que la gente cree. En El Salvador, cada docente dice cómo se ve. Para saber cómo lo hace, habría que ponerle una prueba."
+    ],
+    [
+     "B",
+     "Y en Estados Unidos, las familias dicen qué preferirían."
+    ],
+    [
+     "A",
+     "Para saber qué hacen, habría que mirar en casa, con un producto de verdad."
+    ]
+   ]
+  }
+ ]
+}
