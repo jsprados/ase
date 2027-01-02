@@ -2074,6 +2074,59 @@
     "url": "https://documentos-sgae.s3.eu-west-1.amazonaws.com/2025/WEB/ESTUDIO+IA+EN+LA+M%C3%9ASICA+DE+SGAE/Estudio+IA+y+Musica+SGAE.pdf"
    },
    "comprobada": "2026-12-26"
+  },
+  {
+   "id": "funcas-ia",
+   "nombre": "Encuesta Funcas sobre inteligencia artificial",
+   "productor": "Funcas, Dirección de Estudios Sociales. Encuesta de IMOP Insights",
+   "firma": "Funcas",
+   "tipo": "encuesta",
+   "apartado": "encuestas",
+   "mide": "Cuánta gente usa ChatGPT y otros asistentes de IA en España, con qué frecuencia y qué cambios espera en su vida.",
+   "limites": "No llega a quien no usa internet ni a los mayores de 75 años. Pregunta por seis asistentes, no por la IA que llevan dentro otros programas. No publica cuántas personas del panel contestaron.",
+   "naturaleza": "Muestra probabilística",
+   "poblacion": "Personas de 18 a 75 años que viven en España",
+   "lugar": "España",
+   "cifra": [
+    1201,
+    "entrevistas"
+   ],
+   "muestra": "1.201 entrevistas en 2025 y 1.500 en 2024. La de 2023, sin comprobar",
+   "seleccion": "Al azar entre los miembros del panel en línea Emop que cumplen los requisitos. Según IMOP, su dueña, el panel se capta en encuestas telefónicas a una muestra al azar y no admite voluntarios. Ponderada por sexo y edad, comunidad autónoma, estudios y religiosidad. El error de ±2,9 puntos que declara supone un muestreo aleatorio simple",
+   "modo": "Cuestionario en línea",
+   "campo": "Del 27 de noviembre al 10 de diciembre de 2025",
+   "pregunta": "De cada una de seis herramientas, si se usa con frecuencia, se ha usado varias veces o una, no se ha usado nunca o no se conocía. Además, con qué frecuencia se usa la IA, si se paga por ella, cuánto cambiará la propia vida en cinco años y si será para bien, si hace falta más formación sobre IA en la ESO y si la UE debería regularla con menos rigor para favorecer la innovación",
+   "definicion": "No la define. Nombra las herramientas: ChatGPT, Copilot, Gemini, Claude, Grok y Perplexity",
+   "denominador": "Toda la muestra. En la suscripción de pago, solo quienes han usado alguna de las herramientas",
+   "primera": "Diciembre de 2023",
+   "ultima": {
+    "edicion": "2025",
+    "fecha": "2026-01-12"
+   },
+   "periodicidad": "Anual desde 2023",
+   "proxima": "Sin fecha localizada. Las de 2024 y 2025 salieron en enero del año siguiente",
+   "rupturas": "Cambia la población: españoles de 25 a 65 años en 2023, españoles de 18 a 75 en 2024 y residentes de 18 a 75 en 2025. Cambia también la pregunta sobre ChatGPT: en 2023 y 2024 eran dos, si se había oído hablar de ella y si se había usado; en 2025 es una sola, dentro de la lista de herramientas. El informe une los tres años en un gráfico y solo avisa de lo primero",
+   "financiacion": "Funcas, institución privada sin ánimo de lucro que forma parte de la Obra Social de CECA, la asociación de las cajas de ahorros y de otras entidades de crédito",
+   "microdatos": "El informe no los ofrece",
+   "acceso": "PDF en abierto. No indica licencia",
+   "url": "https://www.funcas.es/wp-content/uploads/2026/01/260112_IA_final.pdf",
+   "metodo": "https://www.imop.es/panel-emop/",
+   "ambitos": [
+    5,
+    11,
+    12
+   ],
+   "escala": "espana",
+   "emisor": "B",
+   "estatuto": [
+    "a",
+    "b"
+   ],
+   "se_mira": "Si el informe sigue en su dirección. La edición siguiente hay que buscarla a mano",
+   "vigila": {
+    "tipo": "documento"
+   },
+   "comprobada": "2027-01-02"
   }
  ],
  "contexto": [
